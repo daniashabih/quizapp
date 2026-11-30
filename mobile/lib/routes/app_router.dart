@@ -9,6 +9,7 @@ import '../providers/auth_provider.dart';
 import '../providers/settings_provider.dart';
 import '../screens/admin/admin_ai_controls_screen.dart';
 import '../screens/admin/admin_ai_generator_screen.dart';
+import '../screens/admin/admin_book_quiz_generator_screen.dart';
 import '../screens/admin/admin_categories_screen.dart';
 import '../screens/admin/admin_dashboard_screen.dart';
 import '../screens/admin/admin_knowledge_base_screen.dart';
@@ -366,6 +367,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/admin/ai-generator',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const AdminAiGeneratorScreen(),
+      ),
+      GoRoute(
+        path: '/admin/book-quiz-generator',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const AdminBookQuizGeneratorScreen(),
       ),
       GoRoute(
         path: '/admin/knowledge-base',

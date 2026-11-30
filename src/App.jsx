@@ -56,6 +56,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminKnowledgeBase from "./pages/admin/components/AdminKnowledgeBase";
 import AdminVerificationReports from "./pages/admin/components/AdminVerificationReports";
 import AdminAiControls from "./pages/admin/components/AdminAiControls";
+import AdminBookQuizGenerator from "./pages/admin/components/AdminBookQuizGenerator";
 
 // SEO Dashboard
 import SeoDashboard from "./pages/seo/SeoDashboard";
@@ -192,6 +193,7 @@ function AppRoutes() {
                 {/* Protected Admin Routes */}
                 <Route path="/admin" element={<ProtectedRoute adminOnly><DashboardLayout /></ProtectedRoute>}>
                     <Route index element={<AdminDashboard />} />
+                    <Route path="book-quiz-generator" element={<AdminBookQuizGenerator standalone />} />
                     <Route path="knowledge-base" element={<AdminKnowledgeBase standalone />} />
                     <Route path="verification-reports" element={<AdminVerificationReports standalone />} />
                     <Route path="ai-controls" element={<AdminAiControls standalone />} />

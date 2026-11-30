@@ -237,6 +237,15 @@ class AdminDashboardScreen extends ConsumerWidget {
                 const SizedBox(height: 8),
                 _buildToolTile(
                   context,
+                  icon: Icons.auto_stories_rounded,
+                  title: 'PDF Book Quiz Generator',
+                  subtitle: 'Upload a PDF book & generate 50 verified MCQs per session',
+                  color: context.isDarkMode ? const Color(0xFFD19A45) : const Color(0xFF193D35),
+                  onTap: () => context.push('/admin/book-quiz-generator'),
+                ),
+                const SizedBox(height: 12),
+                _buildToolTile(
+                  context,
                   icon: Icons.auto_awesome_rounded,
                   title: 'AI Question Generator',
                   subtitle: 'Generate tailored questions using the configured AI engine',

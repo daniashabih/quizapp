@@ -15,6 +15,7 @@ import AdminBlogManagement from './components/AdminBlogManagement';
 import AdminKnowledgeBase from './components/AdminKnowledgeBase';
 import AdminVerificationReports from './components/AdminVerificationReports';
 import AdminAiControls from './components/AdminAiControls';
+import AdminBookQuizGenerator from './components/AdminBookQuizGenerator';
 import { useAuth } from '../../context/AuthContext';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import dashboardService from '../../services/dashboardService';
@@ -718,6 +719,7 @@ const AdminDashboard = () => {
             <div className="flex items-center gap-2 border-b border-[var(--card-border)] overflow-x-auto pb-1">
                 {[
                     { id: 'overview', label: 'Analytics & Overview', icon: BarChart3 },
+                    { id: 'book-quiz-generator', label: 'PDF Book Generator', icon: FileText, highlight: true },
                     { id: 'knowledge-base', label: 'AI Knowledge Base', icon: BookOpen, highlight: true },
                     { id: 'verification-reports', label: 'AI Verification Reports', icon: ShieldCheck, highlight: true },
                     { id: 'ai-controls', label: 'AI Models & Usage', icon: Cpu, highlight: true },
@@ -1049,6 +1051,16 @@ const AdminDashboard = () => {
             )}
 
             {/* TAB 1: QUESTIONS BANK */}
+            {activeTab === 'book-quiz-generator' && (
+                <AdminBookQuizGenerator
+                    categories={categories}
+                    onQuestionsUploaded={() => {
+                        fetchQuestions();
+                        fetchCategories();
+                        fetchAnalytics();
+                    }}
+                />
+            )}
             {activeTab === 'knowledge-base' && <AdminKnowledgeBase />}
             {activeTab === 'verification-reports' && <AdminVerificationReports />}
             {activeTab === 'ai-controls' && <AdminAiControls />}
@@ -1287,6 +1299,25 @@ const AdminDashboard = () => {
                                                 <p className="text-xs text-[var(--foreground)] font-medium leading-relaxed max-w-xl">
                                                     {q.question_text}
                                                 </p>
+                                                {(q.difficulty || q.topic || q.source_page) && (
+                                                    <div className="flex items-center gap-1.5 flex-wrap mt-1">
+                                                        {q.difficulty && (
+                                                            <span className="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[10px] font-semibold text-[var(--foreground-muted)]">
+                                                                {q.difficulty}
+                                                            </span>
+                                                        )}
+                                                        {q.topic && (
+                                                            <span className="px-1.5 py-0.5 rounded bg-[#193D35]/40 text-[10px] text-[#D19A45]">
+                                                                {q.topic}
+                                                            </span>
+                                                        )}
+                                                        {q.source_page && (
+                                                            <span className="px-1.5 py-0.5 rounded bg-sky-500/10 text-[10px] text-sky-400">
+                                                                p. {q.source_page}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                )}
                                                 {q.explanation && (
                                                     <p className="text-[11px] text-[var(--foreground-muted)] italic mt-1 flex items-start gap-1 leading-normal max-w-xl">
                                                         <span className="shrink-0">💡</span>

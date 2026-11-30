@@ -9,6 +9,10 @@ class QuestionModel {
   final String correctAnswer;
   final String difficulty;
   final String? explanation;
+  final String? sessionTitle;
+  final String? topic;
+  final String? sourcePage;
+  final String? sourceBook;
 
   const QuestionModel({
     required this.id,
@@ -19,6 +23,10 @@ class QuestionModel {
     required this.correctAnswer,
     this.difficulty = 'beginner',
     this.explanation,
+    this.sessionTitle,
+    this.topic,
+    this.sourcePage,
+    this.sourceBook,
   });
 
   String get question => questionText;
@@ -142,6 +150,13 @@ class QuestionModel {
           '',
       difficulty: json['difficulty']?.toString() ?? 'beginner',
       explanation: json['explanation']?.toString(),
+      sessionTitle: json['session_title']?.toString() ??
+          json['sessionTitle']?.toString(),
+      topic: json['topic']?.toString(),
+      sourcePage: json['source_page']?.toString() ??
+          json['sourcePage']?.toString(),
+      sourceBook: json['source_book']?.toString() ??
+          json['sourceBook']?.toString(),
     );
   }
 
@@ -155,6 +170,10 @@ class QuestionModel {
       'correct_answer': correctAnswer,
       'difficulty': difficulty,
       'explanation': explanation,
+      if (sessionTitle != null) 'session_title': sessionTitle,
+      if (topic != null) 'topic': topic,
+      if (sourcePage != null) 'source_page': sourcePage,
+      if (sourceBook != null) 'source_book': sourceBook,
     };
   }
 }
