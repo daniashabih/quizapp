@@ -20,9 +20,12 @@ import {
 } from 'lucide-react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import FaqSection from '../../components/FaqSection';
 import usePageSeo from '../../hooks/usePageSeo';
 import blogService from '../../services/blogService';
 import { INITIAL_BLOG_ARTICLES } from '../../services/blogArticles';
+import { PAGE_FAQS } from '../../services/aeoContent';
+import { BRAND_KNOWLEDGE, OFFICIAL_BRAND_DESCRIPTION } from '../../config/brandEntity';
 
 const GRADIENT_MAP = {
     'gradient-amber': 'from-amber-500/20 via-orange-500/10 to-transparent border-amber-500/30 text-amber-400',
@@ -283,7 +286,13 @@ export default function BlogList() {
                             <span className="block sm:inline text-xl sm:text-3xl font-bold text-[var(--foreground-muted)]">— Tutorials &amp; Coding Guides</span>
                         </h1>
                         <p className="text-sm sm:text-base text-[var(--foreground-muted)] leading-relaxed">
-                            In-depth programming tutorials, clean code architectures, practical beginner guides, and software engineering interview questions designed to help you write cleaner code and master modern technologies.
+                            {OFFICIAL_BRAND_DESCRIPTION}
+                        </p>
+                        <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
+                            Browse structured topic-based learning hubs, step-by-step tutorials, and official documentation references reviewed under our{' '}
+                            <Link to="/editorial-guidelines" className="font-semibold text-[#193D35] dark:text-emerald-400 underline">
+                                Editorial Guidelines
+                            </Link>.
                         </p>
 
                         {/* Search Bar */}
@@ -308,6 +317,77 @@ export default function BlogList() {
                                 )}
                             </div>
                         </div>
+                    </div>
+                </section>
+
+                {/* Topic-Based Educational Resource Hubs */}
+                <section aria-labelledby="topic-hubs-heading" className="space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                        <div>
+                            <h2 id="topic-hubs-heading" className="text-lg sm:text-xl font-black text-[var(--foreground)]">
+                                Topic-Based Educational Resources
+                            </h2>
+                            <p className="text-xs sm:text-sm text-[var(--foreground-muted)]">
+                                Structured learning hubs linking directly to published quizzes, guides, and live coding challenges — never empty categories.
+                            </p>
+                        </div>
+                        <Link
+                            to="/editorial-guidelines"
+                            className="text-xs font-semibold text-[#193D35] dark:text-emerald-400 hover:underline shrink-0"
+                        >
+                            Content Review Policy →
+                        </Link>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        {BRAND_KNOWLEDGE.topicResources.map((topic) => (
+                            <article
+                                key={topic.slug}
+                                className="rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] p-4 flex flex-col justify-between space-y-3 shadow-2xs"
+                            >
+                                <div className="space-y-2">
+                                    <h3 className="text-sm font-bold text-[var(--foreground)] leading-snug">
+                                        {topic.title}
+                                    </h3>
+                                    <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                                        {topic.summary}
+                                    </p>
+                                    {topic.availabilityNote && (
+                                        <p className="text-[11px] font-medium text-[#193D35] dark:text-emerald-400 leading-snug">
+                                            {topic.availabilityNote}
+                                        </p>
+                                    )}
+                                </div>
+                                <div className="pt-2.5 border-t border-[var(--card-border)] flex flex-wrap gap-2 text-[11px] font-semibold">
+                                    {(topic.quizLinks || []).map((link) => (
+                                        <Link
+                                            key={link.to}
+                                            to={link.to}
+                                            className="px-2 py-0.5 rounded-md bg-[#193D35]/10 text-[#193D35] dark:text-emerald-300 hover:underline"
+                                        >
+                                            {link.label}
+                                        </Link>
+                                    ))}
+                                    {(topic.tutorialLinks || []).map((link) => (
+                                        <Link
+                                            key={link.to}
+                                            to={link.to}
+                                            className="px-2 py-0.5 rounded-md bg-[var(--muted-bg)] text-[var(--foreground)] hover:underline"
+                                        >
+                                            {link.label}
+                                        </Link>
+                                    ))}
+                                    {(topic.gameLinks || []).slice(0, 2).map((link) => (
+                                        <Link
+                                            key={link.to}
+                                            to={link.to}
+                                            className="px-2 py-0.5 rounded-md border border-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:underline"
+                                        >
+                                            {link.label}
+                                        </Link>
+                                    ))}
+                                </div>
+                            </article>
+                        ))}
                     </div>
                 </section>
 
@@ -633,7 +713,8 @@ export default function BlogList() {
                                     { label: 'Python', to: '/technologies/python' },
                                     { label: 'Code Puzzle', to: '/games/code-puzzle' },
                                     { label: 'Find the Bug', to: '/games/find-the-bug' },
-                                    { label: 'SQL Challenge', to: '/games/sql-challenge' }
+                                    { label: 'SQL Challenge', to: '/games/sql-challenge' },
+                                    { label: 'Programming Q&A', to: '/questions' }
                                 ].map((item) => (
                                     <Link
                                         key={item.to}
@@ -664,6 +745,15 @@ export default function BlogList() {
                         </div>
                     </div>
                 </section>
+
+                {/* Learning Resources FAQ */}
+                <FaqSection
+                    id="learning-resources-faq"
+                    title="Learning Resources & Tutorials — Frequently Asked Questions"
+                    subtitle="How to pair Hangbug developer tutorials with direct-answer Q&A guides and interactive quiz practice."
+                    faqs={PAGE_FAQS.blog}
+                    footerLink={{ label: 'Explore Programming Q&A Guides', to: '/questions' }}
+                />
             </main>
 
             <Footer />

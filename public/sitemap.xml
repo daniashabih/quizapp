@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://www.hangbug.com/technologies</loc>
-    <lastmod>2026-11-20T14:03:39.089Z</lastmod>
+    <lastmod>2026-12-02T07:35:13.491Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -26,7 +26,13 @@
   </url>
   <url>
     <loc>https://www.hangbug.com/about</loc>
-    <lastmod>2026-11-10T14:11:47.000Z</lastmod>
+    <lastmod>2026-12-02T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/editorial-guidelines</loc>
+    <lastmod>2026-12-02T12:00:00.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -50,8 +56,14 @@
   </url>
   <url>
     <loc>https://www.hangbug.com/blog</loc>
-    <lastmod>2026-11-26T12:58:29.715Z</lastmod>
+    <lastmod>2026-12-02T11:36:47.714Z</lastmod>
     <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions</loc>
+    <lastmod>2026-12-01T11:50:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
@@ -105,6 +117,54 @@
   <url>
     <loc>https://www.hangbug.com/technologies/python</loc>
     <lastmod>2026-08-18T11:28:57.074Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/agile-devops</loc>
+    <lastmod>2026-12-02T07:35:13.491Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/sql-server</loc>
+    <lastmod>2026-11-04T14:02:38.389Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/azure</loc>
+    <lastmod>2026-11-19T13:52:14.625Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/seo</loc>
+    <lastmod>2026-11-05T12:24:27.776Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/material-ui</loc>
+    <lastmod>2026-11-18T10:36:35.369Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/nodejs</loc>
+    <lastmod>2026-10-03T10:07:21.094Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/excel</loc>
+    <lastmod>2026-09-28T14:33:41.710Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/power-bi</loc>
+    <lastmod>2026-09-28T14:27:15.735Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -194,37 +254,175 @@
   </url>
   <url>
     <loc>https://www.hangbug.com/blog/html-tutorial-for-beginners</loc>
-    <lastmod>2026-11-26T12:58:29.715Z</lastmod>
+    <lastmod>2026-12-02T11:36:46.031Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.hangbug.com/blog/css-basics-beginners-guide</loc>
-    <lastmod>2026-11-21T16:21:00.934Z</lastmod>
+    <lastmod>2026-12-02T11:36:46.473Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.hangbug.com/blog/javascript-fundamentals-beginners-guide</loc>
-    <lastmod>2026-11-19T18:56:41.419Z</lastmod>
+    <lastmod>2026-12-02T11:36:46.801Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.hangbug.com/blog/php-programming-beginners-guide</loc>
-    <lastmod>2026-11-19T18:56:41.865Z</lastmod>
+    <lastmod>2026-12-02T11:36:47.103Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.hangbug.com/blog/laravel-basics-mvc-architecture</loc>
-    <lastmod>2026-11-19T18:56:42.296Z</lastmod>
+    <lastmod>2026-12-02T11:36:47.402Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.hangbug.com/blog/flutter-dart-mobile-app-development</loc>
-    <lastmod>2026-11-19T18:56:42.743Z</lastmod>
+    <lastmod>2026-12-02T11:36:47.714Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-is-html</loc>
+    <lastmod>2026-12-01T10:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-are-html-semantic-elements</loc>
+    <lastmod>2026-12-01T10:05:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/difference-between-div-and-span</loc>
+    <lastmod>2026-12-01T10:10:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-is-css</loc>
+    <lastmod>2026-12-01T10:15:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-is-flexbox</loc>
+    <lastmod>2026-12-01T10:20:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-is-css-grid</loc>
+    <lastmod>2026-12-01T10:25:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-is-javascript</loc>
+    <lastmod>2026-12-01T10:30:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/difference-between-let-const-and-var</loc>
+    <lastmod>2026-12-01T10:35:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-are-javascript-closures</loc>
+    <lastmod>2026-12-01T10:40:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-is-php</loc>
+    <lastmod>2026-12-01T10:45:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-is-laravel</loc>
+    <lastmod>2026-12-01T10:50:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-is-mvc-architecture</loc>
+    <lastmod>2026-12-01T10:55:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-is-mysql</loc>
+    <lastmod>2026-12-01T11:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-is-a-primary-key</loc>
+    <lastmod>2026-12-01T11:05:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/difference-between-sql-join-types</loc>
+    <lastmod>2026-12-01T11:10:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-is-csharp</loc>
+    <lastmod>2026-12-01T11:15:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/what-are-arrays-in-csharp</loc>
+    <lastmod>2026-12-01T11:20:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/single-dimensional-vs-multidimensional-arrays-csharp</loc>
+    <lastmod>2026-12-01T11:25:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/where-can-i-practice-programming-quizzes-online</loc>
+    <lastmod>2026-12-01T11:30:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/how-can-i-test-my-javascript-knowledge</loc>
+    <lastmod>2026-12-01T11:35:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/where-can-i-practice-html-questions</loc>
+    <lastmod>2026-12-01T11:40:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/how-can-beginners-improve-coding-skills</loc>
+    <lastmod>2026-12-01T11:45:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/questions/best-ways-to-prepare-for-programming-interviews</loc>
+    <lastmod>2026-12-01T11:50:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

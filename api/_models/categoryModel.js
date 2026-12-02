@@ -8,6 +8,55 @@ const normalizeCategory = (name) => {
         .replace(/\s+/g, ' ');
 };
 
+const CATEGORY_NAME_TO_SLUG = {
+    'html': 'html',
+    'html & css': 'html',
+    'css': 'css',
+    'javascript': 'javascript',
+    'typescript': 'typescript',
+    'react': 'react',
+    'react.js': 'react',
+    'reactjs': 'react',
+    'next.js': 'nextjs',
+    'nextjs': 'nextjs',
+    'angular': 'angular',
+    'vue': 'vue',
+    'vue.js': 'vue',
+    'tailwind css': 'tailwindcss',
+    'tailwindcss': 'tailwindcss',
+    'bootstrap': 'bootstrap',
+    'php': 'php',
+    'laravel': 'laravel',
+    'wordpress': 'wordpress',
+    'python': 'python',
+    'django': 'django',
+    'mysql': 'mysql',
+    'sql': 'sql',
+    'sql server': 'sql-server',
+    'mongodb': 'mongodb',
+    'mongo db': 'mongodb',
+    'flutter': 'flutter',
+    'dart': 'dart',
+    'docker': 'docker',
+    'git': 'git',
+    'github': 'github',
+    'agile & devops': 'agile-devops',
+    'azure': 'azure',
+    'seo': 'seo',
+    'material ui': 'material-ui',
+    'node.js': 'nodejs',
+    'express js & node js': 'nodejs',
+    'express.js': 'nodejs',
+    'excel': 'excel',
+    'power bi': 'power-bi',
+    'programming fundamentals': 'programming-fundamentals'
+};
+
+const resolveCategorySlug = (name) => {
+    const norm = normalizeCategory(name);
+    return CATEGORY_NAME_TO_SLUG[norm] || null;
+};
+
 const DEFAULT_CATEGORIES = [
     'HTML', 'CSS', 'JavaScript', 'TypeScript', 'React.js', 'Next.js', 'Angular',
     'Vue', 'Node.js', 'Express.js', 'MongoDB', 'SQL', 'SQL Server', 'PHP',
@@ -91,6 +140,7 @@ const Category = {
                 return {
                     id: cat.id,
                     name: cat.name,
+                    slug: resolveCategorySlug(cat.name),
                     isEnabled: cat.isEnabled !== false,
                     questionCount: countMap[norm] || 0,
                     sessions

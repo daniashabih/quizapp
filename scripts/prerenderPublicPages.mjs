@@ -28,8 +28,12 @@ const {
     renderCompleteBlogIndexHtml,
     deriveCategoriesFromArticles,
     findRelatedForArticle,
-    fetchPublishedBlogPostsFromSource
+    fetchSitemapCatalogFromSource
 } = require('../api/_utils/blogSeoRenderer.js');
+const {
+    TECHNOLOGY_GUIDE_CONFIGS,
+    resolvePopulatedTechnologyRoutes
+} = require('../api/_controllers/seoController.js');
 const {
     GAMES_SEO_LIST,
     TECH_SEO_KEYS,
@@ -42,6 +46,13 @@ const {
     buildLegalPageBodyHtml,
     renderPublicPageHtml
 } = require('../api/_utils/publicPageSeoRenderer.js');
+const { getTechnologyGeoGuide } = require('../api/_utils/technologyGeoGuides.js');
+const { AEO_QUESTIONS } = require('../api/_data/aeoQuestionsData.js');
+const { getTechnologyFaqs } = require('../api/_data/aeoFaqData.js');
+const {
+    renderCompleteQuestionsHubHtml,
+    renderCompleteQuestionDetailHtml
+} = require('../api/_utils/aeoSeoRenderer.js');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -89,6 +100,9 @@ function renderPage(page) {
         softwareApplication = null,
         itemList = null,
         article = null,
+        course = null,
+        faqs = null,
+        dateModified,
         ogType = 'website',
         robots = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
         omitCanonical = false,
@@ -109,7 +123,10 @@ function renderPage(page) {
               includeApplicationSchema,
               softwareApplication,
               itemList,
-              article
+              article,
+              course,
+              faqs,
+              dateModified
           });
 
     return renderPublicPageHtml(baseTemplate, {
@@ -154,18 +171,60 @@ console.log('--- Starting Hangbug Static Pre-rendering for Technical SEO ---');
 
 let renderedCount = 0;
 
-// Remove stale /resources pre-render artifacts (redirects to /blog)
+// Remove stale /resources, /technologies, and /games pre-render artifacts so empty tracks / unlisted games never persist
 fs.rmSync(path.join(DIST_DIR, 'resources'), { recursive: true, force: true });
 fs.rmSync(path.join(DIST_DIR, 'resources.html'), { force: true });
+fs.rmSync(path.join(DIST_DIR, 'technologies'), { recursive: true, force: true });
+fs.rmSync(path.join(DIST_DIR, 'technologies.html'), { force: true });
+fs.rmSync(path.join(DIST_DIR, 'games'), { recursive: true, force: true });
+fs.rmSync(path.join(DIST_DIR, 'games.html'), { force: true });
 
 await ensureMarkdownParser();
-const { source: blogSource, articles: fetchedBlogArticles, unpublishedSlugs: earlyUnpublishedSlugs } = await fetchPublishedBlogPostsFromSource({
+const catalogResult = await fetchSitemapCatalogFromSource({
     allowRemoteApiFallback: true
 });
+const blogSource = catalogResult.source;
+const fetchedBlogArticles = catalogResult.articles || [];
+const earlyUnpublishedSlugs = [];
+const liveCategoriesWithStats = Array.isArray(catalogResult.categoriesWithStats) ? catalogResult.categoriesWithStats : [];
+const populatedTechRoutes = liveCategoriesWithStats.length > 0
+    ? resolvePopulatedTechnologyRoutes(liveCategoriesWithStats)
+    : TECHNOLOGY_GUIDE_CONFIGS.filter(t => t.defaultPopulated).map(t => ({ loc: `/technologies/${t.slug}` }));
+const populatedTechSlugsList = populatedTechRoutes
+    .map(r => r.loc.replace(/^\/technologies\//, '').toLowerCase())
+    .filter(slug => Boolean(getTechnologySeoBySlug(slug)));
+const populatedTechSlugsSet = new Set(populatedTechSlugsList);
+const populatedTechLinks = populatedTechSlugsList.map(slug => {
+    const cfg = getTechnologySeoBySlug(slug);
+    return { slug, label: `${cfg?.name || slug} Quizzes` };
+});
+
+const liveGameSlugSet = Array.isArray(catalogResult.games) && catalogResult.games.length > 0
+    ? new Set(catalogResult.games.map(g => String(g.slug || '').trim().toLowerCase()).filter(Boolean))
+    : new Set(GAMES_SEO_LIST.slice(0, 14).map(g => g.slug));
+const publishedGamesForPrerender = GAMES_SEO_LIST.filter(g => liveGameSlugSet.has(g.slug));
+
+// Helper to resolve live question & session stats for a technology config
+const normalizeCatName = (v) => String(v || '').trim().toLowerCase().replace(/\band\b/g, '&').replace(/\s+/g, ' ');
+function resolveTechLiveStats(slug) {
+    const guide = TECHNOLOGY_GUIDE_CONFIGS.find(g => g.slug === slug);
+    if (!guide || liveCategoriesWithStats.length === 0) return { questionCount: 0, sessionCount: 0 };
+    const matchSet = new Set(guide.matchers.map(normalizeCatName));
+    const matched = liveCategoriesWithStats.filter(
+        c => c && c.isEnabled !== false && Number(c.questionCount || 0) > 0 && matchSet.has(normalizeCatName(c.name))
+    );
+    const questionCount = matched.reduce((sum, c) => sum + Number(c.questionCount || 0), 0);
+    const sessionCount = matched.reduce((sum, c) => sum + (Array.isArray(c.sessions) && c.sessions.length > 0 ? c.sessions.length : 1), 0);
+    return { questionCount, sessionCount };
+}
+
+console.log(`✓ Resolved ${populatedTechSlugsList.length} genuinely populated technology track(s) for pre-rendering`);
+console.log(`✓ Resolved ${publishedGamesForPrerender.length} published game(s) for pre-rendering`);
+
 const normalizedPublishedBlogArticles = (fetchedBlogArticles || [])
     .filter(a => a && typeof a.slug === 'string' && a.slug.trim() && a.isPublished === true)
     .map(a => ({ ...a, slug: String(a.slug).trim().toLowerCase() }));
-const sharedStaticFooterHtml = renderStaticFooterHtml(normalizedPublishedBlogArticles);
+const sharedStaticFooterHtml = renderStaticFooterHtml(normalizedPublishedBlogArticles, populatedTechLinks);
 
 // 1. Core Public Pages from SEO_PAGES_CONFIG
 for (const key of CORE_INDEXABLE_PAGE_KEYS) {
@@ -180,6 +239,7 @@ for (const key of CORE_INDEXABLE_PAGE_KEYS) {
         '/games': [{ name: 'Home', path: '/' }, { name: 'Games', path: '/games' }],
         '/leaderboard': [{ name: 'Home', path: '/' }, { name: 'Leaderboard', path: '/leaderboard' }],
         '/about': [{ name: 'Home', path: '/' }, { name: 'About Us', path: '/about' }],
+        '/editorial-guidelines': [{ name: 'Home', path: '/' }, { name: 'Editorial Guidelines', path: '/editorial-guidelines' }],
         '/contact': [{ name: 'Home', path: '/' }, { name: 'Contact Support', path: '/contact' }],
         '/privacy-policy': [{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy-policy' }],
         '/terms': [{ name: 'Home', path: '/' }, { name: 'Terms of Service', path: '/terms' }]
@@ -187,7 +247,7 @@ for (const key of CORE_INDEXABLE_PAGE_KEYS) {
 
     let coreItemList = null;
     if (config.path === '/technologies') {
-        const techItems = TECH_SEO_KEYS
+        const techItems = populatedTechSlugsList
             .map(slug => getTechnologySeoBySlug(slug))
             .filter(Boolean)
             .map(t => ({
@@ -206,7 +266,7 @@ for (const key of CORE_INDEXABLE_PAGE_KEYS) {
         coreItemList = {
             name: 'Hangbug Coding & Typing Games',
             description: config.description,
-            items: GAMES_SEO_LIST.map(g => ({
+            items: publishedGamesForPrerender.map(g => ({
                 name: g.name,
                 url: `${BASE_URL}/games/${g.slug}`,
                 description: g.description
@@ -214,24 +274,43 @@ for (const key of CORE_INDEXABLE_PAGE_KEYS) {
         };
     }
 
+    const aboutFaqs = config.path === '/about'
+        ? [
+            {
+                question: 'What is HANGBUG?',
+                answer: 'HANGBUG is a programming quiz and coding practice platform where developers, students and technology enthusiasts can test their knowledge, practice programming concepts and challenge themselves through interactive learning experiences.'
+            },
+            {
+                question: 'How do Hangbug score-based certificates work?',
+                answer: 'Where certificates are currently enabled for a published technology track, learners who score at or above the configured passing threshold (80% by default) unlock a downloadable completion certificate with a unique verification ID. Certificates represent platform quiz completion and are not accredited academic degrees.'
+            },
+            {
+                question: 'Is Hangbug available on both web and mobile?',
+                answer: 'Yes. Hangbug runs on the web at https://www.hangbug.com/ and on Android via the official Flutter mobile app (com.hangbug.app) with synchronized user accounts and quiz progress.'
+            }
+        ]
+        : null;
+
     const pageDef = {
         path: config.path,
         title: config.title,
         description: config.description,
         h1: distinctH1,
-        schemaType: 'WebPage',
+        schemaType: config.path === '/about' ? 'AboutPage' : 'WebPage',
         breadcrumbs: coreBreadcrumbsMap[config.path],
         includeApplicationSchema: config.path === '/' || config.path === '/games',
         itemList: coreItemList,
+        faqs: Array.isArray(config.faqs) && config.faqs.length > 0 ? config.faqs : aboutFaqs,
+        dateModified: config.path === '/about' ? '2026-12-02' : undefined,
         staticHeaderHtml: resolveStaticHeaderForPath(config.path),
         staticFooterHtml: sharedStaticFooterHtml,
         bodyHtml:
             config.path === '/'
-                ? generateHomeBodyHtml({ ...config, h1: distinctH1 }, normalizedPublishedBlogArticles)
+                ? generateHomeBodyHtml({ ...config, h1: distinctH1 }, normalizedPublishedBlogArticles, populatedTechLinks, publishedGamesForPrerender)
                 : (buildLegalPageBodyHtml(config.path, {
                     h1: distinctH1,
                     description: config.description
-                }) || generatePublicBodyHtml({ ...config, h1: distinctH1 }))
+                }) || generatePublicBodyHtml({ ...config, h1: distinctH1, populatedTechSlugs: populatedTechSlugsSet }))
     };
 
     const renderedHtml = renderPage(pageDef);
@@ -258,9 +337,8 @@ const additionalPages = [
             'Sharing Verified Credentials on Professional Networks'
         ],
         h3s: [
-            'Distinction Tier (90%+ Accuracy)',
-            'Merit Tier (75%–89% Accuracy)',
-            'Pass Tier (60%–74% Accuracy)',
+            'Score-Based Threshold (80%+ Default Passing Score)',
+            'Unique Verification ID & Instant Online Lookup',
             'Direct LinkedIn Add-to-Profile Integration'
         ],
         internalLinks: [
@@ -292,12 +370,18 @@ for (const p of additionalPages) {
     renderedCount++;
 }
 
-// 3. Technology Detail Pages
-for (const slug of TECH_SEO_KEYS) {
+// 3. Technology Detail Pages — strictly pre-render ONLY genuinely populated tracks
+for (const slug of populatedTechSlugsList) {
     const config = getTechnologySeoBySlug(slug);
     if (!config) continue;
 
     const distinctH1 = resolveDistinctH1(config, `${config.name} Programming Quizzes & Hands-On Practice`);
+    const liveStats = resolveTechLiveStats(slug);
+    const geoGuide = getTechnologyGeoGuide(slug);
+    const techFaqs = [
+        ...(Array.isArray(geoGuide?.commonQuestions) ? geoGuide.commonQuestions : []),
+        ...(getTechnologyFaqs(slug, config.name) || [])
+    ];
 
     const pageDef = {
         path: `/technologies/${slug}`,
@@ -305,16 +389,30 @@ for (const slug of TECH_SEO_KEYS) {
         description: config.description,
         h1: distinctH1,
         schemaType: 'WebPage',
+        faqs: techFaqs,
+        dateModified: geoGuide?.lastUpdated || undefined,
         breadcrumbs: [
             { name: 'Home', path: '/' },
             { name: 'Technologies', path: '/technologies' },
             { name: `${config.name || config.badge || slug} Quizzes`, path: `/technologies/${slug}` }
         ],
+        course: {
+            name: `${config.name} Interactive Practice Track`,
+            description: config.description,
+            url: `/technologies/${slug}`,
+            educationalLevel: 'Beginner to Intermediate',
+            about: config.name,
+            teaches: Array.isArray(config.h3s) ? config.h3s : []
+        },
         staticHeaderHtml: resolveStaticHeaderForPath(`/technologies/${slug}`),
         staticFooterHtml: sharedStaticFooterHtml,
         bodyHtml: generatePublicBodyHtml({
             ...config,
             h1: distinctH1,
+            populatedTechSlugs: populatedTechSlugsSet,
+            questionCount: liveStats.questionCount,
+            sessionCount: liveStats.sessionCount,
+            faqs: techFaqs,
             introContent: config.introContent || `Practice ${config.name} programming and software development with Hangbug interactive quizzes and coding challenges. Master core concepts, syntax nuances, and interview topics.`
         })
     };
@@ -322,12 +420,12 @@ for (const slug of TECH_SEO_KEYS) {
     const renderedHtml = renderPage(pageDef);
     writeStaticPage(`/technologies/${slug}`, renderedHtml);
     const words = countWords(pageDef.bodyHtml);
-    console.log(`✓ Pre-rendered /technologies/${slug.padEnd(16)} [Title & H1 unique | Word Count: ${words}]`);
+    console.log(`✓ Pre-rendered /technologies/${slug.padEnd(16)} [Populated: ${liveStats.questionCount} Qs | Word Count: ${words}]`);
     renderedCount++;
 }
 
-// 4. All 20 Developer Games
-for (const game of GAMES_SEO_LIST) {
+// 4. Published Developer Games (synchronized with live DB / sitemap catalog)
+for (const game of publishedGamesForPrerender) {
     const resolvedGameTitle = formatGameSeoTitle(game.name, game.category);
     const pageDef = {
         path: `/games/${game.slug}`,
@@ -440,6 +538,29 @@ async function prerenderBlogSystem() {
 
 await prerenderBlogSystem();
 
+// 5c. Pre-render Programming Q&A Hub (/questions) & all AEO Question Detail pages (/questions/:slug)
+function prerenderAeoQuestions() {
+    const questionsDistDir = path.join(DIST_DIR, 'questions');
+    const questionsDistFile = path.join(DIST_DIR, 'questions.html');
+    fs.rmSync(questionsDistDir, { recursive: true, force: true });
+    fs.rmSync(questionsDistFile, { force: true });
+
+    const hubHtml = renderCompleteQuestionsHubHtml(cleanSpaShell, normalizedPublishedBlogArticles);
+    writeStaticPage('/questions', hubHtml);
+    console.log(`✓ Pre-rendered /questions                [${AEO_QUESTIONS.length} direct-answer guides]`);
+    renderedCount++;
+
+    for (const q of AEO_QUESTIONS) {
+        const detailHtml = renderCompleteQuestionDetailHtml(cleanSpaShell, q, normalizedPublishedBlogArticles);
+        writeStaticPage(`/questions/${q.slug}`, detailHtml);
+        const words = countWords(detailHtml);
+        console.log(`✓ Pre-rendered /questions/${q.slug.padEnd(40)} [Track: ${q.track} | Words: ${words}]`);
+        renderedCount++;
+    }
+}
+
+prerenderAeoQuestions();
+
 // 6. Generate static 404.html error shell with noindex metadata for missing static files on Vercel
 const notFoundHtml = applyHeadMetadata(cleanSpaShell, {
     title: SEO_NOT_FOUND_TITLE,
@@ -452,9 +573,9 @@ const notFoundHtml = applyHeadMetadata(cleanSpaShell, {
 fs.writeFileSync(path.join(DIST_DIR, '404.html'), notFoundHtml, 'utf8');
 console.log('✓ Generated dist/404.html with noindex, nofollow metadata');
 
-// 7. Copy llms.txt and llms-full.txt to dist/
+// 7. Copy llms.txt, llms-full.txt, and brand-facts.json to dist/
 const publicDir = path.join(ROOT_DIR, 'public');
-for (const f of ['llms.txt', 'llms-full.txt']) {
+for (const f of ['llms.txt', 'llms-full.txt', 'brand-facts.json']) {
     const src = path.join(publicDir, f);
     if (fs.existsSync(src)) {
         fs.copyFileSync(src, path.join(DIST_DIR, f));

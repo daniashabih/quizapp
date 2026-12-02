@@ -24,6 +24,7 @@ const certificateRoutes = require('./_routes/certificateRoutes');
 const userRoutes = require('./_routes/userRoutes');
 const gameRoutes = require('./_routes/gameRoutes');
 const blogRoutes = require('./_routes/blogRoutes');
+const aeoRoutes = require('./_routes/aeoRoutes');
 const aiRoutes = require('./_routes/aiRoutes');
 const contactRoutes = require('./_routes/contactRoutes');
 const {
@@ -105,6 +106,14 @@ const authLimiter = rateLimit({
     }
 });
 
+// Protect backend API endpoints from search engine and AI crawler indexing
+app.use('/api', (req, res, next) => {
+    if (req.path !== '/sitemap.xml') {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    }
+    next();
+});
+
 // Centralized Routes
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/users', userRoutes);
@@ -122,6 +131,7 @@ app.use('/api/activity', activityRoutes);
 app.use('/api/games', gameRoutes);
 app.use('/api/api/games', gameRoutes); // Defensive alias for clients with redundant base URL
 app.use('/api/blog', blogRoutes);
+app.use('/api/aeo', aeoRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/contact', contactRoutes);
 
@@ -145,6 +155,13 @@ app.get('/llms-full.txt', (req, res) => {
     if (fs.existsSync(p)) return res.sendFile(p);
     return res.status(404).send('# Not Found');
 });
+app.get('/brand-facts.json', (req, res) => {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    const p = path.join(process.cwd(), 'public', 'brand-facts.json');
+    if (fs.existsSync(p)) return res.sendFile(p);
+    return res.status(404).json({ error: 'Not Found' });
+});
 
 // Technical SEO 301 Canonical Redirects
 app.get('/privacy', (req, res) => res.redirect(301, '/privacy-policy'));
@@ -161,6 +178,14 @@ app.get('/technologies/html5', (req, res) => res.redirect(301, '/technologies/ht
 app.get('/technologies/css3', (req, res) => res.redirect(301, '/technologies/css'));
 app.get('/technologies/fundamentals', (req, res) => res.redirect(301, '/technologies/programming-fundamentals'));
 app.get('/technologies/programming-logic', (req, res) => res.redirect(301, '/technologies/programming-fundamentals'));
+app.get('/technologies/agile-and-devops', (req, res) => res.redirect(301, '/technologies/agile-devops'));
+app.get('/technologies/sqlserver', (req, res) => res.redirect(301, '/technologies/sql-server'));
+app.get('/technologies/mui', (req, res) => res.redirect(301, '/technologies/material-ui'));
+app.get('/technologies/materialui', (req, res) => res.redirect(301, '/technologies/material-ui'));
+app.get('/technologies/node', (req, res) => res.redirect(301, '/technologies/nodejs'));
+app.get('/technologies/node.js', (req, res) => res.redirect(301, '/technologies/nodejs'));
+app.get('/technologies/expressjs', (req, res) => res.redirect(301, '/technologies/nodejs'));
+app.get('/technologies/powerbi', (req, res) => res.redirect(301, '/technologies/power-bi'));
 app.get('/games/coding-memory-match', (req, res) => res.redirect(301, '/games/memory-match'));
 app.get('/games/csharp-complete-the-code', (req, res) => res.redirect(301, '/games/complete-the-code'));
 app.get('/games/complete-the-code-csharp', (req, res) => res.redirect(301, '/games/complete-the-code'));
@@ -207,20 +232,26 @@ async function handlePageRequest(req, res, next) {
 
         if (resolution.noindex) {
             res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+            res.setHeader('Cache-Control', 'no-store');
+            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            return res.status(200).send(renderStatusHtml(resolution));
         }
 
         // For DB-backed blog pages, prefer dynamic SSR renderStatusHtml so live MongoDB state is reflected immediately;
         // otherwise serve pre-rendered static HTML when available.
         if (resolution.fromDb && (resolution.meta?.article || resolution.meta?.isBlogIndex)) {
+            res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
             res.setHeader('Content-Type', 'text/html; charset=utf-8');
             return res.status(200).send(renderStatusHtml(resolution));
         }
 
         const prerenderedFile = findPrerenderedFile(resolution.cleanPath);
         if (prerenderedFile) {
+            res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
             return res.status(200).sendFile(prerenderedFile);
         }
 
+        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         return res.status(200).send(renderStatusHtml(resolution));
     } catch (err) {

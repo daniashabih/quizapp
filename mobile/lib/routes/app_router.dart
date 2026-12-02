@@ -31,12 +31,15 @@ import '../screens/home/home_screen.dart';
 import '../screens/home/main_shell_screen.dart';
 import '../screens/leaderboard/leaderboard_screen.dart';
 import '../screens/leaderboard/leaderboard_full_screen.dart';
+import '../screens/legal/about_screen.dart';
 import '../screens/legal/contact_screen.dart';
 import '../screens/legal/privacy_policy_screen.dart';
 import '../screens/legal/terms_screen.dart';
 import '../screens/maintenance/maintenance_screen.dart';
 import '../screens/profile/profile_screen.dart';
 import '../screens/profile/settings_screen.dart';
+import '../screens/questions/questions_hub_screen.dart';
+import '../screens/questions/question_detail_screen.dart';
 import '../screens/quiz/quiz_screen.dart';
 import '../screens/results/result_screen.dart';
 import '../screens/splash/splash_screen.dart';
@@ -106,7 +109,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           currentLoc.startsWith('/reset-password') ||
           currentLoc == '/maintenance' ||
           currentLoc.startsWith('/legal') ||
-          currentLoc == '/leaderboard';
+          currentLoc == '/leaderboard' ||
+          currentLoc == '/questions' ||
+          currentLoc.startsWith('/questions/');
 
       // Unauthenticated user trying to access protected screen
       if (!isAuth && !isPublicRoute) {
@@ -138,6 +143,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/leaderboard',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const LeaderboardScreen(),
+      ),
+      // Programming Q&A (AEO Direct Answers)
+      GoRoute(
+        path: '/questions',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => QuestionsHubScreen(
+          initialTrack: state.uri.queryParameters['track'],
+        ),
+      ),
+      GoRoute(
+        path: '/questions/:slug',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => QuestionDetailScreen(
+          slug: state.pathParameters['slug'] ?? '',
+        ),
       ),
       GoRoute(
         path: '/leaderboard/full',
@@ -331,6 +351,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
 
       // Compliance & Legal
+      GoRoute(
+        path: '/legal/about',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const AboutScreen(),
+      ),
       GoRoute(
         path: '/legal/privacy',
         parentNavigatorKey: _rootNavigatorKey,

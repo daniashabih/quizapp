@@ -57,15 +57,13 @@ async function main() {
     if (fs.existsSync(distDir)) {
         fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
         fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
-        const llmsTxt = path.join(publicDir, 'llms.txt');
-        const llmsFullTxt = path.join(publicDir, 'llms-full.txt');
-        if (fs.existsSync(llmsTxt)) {
-            fs.copyFileSync(llmsTxt, path.join(distDir, 'llms.txt'));
+        for (const filename of ['llms.txt', 'llms-full.txt', 'brand-facts.json']) {
+            const srcPath = path.join(publicDir, filename);
+            if (fs.existsSync(srcPath)) {
+                fs.copyFileSync(srcPath, path.join(distDir, filename));
+            }
         }
-        if (fs.existsSync(llmsFullTxt)) {
-            fs.copyFileSync(llmsFullTxt, path.join(distDir, 'llms-full.txt'));
-        }
-        console.log('✓ Successfully synchronized dist/sitemap.xml, dist/robots.txt, and dist/llms.txt');
+        console.log('✓ Successfully synchronized dist/sitemap.xml, dist/robots.txt, dist/llms.txt, and dist/brand-facts.json');
     }
 
     if (isMongoUriConfigured(process.env.MONGODB_URI)) {

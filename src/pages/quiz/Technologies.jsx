@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { useNavigate, useLocation, useSearchParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import {
     Code2, ArrowRight, Search, Sparkles, BookOpen,
@@ -11,12 +11,15 @@ import { toast } from '../../services/notificationService';
 import { dialog } from '../../services/dialogService';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import FaqSection from '../../components/FaqSection';
 import usePageSeo from '../../hooks/usePageSeo';
+import { PAGE_FAQS } from '../../services/aeoContent';
 import {
     SEO_PAGES_CONFIG,
     TECHNOLOGY_SEO_SLUGS,
     getTechnologySeoBySlug
 } from '../../config/seoPagesConfig';
+import { hasPublishedCategory } from '../../utils/categoryAvailability';
 import { useAuth } from '../../context/AuthContext';
 import attemptService from '../../services/attemptService';
 import TechLogo from '../../components/TechLogo';
@@ -79,7 +82,15 @@ export default function Technologies() {
     });
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [searchQuery, setSearchQuery] = useState('');
+    const [searchParams] = useSearchParams();
+    const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
+
+    useEffect(() => {
+        const qParam = searchParams.get('q');
+        if (qParam !== null) {
+            setSearchQuery(qParam);
+        }
+    }, [searchParams]);
 
     const { user } = useAuth();
     const [savedAttempts, setSavedAttempts] = useState([]);
@@ -413,7 +424,7 @@ export default function Technologies() {
                             return (
                                 <button key={cat.id || cat.name}
                                     onClick={() => handleCategoryClick(cat)}
-                                    className="group bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 text-left hover:border-black hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between">
+                                    className="group bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 text-left hover:border-[#193D35] dark:hover:border-emerald-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between">
                                     <div>
                                         <div className="mb-3">
                                             <TechLogo
@@ -421,7 +432,7 @@ export default function Technologies() {
                                                 className="group-hover:scale-105 transition-transform duration-500"
                                             />
                                         </div>
-                                        <h3 className="text-lg font-display font-bold text-[var(--foreground)] mb-1 group-hover:text-black transition-colors">{cat.name}</h3>
+                                        <h3 className="text-lg font-display font-bold text-[var(--foreground)] mb-1 group-hover:text-[#193D35] dark:group-hover:text-emerald-400 transition-colors">{cat.name}</h3>
                                         <p className="text-xs text-[var(--foreground-muted)] mb-3">Session-wise practice covering core to advanced concepts.</p>
                                     </div>
                                     
@@ -437,7 +448,7 @@ export default function Technologies() {
                                                     : (Array.isArray(cat.sessions) && cat.sessions.length === 1 ? `Session ${cat.sessions[0]}` : 'Multi-Session')}
                                             </div>
                                         </div>
-                                        <div className="flex items-center gap-1 pt-2.5 text-xs font-semibold text-black group-hover:gap-2 transition-all">
+                                        <div className="flex items-center gap-1 pt-2.5 text-xs font-semibold text-[#193D35] dark:text-emerald-400 group-hover:gap-2 transition-all">
                                             Select Session & Start <ArrowRight size={13} />
                                         </div>
                                     </div>
@@ -462,6 +473,9 @@ export default function Technologies() {
                     {TECHNOLOGY_SEO_SLUGS.map(slug => {
                         const cfg = SEO_PAGES_CONFIG[slug];
                         if (!cfg) return null;
+                        if (safeCategories.length > 0 && !hasPublishedCategory(safeCategories, cfg.categoryMatcher || [cfg.name])) {
+                            return null;
+                        }
                         return { name: cfg.name, slug: cfg.slug };
                     }).filter(Boolean).map(t => (
                         <Link
@@ -475,6 +489,19 @@ export default function Technologies() {
                     ))}
                 </div>
             </section>
+
+            {/* Quiz Information Frequently Asked Questions */}
+            {!isDashboard && (
+                <div className="mt-10">
+                    <FaqSection
+                        id="technologies-quiz-faq"
+                        title="Programming Quiz Sessions — Frequently Asked Questions"
+                        subtitle="Answers about how Hangbug structures technology quizzes, tracks live categories, saves attempts, and awards completion certificates."
+                        faqs={PAGE_FAQS.technologies}
+                        footerLink={{ label: 'Explore Programming Q&A Hub', to: '/questions' }}
+                    />
+                </div>
+            )}
 
             {/* ═══════════════════════════════════════════════════════════
                  SESSION SELECTION & ADD SESSION NO MODAL

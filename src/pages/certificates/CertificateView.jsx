@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { useLocation, Link } from 'react-router-dom';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
@@ -11,12 +11,14 @@ import { trackCertificateGeneration, trackCertificateDownload } from '../../util
 
 export default function CertificateView() {
     const location = useLocation();
+    const navigate = useNavigate();
     const certRef = useRef(null);
     const hasTrackedViewRef = useRef(false);
     const [downloaded, setDownloaded] = useState(false);
 
     const searchParams = new URLSearchParams(location.search);
     const queryId = searchParams.get('id') || location.state?.certificateId || location.state?.id || '';
+    const [lookupInput, setLookupInput] = useState(queryId);
 
     const [fetchedCert, setFetchedCert] = useState(null);
     const [loadingCert, setLoadingCert] = useState(Boolean(queryId));
@@ -114,17 +116,60 @@ export default function CertificateView() {
     }
 
     if (certError || !queryId) {
+        const handleLookupSubmit = (e) => {
+            e.preventDefault();
+            const trimmed = lookupInput.trim();
+            if (!trimmed) return;
+            navigate(`/certificate/view?id=${encodeURIComponent(trimmed)}`);
+        };
+
         return (
             <div className="min-h-screen bg-[var(--page-bg)] flex flex-col">
                 <Navbar />
-                <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
-                    <div className="p-8 rounded-3xl card border border-red-500/20 max-w-md w-full space-y-4">
-                        <AlertCircle size={40} className="text-red-500 mx-auto" />
-                        <h1 className="text-xl font-display font-bold text-[var(--foreground)]">Invalid or Unverified Developer Certificate</h1>
-                        <p className="text-xs text-[var(--foreground-muted)]">{certError || 'No certificate ID was provided. Open a valid certificate verification link.'}</p>
-                        <Link to="/" className="btn-primary text-xs py-2.5 justify-center">Return to Home</Link>
+                <main id="main-content" className="flex-1 flex flex-col items-center justify-center px-4 pt-24 pb-12 text-center">
+                    <div className="p-8 rounded-3xl card border border-[var(--card-border)] max-w-lg w-full space-y-5">
+                        {queryId ? (
+                            <AlertCircle size={40} className="text-red-500 mx-auto" />
+                        ) : (
+                            <Award size={40} className="text-[#193D35] dark:text-emerald-400 mx-auto" />
+                        )}
+                        <h1 className="text-xl sm:text-2xl font-display font-bold text-[var(--foreground)]">
+                            {queryId ? 'Certificate Not Found' : 'Verify a Hangbug Developer Certificate'}
+                        </h1>
+                        <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
+                            {queryId
+                                ? (certError || 'No matching certificate record was found for that ID.')
+                                : 'Enter a Hangbug certificate verification ID below to confirm the recipient, technology track, score percentage, and issue date.'}
+                        </p>
+                        <form onSubmit={handleLookupSubmit} className="flex flex-col sm:flex-row gap-2 pt-1">
+                            <input
+                                type="text"
+                                value={lookupInput}
+                                onChange={(e) => setLookupInput(e.target.value)}
+                                aria-label="Certificate Verification ID"
+                                placeholder="Enter certificate ID..."
+                                className="input-field flex-1 text-xs sm:text-sm py-2.5 px-3.5 rounded-xl"
+                            />
+                            <button type="submit" className="btn-primary text-xs py-2.5 px-5 rounded-xl justify-center cursor-pointer">
+                                Verify ID
+                            </button>
+                        </form>
+                        <div className="pt-3 border-t border-[var(--card-border)] space-y-2 text-left">
+                            <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">How Certificates Work</h2>
+                            <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                                Score 80% or higher on any published Hangbug technology quiz track to earn a shareable score-based completion certificate with a unique verification link.
+                            </p>
+                            <div className="flex flex-wrap gap-3 pt-1">
+                                <Link to="/technologies" className="text-xs font-semibold text-[#193D35] dark:text-emerald-400 hover:underline">
+                                    Browse Technology Quizzes →
+                                </Link>
+                                <Link to="/" className="text-xs font-semibold text-[var(--foreground-muted)] hover:text-[var(--foreground)]">
+                                    Return to Home
+                                </Link>
+                            </div>
+                        </div>
                     </div>
-                </div>
+                </main>
                 <Footer />
             </div>
         );

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_text_styles.dart';
+import '../../data/technology_guides.dart';
 import '../../models/category_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/core_providers.dart';
@@ -19,6 +20,8 @@ import '../../widgets/banner_ad_widget.dart';
 import '../../widgets/animated_theme_toggle.dart';
 import '../../widgets/hangbug_dialog.dart';
 import '../../widgets/learning_footer.dart';
+import '../../widgets/technology_guide_sheet.dart';
+import '../../widgets/faq_section_widget.dart';
 
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({super.key});
@@ -692,7 +695,18 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                                     const SizedBox(height: 10),
                                 itemBuilder: (context, index) {
                                   if (index == filtered.length) {
-                                    return LearningFooter(categories: categories);
+                                    return Column(
+                                      children: [
+                                        const SizedBox(height: 8),
+                                        const FaqSectionWidget(
+                                          pageKey: 'technologies',
+                                          title: 'Quiz Sessions — Quick FAQs',
+                                          subtitle:
+                                              'Answers on how technology sessions, saved attempts, and score-based certificates work.',
+                                        ),
+                                        LearningFooter(categories: categories),
+                                      ],
+                                    );
                                   }
                                   final cat = filtered[index];
                                   return _buildTechCard(cat);
@@ -713,6 +727,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
 
   Widget _buildTechCard(CategoryModel cat) {
     final isDark = context.isDark;
+    final techGuide = TechnologyGuidesRegistry.findForCategory(cat.name);
     return Container(
       decoration: BoxDecoration(
         color: context.cardBgColor,
@@ -768,6 +783,17 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                     ],
                   ),
                 ),
+                if (techGuide != null) ...[
+                  IconButton(
+                    icon: Icon(
+                      Icons.menu_book_outlined,
+                      size: 19,
+                      color: context.brandAccentColor,
+                    ),
+                    tooltip: '${cat.name} Study Guide',
+                    onPressed: () => TechnologyGuideSheet.show(context, techGuide),
+                  ),
+                ],
                 // Reference Mockup 2 Right Pill Badge
                 Container(
                   padding: const EdgeInsets.symmetric(

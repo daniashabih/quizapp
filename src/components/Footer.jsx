@@ -5,6 +5,7 @@ import axios from 'axios';
 import BrandLogo from './BrandLogo';
 import { useAuth } from '../context/AuthContext';
 import { getTechnologySeoBySlug } from '../config/seoPagesConfig';
+import { OFFICIAL_BRAND_DESCRIPTION } from '../config/brandEntity';
 import { hasPublishedCategory } from '../utils/categoryAvailability';
 
 const TECHNOLOGY_LINKS = [
@@ -31,6 +32,14 @@ const TECHNOLOGY_LINKS = [
     { slug: 'docker', label: 'Docker' },
     { slug: 'git', label: 'Git' },
     { slug: 'github', label: 'GitHub' },
+    { slug: 'agile-devops', label: 'Agile & DevOps' },
+    { slug: 'sql-server', label: 'SQL Server' },
+    { slug: 'azure', label: 'Azure Cloud' },
+    { slug: 'seo', label: 'SEO' },
+    { slug: 'material-ui', label: 'Material UI' },
+    { slug: 'nodejs', label: 'Node.js & Express' },
+    { slug: 'excel', label: 'Excel' },
+    { slug: 'power-bi', label: 'Power BI' },
     { slug: 'programming-fundamentals', label: 'Fundamentals & OOP' }
 ];
 
@@ -115,7 +124,7 @@ export default function Footer() {
                             <BrandLogo size="md" loading="lazy" />
                         </Link>
                         <p className="mt-4 max-w-md text-sm leading-6 text-[#52615A] dark:text-[#B5C2BC]">
-                            Build your programming skills with Hangbug. Practice interactive quizzes, explore coding challenges, learn through tutorials, and earn certificates as you progress.
+                            {OFFICIAL_BRAND_DESCRIPTION}
                         </p>
                         <p className="mt-4 inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#52615A] dark:text-[#B5C2BC]">
                             <Sparkles size={14} aria-hidden="true" className="text-[#193D35] dark:text-emerald-300 shrink-0" />
@@ -161,6 +170,11 @@ export default function Footer() {
                     <FooterColumn icon={BookOpen} title="Learn & Practice">
                         <ul className="space-y-1.5 sm:space-y-2">
                             <li>
+                                <Link to="/questions" className="inline-flex min-h-10 sm:min-h-11 items-center text-sm font-medium text-[#193D35] transition-colors hover:text-[#42665B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-emerald-300 dark:hover:text-emerald-200 dark:focus-visible:ring-emerald-300">
+                                    Programming Q&amp;A
+                                </Link>
+                            </li>
+                            <li>
                                 <Link to="/blog" className="inline-flex min-h-10 sm:min-h-11 items-center text-sm font-medium text-[#193D35] transition-colors hover:text-[#42665B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-emerald-300 dark:hover:text-emerald-200 dark:focus-visible:ring-emerald-300">
                                     All Tutorials
                                 </Link>
@@ -194,6 +208,7 @@ export default function Footer() {
                         <FooterLinks
                             links={[
                                 { to: '/about', label: 'About Hangbug' },
+                                { to: '/editorial-guidelines', label: 'Editorial Guidelines' },
                                 { to: '/contact', label: 'Contact Support' },
                                 { to: '/privacy-policy', label: 'Privacy Policy' },
                                 { to: '/terms', label: 'Terms of Service' },

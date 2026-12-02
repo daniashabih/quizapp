@@ -14,7 +14,9 @@ import {
     GraduationCap,
     ArrowRight,
     Linkedin,
-    Twitter
+    Twitter,
+    ExternalLink,
+    BookOpenCheck
 } from 'lucide-react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
@@ -22,6 +24,7 @@ import usePageSeo from '../../hooks/usePageSeo';
 import blogService from '../../services/blogService';
 import { INITIAL_BLOG_ARTICLES } from '../../services/blogArticles';
 import { getTechnologySeoBySlug, formatBlogSeoTitle, SEO_NOT_FOUND_TITLE } from '../../config/seoPagesConfig';
+import { BRAND_KNOWLEDGE, getExternalReferencesForCategory } from '../../config/brandEntity';
 import {
     decodeHtmlEntities,
     parseInlineTokens,
@@ -446,6 +449,43 @@ export default function BlogDetail() {
     const dateModifiedIso = activeArticle ? toIsoDate(activeArticle.updatedAt || activeArticle.publishedAt || activeArticle.createdAt, datePublishedIso) : undefined;
 
     const canonicalBlogSlug = activeArticle ? String(activeArticle.slug || '').trim().toLowerCase() : '';
+    const externalRefs = activeArticle ? getExternalReferencesForCategory(activeArticle.category) : [];
+
+    const articleFaqs = (() => {
+        const content = activeArticle?.content;
+        if (!content || typeof content !== 'string') return null;
+        const lines = content.split(/\r?\n/);
+        const items = [];
+        let inFaq = false;
+        let currentQ = '';
+        let currentA = [];
+        const flush = () => {
+            if (currentQ && currentA.length > 0) {
+                const ans = stripMarkdownToPlainText(currentA.join(' ')).trim();
+                if (ans.length >= 20) items.push({ question: currentQ.trim(), answer: ans });
+            }
+            currentQ = '';
+            currentA = [];
+        };
+        for (const raw of lines) {
+            const line = raw.trim();
+            if (/^##\s+/i.test(line)) {
+                flush();
+                inFaq = /faq|frequently asked|common .*questions|interview questions|practice questions/i.test(line);
+                continue;
+            }
+            if (!inFaq) continue;
+            const h3 = line.match(/^###\s+(.+)$/);
+            if (h3) {
+                flush();
+                currentQ = stripMarkdownToPlainText(h3[1]).replace(/^\d+\.\s*/, '');
+                continue;
+            }
+            if (currentQ && line && line !== '---') currentA.push(line);
+        }
+        flush();
+        return items.length > 0 ? items.slice(0, 8) : null;
+    })();
 
     // Dynamic SEO Configuration
     usePageSeo({
@@ -461,6 +501,7 @@ export default function BlogDetail() {
         noindex: !loading && !activeArticle,
         disableStructuredData: !activeArticle,
         schemaType: 'Article',
+        faqs: articleFaqs,
         breadcrumbs: activeArticle ? [
             { name: 'Home', path: '/' },
             { name: 'Blog', path: '/blog' },
@@ -470,14 +511,16 @@ export default function BlogDetail() {
         article: activeArticle ? {
             headline: activeArticle.title,
             description: activeArticle.excerpt || seoDescription,
-            authorName: activeArticle.authorName || 'Hangbug Editorial Team',
+            authorName: activeArticle.authorName || BRAND_KNOWLEDGE.editorialStandards.defaultAuthor,
             authorType: isOrganizationAuthor(activeArticle.authorName) ? 'Organization' : 'Person',
+            authorUrl: BRAND_KNOWLEDGE.editorialStandards.guidelinesUrl,
             datePublished: datePublishedIso,
             dateModified: dateModifiedIso,
             articleSection: activeArticle.category,
             keywords: Array.isArray(activeArticle.tags) ? activeArticle.tags.join(', ') : undefined,
             wordCount: countPlainWords(activeArticle.content || activeArticle.excerpt || ''),
-            image: coverImageUrl
+            image: coverImageUrl,
+            citations: externalRefs
         } : null
     });
 
@@ -570,6 +613,14 @@ export default function BlogDetail() {
                                         <Calendar size={11} />
                                         <time dateTime={datePublishedIso}>{formatDate(activeArticle.publishedAt)}</time>
                                     </div>
+                                    {activeArticle.updatedAt && formatDate(activeArticle.updatedAt) !== formatDate(activeArticle.publishedAt) && (
+                                        <>
+                                            <span>•</span>
+                                            <span>
+                                                Updated <time dateTime={dateModifiedIso}>{formatDate(activeArticle.updatedAt)}</time>
+                                            </span>
+                                        </>
+                                    )}
                                 </div>
                             </div>
                         </div>
@@ -639,6 +690,40 @@ export default function BlogDetail() {
                     <MarkdownRenderer content={activeArticle.content} />
                 </article>
 
+                {/* Official Documentation & External References */}
+                {externalRefs.length > 0 && (
+                    <section
+                        aria-labelledby="official-references-heading"
+                        className="rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] p-6 space-y-3 shadow-sm"
+                    >
+                        <div className="flex items-center gap-2 text-[#193D35] dark:text-emerald-400">
+                            <BookOpenCheck size={16} />
+                            <h2 id="official-references-heading" className="text-base font-bold text-[var(--foreground)]">
+                                Official Documentation &amp; External References
+                            </h2>
+                        </div>
+                        <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                            Concepts, standards, and syntax examples in this guide are aligned with primary official technical specifications:
+                        </p>
+                        <ul className="space-y-1.5 text-xs">
+                            {externalRefs.map((ref) => (
+                                <li key={ref.url} className="flex flex-wrap items-center gap-1.5">
+                                    <a
+                                        href={ref.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 font-semibold text-[#193D35] dark:text-emerald-400 underline"
+                                    >
+                                        <span>{ref.title}</span>
+                                        <ExternalLink size={11} aria-hidden="true" />
+                                    </a>
+                                    <span className="text-[var(--foreground-muted)]">({ref.publisher})</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
+
                 {/* Interactive Practice Callout (Hangbug Quizzes & Games) */}
                 <section className="rounded-3xl bg-gradient-to-r from-slate-900 to-slate-800 border border-emerald-500/30 p-6 sm:p-8 text-white space-y-4 shadow-xl">
                     <div className="flex items-center gap-2 text-emerald-400">
@@ -693,16 +778,29 @@ export default function BlogDetail() {
                     </div>
                 </section>
 
-                {/* Author Bio Box */}
+                {/* Authorship & Editorial Review Box */}
                 <section className="rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] p-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 shadow-sm">
                     <div className="w-14 h-14 rounded-2xl bg-[#193D35] text-white flex items-center justify-center font-black text-base shrink-0 shadow-md">
                         {activeArticle.authorAvatar || 'HB'}
                     </div>
                     <div className="space-y-1.5 text-center sm:text-left">
-                        <p className="text-xs font-bold uppercase tracking-wider text-[var(--foreground-muted)]">About the Author</p>
-                        <h3 className="text-base font-bold text-[var(--foreground)]">{activeArticle.authorName || 'Hangbug Editorial Team'}</h3>
+                        <p className="text-xs font-bold uppercase tracking-wider text-[var(--foreground-muted)]">
+                            Authorship &amp; Editorial Review
+                        </p>
+                        <h3 className="text-base font-bold text-[var(--foreground)]">
+                            {activeArticle.authorName || BRAND_KNOWLEDGE.editorialStandards.defaultAuthor}
+                        </h3>
                         <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                            {activeArticle.authorBio || 'The Hangbug team creates practical programming quizzes, interactive coding games, and actionable developer tutorials to help software engineers thrive.'}
+                            {activeArticle.authorBio || BRAND_KNOWLEDGE.editorialStandards.reviewProcessSummary}
+                        </p>
+                        <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                            Reviewed against primary official documentation under our{' '}
+                            <Link to="/editorial-guidelines" className="font-semibold text-[#193D35] dark:text-emerald-400 underline">
+                                Editorial Guidelines
+                            </Link>. Spot an inaccuracy or outdated example?{' '}
+                            <Link to="/contact" className="font-semibold text-[#193D35] dark:text-emerald-400 underline">
+                                Report a correction
+                            </Link>.
                         </p>
                     </div>
                 </section>

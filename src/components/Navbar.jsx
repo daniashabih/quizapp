@@ -15,7 +15,8 @@ import {
     ShieldCheck,
     Globe,
     Gamepad2,
-    Newspaper
+    Newspaper,
+    MessageSquareText
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import BrandLogo from './BrandLogo';
@@ -76,6 +77,7 @@ const Navbar = () => {
         { name: 'Home', path: '/', icon: Home },
         { name: 'Quizzes', path: '/technologies', icon: BookOpen },
         { name: 'Games', path: '/games', icon: Gamepad2 },
+        { name: 'Q&A', path: '/questions', icon: MessageSquareText },
         { name: 'Blog', path: '/blog', icon: Newspaper },
         { name: 'Leaderboard', path: '/leaderboard', icon: Trophy },
         ...(user ? [
@@ -102,6 +104,12 @@ const Navbar = () => {
                         : 'bg-transparent'
                 }`}
             >
+                <a
+                    href="#main-content"
+                    className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#193D35] focus:text-white focus:text-xs focus:font-bold focus:shadow-lg"
+                >
+                    Skip to main content
+                </a>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 h-16 flex items-center justify-between gap-2">
                     {/* Brand Logo */}
                     <Link to="/" className="flex items-center group shrink-0">

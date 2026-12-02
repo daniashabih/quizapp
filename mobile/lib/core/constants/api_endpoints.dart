@@ -151,4 +151,11 @@ class ApiEndpoints {
   static const String adminSeoSettings = '/admin/seo/settings';
   static const String adminSeoTestIntegration = '/admin/seo/integrations/test';
   static const String adminSeoImportBacklinks = '/admin/seo/backlinks/import';
+
+  // Answer Engine Optimization (AEO) — Programming Q&A & FAQs
+  static const String aeoQuestions = '/aeo/questions';
+  static String aeoQuestionBySlug(String slug) =>
+      '/aeo/questions/${Uri.encodeComponent(slug)}';
+  static String aeoFaqs(String pageKey) =>
+      '/aeo/faqs/${Uri.encodeComponent(pageKey)}';
 }

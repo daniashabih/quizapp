@@ -11,6 +11,7 @@ import '../../widgets/error_state_widget.dart';
 import '../../widgets/loading_state_widget.dart';
 import '../../widgets/banner_ad_widget.dart';
 import '../../widgets/animated_theme_toggle.dart';
+import '../../widgets/faq_section_widget.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -909,6 +910,16 @@ class HomeScreen extends ConsumerWidget {
                               );
                             },
                           ),
+
+                        const SizedBox(height: 20),
+
+                        // 6. Direct Answers & Platform FAQs (AEO)
+                        const FaqSectionWidget(
+                          pageKey: 'home',
+                          title: 'Quick Answers & FAQs',
+                          subtitle:
+                              'Explore direct answers to common programming questions and how Hangbug quizzes & certificates work.',
+                        ),
 
                         const SizedBox(height: 24),
                       ],

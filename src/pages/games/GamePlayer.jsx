@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo, lazy, Suspense } from 'react';
 import { useParams, useNavigate, Link, useSearchParams } from 'react-router-dom';
 import {
     ArrowLeft,
@@ -30,25 +30,27 @@ import TechIcon from './components/TechIcon';
 import gameAudio from '../../utils/gameAudio';
 import { trackGameStart, trackGameComplete } from '../../utils/analytics';
 import NotFound from '../NotFound';
+import FaqSection from '../../components/FaqSection';
+import { getGameFaqs } from '../../services/aeoContent';
 
-// Coding Games Engines
-import CodePuzzleEngine from './engines/CodePuzzleEngine';
-import FindTheBugEngine from './engines/FindTheBugEngine';
-import OutputPredictorEngine from './engines/OutputPredictorEngine';
-import CodeScrambleEngine from './engines/CodeScrambleEngine';
-import MissingCodeEngine from './engines/MissingCodeEngine';
-import CompleteTheCodeEngine from './engines/CompleteTheCodeEngine';
-import LogicBuilderEngine from './engines/LogicBuilderEngine';
-import SqlChallengeEngine from './engines/SqlChallengeEngine';
-import CodingMemoryMatchEngine from './engines/CodingMemoryMatchEngine';
+// Coding Games Engines (Lazy-loaded per game)
+const CodePuzzleEngine = lazy(() => import('./engines/CodePuzzleEngine'));
+const FindTheBugEngine = lazy(() => import('./engines/FindTheBugEngine'));
+const OutputPredictorEngine = lazy(() => import('./engines/OutputPredictorEngine'));
+const CodeScrambleEngine = lazy(() => import('./engines/CodeScrambleEngine'));
+const MissingCodeEngine = lazy(() => import('./engines/MissingCodeEngine'));
+const CompleteTheCodeEngine = lazy(() => import('./engines/CompleteTheCodeEngine'));
+const LogicBuilderEngine = lazy(() => import('./engines/LogicBuilderEngine'));
+const SqlChallengeEngine = lazy(() => import('./engines/SqlChallengeEngine'));
+const CodingMemoryMatchEngine = lazy(() => import('./engines/CodingMemoryMatchEngine'));
 
-// Typing Games Engines
-import SpeedTypingEngine from './engines/SpeedTypingEngine';
-import CodeTypingEngine from './engines/CodeTypingEngine';
-import SixtySecondChallengeEngine from './engines/SixtySecondChallengeEngine';
-import ErrorFreeTypingEngine from './engines/ErrorFreeTypingEngine';
-import SyntaxTypingEngine from './engines/SyntaxTypingEngine';
-import WordRainEngine from './engines/WordRainEngine';
+// Typing Games Engines (Lazy-loaded per game)
+const SpeedTypingEngine = lazy(() => import('./engines/SpeedTypingEngine'));
+const CodeTypingEngine = lazy(() => import('./engines/CodeTypingEngine'));
+const SixtySecondChallengeEngine = lazy(() => import('./engines/SixtySecondChallengeEngine'));
+const ErrorFreeTypingEngine = lazy(() => import('./engines/ErrorFreeTypingEngine'));
+const SyntaxTypingEngine = lazy(() => import('./engines/SyntaxTypingEngine'));
+const WordRainEngine = lazy(() => import('./engines/WordRainEngine'));
 
 const GAME_ALIAS_CANONICAL_SLUGS = {
     'coding-memory-match': 'memory-match',
@@ -637,7 +639,9 @@ export const GamePlayer = () => {
                 {/* Active Game Engine Canvas/Viewport */}
                 <section aria-label="Interactive Game Viewport" className="flex-1 flex flex-col justify-center items-center w-full">
                     <h2 className="sr-only">{activeGame.title} Interactive Challenge</h2>
-                    {renderEngine()}
+                    <Suspense fallback={<div className="py-16 text-xs font-semibold text-[var(--foreground-muted)]">Loading game engine...</div>}>
+                        {renderEngine()}
+                    </Suspense>
                 </section>
 
                 {/* Contextual Links: Bridge Game with Tech Tracks & Guides */}
@@ -682,6 +686,17 @@ export const GamePlayer = () => {
                             <Trophy size={13} /> Global Leaderboard →
                         </Link>
                     </aside>
+                )}
+
+                {!isFullscreen && activeGame && (
+                    <div className="w-full mt-6">
+                        <FaqSection
+                            id={`game-faq-${activeGame.slug}`}
+                            title={`${activeGame.title} — Quick Answers & Practice Guide`}
+                            faqs={getGameFaqs(activeGame)}
+                            footerLink={{ label: 'Browse Programming Q&A', to: '/questions' }}
+                        />
+                    </div>
                 )}
             </main>
 

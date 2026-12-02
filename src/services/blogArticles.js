@@ -3,6 +3,8 @@
  * 10 Original, Comprehensive, Production-Grade Developer Tutorials & Guides.
  */
 
+import rawGeoGuides from '../../api/_data/geoEducationalGuides.json';
+
 export const INITIAL_BLOG_ARTICLES = [
     // 1. HTML
     {
@@ -1346,5 +1348,13 @@ Consistency beats cramming. Practicing **30 to 60 minutes daily** with active qu
 - Test your developer keyboard speed in the [Games Hub](https://www.hangbug.com/games).`
     }
 ];
+
+export const GEO_EDUCATIONAL_GUIDES = rawGeoGuides.map((guide) => ({
+    ...guide,
+    publishedAt: new Date(guide.publishedAt),
+    updatedAt: new Date(guide.updatedAt)
+}));
+
+INITIAL_BLOG_ARTICLES.push(...GEO_EDUCATIONAL_GUIDES);
 
 export default INITIAL_BLOG_ARTICLES;

@@ -1,0 +1,1964 @@
+{
+  "tracks": [
+    {
+      "id": "all",
+      "label": "All Topics",
+      "slug": "all"
+    },
+    {
+      "id": "html",
+      "label": "HTML",
+      "slug": "html",
+      "techPath": "/technologies/html"
+    },
+    {
+      "id": "css",
+      "label": "CSS",
+      "slug": "css",
+      "techPath": "/technologies/css"
+    },
+    {
+      "id": "javascript",
+      "label": "JavaScript",
+      "slug": "javascript",
+      "techPath": "/technologies/javascript"
+    },
+    {
+      "id": "php-laravel",
+      "label": "PHP & Laravel",
+      "slug": "php-laravel",
+      "techPath": "/technologies/php"
+    },
+    {
+      "id": "mysql",
+      "label": "MySQL",
+      "slug": "mysql",
+      "techPath": "/technologies/mysql"
+    },
+    {
+      "id": "csharp",
+      "label": "C#",
+      "slug": "csharp",
+      "techPath": "/technologies"
+    },
+    {
+      "id": "coding-practice",
+      "label": "Practice & Voice Guides",
+      "slug": "coding-practice",
+      "techPath": "/technologies"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "what-is-html",
+      "question": "What is HTML?",
+      "seoTitle": "What Is HTML? Definition, Examples & Guide | Hangbug",
+      "seoDescription": "HTML (HyperText Markup Language) is the standard markup language used to structure webpages with headings, links, forms, and semantic elements.",
+      "track": "HTML",
+      "trackId": "html",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-11-28T09:00:00.000Z",
+      "updatedAt": "2026-12-01T10:00:00.000Z",
+      "keywords": [
+        "what is HTML",
+        "HyperText Markup Language",
+        "HTML5 definition",
+        "HTML elements",
+        "web markup"
+      ],
+      "voiceQueries": [
+        "What is HTML used for?",
+        "What does HTML stand for in web development?"
+      ],
+      "directAnswer": "HTML (HyperText Markup Language) is the standard markup language used to structure content on the web. It uses nested tags such as headings, paragraphs, links, images, and forms to tell web browsers, screen readers, and search engines how to organize and interpret every webpage.",
+      "keyTakeaways": [
+        "HTML defines page structure and meaning, while CSS controls visual styling and JavaScript adds interactive behavior.",
+        "An HTML element consists of an opening tag, content, and a closing tag (for example, <p>Hello</p>), though void elements like <img> and <input> are self-contained.",
+        "Modern HTML5 adds semantic landmarks (<header>, <main>, <article>, <footer>) and native form validation attributes.",
+        "Browsers parse HTML into the Document Object Model (DOM), which CSS and JavaScript inspect and update."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "How HTML Works in a Web Browser",
+          "paragraphs": [
+            "When you visit a URL, the web server returns an HTML document starting with <!DOCTYPE html>. The browser parses the markup from top to bottom and constructs the Document Object Model (DOM) tree—a structured in-memory representation of every heading, paragraph, link, and control on the page.",
+            "Because HTML is a markup language rather than a programming language, it does not perform conditional branching or loops on its own. Instead, it provides the reliable structural foundation that CSS styles visually and JavaScript manipulates dynamically."
+          ]
+        },
+        {
+          "heading": "Anatomy of an HTML Element and Attributes",
+          "paragraphs": [
+            "Most HTML elements wrap text or child elements between an opening tag and a closing tag. Opening tags can include attributes—name/value pairs such as href on links, src and alt on images, or lang=\"en\" on the root <html> element—that supply essential metadata and accessibility context."
+          ]
+        }
+      ],
+      "practicalExample": "Consider a personal portfolio page: HTML defines the site header and navigation links, marks the main biography inside <main>, structures project cards with headings and descriptions, and provides an accessible contact form with <label> and <input> elements.",
+      "codeExample": {
+        "language": "html",
+        "title": "Minimal Standards-Compliant HTML5 Document",
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Developer Profile</title>\n</head>\n<body>\n  <header>\n    <h1>Maya Lin</h1>\n  </header>\n  <main>\n    <p>Frontend developer specializing in accessible web interfaces.</p>\n    <a href=\"https://www.hangbug.com/technologies/html\">Practice HTML Quizzes</a>\n  </main>\n</body>\n</html>",
+        "output": "Renders a structured webpage with a main heading, descriptive paragraph, and clickable link."
+      },
+      "relatedQuestionSlugs": [
+        "what-are-html-semantic-elements",
+        "difference-between-div-and-span",
+        "where-can-i-practice-html-questions",
+        "what-is-css"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice HTML Quizzes",
+          "to": "/technologies/html",
+          "type": "quiz"
+        },
+        {
+          "label": "Play HTML Find the Bug",
+          "to": "/games/find-the-bug?tech=html",
+          "type": "game"
+        },
+        {
+          "label": "Read HTML Beginner Tutorial",
+          "to": "/blog/html-tutorial-for-beginners",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "what-are-html-semantic-elements",
+      "question": "What are HTML semantic elements?",
+      "seoTitle": "What Are HTML Semantic Elements? Examples | Hangbug",
+      "seoDescription": "HTML semantic elements like header, nav, main, article, section, and footer describe content roles clearly for browsers, SEO, and accessibility.",
+      "track": "HTML",
+      "trackId": "html",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-11-28T09:10:00.000Z",
+      "updatedAt": "2026-12-01T10:05:00.000Z",
+      "keywords": [
+        "HTML semantic elements",
+        "semantic HTML5 tags",
+        "accessibility HTML",
+        "header main article footer"
+      ],
+      "voiceQueries": [
+        "Why are semantic elements important in HTML?",
+        "What are examples of semantic HTML tags?"
+      ],
+      "directAnswer": "HTML semantic elements are tags whose names explicitly describe the meaning and role of the content they enclose—such as <header>, <nav>, <main>, <article>, <section>, <aside>, and <footer>. Unlike generic <div> or <span> containers, semantic tags make webpages easier for screen readers, search engines, and developers to understand.",
+      "keyTakeaways": [
+        "Semantic landmarks let assistive technologies jump directly to navigation (<nav>) or primary content (<main>).",
+        "Search engines and AI answer engines rely on semantic boundaries (<article>, <header>, <time>) to identify primary content versus boilerplate.",
+        "Use <button> for actions and <a href=\"...\"> for navigation rather than clickable <div> elements to preserve built-in keyboard accessibility.",
+        "Limit each page to one visible <main> landmark and a logical <h1>–<h6> heading outline."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Common Semantic HTML5 Elements and Their Roles",
+          "paragraphs": [
+            "Replacing nested generic containers with purpose-built HTML5 elements clarifies document architecture without adding extra JavaScript or ARIA boilerplate."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "Element",
+              "Semantic Purpose",
+              "Typical Use Case"
+            ],
+            "rows": [
+              [
+                "<header>",
+                "Introductory content or branding bar",
+                "Site navbar or article title block"
+              ],
+              [
+                "<nav>",
+                "Primary navigation links",
+                "Top menu, sidebar menu, or breadcrumbs"
+              ],
+              [
+                "<main>",
+                "Unique central content of the document",
+                "Core page body (once per page)"
+              ],
+              [
+                "<article>",
+                "Self-contained, reusable composition",
+                "Blog post, Q&A guide, or product card"
+              ],
+              [
+                "<section>",
+                "Thematic grouping with a heading",
+                "Feature overview or FAQ section"
+              ],
+              [
+                "<aside>",
+                "Tangentially related content",
+                "Table of contents or related links"
+              ],
+              [
+                "<footer>",
+                "Closing metadata and legal links",
+                "Copyright, contact info, and sitemap links"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Why Semantic HTML Improves SEO and Accessibility",
+          "paragraphs": [
+            "Screen reader users navigate long pages by listing landmarks and headings. When a page relies exclusively on <div> tags, assistive tools cannot distinguish site navigation from core editorial text. Search crawlers likewise parse semantic cues to isolate the main answer from repeated chrome."
+          ]
+        }
+      ],
+      "practicalExample": "On a technical tutorial page, wrapping the primary guide in <main><article>...</article></main>, placing the reading links inside <nav aria-label=\"Breadcrumb\">, and marking timestamps with <time datetime=\"2026-12-01\"> communicates exact document structure to both browsers and crawlers.",
+      "codeExample": {
+        "language": "html",
+        "title": "Semantic Page Layout Using HTML5 Landmarks",
+        "code": "<header>\n  <nav aria-label=\"Primary navigation\">\n    <a href=\"/\">Home</a>\n    <a href=\"/technologies\">Quizzes</a>\n  </nav>\n</header>\n\n<main>\n  <article>\n    <h1>Understanding Semantic HTML</h1>\n    <time datetime=\"2026-12-01\">December 1, 2026</time>\n    <p>Semantic tags clarify page structure for users and search engines.</p>\n  </article>\n  <aside aria-label=\"Related guides\">\n    <h2>Related Topics</h2>\n    <p>Explore HTML forms and ARIA landmarks next.</p>\n  </aside>\n</main>\n\n<footer>\n  <p>&copy; 2026 Hangbug</p>\n</footer>",
+        "output": "Creates a clear landmark tree (banner, navigation, main, article, complementary, contentinfo)."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-html",
+        "difference-between-div-and-span",
+        "where-can-i-practice-html-questions",
+        "what-is-css-grid"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice HTML Quizzes",
+          "to": "/technologies/html",
+          "type": "quiz"
+        },
+        {
+          "label": "Play HTML Code Puzzle",
+          "to": "/games/code-puzzle?tech=html",
+          "type": "game"
+        },
+        {
+          "label": "Read HTML Beginner Tutorial",
+          "to": "/blog/html-tutorial-for-beginners",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "difference-between-div-and-span",
+      "question": "What is the difference between div and span?",
+      "seoTitle": "Div vs Span in HTML: Key Differences & Examples | Hangbug",
+      "seoDescription": "Learn the difference between div and span in HTML: div is a block-level container for layout sections, while span is an inline container for styling text.",
+      "track": "HTML",
+      "trackId": "html",
+      "searchIntent": "comparison",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-11-28T09:20:00.000Z",
+      "updatedAt": "2026-12-01T10:10:00.000Z",
+      "keywords": [
+        "div vs span",
+        "difference between div and span",
+        "block vs inline HTML elements"
+      ],
+      "voiceQueries": [
+        "When should I use div instead of span?",
+        "What is the main difference between div and span in HTML?"
+      ],
+      "directAnswer": "The main difference between <div> and <span> is display behavior: <div> is a block-level container that starts on a new line and spans the full available width for grouping layout sections, whereas <span> is an inline container that stays inside a line of text to style or target specific words without breaking flow.",
+      "keyTakeaways": [
+        "<div> defaults to display: block and accepts width, height, and vertical margins naturally.",
+        "<span> defaults to display: inline, taking only the width of its content and ignoring top/bottom width and height unless styled with inline-block or block.",
+        "Neither <div> nor <span> carries semantic meaning—use semantic HTML5 tags (<section>, <article>, <strong>, <mark>) whenever a specific meaning applies.",
+        "Avoid nesting block-level elements like <div> inside an inline <span>, as that produces invalid HTML."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Side-by-Side Comparison: <div> vs. <span>",
+          "paragraphs": [
+            "Both <div> and <span> are generic grouping elements used as styling or scripting hooks, but they play distinct roles in document layout."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "Property",
+              "<div>",
+              "<span>"
+            ],
+            "rows": [
+              [
+                "Default Display",
+                "Block-level (display: block)",
+                "Inline-level (display: inline)"
+              ],
+              [
+                "Line Break Behavior",
+                "Starts on a new line and pushes following content down",
+                "Flows inside the current line of text"
+              ],
+              [
+                "Default Width",
+                "100% of its parent container",
+                "Only as wide as its inner content"
+              ],
+              [
+                "Width & Height CSS",
+                "Honored directly",
+                "Ignored unless display changes (e.g., inline-block)"
+              ],
+              [
+                "Best Use Case",
+                "Wrapping cards, grids, and layout wrappers",
+                "Highlighting a price, badge, or keyword inside text"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Choosing Semantic Alternatives First",
+          "paragraphs": [
+            "Before reaching for <div> or <span>, check whether a semantic tag fits better. Use <main>, <article>, or <section> for major blocks, and <strong>, <em>, <mark>, or <code> for inline text emphasis."
+          ]
+        }
+      ],
+      "practicalExample": "Inside an e-commerce product card, you might wrap the overall card layout in a <div> (or <article>) so CSS Grid can position it, while using a <span> inside a paragraph to highlight only the discount percentage in green without forcing a line break.",
+      "codeExample": {
+        "language": "html",
+        "title": "Using div for Block Layout and span for Inline Highlighting",
+        "code": "<!-- Block-level container for a card wrapper -->\n<div class=\"quiz-card\">\n  <h2>HTML5 Fundamentals</h2>\n  <!-- Inline container to style part of a sentence -->\n  <p>\n    Passing score required:\n    <span class=\"highlight-score\">80% or higher</span>\n    for a completion certificate.\n  </p>\n</div>",
+        "output": "The card occupies its own block region while \"80% or higher\" stays inline inside the sentence."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-html",
+        "what-are-html-semantic-elements",
+        "what-is-css",
+        "what-is-flexbox"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice HTML Quizzes",
+          "to": "/technologies/html",
+          "type": "quiz"
+        },
+        {
+          "label": "Play HTML Missing Code",
+          "to": "/games/missing-code?tech=html",
+          "type": "game"
+        },
+        {
+          "label": "Read HTML Beginner Tutorial",
+          "to": "/blog/html-tutorial-for-beginners",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-css",
+      "question": "What is CSS?",
+      "seoTitle": "What Is CSS? How Cascading Style Sheets Work | Hangbug",
+      "seoDescription": "CSS (Cascading Style Sheets) is the stylesheet language that controls layout, colors, typography, spacing, and responsive design for HTML documents.",
+      "track": "CSS",
+      "trackId": "css",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-12-01T10:15:00.000Z",
+      "keywords": [
+        "what is CSS",
+        "Cascading Style Sheets",
+        "CSS selectors",
+        "CSS box model"
+      ],
+      "voiceQueries": [
+        "What does CSS stand for and what does it do?",
+        "How does CSS work with HTML?"
+      ],
+      "directAnswer": "CSS (Cascading Style Sheets) is the stylesheet language used to control the visual presentation and layout of HTML documents. It defines colors, fonts, spacing, Flexbox and Grid layouts, animations, and responsive breakpoints so webpages adapt cleanly across desktops, tablets, and mobile screens.",
+      "keyTakeaways": [
+        "CSS separates visual presentation from HTML structure, allowing one external stylesheet to style an entire website.",
+        "The \"Cascade\" resolves conflicting style rules using source order, selector specificity, and importance.",
+        "Every HTML element is rendered using the CSS Box Model: content, padding, border, and margin.",
+        "Media queries and modern layout modules (Flexbox and CSS Grid) enable responsive, mobile-first design."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "How CSS Rules and Selector Specificity Work",
+          "paragraphs": [
+            "A CSS rule pairs a selector (which HTML elements to target) with a declaration block of property-value pairs inside curly braces. When multiple rules match the same element, the browser applies the rule with the highest specificity—inline styles outweigh IDs, IDs outweigh classes and attributes, and classes outweigh element tag selectors.",
+            "Developers typically load CSS through external .css files via <link rel=\"stylesheet\" href=\"styles.css\"> so browsers can cache styles across pages and keep markup clean."
+          ]
+        },
+        {
+          "heading": "The CSS Box Model",
+          "paragraphs": [
+            "Every element on a webpage sits inside a rectangular box made of four layers from inside out: content, padding (inner spacing), border, and margin (outer spacing). Setting box-sizing: border-box ensures declared widths include padding and borders, preventing unexpected overflow."
+          ]
+        }
+      ],
+      "practicalExample": "A single CSS stylesheet can style all buttons across a web app with consistent brand colors, hover states, and accessible focus rings, and automatically stack a multi-column layout into one column on phones under 640px wide.",
+      "codeExample": {
+        "language": "css",
+        "title": "CSS Custom Properties, Box Sizing, and Responsive Rule",
+        "code": ":root {\n  --brand-primary: #193d35;\n  --surface: #ffffff;\n}\n\n* {\n  box-sizing: border-box;\n}\n\n.card {\n  background: var(--surface);\n  border: 1px solid #d9e2dc;\n  border-radius: 16px;\n  padding: 20px;\n}\n\n@media (max-width: 640px) {\n  .card {\n    padding: 14px;\n  }\n}",
+        "output": "Styles .card with consistent borders and padding that tighten automatically on narrow mobile screens."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-flexbox",
+        "what-is-css-grid",
+        "what-is-html",
+        "difference-between-div-and-span"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Read CSS Basics Guide",
+          "to": "/blog/css-basics-beginners-guide",
+          "type": "tutorial"
+        },
+        {
+          "label": "Play CSS Code Puzzle",
+          "to": "/games/code-puzzle?tech=css",
+          "type": "game"
+        },
+        {
+          "label": "Explore Technology Quizzes",
+          "to": "/technologies",
+          "type": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-flexbox",
+      "question": "What is Flexbox?",
+      "seoTitle": "What Is CSS Flexbox? Complete Guide & Examples | Hangbug",
+      "seoDescription": "CSS Flexbox is a one-dimensional layout module for aligning, distributing, and wrapping items flexibly along a horizontal row or vertical column.",
+      "track": "CSS",
+      "trackId": "css",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-11-28T09:40:00.000Z",
+      "updatedAt": "2026-12-01T10:20:00.000Z",
+      "keywords": [
+        "what is Flexbox",
+        "CSS Flexbox layout",
+        "justify-content align-items",
+        "one-dimensional CSS layout"
+      ],
+      "voiceQueries": [
+        "What is Flexbox in CSS used for?",
+        "How do I center an element with Flexbox?"
+      ],
+      "directAnswer": "Flexbox (Flexible Box Layout) is a one-dimensional CSS layout model designed to align, order, and distribute space among items along a single axis—either horizontally in a row or vertically in a column. By setting display: flex on a container, child items automatically flex to fill available space or wrap cleanly across screen sizes.",
+      "keyTakeaways": [
+        "Flexbox operates on two axes: the main axis (controlled by flex-direction) and the cross axis perpendicular to it.",
+        "Use justify-content to align items along the main axis and align-items to align them along the cross axis.",
+        "The gap property adds consistent spacing between flex items without awkward negative margins.",
+        "Flexbox excels at navbars, button groups, centering content, and flexible card rows."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Main Axis vs. Cross Axis in Flexbox",
+          "paragraphs": [
+            "When flex-direction is row (the default), the main axis runs horizontally from left to right and the cross axis runs vertically. Switching to flex-direction: column flips them: justify-content then controls vertical alignment while align-items controls horizontal alignment.",
+            "Child properties—flex-grow, flex-shrink, and flex-basis (commonly combined as flex: 1)—control how individual items expand or contract when container width changes."
+          ]
+        },
+        {
+          "heading": "Wrapping and Spacing Without Hacks",
+          "paragraphs": [
+            "By default, flex items stay on a single line. Adding flex-wrap: wrap allows items to flow onto multiple lines on smaller screens, while gap: 1rem inserts uniform spacing strictly between adjacent items."
+          ]
+        }
+      ],
+      "practicalExample": "A responsive navigation bar uses display: flex, justify-content: space-between, and align-items: center to keep the brand logo on the left, links vertically centered in the middle, and action buttons on the right.",
+      "codeExample": {
+        "language": "css",
+        "title": "Responsive Navigation Bar with CSS Flexbox",
+        "code": ".navbar {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n  padding: 12px 24px;\n}\n\n.nav-links {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}",
+        "output": "Aligns logo and navigation links on one clean horizontal row with even spacing and vertical centering."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-css-grid",
+        "what-is-css",
+        "difference-between-div-and-span",
+        "what-is-html"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Read CSS Basics Guide",
+          "to": "/blog/css-basics-beginners-guide",
+          "type": "tutorial"
+        },
+        {
+          "label": "Play CSS Find the Bug",
+          "to": "/games/find-the-bug?tech=css",
+          "type": "game"
+        },
+        {
+          "label": "Explore Coding Games",
+          "to": "/games",
+          "type": "game"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-css-grid",
+      "question": "What is CSS Grid?",
+      "seoTitle": "What Is CSS Grid? 2D Layout Guide & Examples | Hangbug",
+      "seoDescription": "CSS Grid is a two-dimensional layout system that controls both rows and columns simultaneously to build responsive dashboards, galleries, and page layouts.",
+      "track": "CSS",
+      "trackId": "css",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-11-28T09:50:00.000Z",
+      "updatedAt": "2026-12-01T10:25:00.000Z",
+      "keywords": [
+        "what is CSS Grid",
+        "CSS Grid layout",
+        "grid-template-columns",
+        "Flexbox vs CSS Grid"
+      ],
+      "voiceQueries": [
+        "What is CSS Grid and when should I use it?",
+        "What is the difference between CSS Grid and Flexbox?"
+      ],
+      "directAnswer": "CSS Grid is a two-dimensional CSS layout system that lets you arrange elements into explicit rows and columns at the same time. With display: grid, fractional units (fr), minmax(), and named grid areas, developers can build responsive dashboards, card grids, and full-page layouts with minimal markup.",
+      "keyTakeaways": [
+        "CSS Grid manages two dimensions (rows AND columns) simultaneously, whereas Flexbox optimizes one dimension at a time.",
+        "The fr unit distributes remaining free space proportionally across tracks (for example, 1fr 2fr).",
+        "repeat(auto-fit, minmax(260px, 1fr)) creates a fully responsive card grid without writing media queries.",
+        "Grid and Flexbox work best together: use Grid for macro page structure and Flexbox for aligning content inside each card."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "CSS Grid vs. Flexbox: When to Use Each",
+          "paragraphs": [
+            "Rather than competing, CSS Grid and Flexbox solve complementary layout problems in modern responsive web apps."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "Feature",
+              "CSS Grid",
+              "CSS Flexbox"
+            ],
+            "rows": [
+              [
+                "Dimensions",
+                "Two-dimensional (rows and columns)",
+                "One-dimensional (row OR column)"
+              ],
+              [
+                "Layout Approach",
+                "Container-driven (define tracks first)",
+                "Content-driven (items size along one axis)"
+              ],
+              [
+                "Overlapping Items",
+                "Native via grid-column / grid-row",
+                "Requires negative margins or positioning"
+              ],
+              [
+                "Best Fit",
+                "Page shells, dashboards, responsive card grids",
+                "Navbars, toolbars, button rows, centering"
+              ]
+            ]
+          }
+        }
+      ],
+      "practicalExample": "A quiz track catalog can display 3 equal-width cards per row on desktop, 2 per row on tablets, and 1 per row on phones using a single grid-template-columns declaration with auto-fit and minmax().",
+      "codeExample": {
+        "language": "css",
+        "title": "Auto-Responsive Card Grid with CSS Grid",
+        "code": ".track-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 20px;\n}\n\n.featured-track {\n  grid-column: span 2;\n}",
+        "output": "Creates evenly aligned responsive columns that automatically wrap to fit any viewport width."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-flexbox",
+        "what-is-css",
+        "what-are-html-semantic-elements",
+        "what-is-html"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Read CSS Basics Guide",
+          "to": "/blog/css-basics-beginners-guide",
+          "type": "tutorial"
+        },
+        {
+          "label": "Play CSS Code Puzzle",
+          "to": "/games/code-puzzle?tech=css",
+          "type": "game"
+        },
+        {
+          "label": "Explore Coding Games",
+          "to": "/games",
+          "type": "game"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-javascript",
+      "question": "What is JavaScript?",
+      "seoTitle": "What Is JavaScript? Complete Beginner Guide | Hangbug",
+      "seoDescription": "JavaScript is a high-level, dynamically typed programming language that powers interactive websites in browsers and server-side apps via Node.js.",
+      "track": "JavaScript",
+      "trackId": "javascript",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-11-28T10:00:00.000Z",
+      "updatedAt": "2026-12-01T10:30:00.000Z",
+      "keywords": [
+        "what is JavaScript",
+        "JavaScript definition",
+        "ES6 JavaScript",
+        "browser and Node.js"
+      ],
+      "voiceQueries": [
+        "What is JavaScript used for?",
+        "Is JavaScript frontend or backend?"
+      ],
+      "directAnswer": "JavaScript is a high-level, interpreted programming language that brings interactivity and logic to websites. Running natively in every web browser—and on servers through runtimes like Node.js—JavaScript updates the DOM, validates forms, fetches API data asynchronously, and powers full-stack web and mobile applications.",
+      "keyTakeaways": [
+        "JavaScript is one of the three core web technologies alongside HTML (structure) and CSS (presentation).",
+        "It supports event-driven, functional, and object-oriented programming styles with modern ES6+ features like arrow functions, modules, and async/await.",
+        "JavaScript runs single-threaded with a non-blocking event loop, making it well-suited for UI interactions and I/O-heavy APIs.",
+        "Frameworks like React, Next.js, Vue, Angular, and Express.js are all built on JavaScript."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Where JavaScript Runs Today",
+          "paragraphs": [
+            "Originally created in 1995 to run small scripts inside web browsers, JavaScript now powers both client-side interfaces and backend services. In the browser, JavaScript listens for clicks and keystrokes, modifies HTML/CSS through the DOM API, and communicates with APIs using fetch().",
+            "On the server, runtimes like Node.js execute JavaScript outside the browser to build REST APIs, command-line tools, and real-time servers—allowing teams to share one language across the entire stack."
+          ]
+        },
+        {
+          "heading": "Key Features of Modern JavaScript (ES6+)",
+          "paragraphs": [
+            "Modern ECMAScript standards introduced block-scoped variables (let and const), template literals, destructuring, Promises, and async/await syntax, making asynchronous code much cleaner and easier to maintain."
+          ]
+        }
+      ],
+      "practicalExample": "In an interactive quiz app, JavaScript loads questions from an API, tracks the user’s selected answers and countdown timer, calculates the final score immediately upon submission, and displays detailed answer explanations without reloading the page.",
+      "codeExample": {
+        "language": "javascript",
+        "title": "Calculating a Quiz Score with Modern JavaScript",
+        "code": "const answers = [true, true, false, true, true];\n\nfunction calculatePercentage(results) {\n  const correct = results.filter(Boolean).length;\n  return Math.round((correct / results.length) * 100);\n}\n\nconst score = calculatePercentage(answers);\nconsole.log(`Score: ${score}% — ${score >= 80 ? 'Passed' : 'Keep practicing'}`);",
+        "output": "Score: 80% — Passed"
+      },
+      "relatedQuestionSlugs": [
+        "difference-between-let-const-and-var",
+        "what-are-javascript-closures",
+        "how-can-i-test-my-javascript-knowledge",
+        "what-is-html"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice JavaScript Quizzes",
+          "to": "/technologies/javascript",
+          "type": "quiz"
+        },
+        {
+          "label": "Play JS Output Predictor",
+          "to": "/games/output-predictor?tech=javascript",
+          "type": "game"
+        },
+        {
+          "label": "Read JavaScript Fundamentals Guide",
+          "to": "/blog/javascript-fundamentals-beginners-guide",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "difference-between-let-const-and-var",
+      "question": "What is the difference between let, const and var?",
+      "seoTitle": "let vs const vs var in JavaScript Explained | Hangbug",
+      "seoDescription": "Compare let, const, and var in JavaScript across scope, hoisting, reassignment, and redeclaration—plus best practices for modern ES6+ code.",
+      "track": "JavaScript",
+      "trackId": "javascript",
+      "searchIntent": "comparison",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-11-28T10:10:00.000Z",
+      "updatedAt": "2026-12-01T10:35:00.000Z",
+      "keywords": [
+        "let vs const vs var",
+        "JavaScript variable scope",
+        "temporal dead zone",
+        "ES6 variables"
+      ],
+      "voiceQueries": [
+        "Should I use let or const in JavaScript?",
+        "Why should you avoid var in modern JavaScript?"
+      ],
+      "directAnswer": "In JavaScript, var is function-scoped, hoisted with undefined, and allows redeclaration; let is block-scoped and can be reassigned but not redeclared in the same scope; const is also block-scoped and prevents reassignment after initialization. Modern JavaScript recommends using const by default, let when reassignment is needed, and avoiding var.",
+      "keyTakeaways": [
+        "Both let and const are block-scoped (confined to { ... } blocks like if statements and for loops), whereas var leaks out of blocks to the nearest function or global scope.",
+        "Accessing let or const before declaration throws a ReferenceError due to the Temporal Dead Zone (TDZ); var returns undefined.",
+        "const prevents reassigning the variable binding, but properties inside a const object or elements inside a const array can still be mutated.",
+        "Using const by default prevents accidental overwrites and makes code intent immediately clear."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Comparison Table: var vs. let vs. const",
+          "paragraphs": [
+            "Understanding scope, hoisting, and mutability differences eliminates one of the most common sources of bugs in JavaScript interviews and production apps."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "Behavior",
+              "var",
+              "let",
+              "const"
+            ],
+            "rows": [
+              [
+                "Scope",
+                "Function or global",
+                "Block ({ ... })",
+                "Block ({ ... })"
+              ],
+              [
+                "Reassignment",
+                "Allowed",
+                "Allowed",
+                "Not allowed (TypeError)"
+              ],
+              [
+                "Redeclaration (same scope)",
+                "Allowed",
+                "SyntaxError",
+                "SyntaxError"
+              ],
+              [
+                "Hoisting",
+                "Hoisted & initialized as undefined",
+                "Hoisted in TDZ (ReferenceError)",
+                "Hoisted in TDZ (ReferenceError)"
+              ],
+              [
+                "Must initialize on declare",
+                "No",
+                "No",
+                "Yes"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Important Caveat About const Objects and Arrays",
+          "paragraphs": [
+            "Declaring const user = { name: \"Ali\" } locks the identifier user to that object reference, not its internal contents. You can still update user.name = \"Sara\", but attempting user = {} throws a TypeError."
+          ]
+        }
+      ],
+      "practicalExample": "Inside a loop that registers click listeners or setTimeout callbacks, using let i = 0 creates a fresh block binding per iteration so each callback logs its own index—whereas var i = 0 shares one function-scoped variable and causes every callback to log the final loop value.",
+      "codeExample": {
+        "language": "javascript",
+        "title": "Block Scope and Reassignment with const, let, and var",
+        "code": "const passingScore = 80; // Binding cannot be reassigned\nlet currentScore = 70;\ncurrentScore = 85;       // Valid reassignment\n\nif (currentScore >= passingScore) {\n  let status = 'Passed';\n  var leaked = 'Visible outside block';\n  console.log(status);   // \"Passed\"\n}\n\nconsole.log(leaked);     // \"Visible outside block\"\n// console.log(status);  // ReferenceError: status is not defined",
+        "output": "Passed\nVisible outside block"
+      },
+      "relatedQuestionSlugs": [
+        "what-are-javascript-closures",
+        "what-is-javascript",
+        "how-can-i-test-my-javascript-knowledge",
+        "best-ways-to-prepare-for-programming-interviews"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice JavaScript Quizzes",
+          "to": "/technologies/javascript",
+          "type": "quiz"
+        },
+        {
+          "label": "Play JS Output Predictor",
+          "to": "/games/output-predictor?tech=javascript",
+          "type": "game"
+        },
+        {
+          "label": "Read JavaScript Fundamentals Guide",
+          "to": "/blog/javascript-fundamentals-beginners-guide",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "what-are-javascript-closures",
+      "question": "What are JavaScript closures?",
+      "seoTitle": "What Are JavaScript Closures? Clear Examples | Hangbug",
+      "seoDescription": "A JavaScript closure is formed when an inner function remembers and accesses variables from its outer lexical scope even after the outer function finishes.",
+      "track": "JavaScript",
+      "trackId": "javascript",
+      "searchIntent": "definition",
+      "difficulty": "Intermediate",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-11-28T10:20:00.000Z",
+      "updatedAt": "2026-12-01T10:40:00.000Z",
+      "keywords": [
+        "JavaScript closures",
+        "lexical scope JavaScript",
+        "closure example JS",
+        "private state JavaScript"
+      ],
+      "voiceQueries": [
+        "How do closures work in JavaScript?",
+        "Why are closures useful in JavaScript?"
+      ],
+      "directAnswer": "A JavaScript closure is the combination of a function and the lexical environment in which it was declared. It allows an inner function to retain access to variables from its enclosing outer function even after that outer function has returned, enabling private state, function factories, and clean callbacks.",
+      "keyTakeaways": [
+        "Closures are created automatically whenever a function is defined inside another function in JavaScript.",
+        "The inner function holds a live reference to outer variables—not a frozen snapshot—so updates persist across calls.",
+        "Closures power data encapsulation (private counters), debouncing/throttling utilities, memoization, and React hooks.",
+        "Watch out for unintended memory retention if long-lived closures capture large unused objects."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "How Lexical Scoping Creates a Closure",
+          "paragraphs": [
+            "JavaScript uses lexical (static) scoping: where a function is written in source code determines which variables it can access. When createCounter() returns an inner increment() function, JavaScript normally garbage-collects local variables when a function finishes—except any variable still referenced by a returned inner function stays alive in memory inside the closure."
+          ]
+        },
+        {
+          "heading": "Real-World Uses of Closures",
+          "paragraphs": [
+            "Developers use closures daily for private module state, partial application/currying, event handlers that remember specific item IDs, and utility functions like debounce() that store a private timer reference between calls."
+          ]
+        }
+      ],
+      "practicalExample": "A quiz attempt tracker can use a closure to keep the user’s score private so external code cannot mutate score directly and must call addPoints() or getScore().",
+      "codeExample": {
+        "language": "javascript",
+        "title": "Private Score Counter Built with a JavaScript Closure",
+        "code": "function createScoreTracker(initial = 0) {\n  let score = initial; // Private variable captured by inner functions\n\n  return {\n    addPoints(points) {\n      score += points;\n      return score;\n    },\n    getScore() {\n      return score;\n    }\n  };\n}\n\nconst tracker = createScoreTracker(10);\nconsole.log(tracker.addPoints(5)); // 15\nconsole.log(tracker.addPoints(10)); // 25\nconsole.log(tracker.getScore()); // 25",
+        "output": "15\n25\n25"
+      },
+      "relatedQuestionSlugs": [
+        "difference-between-let-const-and-var",
+        "what-is-javascript",
+        "how-can-i-test-my-javascript-knowledge",
+        "best-ways-to-prepare-for-programming-interviews"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice JavaScript Quizzes",
+          "to": "/technologies/javascript",
+          "type": "quiz"
+        },
+        {
+          "label": "Play JS Output Predictor",
+          "to": "/games/output-predictor?tech=javascript",
+          "type": "game"
+        },
+        {
+          "label": "Read JavaScript Fundamentals Guide",
+          "to": "/blog/javascript-fundamentals-beginners-guide",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-php",
+      "question": "What is PHP?",
+      "seoTitle": "What Is PHP? Server-Side Scripting Explained | Hangbug",
+      "seoDescription": "PHP is an open-source, server-side scripting language widely used to build dynamic websites, REST APIs, and database-driven apps like Laravel and WordPress.",
+      "track": "PHP & Laravel",
+      "trackId": "php-laravel",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-11-28T10:30:00.000Z",
+      "updatedAt": "2026-12-01T10:45:00.000Z",
+      "keywords": [
+        "what is PHP",
+        "PHP Hypertext Preprocessor",
+        "server-side PHP",
+        "PHP 8"
+      ],
+      "voiceQueries": [
+        "What does PHP stand for?",
+        "What is PHP used for in web development?"
+      ],
+      "directAnswer": "PHP (PHP: Hypertext Preprocessor) is an open-source, server-side scripting language designed primarily for web development. PHP code executes on the web server to handle form submissions, authenticate users, query databases like MySQL, and return generated HTML or JSON responses to the browser.",
+      "keyTakeaways": [
+        "Unlike client-side JavaScript, PHP executes on the server so users never see raw PHP source code in their browser.",
+        "Modern PHP 8+ supports strict typing, union types, constructor property promotion, enums, and JIT compilation.",
+        "PHP powers major frameworks such as Laravel and Symfony as well as content platforms like WordPress.",
+        "PDO (PHP Data Objects) with prepared statements lets PHP query MySQL and other databases safely against SQL injection."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "How a PHP Web Request Works",
+          "paragraphs": [
+            "When a browser requests a PHP-backed route, the web server passes the request to the PHP runtime. PHP executes business logic, reads session data or queries a database, renders an HTML view or JSON payload, and sends the finished output back over HTTP."
+          ]
+        },
+        {
+          "heading": "Modern PHP Best Practices",
+          "paragraphs": [
+            "Modern PHP applications use Composer for dependency management, PSR-4 autoloading for clean object-oriented namespaces, strict type declarations, and prepared statements for every database query."
+          ]
+        }
+      ],
+      "practicalExample": "When a student submits a login form, a PHP backend validates the email and password against hashed credentials stored in MySQL using password_verify(), initializes a secure session, and redirects the user to their dashboard.",
+      "codeExample": {
+        "language": "php",
+        "title": "Typed PHP 8 Function and Associative Array Example",
+        "code": "<?php\ndeclare(strict_types=1);\n\nfunction calculateGrade(int $score): string {\n    return match (true) {\n        $score >= 90 => 'Distinction',\n        $score >= 80 => 'Pass (Certificate Eligible)',\n        default => 'Keep Practicing',\n    };\n}\n\n$attempt = ['track' => 'PHP', 'score' => 92];\necho $attempt['track'] . ': ' . calculateGrade($attempt['score']);",
+        "output": "PHP: Distinction"
+      },
+      "relatedQuestionSlugs": [
+        "what-is-laravel",
+        "what-is-mvc-architecture",
+        "what-is-mysql",
+        "what-is-javascript"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice PHP Quizzes",
+          "to": "/technologies/php",
+          "type": "quiz"
+        },
+        {
+          "label": "Play PHP Find the Bug",
+          "to": "/games/find-the-bug?tech=php",
+          "type": "game"
+        },
+        {
+          "label": "Read PHP Beginners Guide",
+          "to": "/blog/php-programming-beginners-guide",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-laravel",
+      "question": "What is Laravel?",
+      "seoTitle": "What Is Laravel? PHP MVC Framework Explained | Hangbug",
+      "seoDescription": "Laravel is a modern open-source PHP web framework built on MVC architecture with expressive routing, Eloquent ORM, Blade templates, and Artisan CLI.",
+      "track": "PHP & Laravel",
+      "trackId": "php-laravel",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-11-28T10:40:00.000Z",
+      "updatedAt": "2026-12-01T10:50:00.000Z",
+      "keywords": [
+        "what is Laravel",
+        "Laravel PHP framework",
+        "Eloquent ORM",
+        "Blade templates"
+      ],
+      "voiceQueries": [
+        "What is Laravel used for?",
+        "Why do PHP developers use Laravel?"
+      ],
+      "directAnswer": "Laravel is a free, open-source PHP web application framework built on the Model-View-Controller (MVC) pattern. It provides expressive routing, the Eloquent ORM for relational databases, Blade templating, built-in authentication, queue workers, and the Artisan CLI so developers can build secure full-stack apps and APIs quickly.",
+      "keyTakeaways": [
+        "Laravel eliminates repetitive boilerplate for routing, validation, CSRF protection, authentication, and database migrations.",
+        "Eloquent ORM maps database tables to PHP classes, making relationships like hasMany and belongsTo clean and readable.",
+        "Blade templates compile to cached plain PHP and automatically escape output with {{ ... }} to help prevent XSS.",
+        "The Artisan command-line tool generates controllers, models, migrations, and runs tests consistently."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Core Building Blocks of a Laravel Application",
+          "paragraphs": [
+            "Every incoming HTTP request enters Laravel’s router (routes/web.php or routes/api.php), passes through middleware layers (such as authentication or rate limiting), and invokes a Controller action. The controller interacts with Eloquent Models to read or persist data and returns either a Blade HTML view or a JSON API response."
+          ]
+        },
+        {
+          "heading": "Built-In Security and Database Migrations",
+          "paragraphs": [
+            "Laravel includes CSRF token verification, bcrypt/Argon2 password hashing, parameterized queries via Eloquent, and version-controlled database migrations so teams can evolve schemas safely across environments."
+          ]
+        }
+      ],
+      "practicalExample": "In an online quiz platform built with Laravel, a QuizController fetches published questions through an Eloquent model, validates submitted answers with a FormRequest class, saves the score to MySQL, and returns the result view.",
+      "codeExample": {
+        "language": "php",
+        "title": "Laravel Route, Controller, and Eloquent Query Example",
+        "code": "// routes/web.php\nuse App\\Http\\Controllers\\TrackController;\nRoute::get('/tracks/{slug}', [TrackController::class, 'show']);\n\n// app/Http/Controllers/TrackController.php\nnamespace App\\Http\\Controllers;\n\nuse App\\Models\\Track;\n\nclass TrackController extends Controller\n{\n    public function show(string $slug)\n    {\n        $track = Track::with('sessions')->where('slug', $slug)->firstOrFail();\n        return view('tracks.show', compact('track'));\n    }\n}",
+        "output": "Matches /tracks/{slug}, eager-loads related sessions from the database, and renders the Blade view."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-mvc-architecture",
+        "what-is-php",
+        "what-is-mysql",
+        "what-is-a-primary-key"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice Laravel Quizzes",
+          "to": "/technologies/laravel",
+          "type": "quiz"
+        },
+        {
+          "label": "Play Laravel Code Puzzle",
+          "to": "/games/code-puzzle?tech=laravel",
+          "type": "game"
+        },
+        {
+          "label": "Read Laravel MVC Guide",
+          "to": "/blog/laravel-basics-mvc-architecture",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-mvc-architecture",
+      "question": "What is MVC architecture?",
+      "seoTitle": "What Is MVC Architecture? Model-View-Controller | Hangbug",
+      "seoDescription": "MVC (Model-View-Controller) is a software design pattern separating application data (Model), user interface (View), and request logic (Controller).",
+      "track": "PHP & Laravel",
+      "trackId": "php-laravel",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-11-28T10:50:00.000Z",
+      "updatedAt": "2026-12-01T10:55:00.000Z",
+      "keywords": [
+        "what is MVC architecture",
+        "Model View Controller",
+        "MVC pattern Laravel",
+        "separation of concerns"
+      ],
+      "voiceQueries": [
+        "How does Model View Controller work?",
+        "Why is MVC architecture used in web frameworks?"
+      ],
+      "directAnswer": "MVC (Model-View-Controller) is a software architecture pattern that divides an application into three distinct layers: the Model manages data and business rules, the View renders the user interface, and the Controller handles incoming user requests and coordinates between the Model and View.",
+      "keyTakeaways": [
+        "Separation of concerns makes large web applications easier to test, debug, and maintain across teams.",
+        "Models encapsulate database queries and domain rules without knowing how the UI looks.",
+        "Views display formatted HTML or UI components without embedding raw SQL queries.",
+        "Frameworks like Laravel, ASP.NET Core MVC (C#), Ruby on Rails, and Spring MVC all rely on MVC principles."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "The Three Layers of MVC Explained",
+          "paragraphs": [
+            "Splitting request handling, persistence, and presentation keeps changes isolated—for instance, redesigning a page template does not risk breaking database validation."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "Layer",
+              "Primary Responsibility",
+              "Example in Laravel / Web Apps"
+            ],
+            "rows": [
+              [
+                "Model",
+                "Data schema, queries, relationships, and business rules",
+                "Eloquent User or Quiz model"
+              ],
+              [
+                "View",
+                "Presentation markup and UI rendering",
+                "Blade template (.blade.php) or HTML view"
+              ],
+              [
+                "Controller",
+                "Receives HTTP requests, validates input, calls Model, returns View/JSON",
+                "QuizController::submit()"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Step-by-Step MVC Request Lifecycle",
+          "paragraphs": [
+            "1) The user requests a URL (such as /technologies/php). 2) The router dispatches the request to a Controller method. 3) The Controller asks the Model for the track’s published quiz sessions. 4) The Controller passes that data to a View, which renders clean HTML back to the browser."
+          ]
+        }
+      ],
+      "practicalExample": "When a learner opens their quiz results page, the ResultController reads the attempt ID, the Result Model queries the database for score and explanations, and the Result View renders the score breakdown and certificate badge.",
+      "codeExample": {
+        "language": "php",
+        "title": "Clean MVC Flow Across Model, Controller, and View",
+        "code": "// 1. Model: encapsulates data access\nclass QuizResult extends Model {\n    protected $fillable = ['user_id', 'category', 'score'];\n}\n\n// 2. Controller: handles request & delegates to Model + View\nclass ResultController extends Controller {\n    public function show(int $id) {\n        $result = QuizResult::findOrFail($id);\n        return view('results.show', ['result' => $result]);\n    }\n}\n\n// 3. View (resources/views/results/show.blade.php)\n// <h1>{{ $result->category }} Score: {{ $result->score }}%</h1>",
+        "output": "Separates database lookup, HTTP orchestration, and HTML rendering into three maintainable files."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-laravel",
+        "what-is-php",
+        "what-is-csharp",
+        "what-is-mysql"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Read Laravel MVC Guide",
+          "to": "/blog/laravel-basics-mvc-architecture",
+          "type": "tutorial"
+        },
+        {
+          "label": "Practice Laravel Quizzes",
+          "to": "/technologies/laravel",
+          "type": "quiz"
+        },
+        {
+          "label": "Practice PHP Quizzes",
+          "to": "/technologies/php",
+          "type": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-mysql",
+      "question": "What is MySQL?",
+      "seoTitle": "What Is MySQL? Relational Database Guide | Hangbug",
+      "seoDescription": "MySQL is an open-source relational database management system (RDBMS) that stores structured data in tables and queries it with SQL.",
+      "track": "MySQL",
+      "trackId": "mysql",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-11-28T11:00:00.000Z",
+      "updatedAt": "2026-12-01T11:00:00.000Z",
+      "keywords": [
+        "what is MySQL",
+        "relational database RDBMS",
+        "MySQL SQL queries",
+        "InnoDB"
+      ],
+      "voiceQueries": [
+        "What is MySQL used for?",
+        "What is the difference between SQL and MySQL?"
+      ],
+      "directAnswer": "MySQL is an open-source Relational Database Management System (RDBMS) that stores structured data in related tables of rows and columns and uses SQL (Structured Query Language) to create, read, update, and delete records reliably. It is widely used for web applications, e-commerce platforms, and backend APIs.",
+      "keyTakeaways": [
+        "SQL is the standardized query language; MySQL is the database server software that implements SQL.",
+        "MySQL’s default InnoDB storage engine supports ACID transactions, row-level locking, and foreign key integrity.",
+        "Tables enforce consistent schemas with data types (INT, VARCHAR, DECIMAL, TIMESTAMP) and indexes for fast lookups.",
+        "MySQL pairs commonly with PHP, Laravel, Node.js, Python, and Java backends."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "How Relational Storage Works in MySQL",
+          "paragraphs": [
+            "Instead of repeating the same user details across every order or quiz attempt, MySQL normalizes entities into separate tables—such as users, categories, and results—linked by primary keys and foreign keys. Indexes (typically B-Tree indexes) allow MySQL to locate rows in milliseconds even across millions of records."
+          ]
+        },
+        {
+          "heading": "SQL vs. MySQL",
+          "paragraphs": [
+            "Beginners often confuse SQL with MySQL. SQL is the language you write (SELECT, INSERT, UPDATE, JOIN), whereas MySQL is one specific relational database engine alongside PostgreSQL, SQL Server, and SQLite."
+          ]
+        }
+      ],
+      "practicalExample": "A learning platform uses MySQL tables for users, quizzes, and quiz_results so an instructor can query top scorers per category using a single indexed SELECT query with GROUP BY.",
+      "codeExample": {
+        "language": "sql",
+        "title": "Creating and Querying a MySQL Table",
+        "code": "CREATE TABLE quiz_results (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  student_name VARCHAR(100) NOT NULL,\n  track VARCHAR(50) NOT NULL,\n  score INT NOT NULL,\n  completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nSELECT student_name, score\nFROM quiz_results\nWHERE track = 'MySQL' AND score >= 80\nORDER BY score DESC;",
+        "output": "Returns all passing MySQL learners ordered from highest score to lowest."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-a-primary-key",
+        "difference-between-sql-join-types",
+        "what-is-php",
+        "what-is-laravel"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice MySQL Quizzes",
+          "to": "/technologies/mysql",
+          "type": "quiz"
+        },
+        {
+          "label": "Play Interactive SQL Challenge",
+          "to": "/games/sql-challenge?tech=mysql",
+          "type": "game"
+        },
+        {
+          "label": "Browse All Technology Tracks",
+          "to": "/technologies",
+          "type": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-a-primary-key",
+      "question": "What is a primary key?",
+      "seoTitle": "What Is a Primary Key in SQL & MySQL? | Hangbug",
+      "seoDescription": "A primary key is a column or set of columns in a relational database table that uniquely identifies every row and cannot contain NULL or duplicate values.",
+      "track": "MySQL",
+      "trackId": "mysql",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-11-28T11:10:00.000Z",
+      "updatedAt": "2026-12-01T11:05:00.000Z",
+      "keywords": [
+        "what is a primary key",
+        "MySQL primary key",
+        "primary key vs foreign key",
+        "composite primary key"
+      ],
+      "voiceQueries": [
+        "What is a primary key in a database?",
+        "Can a primary key be null or duplicated?"
+      ],
+      "directAnswer": "A primary key is a column—or combination of columns—in a relational database table that uniquely identifies every single row. Primary key values must always be unique and NOT NULL, each table can have only one primary key, and foreign keys in other tables reference it to build relationships.",
+      "keyTakeaways": [
+        "A primary key enforces two strict rules automatically: uniqueness (no duplicates) and NOT NULL (no missing values).",
+        "Each table has at most one primary key, though it can span multiple columns as a composite primary key.",
+        "In MySQL InnoDB, the primary key forms the clustered index, determining the physical storage order of rows for fast lookup.",
+        "Prefer stable surrogate keys (like AUTO_INCREMENT integers or UUIDs) over changeable data like email addresses or names."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Primary Key vs. Unique Key vs. Foreign Key",
+          "paragraphs": [
+            "Database constraints work together to maintain entity and referential integrity across relational schemas."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "Constraint",
+              "Allows NULL?",
+              "Max Per Table",
+              "Main Purpose"
+            ],
+            "rows": [
+              [
+                "PRIMARY KEY",
+                "Never (NOT NULL)",
+                "One",
+                "Uniquely identifies every row in the table"
+              ],
+              [
+                "UNIQUE KEY",
+                "Yes (in MySQL)",
+                "Multiple",
+                "Prevents duplicate values in alternate columns like email"
+              ],
+              [
+                "FOREIGN KEY",
+                "Optional",
+                "Multiple",
+                "Links a child row to a parent table’s primary/unique key"
+              ]
+            ]
+          }
+        }
+      ],
+      "practicalExample": "In a students table, student_id INT AUTO_INCREMENT PRIMARY KEY ensures two students with the exact same name never collide, and an enrollments table references student_id as a foreign key.",
+      "codeExample": {
+        "language": "sql",
+        "title": "Defining a Primary Key and Referencing Foreign Key in MySQL",
+        "code": "CREATE TABLE students (\n  student_id INT AUTO_INCREMENT PRIMARY KEY,\n  email VARCHAR(255) NOT NULL UNIQUE,\n  full_name VARCHAR(120) NOT NULL\n);\n\nCREATE TABLE certificates (\n  certificate_id CHAR(36) PRIMARY KEY,\n  student_id INT NOT NULL,\n  track_name VARCHAR(80) NOT NULL,\n  FOREIGN KEY (student_id) REFERENCES students(student_id)\n);",
+        "output": "Guarantees every student and certificate has a unique non-null identifier and valid parent-child link."
+      },
+      "relatedQuestionSlugs": [
+        "difference-between-sql-join-types",
+        "what-is-mysql",
+        "what-is-laravel",
+        "best-ways-to-prepare-for-programming-interviews"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice MySQL Quizzes",
+          "to": "/technologies/mysql",
+          "type": "quiz"
+        },
+        {
+          "label": "Play Interactive SQL Challenge",
+          "to": "/games/sql-challenge?tech=mysql",
+          "type": "game"
+        },
+        {
+          "label": "Explore Technology Quizzes",
+          "to": "/technologies",
+          "type": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "difference-between-sql-join-types",
+      "question": "What is the difference between JOIN types?",
+      "seoTitle": "SQL JOIN Types Explained: INNER, LEFT, RIGHT | Hangbug",
+      "seoDescription": "Compare INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN, and CROSS JOIN in SQL and MySQL with a clear comparison table and query examples.",
+      "track": "MySQL",
+      "trackId": "mysql",
+      "searchIntent": "comparison",
+      "difficulty": "Intermediate",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-11-28T11:20:00.000Z",
+      "updatedAt": "2026-12-01T11:10:00.000Z",
+      "keywords": [
+        "SQL JOIN types",
+        "INNER JOIN vs LEFT JOIN",
+        "MySQL JOIN difference",
+        "RIGHT JOIN CROSS JOIN"
+      ],
+      "voiceQueries": [
+        "What is the difference between INNER JOIN and LEFT JOIN in SQL?",
+        "What are the main types of SQL joins?"
+      ],
+      "directAnswer": "SQL JOIN types determine which matched and unmatched rows are returned when combining tables: INNER JOIN returns only rows with matches in both tables; LEFT JOIN returns all left-table rows plus matched right rows (or NULL); RIGHT JOIN keeps all right-table rows; FULL OUTER JOIN keeps all rows from both sides; and CROSS JOIN returns every pairwise combination.",
+      "keyTakeaways": [
+        "INNER JOIN is the most restrictive and excludes rows that lack a matching key on either side.",
+        "LEFT JOIN (LEFT OUTER JOIN) is ideal for finding records that have zero related child rows (e.g., users with no quiz attempts yet, using WHERE right.id IS NULL).",
+        "MySQL supports INNER, LEFT, RIGHT, and CROSS JOIN natively; emulate FULL OUTER JOIN in MySQL by combining a LEFT JOIN and RIGHT JOIN with UNION.",
+        "Always index foreign key columns used in ON clauses to keep multi-table joins fast."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Comparison of All SQL JOIN Types",
+          "paragraphs": [
+            "Choosing the right JOIN prevents accidentally dropping records—or multiplying row counts unintentionally."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "JOIN Type",
+              "Rows Returned",
+              "Unmatched Side Filled With"
+            ],
+            "rows": [
+              [
+                "INNER JOIN",
+                "Only rows matching the ON condition in both tables",
+                "Excluded"
+              ],
+              [
+                "LEFT JOIN",
+                "All rows from left table + matching rows from right table",
+                "NULL for right columns"
+              ],
+              [
+                "RIGHT JOIN",
+                "All rows from right table + matching rows from left table",
+                "NULL for left columns"
+              ],
+              [
+                "FULL OUTER JOIN",
+                "All rows from both tables (emulated via UNION in MySQL)",
+                "NULL on whichever side has no match"
+              ],
+              [
+                "CROSS JOIN",
+                "Cartesian product (every left row paired with every right row)",
+                "Not applicable (no ON clause)"
+              ]
+            ]
+          }
+        }
+      ],
+      "practicalExample": "If you want a report listing every registered student alongside their latest quiz score—including new students who have not taken a quiz yet—you must use LEFT JOIN from students to quiz_results; an INNER JOIN would hide students with zero attempts.",
+      "codeExample": {
+        "language": "sql",
+        "title": "INNER JOIN vs. LEFT JOIN in MySQL",
+        "code": "-- Only students who have completed at least one quiz\nSELECT s.full_name, r.score\nFROM students s\nINNER JOIN quiz_results r ON s.student_id = r.student_id;\n\n-- All students, including those with no quiz results yet (score is NULL)\nSELECT s.full_name, r.score\nFROM students s\nLEFT JOIN quiz_results r ON s.student_id = r.student_id;",
+        "output": "INNER JOIN returns only students with results; LEFT JOIN keeps every student and shows NULL when no result exists."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-a-primary-key",
+        "what-is-mysql",
+        "best-ways-to-prepare-for-programming-interviews",
+        "what-is-laravel"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Play Interactive SQL Challenge",
+          "to": "/games/sql-challenge?tech=mysql",
+          "type": "game"
+        },
+        {
+          "label": "Practice MySQL Quizzes",
+          "to": "/technologies/mysql",
+          "type": "quiz"
+        },
+        {
+          "label": "Explore Technology Quizzes",
+          "to": "/technologies",
+          "type": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-csharp",
+      "question": "What is C#?",
+      "seoTitle": "What Is C#? .NET Programming Guide & Examples | Hangbug",
+      "seoDescription": "C# (C-Sharp) is a strongly typed, object-oriented language built by Microsoft for .NET web APIs, desktop apps, cloud services, and Unity games.",
+      "track": "C#",
+      "trackId": "csharp",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-11-28T11:30:00.000Z",
+      "updatedAt": "2026-12-01T11:15:00.000Z",
+      "keywords": [
+        "what is C#",
+        "C-Sharp programming language",
+        ".NET C#",
+        "object-oriented C#"
+      ],
+      "voiceQueries": [
+        "What is C sharp used for?",
+        "Is C# good for beginners to learn?"
+      ],
+      "directAnswer": "C# (pronounced \"C-Sharp\") is a modern, strongly typed, object-oriented programming language developed by Microsoft on the .NET platform. Developers use C# to build cross-platform web applications and APIs (ASP.NET Core), cloud microservices, desktop and mobile apps (.NET MAUI), and Unity video games.",
+      "keyTakeaways": [
+        "C# combines compile-time type safety with automatic garbage collection, catching many errors before code runs.",
+        "Key language strengths include LINQ (Language Integrated Query), async/await concurrency, generics, and pattern matching.",
+        "C# runs cross-platform on Windows, Linux, and macOS via the open-source .NET runtime.",
+        "Strong OOP foundations (classes, interfaces, inheritance, polymorphism) make C# popular in enterprise engineering and technical interviews."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "How C# Compiles and Runs on .NET",
+          "paragraphs": [
+            "When you build a C# project, the Roslyn compiler translates C# source code into Intermediate Language (IL). At runtime, the .NET Common Language Runtime (CLR) compiles that IL into native machine code using a Just-In-Time (JIT) compiler while managing memory automatically."
+          ]
+        },
+        {
+          "heading": "Major Use Cases for C#",
+          "paragraphs": [
+            "C# powers high-throughput ASP.NET Core web backends, enterprise Azure cloud services, cross-platform desktop/mobile apps, and a huge share of 2D and 3D games created with the Unity game engine."
+          ]
+        }
+      ],
+      "practicalExample": "An engineering team can write an ASP.NET Core API in C# that uses strongly typed records for request payloads, LINQ to filter collections concisely, and async/await to query SQL Server or MySQL without blocking threads.",
+      "codeExample": {
+        "language": "csharp",
+        "title": "Modern C# Class, LINQ Filtering, and Console Output",
+        "code": "using System;\nusing System.Linq;\n\nint[] scores = { 68, 84, 91, 75, 96 };\nvar passingScores = scores.Where(s => s >= 80).ToArray();\n\nConsole.WriteLine($\"Passing attempts: {passingScores.Length}\");\nConsole.WriteLine($\"Top score: {passingScores.Max()}%\");",
+        "output": "Passing attempts: 3\nTop score: 96%"
+      },
+      "relatedQuestionSlugs": [
+        "what-are-arrays-in-csharp",
+        "single-dimensional-vs-multidimensional-arrays-csharp",
+        "what-is-mvc-architecture",
+        "best-ways-to-prepare-for-programming-interviews"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Play C# Code Puzzle",
+          "to": "/games/code-puzzle?tech=csharp",
+          "type": "game"
+        },
+        {
+          "label": "Play C# Find the Bug",
+          "to": "/games/find-the-bug?tech=csharp",
+          "type": "game"
+        },
+        {
+          "label": "Practice C# & Tech Quizzes",
+          "to": "/technologies",
+          "type": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "what-are-arrays-in-csharp",
+      "question": "What are arrays in C#?",
+      "seoTitle": "What Are Arrays in C#? Syntax & Examples | Hangbug",
+      "seoDescription": "An array in C# is a fixed-size, zero-indexed reference type that stores multiple elements of the same data type in contiguous memory.",
+      "track": "C#",
+      "trackId": "csharp",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-11-28T11:40:00.000Z",
+      "updatedAt": "2026-12-01T11:20:00.000Z",
+      "keywords": [
+        "arrays in C#",
+        "C# array syntax",
+        "zero-indexed C# array",
+        "C# array Length"
+      ],
+      "voiceQueries": [
+        "How do arrays work in C sharp?",
+        "How do you declare an array in C#?"
+      ],
+      "directAnswer": "An array in C# is a fixed-size, strongly typed data structure that stores a sequential collection of elements of the same type. Arrays in C# are zero-indexed (the first element is at index 0), inherit from System.Array, and provide O(1) constant-time access by index.",
+      "keyTakeaways": [
+        "Every array in C# is a reference type allocated on the heap, even when storing value types like int or double.",
+        "An array’s length is fixed when created; accessing an index outside 0 to Length - 1 throws an IndexOutOfRangeException.",
+        "C# supports single-dimensional (int[]), multidimensional rectangular (int[,]), and jagged arrays (int[][]).",
+        "Use List<T> from System.Collections.Generic when you need a dynamically resizable collection."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Declaring, Initializing, and Iterating Arrays in C#",
+          "paragraphs": [
+            "You can allocate an array with a fixed size (new int[5], initialized to default values such as 0 for integers or null for strings) or supply an initializer list directly. Use Length to inspect total element count and iterate cleanly with for or foreach loops."
+          ]
+        },
+        {
+          "heading": "Array vs. List<T> in C#",
+          "paragraphs": [
+            "Choose an array when the number of elements is known and constant—such as days of the week, fixed matrices, or performance-critical buffers. Choose List<T> when items are frequently added or removed at runtime."
+          ]
+        }
+      ],
+      "practicalExample": "Storing the fixed 5 session scores of a C# quiz track in an int[] array lets you compute the average score quickly using a foreach loop or LINQ’s Average() method with minimal memory overhead.",
+      "codeExample": {
+        "language": "csharp",
+        "title": "Declaring and Iterating a Single-Dimensional Array in C#",
+        "code": "using System;\n\nstring[] tracks = { \"HTML\", \"CSS\", \"JavaScript\", \"C#\" };\n\nConsole.WriteLine($\"First track: {tracks[0]}\");\nConsole.WriteLine($\"Total tracks: {tracks.Length}\");\n\nforeach (string track in tracks)\n{\n    Console.WriteLine($\"- {track}\");\n}",
+        "output": "First track: HTML\nTotal tracks: 4\n- HTML\n- CSS\n- JavaScript\n- C#"
+      },
+      "relatedQuestionSlugs": [
+        "single-dimensional-vs-multidimensional-arrays-csharp",
+        "what-is-csharp",
+        "where-can-i-practice-programming-quizzes-online",
+        "best-ways-to-prepare-for-programming-interviews"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Play C# Output Predictor",
+          "to": "/games/output-predictor?tech=csharp",
+          "type": "game"
+        },
+        {
+          "label": "Play C# Missing Code",
+          "to": "/games/missing-code?tech=csharp",
+          "type": "game"
+        },
+        {
+          "label": "Browse C# & Tech Quizzes",
+          "to": "/technologies",
+          "type": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "single-dimensional-vs-multidimensional-arrays-csharp",
+      "question": "What is the difference between single-dimensional and multidimensional arrays?",
+      "seoTitle": "Single vs Multidimensional Arrays in C# | Hangbug",
+      "seoDescription": "Compare single-dimensional (int[]) and multidimensional (int[,]) arrays in C#—covering syntax, indexing, GetLength(), memory layout, and use cases.",
+      "track": "C#",
+      "trackId": "csharp",
+      "searchIntent": "comparison",
+      "difficulty": "Intermediate",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-11-28T11:50:00.000Z",
+      "updatedAt": "2026-12-01T11:25:00.000Z",
+      "keywords": [
+        "single-dimensional vs multidimensional arrays",
+        "C# 2D array",
+        "int[] vs int[,]",
+        "GetLength C#"
+      ],
+      "voiceQueries": [
+        "What is the difference between a 1D and 2D array in C sharp?",
+        "When should I use a multidimensional array in C#?"
+      ],
+      "directAnswer": "A single-dimensional array in C# (int[]) stores elements in one linear sequence accessed by a single index, whereas a multidimensional array (int[,] or int[,,]) organizes elements into a fixed grid of rows and columns accessed by comma-separated indices such as matrix[row, col].",
+      "keyTakeaways": [
+        "Single-dimensional arrays have Rank == 1 and use one loop (0 to array.Length - 1).",
+        "Multidimensional rectangular arrays have Rank >= 2, enforce equal row lengths, and use GetLength(0) for rows and GetLength(1) for columns.",
+        "For rows of varying lengths, C# also offers jagged arrays (arrays of arrays, int[][]), which often outperform rectangular arrays in tight loops.",
+        "array.Length on a 2D array returns the total number of cells (rows × columns), not just the row count."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Side-by-Side Comparison in C#",
+          "paragraphs": [
+            "Selecting the right array dimension keeps indexing readable and matches the shape of your underlying data."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "Feature",
+              "Single-Dimensional (1D)",
+              "Multidimensional (2D / ND)"
+            ],
+            "rows": [
+              [
+                "Declaration Syntax",
+                "int[] nums = new int[4];",
+                "int[,] grid = new int[2, 3];"
+              ],
+              [
+                "Element Access",
+                "nums[0]",
+                "grid[0, 2]"
+              ],
+              [
+                "Rank Property",
+                "1",
+                "2 or more"
+              ],
+              [
+                "Dimension Sizes",
+                "nums.Length",
+                "grid.GetLength(0), grid.GetLength(1)"
+              ],
+              [
+                "Best Use Case",
+                "Lists of scores, names, or IDs",
+                "Game boards, matrices, spreadsheet tables"
+              ]
+            ]
+          }
+        }
+      ],
+      "practicalExample": "Use a single-dimensional array to hold one student’s five quiz scores, and use a 2D multidimensional array int[3, 4] to represent a fixed 3×4 seating chart or tic-tac-toe game board.",
+      "codeExample": {
+        "language": "csharp",
+        "title": "1D Array vs. 2D Multidimensional Array in C#",
+        "code": "using System;\n\n// Single-dimensional array (1D)\nint[] scores = { 85, 90, 95 };\nConsole.WriteLine($\"1D element: {scores[1]}\"); // 90\n\n// Multidimensional 2D rectangular array (2 rows x 3 columns)\nint[,] grid = {\n    { 10, 20, 30 },\n    { 40, 50, 60 }\n};\n\nConsole.WriteLine($\"2D element [1, 2]: {grid[1, 2]}\"); // 60\nConsole.WriteLine($\"Rows: {grid.GetLength(0)}, Cols: {grid.GetLength(1)}\");",
+        "output": "1D element: 90\n2D element [1, 2]: 60\nRows: 2, Cols: 3"
+      },
+      "relatedQuestionSlugs": [
+        "what-are-arrays-in-csharp",
+        "what-is-csharp",
+        "how-can-beginners-improve-coding-skills",
+        "best-ways-to-prepare-for-programming-interviews"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Play C# Code Puzzle",
+          "to": "/games/code-puzzle?tech=csharp",
+          "type": "game"
+        },
+        {
+          "label": "Play C# Output Predictor",
+          "to": "/games/output-predictor?tech=csharp",
+          "type": "game"
+        },
+        {
+          "label": "Browse All Technology Quizzes",
+          "to": "/technologies",
+          "type": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "where-can-i-practice-programming-quizzes-online",
+      "question": "Where can I practice programming quizzes online?",
+      "seoTitle": "Where to Practice Programming Quizzes Online | Hangbug",
+      "seoDescription": "Practice free online programming quizzes with instant explanations, coding games, progress saving, and score-based certificates on Hangbug.",
+      "track": "Coding Practice",
+      "trackId": "coding-practice",
+      "searchIntent": "voice-conversational",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-11-29T09:00:00.000Z",
+      "updatedAt": "2026-12-01T11:30:00.000Z",
+      "keywords": [
+        "where can I practice programming quizzes online",
+        "free online coding quizzes",
+        "programming practice website",
+        "interactive tech quizzes"
+      ],
+      "voiceQueries": [
+        "Where can I practice programming quizzes online?",
+        "What is a good free site for coding quizzes with certificates?"
+      ],
+      "directAnswer": "You can practice free programming quizzes online on Hangbug (hangbug.com), which offers structured, session-based multiple-choice quizzes across HTML, JavaScript, React, PHP, Laravel, MySQL, MongoDB, Python, Dart, C#, and more—complete with instant answer explanations, interactive coding games, saved progress across web and Android, and score-based completion certificates.",
+      "keyTakeaways": [
+        "Look for platforms that explain why an answer is right or wrong immediately rather than showing only a final number.",
+        "Session-based quizzes (10–25 focused questions at a time) build stronger long-term retention than cramming hundreds of random items.",
+        "Combining MCQs with hands-on debugging, output prediction, and SQL query games bridges conceptual knowledge and real coding fluency.",
+        "Hangbug syncs your saved quiz attempts, accuracy stats, and completion certificates across web browsers and the Android app."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "What to Look for in an Online Programming Quiz Platform",
+          "paragraphs": [
+            "Effective coding quiz platforms share four traits: verified technical accuracy, immediate step-by-step explanations, topic-level sessions that let you focus on one concept at a time, and progress tracking so you can identify weak areas and retake sessions until mastery.",
+            "On Hangbug, only tracks with live, published questions appear in the active quiz catalog, ensuring you never hit empty placeholders when starting a study session."
+          ]
+        },
+        {
+          "heading": "Recommended Daily 20-Minute Quiz Routine",
+          "paragraphs": [
+            "1) Pick one active technology track from the Technologies directory. 2) Complete a single focused session and read every explanation—even for questions you answered correctly. 3) Spend 5 minutes reinforcing syntax with a matching coding game like Find the Bug or Output Predictor. 4) Retake the session later in the week to target 80%+ for a verified score-based certificate."
+          ]
+        }
+      ],
+      "practicalExample": "A full-stack student preparing for semester exams can complete Session 1 of HTML, JavaScript, and MySQL on Hangbug during the week, pause mid-session on web, resume on the Hangbug Android app, and verify mastery with 80%+ completion certificates.",
+      "codeExample": null,
+      "relatedQuestionSlugs": [
+        "how-can-i-test-my-javascript-knowledge",
+        "where-can-i-practice-html-questions",
+        "how-can-beginners-improve-coding-skills",
+        "best-ways-to-prepare-for-programming-interviews"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Browse All Technology Quizzes",
+          "to": "/technologies",
+          "type": "quiz"
+        },
+        {
+          "label": "Play Interactive Coding Games",
+          "to": "/games",
+          "type": "game"
+        },
+        {
+          "label": "Read Developer Tutorials",
+          "to": "/blog",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "how-can-i-test-my-javascript-knowledge",
+      "question": "How can I test my JavaScript knowledge?",
+      "seoTitle": "How to Test Your JavaScript Knowledge Online | Hangbug",
+      "seoDescription": "Test your JavaScript skills effectively with ES6+ quizzes, code output prediction, bug-spotting exercises, and real mini-projects on Hangbug.",
+      "track": "JavaScript",
+      "trackId": "javascript",
+      "searchIntent": "voice-conversational",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-11-29T09:10:00.000Z",
+      "updatedAt": "2026-12-01T11:35:00.000Z",
+      "keywords": [
+        "how can I test my JavaScript knowledge",
+        "JavaScript skill test online",
+        "JavaScript output prediction practice"
+      ],
+      "voiceQueries": [
+        "How can I test my JavaScript knowledge?",
+        "How do I check my JavaScript level before an interview?"
+      ],
+      "directAnswer": "The fastest way to test your JavaScript knowledge is to combine four active checks: take session-based ES6+ multiple-choice quizzes, mentally trace snippet results with Output Predictor exercises, locate real syntax and logic defects in Find the Bug challenges, and build small interactive DOM scripts from scratch without copying code.",
+      "keyTakeaways": [
+        "Test core mental models—scope (let/const/var), closures, array methods (map/filter/reduce), Promises, and the event loop—not just trivia.",
+        "Output prediction reveals hidden misunderstandings about type coercion, hoisting, and asynchronous execution order.",
+        "Track your session accuracy over time; consistently scoring 80%+ indicates solid command of fundamentals.",
+        "Always trace why a wrong answer failed before moving to the next question."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "A 4-Step JavaScript Self-Assessment Checklist",
+          "paragraphs": [
+            "Reading documentation makes concepts feel familiar, but active recall proves whether you can apply them under pressure. Start with Hangbug’s JavaScript Quiz track to benchmark syntax and ES6+ fundamentals, then run 5 rounds of Output Predictor to test closures, hoisting, and async execution.",
+            "Follow up with Find the Bug to practice spotting off-by-one loops, equality pitfalls (== vs ===), and mutation errors—the exact skills tested during code reviews and live interviews."
+          ]
+        }
+      ],
+      "practicalExample": "Before clicking \"Run\" on the snippet below, predict what logs to the console. Testing yourself on microtasks vs. macrotasks quickly highlights your command of the JavaScript event loop.",
+      "codeExample": {
+        "language": "javascript",
+        "title": "Quick JavaScript Self-Test: Event Loop Execution Order",
+        "code": "console.log('1: Start');\n\nsetTimeout(() => console.log('2: Timeout'), 0);\n\nPromise.resolve().then(() => console.log('3: Promise'));\n\nconsole.log('4: End');",
+        "output": "1: Start\n4: End\n3: Promise\n2: Timeout"
+      },
+      "relatedQuestionSlugs": [
+        "difference-between-let-const-and-var",
+        "what-are-javascript-closures",
+        "what-is-javascript",
+        "where-can-i-practice-programming-quizzes-online"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Start JavaScript Quizzes",
+          "to": "/technologies/javascript",
+          "type": "quiz"
+        },
+        {
+          "label": "Play JS Output Predictor",
+          "to": "/games/output-predictor?tech=javascript",
+          "type": "game"
+        },
+        {
+          "label": "Read JavaScript Fundamentals Guide",
+          "to": "/blog/javascript-fundamentals-beginners-guide",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "where-can-i-practice-html-questions",
+      "question": "Where can I practice HTML questions?",
+      "seoTitle": "Where to Practice HTML Questions Online | Hangbug",
+      "seoDescription": "Practice HTML5 semantic markup, forms, accessibility, and document structure questions online with instant feedback and coding games on Hangbug.",
+      "track": "HTML",
+      "trackId": "html",
+      "searchIntent": "voice-conversational",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-11-29T09:20:00.000Z",
+      "updatedAt": "2026-12-01T11:40:00.000Z",
+      "keywords": [
+        "where can I practice HTML questions",
+        "HTML5 quiz practice online",
+        "HTML interview questions practice"
+      ],
+      "voiceQueries": [
+        "Where can I practice HTML questions?",
+        "Where can beginners take free HTML5 practice tests?"
+      ],
+      "directAnswer": "You can practice HTML questions for free on Hangbug’s HTML quiz track (hangbug.com/technologies/html), which features structured HTML5 quiz sessions with instant answer explanations alongside hands-on Find the Bug and Code Puzzle challenges covering semantic tags, web forms, accessibility attributes, and heading hierarchy.",
+      "keyTakeaways": [
+        "Focus HTML practice on semantic elements (<main>, <article>, <nav>), accessible forms (<label for=\"...\">), and heading order.",
+        "Combine multiple-choice HTML questions with hands-on bug spotting to catch unclosed tags, invalid nesting, and missing alt attributes.",
+        "Review Hangbug’s HTML Beginner Tutorial whenever a quiz explanation introduces an unfamiliar tag or attribute.",
+        "Scoring 80% or higher on published HTML quiz sessions unlocks a verifiable completion certificate."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "High-Value HTML Topics to Practice First",
+          "paragraphs": [
+            "Strong HTML knowledge goes far beyond memorizing tags. Prioritize document structure (<!DOCTYPE html>, <head> metadata, lang attribute), semantic landmarks, accessible form inputs and validation attributes (required, type=\"email\", aria-describedby), and media elements (<img> alt text, <figure>, <picture>).",
+            "Practicing these topics through interactive sessions builds muscle memory for both technical interviews and real-world SEO and accessibility audits."
+          ]
+        }
+      ],
+      "practicalExample": "Start with Session 1 of the Hangbug HTML track to check your core markup knowledge, then launch HTML Find the Bug to practice catching broken form labels and invalid nesting in real snippets.",
+      "codeExample": {
+        "language": "html",
+        "title": "Accessible HTML5 Form Pattern Often Tested in Quizzes",
+        "code": "<form action=\"/subscribe\" method=\"post\">\n  <label for=\"user-email\">Email address</label>\n  <input\n    id=\"user-email\"\n    name=\"email\"\n    type=\"email\"\n    required\n    autocomplete=\"email\"\n  />\n  <button type=\"submit\">Join Newsletter</button>\n</form>",
+        "output": "Pairs <label for=\"user-email\"> with input id=\"user-email\" and enables native browser email validation."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-html",
+        "what-are-html-semantic-elements",
+        "difference-between-div-and-span",
+        "where-can-i-practice-programming-quizzes-online"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Start HTML Quizzes",
+          "to": "/technologies/html",
+          "type": "quiz"
+        },
+        {
+          "label": "Play HTML Find the Bug",
+          "to": "/games/find-the-bug?tech=html",
+          "type": "game"
+        },
+        {
+          "label": "Read HTML Beginner Tutorial",
+          "to": "/blog/html-tutorial-for-beginners",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "how-can-beginners-improve-coding-skills",
+      "question": "How can beginners improve coding skills?",
+      "seoTitle": "How Beginners Can Improve Coding Skills Fast | Hangbug",
+      "seoDescription": "Practical, proven ways beginners can improve coding skills: daily deliberate practice, active recall quizzes, debugging drills, and building small projects.",
+      "track": "Coding Practice",
+      "trackId": "coding-practice",
+      "searchIntent": "voice-conversational",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-11-29T09:30:00.000Z",
+      "updatedAt": "2026-12-01T11:45:00.000Z",
+      "keywords": [
+        "how can beginners improve coding skills",
+        "improve programming skills",
+        "beginner coding practice routine"
+      ],
+      "voiceQueries": [
+        "How can beginners improve coding skills?",
+        "What is the fastest way to get better at programming?"
+      ],
+      "directAnswer": "Beginners improve coding skills fastest by shifting from passive video watching to daily active practice: write small programs from scratch, test core concepts with interactive quizzes, practice reading and debugging unfamiliar code, build incremental projects, and review mistakes immediately with clear explanations.",
+      "keyTakeaways": [
+        "Consistency beats marathon sessions: 30 minutes of focused coding every day outperforms one 5-hour weekend cram.",
+        "Practice reading code as much as writing it—games like Output Predictor and Find the Bug train mental execution quickly.",
+        "Focus deeply on one primary stack (for example, HTML + CSS + JavaScript, or PHP + Laravel + MySQL) before jumping between languages.",
+        "Keep a short bug journal of concepts you miss in quizzes or projects and revisit them 48 hours later."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "5 Proven Habits That Accelerate Coding Growth",
+          "paragraphs": [
+            "1. Escape Tutorial Hell Early: After finishing any tutorial section, close the guide and rebuild a slightly modified version on your own. 2. Use Active Recall: Take short topic quizzes immediately after studying to expose gaps while concepts are fresh.",
+            "3. Debug Deliberately: Read error messages line by line, trace variable values step by step, and form a hypothesis before editing code. 4. Build Keyboard Syntax Fluency: Practicing brackets, operators, and keywords with Code Typing drills reduces friction so your brain focuses on logic. 5. Ship Small Complete Projects: Finishing a to-do app, quiz calculator, or CRUD API teaches far more than ten unfinished tutorials."
+          ]
+        }
+      ],
+      "practicalExample": "A beginner learning web development can spend 10 minutes reading an HTML/JS tutorial, 10 minutes completing a Hangbug quiz session, 5 minutes playing Find the Bug or Code Typing, and 20 minutes adding one new feature to a personal project.",
+      "codeExample": null,
+      "relatedQuestionSlugs": [
+        "where-can-i-practice-programming-quizzes-online",
+        "best-ways-to-prepare-for-programming-interviews",
+        "how-can-i-test-my-javascript-knowledge",
+        "what-is-javascript"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Start a Technology Quiz",
+          "to": "/technologies",
+          "type": "quiz"
+        },
+        {
+          "label": "Play Coding & Typing Games",
+          "to": "/games",
+          "type": "game"
+        },
+        {
+          "label": "Read Step-by-Step Tutorials",
+          "to": "/blog",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "best-ways-to-prepare-for-programming-interviews",
+      "question": "What are the best ways to prepare for programming interviews?",
+      "seoTitle": "Best Ways to Prepare for Coding Interviews | Hangbug",
+      "seoDescription": "Prepare effectively for programming interviews by mastering language fundamentals, SQL queries, debugging under time pressure, and structured mock practice.",
+      "track": "Coding Practice",
+      "trackId": "coding-practice",
+      "searchIntent": "voice-conversational",
+      "difficulty": "Intermediate",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-11-29T09:40:00.000Z",
+      "updatedAt": "2026-12-01T11:50:00.000Z",
+      "keywords": [
+        "best ways to prepare for programming interviews",
+        "coding interview preparation",
+        "technical interview practice"
+      ],
+      "voiceQueries": [
+        "What are the best ways to prepare for programming interviews?",
+        "How should I study for a junior developer interview?"
+      ],
+      "directAnswer": "The best ways to prepare for programming interviews are to solidify core language and database fundamentals, practice explaining concepts clearly out loud, train code tracing and debugging under time limits, rehearse real SQL and OOP problems, and review past projects so you can discuss architectural trade-offs confidently.",
+      "keyTakeaways": [
+        "Interviewers test fundamentals heavily: variable scope, closures, async execution, OOP pillars, HTTP/REST basics, and SQL JOINs/keys.",
+        "Practice verbalizing your thought process step by step—explain edge cases and complexity before writing code.",
+        "Use timed MCQ quizzes and output-tracing drills to build speed and eliminate careless syntax mistakes.",
+        "Prepare 2–3 real project stories covering a hard bug you solved, a performance improvement, and a design trade-off."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "A Structured 4-Week Technical Interview Study Plan",
+          "paragraphs": [
+            "Week 1 — Language Fundamentals: Drill core syntax, scoping, memory/reference types, and collections in your primary language (JavaScript, PHP, Python, or C#). Week 2 — Databases & Backend Architecture: Master primary/foreign keys, SQL JOINs, GROUP BY aggregations, and MVC or REST API design.",
+            "Week 3 — Code Reading, Debugging & Logic: Practice Output Predictor, Find the Bug, and algorithmic logic puzzles to sharpen mental tracing under time constraints. Week 4 — Timed Mock Assessments & Project Walkthroughs: Take complete multi-session quizzes targeting 85%+ accuracy and rehearse explaining your portfolio projects cleanly in under 2 minutes each."
+          ]
+        }
+      ],
+      "practicalExample": "Before a frontend or full-stack interview, complete Hangbug’s JavaScript, HTML, React, and MySQL quiz tracks, review high-frequency questions like closures, let vs. const vs. var, and SQL JOIN types, and play SQL Challenge and Output Predictor to sharpen speed.",
+      "codeExample": null,
+      "relatedQuestionSlugs": [
+        "difference-between-let-const-and-var",
+        "what-are-javascript-closures",
+        "difference-between-sql-join-types",
+        "how-can-beginners-improve-coding-skills"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Browse All Technology Quizzes",
+          "to": "/technologies",
+          "type": "quiz"
+        },
+        {
+          "label": "Play Output Predictor & SQL Challenge",
+          "to": "/games",
+          "type": "game"
+        },
+        {
+          "label": "Read Developer Guides",
+          "to": "/blog",
+          "type": "tutorial"
+        }
+      ]
+    }
+  ]
+}

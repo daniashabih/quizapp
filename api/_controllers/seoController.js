@@ -26,6 +26,14 @@ const {
     resolveCoreFallbackMeta,
     renderPublicPageHtml
 } = require('../_utils/publicPageSeoRenderer');
+const {
+    AEO_QUESTIONS,
+    getAeoQuestionBySlug
+} = require('../_data/aeoQuestionsData');
+const {
+    renderCompleteQuestionsHubHtml,
+    renderCompleteQuestionDetailHtml
+} = require('../_utils/aeoSeoRenderer');
 
 const BASE_URL = 'https://www.hangbug.com';
 const ROOT_DIR = path.resolve(__dirname, '../..');
@@ -35,26 +43,36 @@ const CORE_PUBLIC_ROUTES = [
     { loc: '/technologies', changefreq: 'daily', priority: '0.9', lastmod: '2026-11-18T12:28:38.000Z' },
     { loc: '/games', changefreq: 'daily', priority: '0.9', lastmod: '2026-11-17T15:52:06.672Z' },
     { loc: '/leaderboard', changefreq: 'daily', priority: '0.8', lastmod: '2026-11-13T14:09:48.000Z' },
-    { loc: '/about', changefreq: 'monthly', priority: '0.7', lastmod: '2026-11-10T14:11:47.000Z' },
+    { loc: '/about', changefreq: 'monthly', priority: '0.7', lastmod: '2026-12-02T12:00:00.000Z' },
+    { loc: '/editorial-guidelines', changefreq: 'monthly', priority: '0.7', lastmod: '2026-12-02T12:00:00.000Z' },
     { loc: '/contact', changefreq: 'monthly', priority: '0.7', lastmod: '2026-11-26T12:32:16.000Z' },
     { loc: '/privacy-policy', changefreq: 'monthly', priority: '0.6', lastmod: '2026-11-26T12:32:16.000Z' },
     { loc: '/terms', changefreq: 'monthly', priority: '0.6', lastmod: '2026-11-26T12:32:16.000Z' },
-    { loc: '/blog', changefreq: 'daily', priority: '0.9', lastmod: '2026-11-18T17:14:26.781Z' }
+    { loc: '/blog', changefreq: 'daily', priority: '0.9', lastmod: '2026-11-18T17:14:26.781Z' },
+    { loc: '/questions', changefreq: 'weekly', priority: '0.9', lastmod: '2026-12-01T11:50:00.000Z' }
 ];
 
 const TECHNOLOGY_GUIDE_CONFIGS = [
     { slug: 'html', matchers: ['html', 'html & css'], defaultPopulated: true, fallbackLastmod: '2026-11-10T13:23:06.010Z' },
-    { slug: 'css', matchers: ['css', 'html & css'], defaultPopulated: true, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
     { slug: 'javascript', matchers: ['javascript', 'php, xml json, laravel, mysql, javascript'], defaultPopulated: true, fallbackLastmod: '2026-11-17T19:00:28.190Z' },
     { slug: 'react', matchers: ['react.js', 'react'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
     { slug: 'php', matchers: ['php', 'php, xml json, laravel, mysql, javascript'], defaultPopulated: true, fallbackLastmod: '2026-11-17T19:00:28.190Z' },
     { slug: 'laravel', matchers: ['laravel', 'php, xml json, laravel, mysql, javascript'], defaultPopulated: true, fallbackLastmod: '2026-11-17T19:00:28.190Z' },
     { slug: 'mysql', matchers: ['mysql', 'php, xml json, laravel, mysql, javascript'], defaultPopulated: true, fallbackLastmod: '2026-11-17T19:00:28.190Z' },
     { slug: 'mongodb', matchers: ['mongodb', 'mongo db'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
-    { slug: 'flutter', matchers: ['flutter'], defaultPopulated: true, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
     { slug: 'dart', matchers: ['dart'], defaultPopulated: true, fallbackLastmod: '2026-11-11T12:35:09.075Z' },
     { slug: 'python', matchers: ['python'], defaultPopulated: true, fallbackLastmod: '2026-08-18T11:28:57.074Z' },
-    { slug: 'programming-fundamentals', matchers: ['programming fundamentals', 'programming logic', 'oop', 'dsa'], defaultPopulated: true, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
+    { slug: 'agile-devops', matchers: ['agile & devops', 'agile and devops'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'sql-server', matchers: ['sql server'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'azure', matchers: ['azure', 'microsoft azure'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'seo', matchers: ['seo'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'material-ui', matchers: ['material ui', 'materialui', 'mui'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'nodejs', matchers: ['express js and node js', 'express js & node js', 'node.js', 'nodejs', 'express.js'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'excel', matchers: ['excel', 'microsoft excel'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'power-bi', matchers: ['power bi', 'powerbi'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'css', matchers: ['css', 'html & css'], defaultPopulated: false, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
+    { slug: 'flutter', matchers: ['flutter'], defaultPopulated: false, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
+    { slug: 'programming-fundamentals', matchers: ['programming fundamentals', 'programming logic', 'oop', 'dsa'], defaultPopulated: false, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
     { slug: 'typescript', matchers: ['typescript', 'ts'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
     { slug: 'nextjs', matchers: ['next.js', 'nextjs', 'next js'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
     { slug: 'docker', matchers: ['docker'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
@@ -142,7 +160,14 @@ const BLOG_SLUGS = [
     'javascript-fundamentals-beginners-guide',
     'php-programming-beginners-guide',
     'laravel-basics-mvc-architecture',
-    'flutter-dart-mobile-app-development'
+    'flutter-dart-mobile-app-development',
+    'html-interview-questions-and-answers',
+    'javascript-programming-concepts',
+    'php-fundamentals-explained',
+    'laravel-interview-preparation',
+    'mysql-practice-questions-guide',
+    'csharp-programming-fundamentals',
+    'flutter-dart-learning-resources'
 ];
 
 const DEFAULT_BLOG_LASTMODS = {
@@ -151,7 +176,14 @@ const DEFAULT_BLOG_LASTMODS = {
     'javascript-fundamentals-beginners-guide': '2026-11-18T11:20:14.512Z',
     'php-programming-beginners-guide': '2026-11-18T11:20:16.092Z',
     'laravel-basics-mvc-architecture': '2026-11-18T11:20:16.347Z',
-    'flutter-dart-mobile-app-development': '2026-11-18T11:20:14.814Z'
+    'flutter-dart-mobile-app-development': '2026-11-18T11:20:14.814Z',
+    'html-interview-questions-and-answers': '2026-12-02T10:00:00.000Z',
+    'javascript-programming-concepts': '2026-12-02T10:00:00.000Z',
+    'php-fundamentals-explained': '2026-12-02T10:00:00.000Z',
+    'laravel-interview-preparation': '2026-12-02T10:00:00.000Z',
+    'mysql-practice-questions-guide': '2026-12-02T10:00:00.000Z',
+    'csharp-programming-fundamentals': '2026-12-02T10:00:00.000Z',
+    'flutter-dart-learning-resources': '2026-12-02T10:00:00.000Z'
 };
 
 const REDIRECT_OR_EXCLUDED_SITEMAP_PATHS = new Set([
@@ -169,6 +201,14 @@ const REDIRECT_OR_EXCLUDED_SITEMAP_PATHS = new Set([
     '/technologies/css3',
     '/technologies/fundamentals',
     '/technologies/programming-logic',
+    '/technologies/agile-and-devops',
+    '/technologies/sqlserver',
+    '/technologies/mui',
+    '/technologies/materialui',
+    '/technologies/node',
+    '/technologies/node.js',
+    '/technologies/expressjs',
+    '/technologies/powerbi',
     '/games/coding-memory-match',
     '/games/csharp-complete-the-code',
     '/games/complete-the-code-csharp',
@@ -336,6 +376,12 @@ function buildSitemapXml(extraSlugs = [], extraBlogSlugs = [], options = {}) {
             lastmod: toIsoLastmod(b.lastmod),
             changefreq: 'weekly',
             priority: '0.8'
+        })),
+        ...AEO_QUESTIONS.map(q => ({
+            loc: `/questions/${q.slug}`,
+            lastmod: toIsoLastmod(q.updatedAt || q.publishedAt, '2026-12-01T11:00:00.000Z'),
+            changefreq: 'weekly',
+            priority: '0.8'
         }))
     ];
 
@@ -360,11 +406,33 @@ function buildSitemapXml(extraSlugs = [], extraBlogSlugs = [], options = {}) {
 }
 
 function buildRobotsTxt() {
-    return `# Hangbug Robots Policy
-# https://www.hangbug.com
+    const privateDisallows = [
+        'Disallow: /api/',
+        'Disallow: /admin',
+        'Disallow: /admin/',
+        'Disallow: /dashboard',
+        'Disallow: /dashboard/',
+        'Disallow: /login',
+        'Disallow: /signup',
+        'Disallow: /register',
+        'Disallow: /forgot-password',
+        'Disallow: /reset-password',
+        'Disallow: /reset-password/',
+        'Disallow: /quiz/start',
+        'Disallow: /quiz/result'
+    ].join('\n');
+
+    return `# HANGBUG Robots & AI Crawler Policy
+# Website: https://www.hangbug.com/
+# Category: Programming Education and Coding Practice Platform
+# Policy: Search and AI discovery crawlers are welcomed on public educational pages.
+# Bulk model-training crawlers are restricted, and private quizzes, user dashboards,
+# authentication flows, and backend APIs are strictly disallowed for all crawlers.
 
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
 Allow: /favicon.ico
 Allow: /favicon-32x32.png
 Allow: /favicon-48x48.png
@@ -372,20 +440,47 @@ Allow: /favicon.png
 Allow: /apple-touch-icon.png
 Allow: /branding/
 
-# Disallow private user dashboards, admin pages, authentication endpoints and APIs
-Disallow: /api/
-Disallow: /admin
-Disallow: /admin/
-Disallow: /dashboard
-Disallow: /dashboard/
-Disallow: /login
-Disallow: /signup
-Disallow: /register
-Disallow: /forgot-password
-Disallow: /reset-password
-Disallow: /reset-password/
-Disallow: /quiz/start
-Disallow: /quiz/result
+# Disallow private user dashboards, admin pages, active quiz sessions, authentication endpoints and APIs
+${privateDisallows}
+
+# =============================================================================
+# Search & AI Discovery Crawlers (Allowed on public content; private routes blocked)
+# =============================================================================
+
+# OpenAI ChatGPT Search discovery (distinct from GPTBot training)
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+${privateDisallows}
+
+# OpenAI user-initiated live retrieval
+User-agent: ChatGPT-User
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+${privateDisallows}
+
+# Perplexity AI search discovery
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+${privateDisallows}
+
+# Microsoft Bing & Microsoft Copilot search discovery
+User-agent: Bingbot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+${privateDisallows}
+
+# Anthropic search discovery
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+${privateDisallows}
 
 User-agent: Googlebot-Image
 Allow: /favicon.ico
@@ -394,6 +489,24 @@ Allow: /favicon-48x48.png
 Allow: /favicon.png
 Allow: /apple-touch-icon.png
 Allow: /branding/
+
+# =============================================================================
+# AI Model-Training Crawlers (Restricted to protect proprietary question banks
+# and original curriculum; does NOT block Google Search / AI Overviews or
+# ChatGPT Search / Perplexity / Copilot discovery crawlers above)
+# =============================================================================
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
 
 # Canonical Sitemap
 Sitemap: ${BASE_URL}/sitemap.xml
@@ -504,6 +617,7 @@ const STATIC_PREFIXES = [
     '/sitemap.xml',
     '/llms.txt',
     '/llms-full.txt',
+    '/brand-facts.json',
     '/ads.txt',
     '/app-ads.txt',
     '/manifest.json'
@@ -514,9 +628,11 @@ const KNOWN_EXACT_ROUTES = new Set([
     '/technologies',
     '/games',
     '/blog',
+    '/questions',
     '/leaderboard',
     '/leaderboard/full',
     '/about',
+    '/editorial-guidelines',
     '/contact',
     '/privacy-policy',
     '/terms',
@@ -550,9 +666,11 @@ const TECH_SLUGS = new Set([
     'mysql', 'mongodb', 'flutter', 'dart', 'python', 'programming-fundamentals',
     'typescript', 'nextjs', 'docker', 'sql', 'tailwindcss', 'git',
     'github', 'angular', 'vue', 'django', 'bootstrap', 'wordpress',
+    'agile-devops', 'sql-server', 'azure', 'seo', 'material-ui', 'nodejs', 'excel', 'power-bi',
     // Aliases
     'reactjs', 'react.js', 'js', 'html5', 'css3', 'fundamentals', 'programming-logic',
-    'ts', 'next.js', 'next', 'tailwind', 'tailwind-css', 'angularjs', 'vuejs', 'vue.js'
+    'ts', 'next.js', 'next', 'tailwind', 'tailwind-css', 'angularjs', 'vuejs', 'vue.js',
+    'agile-and-devops', 'sqlserver', 'mssql', 'mui', 'materialui', 'node', 'node.js', 'express', 'expressjs', 'powerbi'
 ]);
 
 const GAME_ALIAS_SLUGS = new Set([
@@ -958,12 +1076,22 @@ function resolveConfigPageMeta(cleanPath, seoConfig, structuredData) {
     const h1 = ensureDistinctH1(cfg.h1, cfg.title);
 
     let breadcrumbs;
+    let itemList = null;
+    let course = null;
     if (cleanPath.startsWith('/technologies/') && cfg.name) {
         breadcrumbs = [
             { name: 'Home', path: '/' },
             { name: 'Technologies', path: '/technologies' },
             { name: `${cfg.name} Quizzes`, path: canonicalPath }
         ];
+        course = {
+            name: `${cfg.name} Interactive Practice Track`,
+            description: cfg.description || `Structured multi-session ${cfg.name} quizzes and hands-on coding practice on Hangbug.`,
+            url: canonicalPath,
+            educationalLevel: 'Beginner to Intermediate',
+            about: cfg.name,
+            teaches: Array.isArray(cfg.h3s) ? cfg.h3s : []
+        };
     } else if (canonicalPath === '/technologies') {
         breadcrumbs = [
             { name: 'Home', path: '/' },
@@ -978,7 +1106,7 @@ function resolveConfigPageMeta(cleanPath, seoConfig, structuredData) {
             itemList = {
                 name: 'Hangbug Coding & Typing Games',
                 description: cfg.description || '',
-                items: GAMES_SEO_LIST.map(g => ({
+                items: GAMES_SEO_LIST.slice(0, 14).map(g => ({
                     name: g.name,
                     url: `https://www.hangbug.com/games/${g.slug}`,
                     description: g.description
@@ -994,10 +1122,14 @@ function resolveConfigPageMeta(cleanPath, seoConfig, structuredData) {
         schemaType: 'WebPage',
         breadcrumbs,
         includeApplicationSchema: canonicalPath === '/' || canonicalPath === '/games',
-        itemList: null
+        itemList,
+        course
     });
 
     return {
+        slug: cfg.slug || '',
+        name: cfg.name || '',
+        path: canonicalPath,
         title: cfg.title,
         description: cfg.description || '',
         canonicalPath,
@@ -1008,6 +1140,7 @@ function resolveConfigPageMeta(cleanPath, seoConfig, structuredData) {
         h2s: Array.isArray(cfg.h2s) ? cfg.h2s : [],
         h3s: Array.isArray(cfg.h3s) ? cfg.h3s : [],
         internalLinks: Array.isArray(cfg.internalLinks) ? cfg.internalLinks : [],
+        faqs: Array.isArray(cfg.faqs) ? cfg.faqs : [],
         includeApplicationSchema: canonicalPath === '/' || canonicalPath === '/games',
         jsonLd
     };
@@ -1040,13 +1173,13 @@ function renderSemanticPageBodyHtml(meta) {
         ? `<section class="space-y-2"><h2 class="text-xl font-bold">Core Learning Outcomes</h2><ul class="list-disc pl-5 space-y-1.5 text-sm">${summaryTopics.map(item => `<li><strong>${escapeHtmlText(item)}:</strong> Applied questions and practical code reasoning designed to strengthen real-world understanding.</li>`).join('\n')}</ul></section>`
         : '';
 
-    const faqHtml = `<section class="space-y-2">
+    const pageFaqs = Array.isArray(meta.faqs) ? meta.faqs : [];
+    const faqHtml = pageFaqs.length > 0
+        ? `<section class="space-y-2">
         <h2 class="text-xl font-bold">Frequently Asked Questions</h2>
-        <h3 class="text-base font-semibold">How do practice sessions and saved progress work?</h3>
-        <p class="text-sm leading-relaxed">Sessions save your progress automatically across web and mobile so you can pause, resume, and retake quizzes at your own pace.</p>
-        <h3 class="text-base font-semibold">How are score-based certificates earned?</h3>
-        <p class="text-sm leading-relaxed">When certificates are enabled for a published track, achieving the configured passing score (80% by default) unlocks a downloadable certificate with a unique verification ID.</p>
-    </section>`;
+        ${pageFaqs.map(f => `<h3 class="text-base font-semibold">${escapeHtmlText(f.question)}</h3><p class="text-sm leading-relaxed">${escapeHtmlText(f.answer)}</p>`).join('\n        ')}
+    </section>`
+        : '';
 
     const linksHtml = links.length > 0
         ? `<nav aria-label="Related resources" class="pt-4 border-t"><ul class="flex flex-wrap gap-3">${links.filter(l => l && l.to && l.label).map(l => `<li><a href="${escapeHtmlAttr(l.to)}"${l.rel ? ` rel="${escapeHtmlAttr(l.rel)}"` : ''}>${escapeHtmlText(l.label)}</a></li>`).join('\n')}</ul></nav>`
@@ -1116,6 +1249,11 @@ function isKnownAppRoute(pathname) {
         const sub = clean.slice('/blog/'.length);
         if (!sub || sub.includes('/')) return false;
         return BLOG_SLUGS.includes(sub.toLowerCase());
+    }
+    if (clean.startsWith('/questions/')) {
+        const sub = clean.slice('/questions/'.length);
+        if (!sub || sub.includes('/')) return false;
+        return Boolean(getAeoQuestionBySlug(sub));
     }
     if (clean.startsWith('/reset-password/')) {
         const token = clean.slice('/reset-password/'.length);
@@ -1275,7 +1413,9 @@ async function getPublishedTechnologyStatus(cleanPath, seoConfig) {
     const slug = cleanPath.slice('/technologies/'.length);
     const technology = seoConfig?.getTechnologySeoBySlug?.(slug);
     if (!technology) return null;
-    if (!isMongoUriConfigured(process.env.MONGODB_URI)) return null;
+    const guideEntry = TECHNOLOGY_GUIDE_CONFIGS.find(g => g.slug === technology.slug);
+    const fallbackPopulated = guideEntry ? Boolean(guideEntry.defaultPopulated) : false;
+    if (!isMongoUriConfigured(process.env.MONGODB_URI)) return fallbackPopulated;
 
     const matchNames = technology.categoryMatcher || [technology.name];
     const { getCategoryVariations } = require('../_utils/categoryMatching');
@@ -1305,7 +1445,7 @@ async function getPublishedTechnologyStatus(cleanPath, seoConfig) {
         return stats.some(item => Number(item?._count?._all || 0) > 0);
     } catch (error) {
         console.error('[Technology Availability Check Error]:', error.message);
-        return null;
+        return fallbackPopulated;
     }
 }
 
@@ -1315,6 +1455,37 @@ async function resolveAppRoute(pathname) {
     const clean = normalizePathname(pathname);
     if (!clean) {
         return { statusCode: 404, noindex: true, cleanPath: '/' };
+    }
+
+    // Questions Hub (/questions) & Direct-Answer Question Detail (/questions/:slug)
+    if (clean === '/questions') {
+        return {
+            statusCode: 200,
+            noindex: false,
+            cleanPath: '/questions',
+            meta: {
+                isQuestionsHub: true
+            }
+        };
+    }
+
+    if (clean.startsWith('/questions/')) {
+        const sub = clean.slice('/questions/'.length).toLowerCase();
+        if (!sub || sub.includes('/')) {
+            return { statusCode: 404, noindex: true, cleanPath: clean };
+        }
+        const aeoQuestion = getAeoQuestionBySlug(sub);
+        if (!aeoQuestion) {
+            return { statusCode: 404, noindex: true, cleanPath: clean };
+        }
+        return {
+            statusCode: 200,
+            noindex: false,
+            cleanPath: `/questions/${aeoQuestion.slug}`,
+            meta: {
+                aeoQuestion
+            }
+        };
     }
 
     // Blog index (/blog) — resolve actual published blog catalog
@@ -1622,6 +1793,14 @@ function renderStatusHtml(resolution = { statusCode: 404, noindex: true }) {
             jsonLd: null,
             bodyHtml: renderVisible404BodyHtml()
         });
+    }
+
+    if (resolution.meta && resolution.meta.aeoQuestion) {
+        return renderCompleteQuestionDetailHtml(baseHtml, resolution.meta.aeoQuestion);
+    }
+
+    if (resolution.meta && resolution.meta.isQuestionsHub) {
+        return renderCompleteQuestionsHubHtml(baseHtml);
     }
 
     if (resolution.meta && resolution.meta.article) {

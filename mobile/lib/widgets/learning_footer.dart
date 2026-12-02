@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../core/config/app_config.dart';
 import '../core/constants/app_colors.dart';
+import '../core/constants/brand_knowledge_base.dart';
 import '../models/category_model.dart';
 
 class LearningFooter extends StatelessWidget {
@@ -43,10 +44,22 @@ class LearningFooter extends StatelessWidget {
       '/technologies/mysql',
       ['mysql', 'php, xml json, laravel, mysql, javascript'],
     ),
-    _FooterLink('SQL', '/technologies/sql', ['sql', 'sql server']),
+    _FooterLink('SQL', '/technologies/sql', ['sql']),
+    _FooterLink('SQL Server', '/technologies/sql-server', ['sql server']),
     _FooterLink('MongoDB', '/technologies/mongodb', ['mongodb', 'mongo db']),
     _FooterLink('Flutter', '/technologies/flutter', ['flutter']),
     _FooterLink('Dart', '/technologies/dart', ['dart']),
+    _FooterLink('Agile & DevOps', '/technologies/agile-devops', ['agile & devops', 'agile and devops']),
+    _FooterLink('Azure Cloud', '/technologies/azure', ['azure', 'microsoft azure']),
+    _FooterLink('SEO', '/technologies/seo', ['seo']),
+    _FooterLink('Material UI', '/technologies/material-ui', ['material ui', 'materialui', 'mui']),
+    _FooterLink(
+      'Node.js & Express',
+      '/technologies/nodejs',
+      ['express js and node js', 'express js & node js', 'node.js', 'nodejs'],
+    ),
+    _FooterLink('Excel', '/technologies/excel', ['excel', 'microsoft excel']),
+    _FooterLink('Power BI', '/technologies/power-bi', ['power bi', 'powerbi']),
     _FooterLink('Docker', '/technologies/docker', ['docker']),
     _FooterLink('Git', '/technologies/git', ['git']),
     _FooterLink('GitHub', '/technologies/github', ['github']),
@@ -98,9 +111,12 @@ class LearningFooter extends StatelessWidget {
   }
 
   Future<void> _openLink(BuildContext context, String path) async {
-    if (path == '/legal/privacy' ||
+    if (path == '/legal/about' ||
+        path == '/legal/privacy' ||
         path == '/legal/terms' ||
-        path == '/legal/contact') {
+        path == '/legal/contact' ||
+        path == '/questions' ||
+        path.startsWith('/questions/')) {
       context.push(path);
       return;
     }
@@ -164,6 +180,7 @@ class LearningFooter extends StatelessWidget {
       ..._availableTechnologyLinks,
     ];
     final learnLinks = <_FooterLink>[
+      const _FooterLink('Programming Q&A', '/questions'),
       const _FooterLink('All Tutorials', '/blog'),
       ..._tutorialLinks,
       const _FooterLink('Coding Games', '/games'),
@@ -171,7 +188,8 @@ class LearningFooter extends StatelessWidget {
       const _FooterLink('Global Leaderboard', '/leaderboard'),
     ];
     final companyLinks = const <_FooterLink>[
-      _FooterLink('About Hangbug', '/about'),
+      _FooterLink('About Hangbug', '/legal/about'),
+      _FooterLink('Editorial Guidelines', '/editorial-guidelines'),
       _FooterLink('Contact Support', '/legal/contact'),
       _FooterLink('Privacy Policy', '/legal/privacy'),
       _FooterLink('Terms of Service', '/legal/terms'),
@@ -196,7 +214,7 @@ class LearningFooter extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'Build your programming skills with Hangbug. Practice interactive quizzes, explore coding challenges, learn through tutorials, and earn certificates as you progress.',
+            BrandKnowledgeBase.brandDescription,
             style: TextStyle(color: mutedColor, height: 1.5, fontSize: 12),
           ),
           const SizedBox(height: 8),

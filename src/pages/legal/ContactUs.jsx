@@ -6,13 +6,15 @@ import { notify } from '../../services/notificationService';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import usePageSeo from '../../hooks/usePageSeo';
+import { SEO_PAGES_CONFIG } from '../../config/seoPagesConfig';
 
 export default function ContactUs() {
     usePageSeo({
-        title: 'Contact Support & Inquiries — Hangbug Coding Quiz Platform',
-        description: 'Get in touch with the Hangbug team for questions regarding technology quizzes, score-based certificates, coding games, or technical support.',
+        title: SEO_PAGES_CONFIG.contact.title,
+        description: SEO_PAGES_CONFIG.contact.description,
         canonicalPath: '/contact',
         schemaType: 'WebPage',
+        faqs: SEO_PAGES_CONFIG.contact.faqs,
         breadcrumbs: [
             { name: 'Home', path: '/' },
             { name: 'Contact Support', path: '/contact' }

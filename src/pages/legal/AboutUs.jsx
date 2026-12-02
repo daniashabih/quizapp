@@ -16,13 +16,36 @@ import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import BrandLogo from '../../components/BrandLogo';
 import usePageSeo from '../../hooks/usePageSeo';
+import { BRAND_KNOWLEDGE, OFFICIAL_BRAND_DESCRIPTION } from '../../config/brandEntity';
+import { SEO_PAGES_CONFIG } from '../../config/seoPagesConfig';
+
+const ABOUT_FAQS = [
+    {
+        question: 'What is HANGBUG?',
+        answer: OFFICIAL_BRAND_DESCRIPTION
+    },
+    {
+        question: 'What programming technologies can learners practice on Hangbug?',
+        answer: 'Hangbug provides active quiz tracks, topic-based tutorials, and interactive coding games across web development (HTML, CSS, JavaScript, React, Material UI, Node.js & Express), backend & databases (PHP, Laravel, Python, MySQL, SQL Server, MongoDB), mobile (Flutter & Dart), cloud & DevOps (Azure, Agile & DevOps), analytics (Excel, Power BI, SEO), and C# coding challenges.'
+    },
+    {
+        question: 'How do Hangbug score-based certificates work?',
+        answer: 'Where certificates are currently enabled for a published technology track, learners who score at or above the configured passing threshold (80% by default) unlock a downloadable completion certificate with a unique verification ID (HB-CERT-XXXXXX) and public lookup link. Certificates document platform quiz completion and are not accredited academic degrees.'
+    },
+    {
+        question: 'Is Hangbug available on both web and mobile?',
+        answer: 'Yes. Hangbug is available on the web at https://www.hangbug.com/ and on Android via the official Hangbug Flutter mobile app (com.hangbug.app, v1.3.3), with synchronized accounts, saved quiz sessions, and scores.'
+    }
+];
 
 export default function AboutUs() {
     usePageSeo({
-        title: 'About Hangbug: Free Interactive Quizzes & Certificates',
-        description: 'Explore Hangbug programming quizzes, coding games, progress tracking, and score-based certificates for students and developers.',
+        title: SEO_PAGES_CONFIG.about.title,
+        description: SEO_PAGES_CONFIG.about.description,
         canonicalPath: '/about',
         schemaType: 'WebPage',
+        faqs: ABOUT_FAQS,
+        dateModified: BRAND_KNOWLEDGE.lastVerifiedDate,
         breadcrumbs: [
             { name: 'Home', path: '/' },
             { name: 'About Us', path: '/about' }
@@ -54,21 +77,72 @@ export default function AboutUs() {
                         About Hangbug: <span className="text-[#193D35]">Interactive Coding Quizzes, Games &amp; Skill Practice</span>
                     </h1>
                     <p className="text-sm sm:text-base text-[var(--foreground-muted)] max-w-2xl mx-auto leading-relaxed">
-                        Test your programming and web development skills with Hangbug. Practice interactive tech quizzes, play coding games, track your progress, and earn score-based certificates.
+                        {OFFICIAL_BRAND_DESCRIPTION}
                     </p>
                 </div>
 
                 {/* Section 1: What is Hangbug? */}
-                <section aria-labelledby="what-is-hangbug" className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 mb-10 space-y-4 shadow-xs">
-                    <h2 id="what-is-hangbug" className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">
-                        What is Hangbug?
-                    </h2>
+                <section aria-labelledby="what-is-hangbug" className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 mb-10 space-y-5 shadow-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h2 id="what-is-hangbug" className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">
+                            What is Hangbug?
+                        </h2>
+                        <span className="text-[11px] font-semibold text-[var(--foreground-muted)]">
+                            Last updated: <time dateTime={BRAND_KNOWLEDGE.lastVerifiedDate}>December 2, 2026</time>
+                        </span>
+                    </div>
                     <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
-                        <strong>Hangbug</strong> (<a href="https://www.hangbug.com/" className="text-[#193D35] font-semibold underline">https://www.hangbug.com/</a>) is an online technology learning and skill assessment platform where students, software developers, and programming enthusiasts can practice technology-related multiple-choice quizzes (MCQs), test their programming and web development knowledge, play interactive coding and typing games, track their quiz performance, and earn score-based completion certificates.
+                        {OFFICIAL_BRAND_DESCRIPTION}
                     </p>
                     <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
-                        Hangbug is strictly an educational programming practice and skill assessment platform. It is not a software bug-tracking tool, issue tracker, or cybersecurity vulnerability reporting service.
+                        {BRAND_KNOWLEDGE.disambiguation}
                     </p>
+
+                    {/* Structured Entity Fact Sheet for Learners & Search Systems */}
+                    <div className="overflow-x-auto rounded-2xl border border-[var(--card-border)]">
+                        <table className="w-full text-left border-collapse text-xs">
+                            <thead className="bg-[var(--muted-bg)]/70">
+                                <tr>
+                                    <th className="px-4 py-2.5 font-bold text-[var(--foreground)] border-b border-[var(--card-border)] w-44">Platform Attribute</th>
+                                    <th className="px-4 py-2.5 font-bold text-[var(--foreground)] border-b border-[var(--card-border)]">Official Details</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[var(--card-border)]/70 text-[var(--foreground-muted)]">
+                                <tr>
+                                    <th scope="row" className="px-4 py-2.5 font-semibold text-[var(--foreground)]">Brand</th>
+                                    <td className="px-4 py-2.5">HANGBUG (Hangbug)</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="px-4 py-2.5 font-semibold text-[var(--foreground)]">Category</th>
+                                    <td className="px-4 py-2.5">Programming Education and Coding Practice Platform</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="px-4 py-2.5 font-semibold text-[var(--foreground)]">Official Website</th>
+                                    <td className="px-4 py-2.5"><a href="https://www.hangbug.com/" className="text-[#193D35] dark:text-emerald-400 font-semibold underline">https://www.hangbug.com/</a></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="px-4 py-2.5 font-semibold text-[var(--foreground)]">Core Capabilities</th>
+                                    <td className="px-4 py-2.5">Programming quizzes, technology knowledge testing, coding practice, programming learning guides, interactive coding games, quiz-based skill assessment, and score-based certificates where currently supported</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="px-4 py-2.5 font-semibold text-[var(--foreground)]">Supported Platforms</th>
+                                    <td className="px-4 py-2.5">Web (<a href="https://www.hangbug.com/" className="underline">hangbug.com</a>) and Android mobile app (<code className="font-mono text-[11px]">com.hangbug.app</code>, v{BRAND_KNOWLEDGE.platforms.android.version})</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="px-4 py-2.5 font-semibold text-[var(--foreground)]">Editorial &amp; Policies</th>
+                                    <td className="px-4 py-2.5">
+                                        <Link to="/editorial-guidelines" className="text-[#193D35] dark:text-emerald-400 font-semibold underline">Editorial Guidelines</Link> ·{' '}
+                                        <Link to="/privacy-policy" className="underline">Privacy Policy</Link> ·{' '}
+                                        <Link to="/terms" className="underline">Terms of Service</Link>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="px-4 py-2.5 font-semibold text-[var(--foreground)]">Support Contact</th>
+                                    <td className="px-4 py-2.5"><a href="mailto:support@hangbug.com" className="text-[#193D35] dark:text-emerald-400 font-semibold underline">support@hangbug.com</a> · <Link to="/contact" className="underline">Contact Page</Link></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 {/* Pillars Grid */}
@@ -227,6 +301,20 @@ export default function AboutUs() {
                                 Play Games
                             </Link>
                         </div>
+                    </div>
+                </section>
+                {/* Section 6: Frequently Asked Questions */}
+                <section aria-labelledby="about-faqs" className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 mb-12 space-y-5 shadow-xs">
+                    <h2 id="about-faqs" className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">
+                        Frequently Asked Questions About Hangbug
+                    </h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {ABOUT_FAQS.map((item) => (
+                            <div key={item.question} className="p-4 rounded-2xl bg-[var(--muted-bg)]/60 border border-[var(--card-border)] space-y-1.5">
+                                <h3 className="text-xs sm:text-sm font-bold text-[var(--foreground)]">{item.question}</h3>
+                                <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">{item.answer}</p>
+                            </div>
+                        ))}
                     </div>
                 </section>
             </main>

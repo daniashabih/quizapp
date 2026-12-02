@@ -1,25 +1,8 @@
-import { useEffect } from 'react';
 import logoIcon from '../assets/branding/hangbug-icon.png';
 import logoCompact from '../assets/branding/hangbug-logo-compact.png';
 import logoCompactDark from '../assets/branding/hangbug-logo-compact-dark.png';
 import logoFull from '../assets/branding/hangbug-logo-full.png';
 import logoDark from '../assets/branding/hangbug-logo-dark.png';
-
-let logosPreloaded = false;
-const preloadedLogoImages = [];
-function preloadAlternateBrandLogos() {
-    if (logosPreloaded || typeof window === 'undefined' || typeof Image === 'undefined') return;
-    logosPreloaded = true;
-    [logoCompact, logoCompactDark, logoFull, logoDark].forEach((src) => {
-        const img = new Image();
-        img.decoding = 'sync';
-        img.src = src;
-        if (typeof img.decode === 'function') {
-            img.decode().catch(() => {});
-        }
-        preloadedLogoImages.push(img);
-    });
-}
 
 const MARK_SIZE_MAP = {
     xs: 'w-7 h-7',
@@ -55,10 +38,6 @@ export default function BrandLogo({
 }) {
     const priorityProps = fetchPriority ? { fetchPriority } : {};
 
-    useEffect(() => {
-        preloadAlternateBrandLogos();
-    }, []);
-
     if (variant === 'mark') {
         const boxSize = MARK_SIZE_MAP[size] || MARK_SIZE_MAP.md;
         return (
@@ -91,7 +70,7 @@ export default function BrandLogo({
                         width={1024}
                         height={1024}
                         loading={loading}
-                        decoding="sync"
+                        decoding="async"
                         {...priorityProps}
                         className={`${heightClass} w-auto object-contain select-none block dark:hidden ${imgClassName}`}
                         draggable={false}
@@ -101,8 +80,8 @@ export default function BrandLogo({
                         alt="HangBug — Learn · Test · Prove"
                         width={1024}
                         height={1024}
-                        loading="eager"
-                        decoding="sync"
+                        loading="lazy"
+                        decoding="async"
                         className={`${heightClass} w-auto object-contain select-none hidden dark:block ${imgClassName}`}
                         draggable={false}
                     />
@@ -137,7 +116,7 @@ export default function BrandLogo({
                     width={615}
                     height={212}
                     loading={loading}
-                    decoding="sync"
+                    decoding="async"
                     {...priorityProps}
                     className={`${heightClass} w-auto object-contain select-none block dark:hidden ${imgClassName}`}
                     draggable={false}
@@ -147,8 +126,8 @@ export default function BrandLogo({
                     alt="HangBug developer platform logo"
                     width={615}
                     height={212}
-                    loading="eager"
-                    decoding="sync"
+                    loading="lazy"
+                    decoding="async"
                     className={`${heightClass} w-auto object-contain select-none hidden dark:block ${imgClassName}`}
                     draggable={false}
                 />

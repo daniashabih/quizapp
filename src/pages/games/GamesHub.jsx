@@ -29,7 +29,9 @@ import TechnologyCategoriesSection from './components/TechnologyCategoriesSectio
 import TechIcon from './components/TechIcon';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import FaqSection from '../../components/FaqSection';
 import usePageSeo from '../../hooks/usePageSeo';
+import { PAGE_FAQS } from '../../services/aeoContent';
 
 const CATEGORIES = [
     { name: 'All Games', icon: <Gamepad2 size={16} /> },
@@ -64,7 +66,7 @@ export const GamesHub = () => {
     }, [games]);
 
     usePageSeo({
-        title: 'Free Interactive Coding Games & Typing Practice | Hangbug',
+        title: 'Free Interactive Coding & Typing Games | Hangbug',
         description: 'Play interactive coding and typing games on Hangbug to build coding logic, debug code, predict output, practice SQL, and improve developer typing speed.',
         canonicalPath: '/games',
         schemaType: 'WebPage',
@@ -858,6 +860,17 @@ export const GamesHub = () => {
                         </div>
                     </div>
                 </section>
+
+                {/* Coding Games FAQ */}
+                <div className="mt-10">
+                    <FaqSection
+                        id="coding-games-faq"
+                        title="Coding & Typing Games — Frequently Asked Questions"
+                        subtitle="Answers about how Hangbug coding games train debugging, output prediction, SQL querying, and developer typing speed."
+                        faqs={PAGE_FAQS.games}
+                        footerLink={{ label: 'Read Programming Q&A Guides', to: '/questions' }}
+                    />
+                </div>
             </main>
 
             {/* Footer */}

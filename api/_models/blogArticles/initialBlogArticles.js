@@ -1347,4 +1347,13 @@ Consistency beats cramming. Practicing **30 to 60 minutes daily** with active qu
     }
 ];
 
-module.exports = { INITIAL_BLOG_ARTICLES };
+const rawGeoGuides = require('../../_data/geoEducationalGuides.json');
+const GEO_EDUCATIONAL_GUIDES = rawGeoGuides.map((guide) => ({
+    ...guide,
+    publishedAt: new Date(guide.publishedAt),
+    updatedAt: new Date(guide.updatedAt)
+}));
+
+INITIAL_BLOG_ARTICLES.push(...GEO_EDUCATIONAL_GUIDES);
+
+module.exports = { INITIAL_BLOG_ARTICLES, GEO_EDUCATIONAL_GUIDES };

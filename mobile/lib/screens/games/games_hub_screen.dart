@@ -10,6 +10,7 @@ import '../../../widgets/loading_state_widget.dart';
 import '../../../widgets/banner_ad_widget.dart';
 import '../../../widgets/tech_logo_widget.dart';
 import '../../widgets/animated_theme_toggle.dart';
+import '../../widgets/faq_section_widget.dart';
 
 class GamesHubScreen extends ConsumerStatefulWidget {
   const GamesHubScreen({super.key});
@@ -1398,6 +1399,13 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
                               );
                             },
                           ),
+                        const SizedBox(height: 20),
+                        const FaqSectionWidget(
+                          pageKey: 'games',
+                          title: 'Coding & Typing Games — FAQs',
+                          subtitle:
+                              'Learn how Hangbug interactive games sharpen debugging, output prediction, SQL, and typing speed.',
+                        ),
                         const SizedBox(height: 24),
                       ],
                     ),

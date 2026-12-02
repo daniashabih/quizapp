@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/config/app_config.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_text_styles.dart';
+import '../../core/constants/brand_knowledge_base.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
@@ -21,7 +22,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
             Semantics(
               header: true,
               child: Text(
-                'HangBug Privacy Policy & Personal Data Protection',
+                'Hangbug Privacy Policy & Personal Data Protection',
                 style: AppTextStyles.displaySmall.copyWith(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
@@ -30,7 +31,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Last Updated: November 26, 2026',
+              'Last Updated: December 2, 2026',
               style: AppTextStyles.bodySmall.copyWith(
                 color: context.textSecondaryColor,
               ),
@@ -40,7 +41,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
               context: context,
               title: '1. Introduction',
               body:
-                  'Hangbug operates a web and Android technology quiz platform. This policy explains information processed when you use the website or app.',
+                  '${BrandKnowledgeBase.brandDescription} This policy explains information processed when you use the Hangbug website or Android app.',
             ),
             _buildSection(
               context: context,

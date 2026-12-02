@@ -11,6 +11,17 @@
   },
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "hangbug.com"
+        }
+      ],
+      "destination": "https://www.hangbug.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/sitemap",
       "destination": "/sitemap.xml",
       "permanent": true
@@ -88,6 +99,46 @@
     {
       "source": "/technologies/programming-logic",
       "destination": "/technologies/programming-fundamentals",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/agile-and-devops",
+      "destination": "/technologies/agile-devops",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/sqlserver",
+      "destination": "/technologies/sql-server",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/mui",
+      "destination": "/technologies/material-ui",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/materialui",
+      "destination": "/technologies/material-ui",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/node",
+      "destination": "/technologies/nodejs",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/node.js",
+      "destination": "/technologies/nodejs",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/expressjs",
+      "destination": "/technologies/nodejs",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/powerbi",
+      "destination": "/technologies/power-bi",
       "permanent": true
     },
     {
@@ -201,6 +252,15 @@
       ]
     },
     {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/branding/(.*)",
       "headers": [
         {
@@ -299,6 +359,23 @@
       ]
     },
     {
+      "source": "/brand-facts.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
       "source": "/.well-known/assetlinks.json",
       "headers": [
         {
@@ -327,6 +404,15 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -339,7 +425,7 @@
       "destination": "/api/index.js"
     },
     {
-      "source": "/((?!api(?:/|$)|assets/|branding/|favicon|apple-touch-icon|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|ads\\.txt|app-ads\\.txt|manifest\\.json|404\\.html|.*\\..*).*)",
+      "source": "/((?!api(?:/|$)|assets/|branding/|favicon|apple-touch-icon|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|brand-facts\\.json|ads\\.txt|app-ads\\.txt|manifest\\.json|404\\.html|.*\\..*).*)",
       "destination": "/api/index.js?__hangbug_route=/$1"
     }
   ]

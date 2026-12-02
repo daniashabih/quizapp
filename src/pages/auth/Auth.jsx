@@ -127,15 +127,23 @@ export default function Auth({ initialMode = 'login' }) {
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
     const redirectParam = queryParams.get('redirect') || queryParams.get('from');
-    const from = (typeof location.state?.from === 'string' ? location.state.from : location.state?.from?.pathname) ||
+    const fromLocation = typeof location.state?.from === 'object' && location.state?.from !== null ? location.state.from : null;
+    const from = (typeof location.state?.from === 'string' ? location.state.from : fromLocation?.pathname) ||
                  redirectParam ||
                  '/dashboard';
+    const fromState = fromLocation?.state;
 
     const getTargetDestination = (user) => {
         if (from && from !== '/dashboard' && from !== '/dashboard/') {
             return from;
         }
         return user?.role === 'admin' ? '/dashboard/admin' : '/dashboard';
+    };
+
+    const navigateAfterAuth = (user) => {
+        const destination = getTargetDestination(user);
+        const preserveState = destination === from && fromState !== undefined;
+        navigate(destination, { replace: true, ...(preserveState ? { state: fromState } : {}) });
     };
 
     // Real-time password requirement validations
@@ -189,7 +197,7 @@ export default function Auth({ initialMode = 'login' }) {
                         } else {
                             trackLogin('google');
                         }
-                        navigate(getTargetDestination(user), { replace: true });
+                        navigateAfterAuth(user);
                     }
                 } catch (err) {
                     setErrorMessage(err.message || 'Google Sign-In failed');
@@ -250,7 +258,7 @@ export default function Auth({ initialMode = 'login' }) {
                                     } else {
                                         trackLogin('google');
                                     }
-                                    navigate(getTargetDestination(user), { replace: true });
+                                    navigateAfterAuth(user);
                                 }
                             } catch (err) {
                                 setErrorMessage(err.message || 'Google Sign-In failed');
@@ -374,13 +382,13 @@ export default function Auth({ initialMode = 'login' }) {
                 const user = await signup(name, email, password);
                 if (user) {
                     trackSignUp('email');
-                    navigate(getTargetDestination(user), { replace: true });
+                    navigateAfterAuth(user);
                 }
             } else {
                 const user = await login(email, password);
                 if (user) {
                     trackLogin('email');
-                    navigate(getTargetDestination(user), { replace: true });
+                    navigateAfterAuth(user);
                 }
             }
         } catch (err) {

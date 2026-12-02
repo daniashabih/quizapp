@@ -1,61 +1,108 @@
 # Hangbug
 
-> Hangbug is a free interactive technology learning and skill assessment platform where students and developers practice technology-related multiple-choice (MCQ) quizzes, test programming and web development knowledge, play coding and typing games, track quiz performance and progress, earn score-based certificates, and share earned certificates on LinkedIn.
+> HANGBUG is a programming quiz and coding practice platform where developers, students and technology enthusiasts can test their knowledge, practice programming concepts and challenge themselves through interactive learning experiences.
+
+- **Brand:** HANGBUG (Hangbug)
+- **Website:** https://www.hangbug.com/
+- **Category:** Programming Education and Coding Practice Platform
+- **Platforms:** Web (https://www.hangbug.com/) and Android (`com.hangbug.app`, v1.3.3)
+- **Support Contact:** support@hangbug.com
+- **Structured Brand Facts JSON:** https://www.hangbug.com/brand-facts.json
+- **Editorial Guidelines:** https://www.hangbug.com/editorial-guidelines
+- **Last Updated:** 2026-12-02
 
 ## Core Platform
 
-- [Home](https://www.hangbug.com/): Interactive programming quizzes, coding games, and developer skill assessment.
-- [Technology Quizzes](https://www.hangbug.com/technologies): Browse technology quiz tracks across frontend, backend, databases, and mobile.
-- [Coding Games](https://www.hangbug.com/games): Interactive browser-based developer coding and typing challenges.
-- [Leaderboard](https://www.hangbug.com/leaderboard): Global developer rankings and quiz achievements.
-- [Verify Certificates](https://www.hangbug.com/certificate/view): Verify developer completion certificates by certificate ID.
-- [Blog & Tutorials](https://www.hangbug.com/blog): Software engineering tutorials, interview preparation, and best practices.
+- [Home](https://www.hangbug.com/): Programming quizzes, coding practice, interactive coding games, and quiz-based skill assessment.
+- [Technology Quizzes](https://www.hangbug.com/technologies): Browse published technology quiz tracks across frontend, backend, databases, cloud, DevOps, and mobile.
+- [Coding Games](https://www.hangbug.com/games): Interactive browser-based developer coding puzzles, debugging drills, SQL challenges, and typing games.
+- [Programming Q&A Hub](https://www.hangbug.com/questions): Concise direct answers, comparison tables, and code examples for HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and coding interview preparation.
+- [Blog & Study Guides](https://www.hangbug.com/blog): Topic-based educational resources, original programming tutorials, concept explanations, practice questions, and interview preparation guides.
+- [Global Leaderboard](https://www.hangbug.com/leaderboard): Top ranked learners and developer quiz achievements.
+- [About HANGBUG](https://www.hangbug.com/about): Brand overview, platform capabilities, certificate scope, and FAQs.
+- [Editorial Guidelines](https://www.hangbug.com/editorial-guidelines): Authorship, technical review standards, primary documentation citations, and correction reporting policy.
+- [Brand Facts JSON](https://www.hangbug.com/brand-facts.json): Machine-readable brand knowledge base reflecting live production features and catalog.
 
 ## Technology Quiz Tracks
 
-- [HTML](https://www.hangbug.com/technologies/html): Semantic markup, modern HTML5 elements, and accessibility.
-- [CSS](https://www.hangbug.com/technologies/css): Flexbox, Grid, animations, responsive design, and CSS3 styling.
-- [JavaScript](https://www.hangbug.com/technologies/javascript): ES6+ syntax, asynchronous programming, DOM, and prototypes.
-- [React](https://www.hangbug.com/technologies/react): Component lifecycle, hooks, state management, and JSX.
-- [PHP](https://www.hangbug.com/technologies/php): Server-side scripting, object-oriented PHP, and web development.
-- [Laravel](https://www.hangbug.com/technologies/laravel): MVC architecture, routing, Eloquent ORM, and Blade templates.
-- [MySQL](https://www.hangbug.com/technologies/mysql): Relational database queries, joins, indexes, and schema design.
-- [MongoDB](https://www.hangbug.com/technologies/mongodb): NoSQL document modeling, CRUD operations, and aggregation pipelines.
-- [Flutter](https://www.hangbug.com/technologies/flutter): Cross-platform UI, widget composition, state, and routing.
-- [Dart](https://www.hangbug.com/technologies/dart): Object-oriented programming, null safety, async/await, and collections.
-- [Python](https://www.hangbug.com/technologies/python): Syntax, data structures, OOP, modules, and algorithm challenges.
-- [Programming Fundamentals](https://www.hangbug.com/technologies/programming-fundamentals): Algorithms, data structures, and computer science basics.
+- [HTML](https://www.hangbug.com/technologies/html): Semantic HTML5 landmarks, accessible forms, script loading, and document structure.
+- [CSS](https://www.hangbug.com/technologies/css): Selector specificity, Box Model, Flexbox, CSS Grid, and responsive layouts.
+- [JavaScript](https://www.hangbug.com/technologies/javascript): ES6+ syntax, lexical closures, Promises, async/await, and the event loop.
+- [React.js](https://www.hangbug.com/technologies/react): Functional components, props, hooks, reconciliation keys, and rendering optimization.
+- [PHP](https://www.hangbug.com/technologies/php): Modern PHP 8 strict typing, OOP, match expressions, and secure PDO prepared statements.
+- [Laravel](https://www.hangbug.com/technologies/laravel): MVC architecture, routing, middleware, Eloquent ORM eager loading, and migrations.
+- [MySQL](https://www.hangbug.com/technologies/mysql): Relational schemas, INNER/LEFT JOINs, GROUP BY aggregations, and composite indexes.
+- [SQL](https://www.hangbug.com/technologies/sql): ANSI SQL execution order, NULL logic, CTEs, window functions, and SARGable queries.
+- [MongoDB](https://www.hangbug.com/technologies/mongodb): NoSQL BSON document modeling, CRUD operators, ESR indexing, and aggregation pipelines.
+- [Python](https://www.hangbug.com/technologies/python): Data structures, comprehensions, generators, OOP, and Pythonic logic.
+- [Dart](https://www.hangbug.com/technologies/dart): Sound null safety, Futures, Streams, mixins, and Flutter language foundations.
+- [Flutter](https://www.hangbug.com/technologies/flutter): Declarative widgets, layout constraints, state management, and cross-platform UI.
+- [C#](https://www.hangbug.com/technologies/csharp): .NET value vs. reference types, OOP, generic collections, LINQ, and exception handling.
+- [Programming Fundamentals](https://www.hangbug.com/technologies/programming-fundamentals): Control flow, OOP pillars, data structures, and Big-O complexity.
 
 ## Developer Games
 
 - [Code Puzzle](https://www.hangbug.com/games/code-puzzle): Arrange jumbled code blocks into functional algorithms.
-- [Find The Bug](https://www.hangbug.com/games/find-the-bug): Inspect source snippets and locate logic and syntax errors.
-- [Output Predictor](https://www.hangbug.com/games/output-predictor): Trace code execution and predict exact program output.
-- [SQL Challenge](https://www.hangbug.com/games/sql-challenge): Write and debug relational SQL queries under time constraints.
-- [Speed Typing](https://www.hangbug.com/games/speed-typing): Benchmark coding and technical typing speed in WPM.
-- [Code Typing](https://www.hangbug.com/games/code-typing): Practice real-world programming syntax and symbols.
+- [Find The Bug](https://www.hangbug.com/games/find-the-bug): Inspect source snippets and locate syntax and logic defects.
+- [Output Predictor](https://www.hangbug.com/games/output-predictor): Mentally trace code execution and predict exact program output.
+- [SQL Challenge](https://www.hangbug.com/games/sql-challenge): Write and debug relational SQL queries against simulated tables.
+- [Speed Typing](https://www.hangbug.com/games/speed-typing): Benchmark technical and coding typing speed in WPM.
+- [Code Typing](https://www.hangbug.com/games/code-typing): Practice real-world programming syntax, braces, and operators.
 - [Code Scramble](https://www.hangbug.com/games/code-scramble): Reassemble shuffled programming statements under time limits.
 - [Missing Code](https://www.hangbug.com/games/missing-code): Fill in missing keywords and operators in multi-language snippets.
-- [Logic Builder](https://www.hangbug.com/games/logic-builder): Solve algorithmic flow and condition-ordering puzzles.
-- [Memory Match](https://www.hangbug.com/games/memory-match): Match programming concepts, syntax patterns, and definitions.
-- [Complete The Code](https://www.hangbug.com/games/complete-the-code): Interactive C# method body and keyword completion challenges.
+- [Logic Builder](https://www.hangbug.com/games/logic-builder): Solve algorithmic branching and control-flow puzzles.
+- [Memory Match](https://www.hangbug.com/games/memory-match): Pair programming concepts, syntax patterns, and definitions.
 
-## Published Tutorials & Guides
+## Citation-Worthy Tutorials & Study Guides
 
 - [HTML Tutorial for Beginners](https://www.hangbug.com/blog/html-tutorial-for-beginners): Semantic HTML5 structure, forms, accessibility, and SEO basics.
+- [HTML Interview Questions and Answers](https://www.hangbug.com/blog/html-interview-questions-and-answers): HTML5 parsing, script async vs. defer, accessibility, and semantic markup Q&A.
 - [CSS Basics Beginner Guide](https://www.hangbug.com/blog/css-basics-beginners-guide): Selectors, Flexbox, Grid, box model, and responsive design.
 - [JavaScript Fundamentals Guide](https://www.hangbug.com/blog/javascript-fundamentals-beginners-guide): Variables, ES6+ syntax, DOM manipulation, and asynchronous programming.
-- [PHP Programming Beginner Guide](https://www.hangbug.com/blog/php-programming-beginners-guide): Server-side PHP 8 syntax, OOP principles, and secure database queries.
+- [JavaScript Programming Concepts](https://www.hangbug.com/blog/javascript-programming-concepts): Lexical scope, closures, prototypes, and Event Loop microtask ordering.
+- [PHP Programming Beginner Guide](https://www.hangbug.com/blog/php-programming-beginners-guide): Server-side PHP 8 syntax, OOP principles, and secure PDO queries.
+- [PHP Fundamentals Explained](https://www.hangbug.com/blog/php-fundamentals-explained): Strict typing, match vs. switch, PSR-4 autoloading, and web security.
 - [Laravel MVC Architecture](https://www.hangbug.com/blog/laravel-basics-mvc-architecture): Routing, controllers, Blade templates, and Eloquent ORM fundamentals.
-- [Flutter & Dart Mobile Development](https://www.hangbug.com/blog/flutter-dart-mobile-app-development): Reactive widgets, null safety, and cross-platform Android UI building.
+- [Laravel Interview Preparation](https://www.hangbug.com/blog/laravel-interview-preparation): Request lifecycle, Service Container, eager loading, middleware, and Policies.
+- [MySQL Practice Questions](https://www.hangbug.com/blog/mysql-practice-questions-guide): Joins, GROUP BY/HAVING, window functions, and B-Tree indexing solutions.
+- [C# Programming Fundamentals](https://www.hangbug.com/blog/csharp-programming-fundamentals): Value vs. reference types, OOP, generic collections, LINQ, and disposal.
+- [Flutter & Dart Mobile Development](https://www.hangbug.com/blog/flutter-dart-mobile-app-development): Reactive widgets, sound null safety, and cross-platform Android UI building.
+- [Flutter and Dart Learning Resources](https://www.hangbug.com/blog/flutter-dart-learning-resources): Layout constraints, async Futures/Streams, and Flutter architecture roadmap.
+
+## Direct-Answer Programming Q&A Guides
+
+- [Programming Q&A Hub](https://www.hangbug.com/questions): All 23 direct-answer guides across supported tracks and voice-search coding questions.
+- [What is HTML?](https://www.hangbug.com/questions/what-is-html)
+- [What are HTML semantic elements?](https://www.hangbug.com/questions/what-are-html-semantic-elements)
+- [What is the difference between div and span?](https://www.hangbug.com/questions/difference-between-div-and-span)
+- [What is CSS?](https://www.hangbug.com/questions/what-is-css)
+- [What is Flexbox?](https://www.hangbug.com/questions/what-is-flexbox)
+- [What is CSS Grid?](https://www.hangbug.com/questions/what-is-css-grid)
+- [What is JavaScript?](https://www.hangbug.com/questions/what-is-javascript)
+- [What is the difference between let, const and var?](https://www.hangbug.com/questions/difference-between-let-const-and-var)
+- [What are JavaScript closures?](https://www.hangbug.com/questions/what-are-javascript-closures)
+- [What is PHP?](https://www.hangbug.com/questions/what-is-php)
+- [What is Laravel?](https://www.hangbug.com/questions/what-is-laravel)
+- [What is MVC architecture?](https://www.hangbug.com/questions/what-is-mvc-architecture)
+- [What is MySQL?](https://www.hangbug.com/questions/what-is-mysql)
+- [What is a primary key?](https://www.hangbug.com/questions/what-is-a-primary-key)
+- [What is the difference between JOIN types?](https://www.hangbug.com/questions/difference-between-sql-join-types)
+- [What is C#?](https://www.hangbug.com/questions/what-is-csharp)
+- [What are arrays in C#?](https://www.hangbug.com/questions/what-are-arrays-in-csharp)
+- [What is the difference between single-dimensional and multidimensional arrays?](https://www.hangbug.com/questions/single-dimensional-vs-multidimensional-arrays-csharp)
+- [Where can I practice programming quizzes online?](https://www.hangbug.com/questions/where-can-i-practice-programming-quizzes-online)
+- [How can I test my JavaScript knowledge?](https://www.hangbug.com/questions/how-can-i-test-my-javascript-knowledge)
+- [Where can I practice HTML questions?](https://www.hangbug.com/questions/where-can-i-practice-html-questions)
+- [How can beginners improve coding skills?](https://www.hangbug.com/questions/how-can-beginners-improve-coding-skills)
+- [What are the best ways to prepare for programming interviews?](https://www.hangbug.com/questions/best-ways-to-prepare-for-programming-interviews)
 
 ## Documentation & Legal
 
-- [About Us](https://www.hangbug.com/about): Mission, technology stack, and platform background.
-- [Contact Support](https://www.hangbug.com/contact): Customer support, feedback, and technical inquiries.
-- [Privacy Policy](https://www.hangbug.com/privacy-policy): User privacy, cookies, data storage, and compliance.
-- [Terms of Service](https://www.hangbug.com/terms): Platform usage terms, quiz integrity, and certificate validity.
+- [About Us](https://www.hangbug.com/about): Brand entity details, mission, platform overview, and FAQs.
+- [Contact Support](https://www.hangbug.com/contact): Customer support (`support@hangbug.com`), feedback, and technical inquiries.
+- [Privacy Policy](https://www.hangbug.com/privacy-policy): Data handling, cookies, analytics, and user privacy rights.
+- [Terms of Service](https://www.hangbug.com/terms): Acceptable use, quiz integrity, and certificate scope.
 
 ## Optional
 
-- [Full LLM Context](https://www.hangbug.com/llms-full.txt): Complete platform architecture, scoring rules, and comprehensive API details.
+- [Full LLM Context](https://www.hangbug.com/llms-full.txt): Complete platform summary, certificate rules, AI crawler policy, and directory.

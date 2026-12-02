@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useEffect, useRef, lazy, Suspense } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import './styles/custom-toast.css';
 import './styles/global-dialog.css';
@@ -8,8 +8,8 @@ import { ThemeProvider } from "./context/ThemeContext";
 import { DialogProvider } from "./context/DialogContext";
 import { SettingsProvider, useSettings } from "./context/SettingsContext";
 import MaintenanceScreen from "./components/MaintenanceScreen";
-import SplashScreen from "./components/SplashScreen";
 import ErrorBoundary from "./components/ErrorBoundary";
+import ProtectedRoute from "./components/ProtectedRoute";
 import {
     trackPageView,
     trackOrganicLandingPage,
@@ -17,51 +17,61 @@ import {
     ensureSingleGoogleTag
 } from "./utils/analytics";
 
-// Auth Pages
-import Login from "./pages/auth/Login";
-import Register from "./pages/auth/Register";
-import Signup from "./pages/auth/Signup";
-import ForgotPassword from "./pages/auth/ForgotPassword";
-import ResetPassword from "./pages/auth/ResetPassword";
-import ProtectedRoute from "./components/ProtectedRoute";
-
-// Public Pages
+// Critical landing route eager-loaded for optimal LCP; secondary routes code-split via React.lazy
 import Landing from "./pages/Landing";
-import Technologies from "./pages/quiz/Technologies";
-import TechnologyDetail from "./pages/quiz/TechnologyDetail";
-import GamesHub from "./pages/games/GamesHub";
-import GamePlayer from "./pages/games/GamePlayer";
-import BlogList from "./pages/blog/BlogList";
-import BlogDetail from "./pages/blog/BlogDetail";
-import Quiz from "./pages/quiz/Quiz";
-import Result from "./pages/quiz/Result";
-import PrivacyPolicy from "./pages/legal/PrivacyPolicy";
-import TermsOfService from "./pages/legal/TermsOfService";
-import AboutUs from "./pages/legal/AboutUs";
-import ContactUs from "./pages/legal/ContactUs";
-import DeleteAccount from "./pages/legal/DeleteAccount";
-import NotFound from "./pages/NotFound";
 
-// Dashboard
-import DashboardLayout from "./layouts/DashboardLayout";
-import UserDashboard from "./pages/dashboard/UserDashboard";
-import Certificates from "./pages/certificates/Certificates";
-import CertificateView from "./pages/certificates/CertificateView";
-import Leaderboard from "./pages/leaderboard/Leaderboard";
-import Profile from "./pages/profile/Profile";
-import Settings from "./pages/settings/Settings";
+// Auth Pages (Lazy)
+const Login = lazy(() => import("./pages/auth/Login"));
+const Register = lazy(() => import("./pages/auth/Register"));
+const Signup = lazy(() => import("./pages/auth/Signup"));
+const ForgotPassword = lazy(() => import("./pages/auth/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/auth/ResetPassword"));
 
-// Admin
-import AdminDashboard from "./pages/admin/AdminDashboard";
-import AdminKnowledgeBase from "./pages/admin/components/AdminKnowledgeBase";
-import AdminVerificationReports from "./pages/admin/components/AdminVerificationReports";
-import AdminAiControls from "./pages/admin/components/AdminAiControls";
-import AdminBookQuizGenerator from "./pages/admin/components/AdminBookQuizGenerator";
+// Public Pages (Lazy)
+const Technologies = lazy(() => import("./pages/quiz/Technologies"));
+const TechnologyDetail = lazy(() => import("./pages/quiz/TechnologyDetail"));
+const GamesHub = lazy(() => import("./pages/games/GamesHub"));
+const GamePlayer = lazy(() => import("./pages/games/GamePlayer"));
+const BlogList = lazy(() => import("./pages/blog/BlogList"));
+const BlogDetail = lazy(() => import("./pages/blog/BlogDetail"));
+const QuestionsHub = lazy(() => import("./pages/questions/QuestionsHub"));
+const QuestionDetail = lazy(() => import("./pages/questions/QuestionDetail"));
+const Quiz = lazy(() => import("./pages/quiz/Quiz"));
+const Result = lazy(() => import("./pages/quiz/Result"));
+const PrivacyPolicy = lazy(() => import("./pages/legal/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("./pages/legal/TermsOfService"));
+const AboutUs = lazy(() => import("./pages/legal/AboutUs"));
+const EditorialGuidelines = lazy(() => import("./pages/legal/EditorialGuidelines"));
+const ContactUs = lazy(() => import("./pages/legal/ContactUs"));
+const DeleteAccount = lazy(() => import("./pages/legal/DeleteAccount"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
-// SEO Dashboard
-import SeoDashboard from "./pages/seo/SeoDashboard";
+// Dashboard (Lazy)
+const DashboardLayout = lazy(() => import("./layouts/DashboardLayout"));
+const UserDashboard = lazy(() => import("./pages/dashboard/UserDashboard"));
+const Certificates = lazy(() => import("./pages/certificates/Certificates"));
+const CertificateView = lazy(() => import("./pages/certificates/CertificateView"));
+const Leaderboard = lazy(() => import("./pages/leaderboard/Leaderboard"));
+const Profile = lazy(() => import("./pages/profile/Profile"));
+const Settings = lazy(() => import("./pages/settings/Settings"));
 
-const SPLASH_SESSION_KEY = 'hangbug_splash_seen';
+// Admin (Lazy)
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
+const AdminKnowledgeBase = lazy(() => import("./pages/admin/components/AdminKnowledgeBase"));
+const AdminVerificationReports = lazy(() => import("./pages/admin/components/AdminVerificationReports"));
+const AdminAiControls = lazy(() => import("./pages/admin/components/AdminAiControls"));
+const AdminBookQuizGenerator = lazy(() => import("./pages/admin/components/AdminBookQuizGenerator"));
+
+// SEO Dashboard (Lazy)
+const SeoDashboard = lazy(() => import("./pages/seo/SeoDashboard"));
+
+function RouteFallback() {
+    return (
+        <div className="min-h-screen bg-[var(--page-bg)] flex items-center justify-center p-6" role="status" aria-live="polite">
+            <div className="w-8 h-8 border-2 border-[#193D35]/20 dark:border-emerald-400/20 border-t-[#193D35] dark:border-t-emerald-400 rounded-full animate-spin" />
+        </div>
+    );
+}
 
 function AppRoutes() {
     const { user } = useAuth();
@@ -147,7 +157,8 @@ function AppRoutes() {
 
     return (
         <ErrorBoundary resetKey={location.pathname}>
-            <Routes>
+            <Suspense fallback={<RouteFallback />}>
+                <Routes>
                 {/* Public Routes */}
                 <Route path="/" element={<Landing />} />
                 <Route path="/technologies" element={<Technologies />} />
@@ -158,6 +169,8 @@ function AppRoutes() {
                 <Route path="/games/:slug" element={<GamePlayer />} />
                 <Route path="/blog" element={<BlogList />} />
                 <Route path="/blog/:slug" element={<BlogDetail />} />
+                <Route path="/questions" element={<QuestionsHub />} />
+                <Route path="/questions/:slug" element={<QuestionDetail />} />
                 <Route path="/resources" element={<Navigate to="/blog" replace />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
@@ -172,6 +185,7 @@ function AppRoutes() {
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/terms" element={<TermsOfService />} />
                 <Route path="/about" element={<AboutUs />} />
+                <Route path="/editorial-guidelines" element={<EditorialGuidelines />} />
                 <Route path="/contact" element={<ContactUs />} />
                 <Route path="/delete-account" element={<DeleteAccount />} />
                 <Route path="/account-deletion" element={<Navigate to="/delete-account" replace />} />
@@ -221,6 +235,7 @@ function AppRoutes() {
                 {/* Fallback for unknown routes */}
                 <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
         </ErrorBoundary>
     );
 }
@@ -239,37 +254,9 @@ function AppContent() {
 }
 
 function App() {
-    const [splashDone, setSplashDone] = useState(() => {
-        try {
-            if (typeof window !== 'undefined' && window.location.pathname.startsWith('/blog')) {
-                return true;
-            }
-            return sessionStorage.getItem(SPLASH_SESSION_KEY) === '1';
-        } catch {
-            return false;
-        }
-    });
-
-    const handleSplashFinish = useCallback(() => {
-        try {
-            sessionStorage.setItem(SPLASH_SESSION_KEY, '1');
-        } catch {
-            // Ignore sessionStorage errors in restricted browsing modes
-        }
-        setSplashDone(true);
-    }, []);
-
-    // Defense-in-depth failsafe: ensure splash overlay is dismissed within 1.2s
-    useEffect(() => {
-        if (splashDone) return;
-        const timer = setTimeout(handleSplashFinish, 1200);
-        return () => clearTimeout(timer);
-    }, [splashDone, handleSplashFinish]);
-
     return (
         <ThemeProvider>
             <ErrorBoundary>
-                {!splashDone && <SplashScreen onFinish={handleSplashFinish} />}
                 <AppContent />
             </ErrorBoundary>
         </ThemeProvider>

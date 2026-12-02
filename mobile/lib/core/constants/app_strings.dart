@@ -1,8 +1,13 @@
+import 'brand_knowledge_base.dart';
+
 class AppStrings {
   static const String appName = 'Hangbug';
+  static const String canonicalBrand = BrandKnowledgeBase.brandName;
   static const String appTagline = 'Learn - Test - Prove';
-  static const String appSubtitle = 'Technology Learning, Programming Quizzes & Skill Assessment Platform';
-  
+  static const String brandCategory = BrandKnowledgeBase.category;
+  static const String appSubtitle = BrandKnowledgeBase.category;
+  static const String brandDescription = BrandKnowledgeBase.brandDescription;
+
   // Navigation
   static const String home = 'Home';
   static const String explore = 'Explore';
@@ -19,7 +24,7 @@ class AppStrings {
 
   // Empty States
   static const String noCertificates = "You haven't earned any certificates yet.";
-  static const String noCertificatesSubtitle = 'Complete a quiz with an 80%+ score to unlock your first verified certificate.';
+  static const String noCertificatesSubtitle = 'Complete a quiz with an 80%+ score (where certificates are enabled) to unlock your first verified certificate.';
   static const String noQuizzes = 'No quiz attempts found.';
   static const String noTechnologies = 'No technologies found.';
 

@@ -10,9 +10,12 @@ import {
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import BrandLogo from '../components/BrandLogo';
+import FaqSection from '../components/FaqSection';
 import usePageSeo from '../hooks/usePageSeo';
 import { getTechnologySeoBySlug, SEO_PAGES_CONFIG } from '../config/seoPagesConfig';
+import { OFFICIAL_BRAND_DESCRIPTION, OFFICIAL_META_DESCRIPTION } from '../config/brandEntity';
 import { hasPublishedCategory } from '../utils/categoryAvailability';
+import { AEO_QUESTIONS, PAGE_FAQS } from '../services/aeoContent';
 
 const CORE_TECHNOLOGIES = [
     { name: 'HTML', slug: 'html', category: 'Frontend Markup' },
@@ -40,14 +43,20 @@ const CORE_TECHNOLOGIES = [
     { name: 'Git', slug: 'git', category: 'Version Control' },
     { name: 'GitHub', slug: 'github', category: 'Collaboration & CI/CD' },
     { name: 'C#', slug: null, category: '.NET & OOP Programming' },
-    { name: 'SQL Server', slug: null, category: 'Enterprise RDBMS' },
-    { name: 'Node.js & Express.js', slug: null, category: 'Backend Runtime & API' },
+    { name: 'SQL Server', slug: 'sql-server', category: 'Enterprise RDBMS & T-SQL' },
+    { name: 'Node.js & Express.js', slug: 'nodejs', category: 'Backend Runtime & REST APIs' },
+    { name: 'Agile & DevOps', slug: 'agile-devops', category: 'Scrum, CI/CD & Delivery' },
+    { name: 'Azure', slug: 'azure', category: 'Microsoft Cloud Computing' },
+    { name: 'SEO', slug: 'seo', category: 'Technical & On-Page Search' },
+    { name: 'Material UI', slug: 'material-ui', category: 'React UI Component Library' },
+    { name: 'Excel', slug: 'excel', category: 'Formulas & Data Analytics' },
+    { name: 'Power BI', slug: 'power-bi', category: 'DAX & Business Intelligence' },
 ];
 
 export default function Landing() {
     usePageSeo({
         title: SEO_PAGES_CONFIG.home.title,
-        description: 'Learn programming, practice interactive technology quizzes, play coding games, track your progress, and earn score-based certificates with Hangbug.',
+        description: OFFICIAL_META_DESCRIPTION,
         canonicalPath: '/',
         schemaType: 'WebPage',
         includeApplicationSchema: true,
@@ -108,69 +117,49 @@ export default function Landing() {
             <Navbar />
 
             {/* Main Center Hero & Content Section */}
-            <main className="flex-1 pt-24 sm:pt-28 lg:pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full flex flex-col justify-center relative z-10">
+            <main id="main-content" className="flex-1 pt-24 sm:pt-28 lg:pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full flex flex-col justify-center relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto w-full">
 
                     {/* Left Column: Headline, Search, CTA, Quick Stats */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] }}
-                        className="lg:col-span-6 flex flex-col justify-center space-y-4 lg:space-y-5"
-                    >
+                    <div className="lg:col-span-6 flex flex-col justify-center space-y-4 lg:space-y-5">
                         {/* Live Pill Badge */}
                         <div>
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.3, delay: 0.1 }}
-                                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3E5C5] text-[#193D35] text-xs font-semibold tracking-wide border border-[#E2D0A6] shadow-xs"
-                            >
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3E5C5] text-[#193D35] text-xs font-semibold tracking-wide border border-[#E2D0A6] shadow-xs">
                                 <span className="w-2 h-2 rounded-full bg-[#D19A45] animate-pulse" />
-                                Technology Learning &amp; Skill Assessment Platform
-                            </motion.div>
+                                Programming Education and Coding Practice Platform
+                            </div>
                         </div>
 
-                        {/* Title */}
-                        <motion.h1
-                            initial={{ opacity: 0, y: 15 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.15 }}
-                            className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[var(--foreground)] tracking-tight leading-[1.12]"
-                        >
+                        {/* Title — rendered immediately at opacity 1 for optimal LCP */}
+                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[var(--foreground)] tracking-tight leading-[1.12]">
                             Learn Programming, <br className="hidden sm:inline" />
                             Practice <span className="text-gradient">Tech Quizzes</span> &amp; Earn Certificates
-                        </motion.h1>
+                        </h1>
 
                         {/* Subtitle */}
-                        <motion.p
-                            initial={{ opacity: 0, y: 15 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.2 }}
-                            className="text-sm sm:text-base text-[var(--foreground-muted)] max-w-xl font-normal leading-relaxed"
-                        >
-                            Learn programming with online coding practice, interactive programming quizzes, and coding games. Track your progress and earn score-based certificates with Hangbug.
-                        </motion.p>
+                        <p className="text-sm sm:text-base text-[var(--foreground-muted)] max-w-xl font-normal leading-relaxed">
+                            {OFFICIAL_BRAND_DESCRIPTION}
+                        </p>
 
                         {/* Technology Search Bar */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 15 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.25 }}
-                            className="w-full max-w-lg space-y-2 pt-1"
-                        >
+                        <div className="w-full max-w-lg space-y-2 pt-1">
                             <div className="relative flex items-center">
                                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--foreground-muted)] pointer-events-none" size={18} aria-hidden="true" />
                                 <input
                                     type="text"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter' && searchQuery.trim()) {
+                                            navigate(`/technologies?q=${encodeURIComponent(searchQuery.trim())}`);
+                                        }
+                                    }}
                                     aria-label="Search technology quizzes"
-                                    placeholder="Search technology (e.g. HTML, JavaScript, PHP, C#)…"
+                                    placeholder="Search technology (e.g. HTML, Azure, SQL Server, React)…"
                                     className="input-field pl-11 pr-32 py-3 text-sm rounded-2xl border-[var(--input-border)] focus:border-[#193D35] shadow-sm"
                                 />
                                 <Link
-                                    to="/technologies#catalog"
+                                    to={searchQuery.trim() ? `/technologies?q=${encodeURIComponent(searchQuery.trim())}` : '/technologies'}
                                     className="absolute right-2 top-1/2 -translate-y-1/2 btn-primary text-xs py-2 px-4 rounded-xl shadow-xs inline-flex items-center gap-1"
                                     aria-label="Explore all technologies"
                                 >
@@ -188,31 +177,29 @@ export default function Landing() {
                                     <p className="text-[10px] font-semibold text-[var(--foreground-muted)] uppercase tracking-wider px-2">Matching Techs</p>
                                     {filteredTechs.length > 0 ? (
                                         <div className="grid grid-cols-2 gap-1.5">
-                                            {filteredTechs.map(t => (
+                                            {filteredTechs.map(t => {
+                                                const resolvedSlug = t.slug || getTechnologySeoBySlug(t.name)?.slug;
+                                                return (
                                                 <Link
                                                     key={t.id || t.name}
-                                                    to={t.slug ? `/technologies/${t.slug}` : '/technologies'}
+                                                    to={resolvedSlug ? `/technologies/${resolvedSlug}` : `/technologies?q=${encodeURIComponent(t.name)}`}
                                                     className="flex items-center justify-between p-2 rounded-xl hover:bg-[var(--muted-bg)] transition-colors text-xs font-semibold text-[var(--foreground)]"
                                                 >
                                                     <span>{t.name}</span>
                                                     <span className="text-[10px] text-[var(--foreground-muted)] font-normal">{t.questionCount || 0} Qs</span>
                                                 </Link>
-                                            ))}
+                                                );
+                                            })}
                                         </div>
                                     ) : (
                                         <p className="text-xs text-[var(--foreground-muted)] p-2 font-medium">No technologies match "{searchQuery}"</p>
                                     )}
                                 </motion.div>
                             )}
-                        </motion.div>
+                        </div>
 
                         {/* CTA Action Buttons */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 15 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.3 }}
-                            className="flex flex-wrap items-center gap-3 pt-2"
-                        >
+                        <div className="flex flex-wrap items-center gap-3 pt-2">
                             <Link to="/register" className="btn-primary text-sm py-3 px-6 rounded-2xl shadow-md group">
                                 Start Free Assessment
                                 <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -221,29 +208,24 @@ export default function Landing() {
                             <Link to="/technologies" className="btn-secondary text-sm py-3 px-5 rounded-2xl">
                                 Browse {activeTechs.length > 0 ? `${activeTechs.length}+ Tech Tracks` : 'Technologies'}
                             </Link>
-                        </motion.div>
+                        </div>
 
                         {/* Quick Metrics Bar */}
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.6, delay: 0.4 }}
-                            className="pt-4 border-t border-[var(--card-border)] grid grid-cols-3 gap-4 max-w-lg"
-                        >
+                        <div className="pt-4 border-t border-[var(--card-border)] grid grid-cols-3 gap-4 max-w-lg">
                             <div>
-                                <p className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">{activeTechs.length || 0}+</p>
+                                <p className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">{activeTechs.length || 17}+</p>
                                 <p className="text-[11px] text-[var(--foreground-muted)] font-semibold">Active Tech Tracks</p>
                             </div>
                             <div>
-                                <p className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">{totalQuestions > 0 ? `${totalQuestions}+` : '60+'}</p>
+                                <p className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">{totalQuestions > 0 ? `${totalQuestions}+` : '5,600+'}</p>
                                 <p className="text-[11px] text-[var(--foreground-muted)] font-semibold">Live Questions</p>
                             </div>
                             <div>
                                 <p className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">100%</p>
                                 <p className="text-[11px] text-[var(--foreground-muted)] font-semibold">Score-Based Evaluation</p>
                             </div>
-                        </motion.div>
-                    </motion.div>
+                        </div>
+                    </div>
 
                     {/* Right Column: Interactive Showcase Box */}
                     <motion.div
@@ -459,7 +441,10 @@ export default function Landing() {
                             What is Hangbug?
                         </h2>
                         <p className="text-sm sm:text-base text-[var(--foreground-muted)] leading-relaxed max-w-4xl">
-                            <strong>Hangbug</strong> is an interactive technology learning and online coding practice platform where students and developers take programming quizzes, explore web development quizzes, tackle programming challenges, play coding games, track their progress, and earn score-based certificates shareable on LinkedIn.
+                            {OFFICIAL_BRAND_DESCRIPTION}
+                        </p>
+                        <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed max-w-4xl">
+                            Review our <Link to="/about" className="font-semibold text-[#193D35] dark:text-emerald-400 underline">About Hangbug</Link> platform overview or read how our educational guides and quizzes are reviewed in our <Link to="/editorial-guidelines" className="font-semibold text-[#193D35] dark:text-emerald-400 underline">Editorial Guidelines</Link>.
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
                             <div className="p-4 rounded-2xl bg-[var(--muted-bg)] border border-[var(--card-border)] space-y-1.5">
@@ -516,7 +501,7 @@ export default function Landing() {
                                     )}
                                 </p>
                             </div>
-                            <Link to="/technologies" className="text-xs font-bold text-[#193D35] hover:underline inline-flex items-center gap-1 shrink-0">
+                            <Link to="/technologies" className="text-xs font-bold text-[#193D35] dark:text-emerald-400 hover:underline inline-flex items-center gap-1 shrink-0">
                                 View All Technology Quizzes <ArrowRight size={13} />
                             </Link>
                         </div>
@@ -560,7 +545,7 @@ export default function Landing() {
                                     Interactive Coding &amp; Typing Games
                                 </h2>
                                 <p className="text-xs sm:text-sm text-[var(--foreground-muted)] mt-1 max-w-3xl">
-                                    Alongside programming quizzes, Hangbug offers 20 browser-based coding games and programming challenges to help developers practice programming logic, code comprehension, and keyboard fluency.
+                                    Alongside programming quizzes, Hangbug offers 14 interactive browser-based coding and typing games to help developers practice programming logic, code comprehension, and keyboard fluency.
                                 </p>
                             </div>
                             <Link to="/games" className="btn-primary text-xs py-2.5 px-4 rounded-xl shrink-0">
@@ -571,7 +556,7 @@ export default function Landing() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div className="p-5 rounded-2xl bg-[var(--muted-bg)] border border-[var(--card-border)] space-y-3">
                                 <h3 className="text-base font-display font-bold text-[var(--foreground)] flex items-center gap-2">
-                                    <Code2 size={18} className="text-[#193D35]" /> Coding Games for Problem Solving
+                                    <Code2 size={18} className="text-[#193D35] dark:text-emerald-400" /> Coding Games for Problem Solving
                                 </h3>
                                 <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
                                     Practice arranging code blocks, identifying syntax mistakes in learning snippets, predicting program outputs, and writing relational database queries:
@@ -581,17 +566,11 @@ export default function Landing() {
                                         { name: 'Code Puzzle', to: '/games/code-puzzle' },
                                         { name: 'Find the Bug', to: '/games/find-the-bug' },
                                         { name: 'Output Predictor', to: '/games/output-predictor' },
-                                        { name: 'Complete the Code', to: '/games/complete-the-code' },
                                         { name: 'Code Scramble', to: '/games/code-scramble' },
                                         { name: 'Missing Code', to: '/games/missing-code' },
                                         { name: 'Logic Builder', to: '/games/logic-builder' },
                                         { name: 'SQL Challenge', to: '/games/sql-challenge' },
                                         { name: 'Memory Match', to: '/games/memory-match' },
-                                        { name: 'C# OOP Challenge', to: '/games/csharp-oop-challenge' },
-                                        { name: 'C# Collections', to: '/games/csharp-collections-challenge' },
-                                        { name: 'C# LINQ Challenge', to: '/games/csharp-linq-challenge' },
-                                        { name: 'C# Exception Handling', to: '/games/csharp-exception-handling' },
-                                        { name: 'C# Quiz Challenge', to: '/games/csharp-quiz-challenge' },
                                     ].map(g => (
                                         <Link key={g.name} to={g.to} className="px-2.5 py-1 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] text-xs font-semibold text-[var(--foreground)] transition-colors">
                                             {g.name}
@@ -680,7 +659,7 @@ export default function Landing() {
                                 </p>
                             </div>
                             <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--card-border)] text-xs">
-                                <Link to="/technologies" className="font-bold text-[#193D35] hover:underline inline-flex items-center gap-1">
+                                <Link to="/technologies" className="font-bold text-[#193D35] dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
                                     Start a Technology Quiz <ArrowRight size={13} />
                                 </Link>
                                 <div className="flex items-center gap-3">
@@ -703,7 +682,7 @@ export default function Landing() {
                                     Read in-depth step-by-step guides, code examples, and practice companion quizzes for modern web and mobile stacks:
                                 </p>
                             </div>
-                            <Link to="/blog" className="text-xs font-bold text-[#193D35] hover:underline inline-flex items-center gap-1 shrink-0">
+                            <Link to="/blog" className="text-xs font-bold text-[#193D35] dark:text-emerald-400 hover:underline inline-flex items-center gap-1 shrink-0">
                                 Browse All Guides <ArrowRight size={13} />
                             </Link>
                         </div>
@@ -711,7 +690,7 @@ export default function Landing() {
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                             {[
                                 {
-                                    title: 'HTML Tutorial for Beginners (2025 Guide)',
+                                    title: 'HTML Tutorial for Beginners',
                                     slug: 'html-tutorial-for-beginners',
                                     summary: 'Learn semantic HTML5 elements, page structure, forms, SEO fundamentals, and best practices for modern web development.',
                                     tech: 'HTML'
@@ -753,9 +732,9 @@ export default function Landing() {
                                     className="p-5 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] transition-all flex flex-col justify-between group shadow-xs hover:shadow-md"
                                 >
                                     <div className="space-y-2">
-                                        <div className="flex items-center justify-between text-[11px] font-bold text-[#193D35]">
+                                        <div className="flex items-center justify-between text-[11px] font-bold text-[#193D35] dark:text-emerald-400">
                                             <span>{article.tech}</span>
-                                            <span className="text-[var(--foreground-muted)] font-normal group-hover:text-[#193D35] transition-colors">Read Guide →</span>
+                                            <span className="text-[var(--foreground-muted)] font-normal group-hover:text-[#193D35] dark:group-hover:text-emerald-400 transition-colors">Read Guide →</span>
                                         </div>
                                         <h3 className="text-sm font-bold text-[var(--foreground)] group-hover:text-[#193D35] transition-colors leading-snug">
                                             {article.title}
@@ -768,6 +747,57 @@ export default function Landing() {
                             ))}
                         </div>
                     </section>
+
+                    {/* Section 6: Popular Programming Questions & Direct Answers (AEO Hub Preview) */}
+                    <section aria-labelledby="popular-programming-questions" className="space-y-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h2 id="popular-programming-questions" className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)] flex items-center gap-2">
+                                    <Code2 size={22} className="text-[#193D35]" /> Popular Programming Questions &amp; Direct Answers
+                                </h2>
+                                <p className="text-xs sm:text-sm text-[var(--foreground-muted)]">
+                                    Get fast, accurate direct answers with code examples for HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and interview preparation:
+                                </p>
+                            </div>
+                            <Link to="/questions" className="text-xs font-bold text-[#193D35] dark:text-emerald-400 hover:underline inline-flex items-center gap-1 shrink-0">
+                                Explore All Q&amp;A Guides <ArrowRight size={13} />
+                            </Link>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            {AEO_QUESTIONS.slice(0, 6).map((item) => (
+                                <Link
+                                    key={item.slug}
+                                    to={`/questions/${item.slug}`}
+                                    className="p-5 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] dark:hover:border-emerald-400 transition-all flex flex-col justify-between gap-2.5 group shadow-xs hover:shadow-md"
+                                >
+                                    <div className="space-y-1.5">
+                                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#193D35] dark:text-emerald-400">
+                                            {item.track}
+                                        </span>
+                                        <h3 className="text-sm font-bold text-[var(--foreground)] group-hover:text-[#193D35] dark:group-hover:text-emerald-400 transition-colors leading-snug">
+                                            {item.question}
+                                        </h3>
+                                        <p className="text-xs text-[var(--foreground-muted)] line-clamp-2 leading-relaxed">
+                                            {item.directAnswer}
+                                        </p>
+                                    </div>
+                                    <span className="text-[11px] font-bold text-[#193D35] dark:text-emerald-400">
+                                        Read direct answer →
+                                    </span>
+                                </Link>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Section 7: Homepage Frequently Asked Questions (Conversational & Voice Search) */}
+                    <FaqSection
+                        id="homepage-faq"
+                        title="Frequently Asked Questions About Hangbug"
+                        subtitle="Direct answers about practicing programming quizzes online, coding games, cross-platform sync, and score-based certificates."
+                        faqs={PAGE_FAQS.home}
+                        footerLink={{ label: 'Browse All Q&A Guides', to: '/questions' }}
+                    />
                 </div>
             </main>
 

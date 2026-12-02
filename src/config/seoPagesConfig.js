@@ -3,12 +3,14 @@
  * Internal Linking, and Image Alt Text Configuration for Hangbug Public Pages.
  */
 
+import { OFFICIAL_BRAND_DESCRIPTION, OFFICIAL_META_DESCRIPTION } from './brandEntity.js';
+
 export const SEO_PAGES_CONFIG = {
     home: {
         id: 'home',
         path: '/',
-        title: 'Free Interactive Coding Quiz Practice & Certificates',
-        description: 'Learn programming, practice interactive technology quizzes, play coding games, track your progress, and earn score-based certificates with Hangbug.',
+        title: 'Hangbug: Free Interactive Quiz Practice & Certificates',
+        description: OFFICIAL_META_DESCRIPTION,
         primaryKeyword: 'programming quizzes',
         secondaryKeywords: [
             'online coding practice',
@@ -33,7 +35,7 @@ export const SEO_PAGES_CONFIG = {
             'Progress & Accuracy Tracking',
             'Coding & Typing Games'
         ],
-        introContent: 'Learn programming with online coding practice, interactive programming quizzes, and coding games. Track your progress and earn score-based certificates with Hangbug.',
+        introContent: OFFICIAL_BRAND_DESCRIPTION,
         imageAlt: 'Hangbug interactive technology quizzes, coding games, and skill assessment platform dashboard',
         internalLinks: [
             { label: 'Explore All Technology Quizzes', to: '/technologies' },
@@ -68,8 +70,8 @@ export const SEO_PAGES_CONFIG = {
     technologies: {
         id: 'technologies',
         path: '/technologies',
-        title: 'Free Interactive Tech Quiz Practice & Certificates | Hangbug',
-        description: 'Browse Hangbug technology quiz tracks and practice only those with published questions.',
+        title: 'All Tech Quizzes: Free Interactive Practice & Certificates',
+        description: 'Practice free programming quizzes online across HTML, JavaScript, React, Azure, SQL Server, Agile & DevOps, MongoDB, and Dart with Hangbug certificates.',
         primaryKeyword: 'technology quizzes',
         secondaryKeywords: [
             'programming quizzes by topic',
@@ -118,7 +120,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Frontend Development',
         categoryMatcher: ['HTML', 'HTML & CSS'],
         path: '/technologies/html',
-        title: 'Free HTML Quiz: Interactive Practice & Certificate | Hangbug',
+        title: 'Free HTML Quiz: Interactive Practice & Certificate',
         description: 'Practice HTML5 semantic elements, web forms, accessibility attributes, and document structure with interactive HTML quizzes and coding challenges on Hangbug.',
         primaryKeyword: 'HTML quizzes',
         secondaryKeywords: [
@@ -160,7 +162,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Frontend Development',
         categoryMatcher: ['CSS', 'HTML & CSS'],
         path: '/technologies/css',
-        title: 'Free CSS Quiz: Interactive Practice & Certificate | Hangbug',
+        title: 'Free CSS Quiz: Interactive Practice & Certificate',
         description: 'Test your CSS skills with interactive quizzes and coding games covering selector specificity, Flexbox, CSS Grid, positioning, and responsive layouts on Hangbug.',
         primaryKeyword: 'CSS quizzes',
         secondaryKeywords: [
@@ -284,7 +286,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Backend Development',
         categoryMatcher: ['PHP', 'PHP, XML JSON, Laravel, MySQL, JavaScript'],
         path: '/technologies/php',
-        title: 'Free PHP Quiz: Interactive Practice & Certificate | Hangbug',
+        title: 'Free PHP Quiz: Interactive Practice & Certificate',
         description: 'Practice server-side PHP programming with interactive quizzes and coding games covering arrays, OOP, superglobals, form handling, and PDO database security.',
         primaryKeyword: 'PHP quizzes',
         secondaryKeywords: [
@@ -487,7 +489,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Mobile & Language Development',
         categoryMatcher: ['Dart'],
         path: '/technologies/dart',
-        title: 'Free Dart Quiz: Interactive Practice & Certificate | Hangbug',
+        title: 'Free Dart Quiz: Interactive Practice & Certificate',
         description: 'Sharpen your Dart programming skills with interactive coding games and practice covering sound null safety, Futures, Streams, classes, mixins, and collections.',
         primaryKeyword: 'Dart quizzes',
         secondaryKeywords: [
@@ -569,7 +571,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Computer Science Foundations',
         categoryMatcher: ['Programming Fundamentals', 'Programming Logic', 'OOP', 'DSA'],
         path: '/technologies/programming-fundamentals',
-        title: 'Free Interactive Programming Fundamentals Quiz & Certificate',
+        title: 'Free Interactive Fundamentals Quiz & Certificate',
         description: 'Build strong computer science foundations with interactive practice in programming logic, Object-Oriented Programming (OOP), and Data Structures & Algorithms.',
         primaryKeyword: 'programming fundamentals quiz',
         secondaryKeywords: [
@@ -606,7 +608,7 @@ export const SEO_PAGES_CONFIG = {
     games: {
         id: 'games',
         path: '/games',
-        title: 'Free Interactive Coding Games & Typing Practice | Hangbug',
+        title: 'Free Interactive Coding & Typing Games | Hangbug',
         description: 'Play interactive coding and typing games on Hangbug to build coding logic, debug code, predict output, practice SQL, and improve developer typing speed.',
         primaryKeyword: 'coding games',
         secondaryKeywords: [
@@ -697,7 +699,7 @@ export const SEO_PAGES_CONFIG = {
         id: 'about',
         path: '/about',
         title: 'About Hangbug: Free Interactive Quizzes & Certificates',
-        description: 'Explore Hangbug programming quizzes, coding games, progress tracking, and score-based certificates for students and developers.',
+        description: 'HANGBUG is a programming quiz and coding practice platform for developers, students, and tech enthusiasts to test skills and earn certificates.',
         primaryKeyword: 'interactive coding quiz platform',
         secondaryKeywords: [
             'about Hangbug developer platform',
@@ -716,13 +718,50 @@ export const SEO_PAGES_CONFIG = {
             'Verifiable Completion Certificates',
             'Session-Based Progression & Coding Games'
         ],
-        introContent: 'Hangbug is an interactive coding quiz and developer practice platform designed to make technical self-assessment active, measurable, and engaging. Whether you are preparing for software engineering interviews, reviewing university coursework, or learning a new stack, Hangbug provides instant feedback across quizzes and coding games.',
+        introContent: OFFICIAL_BRAND_DESCRIPTION,
         imageAlt: 'Hangbug developer skill verification and coding quiz platform brand emblem',
         internalLinks: [
             { label: 'Explore Technology Quizzes', to: '/technologies' },
             { label: 'Play Coding & Typing Games', to: '/games' },
-            { label: 'Certificate Information', to: '/certificate/view' },
+            { label: 'Editorial Guidelines', to: '/editorial-guidelines' },
+            { label: 'Certificate Information', to: '/certificate/view', rel: 'nofollow' },
             { label: 'Global Leaderboard', to: '/leaderboard' },
+            { label: 'Contact Support', to: '/contact' }
+        ]
+    },
+
+    editorialGuidelines: {
+        id: 'editorialGuidelines',
+        path: '/editorial-guidelines',
+        title: 'Editorial Guidelines & Content Review Policy | Hangbug',
+        description: 'How Hangbug authors, reviews, updates, and cites official technical documentation for programming tutorials, technology quizzes, and coding challenges.',
+        primaryKeyword: 'Hangbug editorial guidelines',
+        secondaryKeywords: [
+            'programming tutorial review standards',
+            'technical accuracy policy',
+            'official documentation citations',
+            'educational content transparency'
+        ],
+        h1: 'Hangbug Editorial Guidelines & Educational Content Standards',
+        h2s: [
+            'Authorship & Honest Attribution',
+            'Technical Accuracy & Content Review',
+            'Official Documentation & External Citations',
+            'Corrections, Feedback & Contact'
+        ],
+        h3s: [
+            'Hangbug Editorial Team Attribution',
+            'Code Verification & Updated Dates',
+            'Primary Official Documentation Sources',
+            'Transparent Quiz & Certificate Scope'
+        ],
+        introContent: OFFICIAL_BRAND_DESCRIPTION,
+        imageAlt: 'Hangbug editorial guidelines and technical review standards emblem',
+        internalLinks: [
+            { label: 'About Hangbug', to: '/about' },
+            { label: 'Developer Tutorials & Topic Hubs', to: '/blog' },
+            { label: 'Browse Technology Quizzes', to: '/technologies' },
+            { label: 'Privacy Policy', to: '/privacy-policy' },
             { label: 'Contact Support', to: '/contact' }
         ]
     },
@@ -730,8 +769,22 @@ export const SEO_PAGES_CONFIG = {
     contact: {
         id: 'contact',
         path: '/contact',
-        title: 'Contact Support & Inquiries — Hangbug Coding Quiz Platform',
+        title: 'Contact Hangbug Support — Quiz & Certificate Help',
         description: 'Get in touch with the Hangbug team for questions regarding technology quizzes, score-based certificates, coding games, or technical support.',
+        faqs: [
+            {
+                question: 'How do Hangbug score-based certificates work?',
+                answer: 'When certificates are enabled, completing a quiz session with a score at or above the configured passing threshold (80% by default) makes you eligible for a downloadable certificate containing a unique verification ID and public lookup link.'
+            },
+            {
+                question: 'Can I retake quizzes or resume saved progress later?',
+                answer: 'Yes. You can save an in-progress quiz attempt and resume it later on web or Android, and you can retake completed sessions anytime to sharpen your accuracy and leaderboard standing.'
+            },
+            {
+                question: 'How do I report a question error or request account deletion?',
+                answer: 'To flag a question, send us the technology name, session number, and a brief note describing the issue via the contact form or support@hangbug.com. For account removal, visit the Account Deletion page or Privacy Policy.'
+            }
+        ],
         primaryKeyword: 'contact Hangbug support',
         secondaryKeywords: [
             'Hangbug help and customer support',
@@ -869,7 +922,7 @@ export const SEO_PAGES_CONFIG = {
     resources: {
         id: 'blog',
         path: '/blog',
-        title: 'Free Coding Tutorials & Interactive Quiz Practice | Hangbug',
+        title: 'Free Coding Tutorials & Programming Guides | Hangbug',
         description: 'Learn programming step-by-step with practical tutorials, coding guides, and interview prep on HTML, CSS, JavaScript, PHP, Laravel, Flutter, C#, and databases.',
         primaryKeyword: 'programming learning resources',
         secondaryKeywords: [
@@ -1046,7 +1099,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Database Engineering',
         categoryMatcher: ['SQL'],
         path: '/technologies/sql',
-        title: 'Free SQL Quiz: Interactive Practice & Certificate | Hangbug',
+        title: 'Free SQL Quiz: Interactive Practice & Certificate',
         description: 'Master ANSI SQL queries with interactive quizzes covering SELECT execution order, JOINs, GROUP BY, ACID transactions, CTEs, window functions, and indexes.',
         primaryKeyword: 'SQL quizzes',
         secondaryKeywords: [
@@ -1395,6 +1448,325 @@ export const SEO_PAGES_CONFIG = {
             { label: 'PHP Programming Beginners Guide', to: '/blog/php-programming-beginners-guide' },
             { label: 'All Technology Quizzes', to: '/technologies' }
         ]
+    },
+
+    'agile-devops': {
+        id: 'agile-devops',
+        slug: 'agile-devops',
+        name: 'Agile & DevOps',
+        categoryLabel: 'Software Delivery & DevOps',
+        categoryMatcher: ['Agile & DevOps', 'Agile and DevOps'],
+        path: '/technologies/agile-devops',
+        title: 'Free Interactive Agile & DevOps Quiz & Certificate',
+        description: 'Practice Agile methodologies, Scrum ceremonies, CI/CD pipelines, DevOps automation, release workflows, and cloud delivery with interactive Hangbug quizzes.',
+        primaryKeyword: 'Agile and DevOps quizzes',
+        secondaryKeywords: [
+            'Agile Scrum practice test',
+            'DevOps CI/CD quiz questions',
+            'continuous integration and delivery quiz',
+            'Agile interview preparation',
+            'DevOps skill assessment certificate'
+        ],
+        h1: 'Agile & DevOps Quizzes — Scrum, CI/CD & Delivery Practice',
+        h2s: [
+            'Core Agile & DevOps Concepts Covered',
+            'Live Agile & DevOps Quiz Sessions',
+            'Interactive Coding & Workflow Games',
+            'Related Cloud & Engineering Tracks'
+        ],
+        h3s: [
+            'Agile Manifesto, Scrum Roles & Sprint Planning',
+            'CI/CD Pipelines, Automated Testing & Release Management',
+            'DevOps Culture, Observability & Infrastructure Automation'
+        ],
+        introContent: 'Build practical command of modern software delivery with Hangbug Agile & DevOps quizzes. Work through structured multi-session assessments covering Scrum frameworks, Kanban flow, CI/CD automation, testing gates, and DevOps collaboration.',
+        imageAlt: 'Agile Scrum and DevOps CI/CD pipeline quiz emblem on Hangbug',
+        internalLinks: [
+            { label: 'Azure Cloud Quizzes', to: '/technologies/azure' },
+            { label: 'SQL Server Quizzes', to: '/technologies/sql-server' },
+            { label: 'React.js Quizzes', to: '/technologies/react' },
+            { label: 'Interactive Coding Games', to: '/games' },
+            { label: 'All Technology Quizzes', to: '/technologies' }
+        ]
+    },
+
+    'sql-server': {
+        id: 'sql-server',
+        slug: 'sql-server',
+        name: 'SQL Server',
+        categoryLabel: 'Enterprise Database Engineering',
+        categoryMatcher: ['SQL Server'],
+        path: '/technologies/sql-server',
+        title: 'Free Interactive SQL Server Quiz & Certificate',
+        description: 'Master Microsoft SQL Server and T-SQL with multi-session quizzes covering JOINs, stored procedures, triggers, indexes, views, and transaction management.',
+        primaryKeyword: 'SQL Server quizzes',
+        secondaryKeywords: [
+            'T-SQL practice test online',
+            'Microsoft SQL Server quiz questions',
+            'SQL Server stored procedures and triggers quiz',
+            'database indexing and normalization test',
+            'SQL Server certification practice'
+        ],
+        h1: 'SQL Server Quizzes & T-SQL Database Practice',
+        h2s: [
+            'Core SQL Server & T-SQL Topics Covered',
+            'Live SQL Server Quiz Sessions',
+            'Interactive SQL Query & Coding Games',
+            'Related Database & Cloud Tracks'
+        ],
+        h3s: [
+            'T-SQL Queries, Joins, Views & Aggregations',
+            'Stored Procedures, Functions, Triggers & Constraints',
+            'Indexes, Transactions, Backup & Query Tuning'
+        ],
+        introContent: 'Test your enterprise database skills with Hangbug Microsoft SQL Server quizzes. Practice T-SQL querying, relational schema design, stored procedures, indexing strategies, and transactional integrity across sequential sessions.',
+        imageAlt: 'Microsoft SQL Server and T-SQL relational database quiz icon on Hangbug',
+        internalLinks: [
+            { label: 'Play Interactive SQL Challenge', to: '/games/sql-challenge?tech=sql' },
+            { label: 'MySQL Quizzes', to: '/technologies/mysql' },
+            { label: 'MongoDB Quizzes', to: '/technologies/mongodb' },
+            { label: 'Azure Cloud Quizzes', to: '/technologies/azure' },
+            { label: 'Power BI Quizzes', to: '/technologies/power-bi' },
+            { label: 'All Technology Quizzes', to: '/technologies' }
+        ]
+    },
+
+    azure: {
+        id: 'azure',
+        slug: 'azure',
+        name: 'Azure',
+        categoryLabel: 'Cloud Computing',
+        categoryMatcher: ['Azure', 'Microsoft Azure'],
+        path: '/technologies/azure',
+        title: 'Free Azure Quiz: Interactive Practice & Certificate',
+        description: 'Prepare for Microsoft Azure cloud concepts with interactive multi-session quizzes covering App Services, storage, virtual networks, IAM, and cloud security.',
+        primaryKeyword: 'Microsoft Azure quizzes',
+        secondaryKeywords: [
+            'Azure cloud practice test',
+            'Azure fundamentals quiz questions',
+            'Azure storage and networking quiz',
+            'cloud architecture assessment',
+            'Azure interview preparation'
+        ],
+        h1: 'Microsoft Azure Quizzes & Cloud Architecture Practice',
+        h2s: [
+            'Core Microsoft Azure Topics Covered',
+            'Live Azure Quiz Sessions & Assessments',
+            'Interactive Developer & Cloud Typing Games',
+            'Related DevOps & Database Tracks'
+        ],
+        h3s: [
+            'Cloud Fundamentals, Resource Groups & Compute Services',
+            'Azure Storage, SQL Databases & Virtual Networking',
+            'Identity Management, RBAC Security & Cost Governance'
+        ],
+        introContent: 'Strengthen your cloud engineering fundamentals with Hangbug Microsoft Azure quizzes. Work through structured sessions covering compute services, storage tiers, networking, identity governance, and cloud architecture best practices.',
+        imageAlt: 'Microsoft Azure cloud services and architecture quiz badge on Hangbug',
+        internalLinks: [
+            { label: 'Agile & DevOps Quizzes', to: '/technologies/agile-devops' },
+            { label: 'SQL Server Quizzes', to: '/technologies/sql-server' },
+            { label: 'Node.js & Express Quizzes', to: '/technologies/nodejs' },
+            { label: 'Interactive Coding Games', to: '/games' },
+            { label: 'All Technology Quizzes', to: '/technologies' }
+        ]
+    },
+
+    seo: {
+        id: 'seo',
+        slug: 'seo',
+        name: 'SEO',
+        categoryLabel: 'Search & Web Optimization',
+        categoryMatcher: ['SEO'],
+        path: '/technologies/seo',
+        title: 'Free SEO Quiz: Interactive Practice & Certificate',
+        description: 'Test your Search Engine Optimization skills with interactive quizzes covering technical SEO, crawlability, keyword research, on-page structure, and analytics.',
+        primaryKeyword: 'SEO quizzes',
+        secondaryKeywords: [
+            'technical SEO practice test',
+            'on-page SEO quiz questions',
+            'keyword research and sitemaps quiz',
+            'search engine optimization test',
+            'SEO skill certificate'
+        ],
+        h1: 'SEO Quizzes — Technical, On-Page & Search Optimization Practice',
+        h2s: [
+            'Core SEO Concepts You Will Practice',
+            'Live SEO Quiz Sessions & Assessments',
+            'Interactive Web & Markup Practice Games',
+            'Related Web Development Tracks'
+        ],
+        h3s: [
+            'Technical Crawlability, Sitemaps, Robots.txt & Canonicals',
+            'On-Page Optimization, Semantic HTML & Keyword Intent',
+            'Structured Data, Core Web Vitals & Search Analytics'
+        ],
+        introContent: 'Sharpen your search engineering knowledge with Hangbug SEO quizzes. Practice technical crawl directives, canonicalization, on-page heading hierarchy, structured data markup, and performance fundamentals across structured sessions.',
+        imageAlt: 'Search Engine Optimization technical and on-page SEO quiz icon on Hangbug',
+        internalLinks: [
+            { label: 'HTML Quizzes', to: '/technologies/html' },
+            { label: 'HTML Tutorial for Beginners', to: '/blog/html-tutorial-for-beginners' },
+            { label: 'JavaScript Quizzes', to: '/technologies/javascript' },
+            { label: 'React.js Quizzes', to: '/technologies/react' },
+            { label: 'All Technology Quizzes', to: '/technologies' }
+        ]
+    },
+
+    'material-ui': {
+        id: 'material-ui',
+        slug: 'material-ui',
+        name: 'Material UI',
+        categoryLabel: 'Frontend Component Library',
+        categoryMatcher: ['Material UI', 'MaterialUI', 'MUI'],
+        path: '/technologies/material-ui',
+        title: 'Free Interactive Material UI Quiz & Certificate',
+        description: 'Practice Material UI (MUI) for React with interactive quizzes covering theming, sx prop styling, responsive Grid layouts, data components, and accessibility.',
+        primaryKeyword: 'Material UI quizzes',
+        secondaryKeywords: [
+            'MUI React component quiz',
+            'Material UI theme and sx prop test',
+            'React UI library practice test',
+            'frontend component styling quiz',
+            'Material UI interview questions'
+        ],
+        h1: 'Material UI (MUI) Quizzes & React Component Practice',
+        h2s: [
+            'Core Material UI Topics Covered',
+            'Live Material UI Quiz Sessions',
+            'Interactive React & Frontend Games',
+            'Related React & Web Tracks'
+        ],
+        h3s: [
+            'Core MUI Components, Props & Accessible Patterns',
+            'Responsive Grid, Stack Layouts & Breakpoints',
+            'ThemeProvider Customization, sx Prop & Styled API'
+        ],
+        introContent: 'Master component-driven React interfaces with Hangbug Material UI quizzes. Practice responsive layout systems, ThemeProvider customization, the sx prop, accessible form controls, and production UI composition.',
+        imageAlt: 'Material UI React component library and theming quiz badge on Hangbug',
+        internalLinks: [
+            { label: 'React.js Quizzes', to: '/technologies/react' },
+            { label: 'HTML Quizzes', to: '/technologies/html' },
+            { label: 'JavaScript Quizzes', to: '/technologies/javascript' },
+            { label: 'MongoDB Quizzes', to: '/technologies/mongodb' },
+            { label: 'All Technology Quizzes', to: '/technologies' }
+        ]
+    },
+
+    nodejs: {
+        id: 'nodejs',
+        slug: 'nodejs',
+        name: 'Node.js & Express.js',
+        categoryLabel: 'Backend JavaScript Runtime',
+        categoryMatcher: ['Express JS and Node JS', 'Node.js', 'NodeJS', 'Express.js'],
+        path: '/technologies/nodejs',
+        title: 'Free Node.js & Express Interactive Quiz & Certificate',
+        description: 'Practice Node.js and Express.js backend development with quizzes covering event loop internals, REST APIs, middleware, routing, async I/O, and security.',
+        primaryKeyword: 'Node.js and Express.js quizzes',
+        secondaryKeywords: [
+            'Node.js backend quiz questions',
+            'Express.js middleware and routing test',
+            'Node.js event loop practice test',
+            'REST API JavaScript quiz',
+            'MERN stack backend assessment'
+        ],
+        h1: 'Node.js & Express.js Quizzes — Backend API Practice',
+        h2s: [
+            'Core Node.js & Express.js Concepts Covered',
+            'Live Node.js & Express Quiz Sessions',
+            'Interactive JavaScript & Backend Games',
+            'Related Full-Stack & Database Tracks'
+        ],
+        h3s: [
+            'Node.js Event Loop, Modules, Buffers & Async I/O',
+            'Express.js Routing, Middleware Pipelines & Error Handling',
+            'REST API Design, Authentication & MongoDB Integration'
+        ],
+        introContent: 'Build backend confidence with Hangbug Node.js and Express.js quizzes. Test your command of asynchronous Node internals, Express middleware execution order, RESTful route architecture, and full-stack database integration.',
+        imageAlt: 'Node.js and Express.js backend API development quiz icon on Hangbug',
+        internalLinks: [
+            { label: 'JavaScript Quizzes', to: '/technologies/javascript' },
+            { label: 'MongoDB Quizzes', to: '/technologies/mongodb' },
+            { label: 'React.js Quizzes', to: '/technologies/react' },
+            { label: 'JavaScript Fundamentals Guide', to: '/blog/javascript-fundamentals-beginners-guide' },
+            { label: 'All Technology Quizzes', to: '/technologies' }
+        ]
+    },
+
+    excel: {
+        id: 'excel',
+        slug: 'excel',
+        name: 'Excel',
+        categoryLabel: 'Data & Spreadsheet Analytics',
+        categoryMatcher: ['Excel', 'Microsoft Excel'],
+        path: '/technologies/excel',
+        title: 'Free Excel Quiz: Interactive Practice & Certificate',
+        description: 'Test your Microsoft Excel skills with interactive quizzes covering formulas, lookup functions, PivotTables, data validation, and spreadsheet analysis.',
+        primaryKeyword: 'Microsoft Excel quizzes',
+        secondaryKeywords: [
+            'Excel formulas practice test',
+            'VLOOKUP and XLOOKUP quiz questions',
+            'Excel PivotTables assessment',
+            'spreadsheet data analysis quiz',
+            'Excel certification practice'
+        ],
+        h1: 'Microsoft Excel Quizzes — Formulas, Lookups & Data Practice',
+        h2s: [
+            'Core Microsoft Excel Skills Covered',
+            'Live Excel Quiz Sessions',
+            'Interactive Developer & Data Typing Games',
+            'Related Analytics & Database Tracks'
+        ],
+        h3s: [
+            'Core Formulas, Logical Functions & Cell Referencing',
+            'Lookup Functions (VLOOKUP, INDEX/MATCH) & Conditional Math',
+            'PivotTables, Filtering, Charts & Data Validation'
+        ],
+        introContent: 'Sharpen your spreadsheet modeling and analytical accuracy with Hangbug Microsoft Excel quizzes. Practice formula syntax, lookup logic, PivotTable summarization, and data cleaning workflows with instant explanations.',
+        imageAlt: 'Microsoft Excel formulas and spreadsheet analytics quiz badge on Hangbug',
+        internalLinks: [
+            { label: 'Power BI Quizzes', to: '/technologies/power-bi' },
+            { label: 'SQL Server Quizzes', to: '/technologies/sql-server' },
+            { label: 'Python Quizzes', to: '/technologies/python' },
+            { label: 'All Technology Quizzes', to: '/technologies' }
+        ]
+    },
+
+    'power-bi': {
+        id: 'power-bi',
+        slug: 'power-bi',
+        name: 'Power BI',
+        categoryLabel: 'Business Intelligence & Analytics',
+        categoryMatcher: ['Power BI', 'PowerBI'],
+        path: '/technologies/power-bi',
+        title: 'Free Power BI Quiz: Interactive Practice & Certificate',
+        description: 'Practice Microsoft Power BI with interactive quizzes covering Power Query transformations, DAX calculations, star-schema data modeling, and dashboards.',
+        primaryKeyword: 'Power BI quizzes',
+        secondaryKeywords: [
+            'Power BI DAX practice test',
+            'Power Query ETL quiz questions',
+            'Power BI data modeling quiz',
+            'business intelligence assessment',
+            'Power BI interview preparation'
+        ],
+        h1: 'Power BI Quizzes — DAX, Power Query & Data Modeling Practice',
+        h2s: [
+            'Core Power BI Topics Covered',
+            'Live Power BI Quiz Sessions',
+            'Interactive SQL & Data Practice Games',
+            'Related Analytics & Database Tracks'
+        ],
+        h3s: [
+            'Power Query Data Shaping, Merging & Transformations',
+            'Star Schema Modeling, Relationships & Filter Direction',
+            'DAX Measures, Calculated Columns & Interactive Visuals'
+        ],
+        introContent: 'Validate your business intelligence and reporting skills with Hangbug Power BI quizzes. Practice Power Query ETL steps, relational data modeling, DAX filter context, and dashboard design with instant answer feedback.',
+        imageAlt: 'Microsoft Power BI dashboards, DAX, and data modeling quiz icon on Hangbug',
+        internalLinks: [
+            { label: 'Excel Quizzes', to: '/technologies/excel' },
+            { label: 'SQL Server Quizzes', to: '/technologies/sql-server' },
+            { label: 'Azure Cloud Quizzes', to: '/technologies/azure' },
+            { label: 'All Technology Quizzes', to: '/technologies' }
+        ]
     }
 };
 
@@ -1409,6 +1781,8 @@ export const TECHNOLOGY_SEO_SLUGS = [
     'vue',
     'tailwindcss',
     'bootstrap',
+    'material-ui',
+    'nodejs',
     'php',
     'laravel',
     'wordpress',
@@ -1416,9 +1790,15 @@ export const TECHNOLOGY_SEO_SLUGS = [
     'django',
     'mysql',
     'sql',
+    'sql-server',
     'mongodb',
     'flutter',
     'dart',
+    'azure',
+    'agile-devops',
+    'seo',
+    'excel',
+    'power-bi',
     'docker',
     'git',
     'github',
@@ -1521,7 +1901,26 @@ export function getTechnologySeoBySlug(slug) {
         'html5': 'html',
         'css3': 'css',
         'fundamentals': 'programming-fundamentals',
-        'programming-logic': 'programming-fundamentals'
+        'programming-logic': 'programming-fundamentals',
+        'agile & devops': 'agile-devops',
+        'agile and devops': 'agile-devops',
+        'agile-and-devops': 'agile-devops',
+        'sql server': 'sql-server',
+        'sqlserver': 'sql-server',
+        'mssql': 'sql-server',
+        'microsoft-azure': 'azure',
+        'material ui': 'material-ui',
+        'materialui': 'material-ui',
+        'mui': 'material-ui',
+        'node': 'nodejs',
+        'node.js': 'nodejs',
+        'express': 'nodejs',
+        'expressjs': 'nodejs',
+        'express.js': 'nodejs',
+        'express js and node js': 'nodejs',
+        'power bi': 'power-bi',
+        'powerbi': 'power-bi',
+        'ms-excel': 'excel'
     };
     const key = aliasMap[clean] || clean;
     return TECHNOLOGY_SEO_SLUGS.includes(key) ? SEO_PAGES_CONFIG[key] : null;
