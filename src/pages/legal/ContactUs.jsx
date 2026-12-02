@@ -129,20 +129,39 @@ export default function ContactUs() {
                             </div>
                         </div>
 
+                        {/* Support Topics Summary */}
+                        <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-6 space-y-3">
+                            <h2 className="text-base font-display font-bold text-[var(--foreground)]">Topics Our Team Helps With</h2>
+                            <ul className="space-y-2 text-xs text-[var(--foreground-muted)] leading-relaxed list-disc pl-4">
+                                <li><strong className="text-[var(--foreground)]">Quiz Accuracy &amp; Feedback:</strong> Report typos, ambiguous explanations, or edge cases with the track and session number.</li>
+                                <li><strong className="text-[var(--foreground)]">Certificates &amp; Verification:</strong> Assistance with earned score-based certificates and public verification ID lookups.</li>
+                                <li><strong className="text-[var(--foreground)]">Account &amp; Cross-Platform Sync:</strong> Help with sign-in, password resets, or progress syncing across web and Android.</li>
+                                <li><strong className="text-[var(--foreground)]">Privacy &amp; Bug Reports:</strong> Data requests, account deletion guidance, or reporting technical issues.</li>
+                            </ul>
+                        </div>
+
                         {/* Quick Help Box */}
                         <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-6 space-y-3">
                             <div className="flex items-center gap-2 text-sm font-display font-bold text-[var(--foreground)]">
-                                <HelpCircle size={16} className="text-[#193D35]" />
+                                <HelpCircle size={16} className="text-[#193D35] dark:text-emerald-400" />
                                 <h2 className="text-base font-display font-bold text-[var(--foreground)]">Frequently Asked Questions</h2>
                             </div>
-                            <div className="space-y-2 text-xs text-[var(--foreground-muted)]">
+                            <div className="space-y-2.5 text-xs text-[var(--foreground-muted)] leading-relaxed">
                                 <div>
-                                    <h3 className="font-semibold text-[var(--foreground)]">How do certificates work?</h3>
-                                    <p>When certificates are enabled, a passing quiz result at or above the configured certificate threshold can earn a certificate. The default threshold is 80%.</p>
+                                    <h3 className="font-semibold text-[var(--foreground)]">How do score-based certificates work?</h3>
+                                    <p>When certificates are enabled, a passing quiz result at or above the configured certificate threshold (80% by default) unlocks a downloadable certificate with a unique verification ID and shareable link.</p>
                                 </div>
                                 <div className="pt-2 border-t border-[var(--card-border)]">
-                                    <h3 className="font-semibold text-[var(--foreground)]">Can I retake quizzes?</h3>
-                                    <p>Yes, you can retake sessions at any time to improve your accuracy and leaderboard score.</p>
+                                    <h3 className="font-semibold text-[var(--foreground)]">Can I retake quizzes or resume saved progress?</h3>
+                                    <p>Yes. You can save an in-progress session and resume later on web or Android, and you can retake sessions at any time to improve your accuracy and leaderboard score.</p>
+                                </div>
+                                <div className="pt-2 border-t border-[var(--card-border)]">
+                                    <h3 className="font-semibold text-[var(--foreground)]">How should I report a question error or bug?</h3>
+                                    <p>Include the technology track name, session number, and a brief description of the issue so our editorial and engineering team can verify and update it quickly.</p>
+                                </div>
+                                <div className="pt-2 border-t border-[var(--card-border)]">
+                                    <h3 className="font-semibold text-[var(--foreground)]">How do I request account deletion or privacy help?</h3>
+                                    <p>Visit our <Link to="/delete-account" rel="nofollow" className="font-semibold text-[#193D35] dark:text-emerald-400 hover:underline">Account Deletion page</Link> or review the <Link to="/privacy-policy" className="font-semibold text-[#193D35] dark:text-emerald-400 hover:underline">Privacy Policy</Link>, or email <a href="mailto:support@hangbug.com" className="font-semibold text-[#193D35] dark:text-emerald-400 hover:underline">support@hangbug.com</a>.</p>
                                 </div>
                             </div>
                         </div>
@@ -270,7 +289,44 @@ export default function ContactUs() {
                             )}
                         </div>
                     </div>
+                    {/* Right: Contact Form */}
                 </div>
+
+                {/* Contextual Links to Quizzes, Tutorials & Platform Pages */}
+                <section className="mt-10 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-8 space-y-4">
+                    <div className="space-y-1">
+                        <h2 className="text-base sm:text-lg font-display font-bold text-[var(--foreground)]">
+                            Explore Quizzes, Coding Games &amp; Tutorials
+                        </h2>
+                        <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                            Looking for practice tracks, beginner guides, or platform policies while you wait for a support reply? Jump straight to our most-used learning sections:
+                        </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                        {[
+                            { to: '/technologies', label: 'All Technology Quizzes' },
+                            { to: '/technologies/html', label: 'HTML Quizzes' },
+                            { to: '/technologies/javascript', label: 'JavaScript Quizzes' },
+                            { to: '/technologies/react', label: 'React.js Quizzes' },
+                            { to: '/technologies/mongodb', label: 'MongoDB Quizzes' },
+                            { to: '/technologies/python', label: 'Python Quizzes' },
+                            { to: '/technologies/mysql', label: 'MySQL Quizzes' },
+                            { to: '/games', label: 'Interactive Coding Games' },
+                            { to: '/blog', label: 'Developer Tutorials & Guides' },
+                            { to: '/about', label: 'About Hangbug' },
+                            { to: '/privacy-policy', label: 'Privacy Policy' },
+                            { to: '/terms', label: 'Terms of Service' }
+                        ].map((item) => (
+                            <Link
+                                key={item.to}
+                                to={item.to}
+                                className="px-3 py-1.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] hover:border-[#193D35] dark:hover:border-emerald-400 text-xs font-semibold text-[var(--foreground)] hover:text-[#193D35] dark:hover:text-emerald-300 transition-colors"
+                            >
+                                {item.label}
+                            </Link>
+                        ))}
+                    </div>
+                </section>
             </main>
 
             <Footer />

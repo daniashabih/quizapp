@@ -623,13 +623,13 @@ export default function BlogList() {
                             <div className="flex flex-wrap gap-2 pt-1">
                                 {[
                                     { label: 'HTML Quizzes', to: '/technologies/html' },
-                                    { label: 'CSS Guide', to: '/technologies/css' },
                                     { label: 'JavaScript', to: '/technologies/javascript' },
                                     { label: 'React.js', to: '/technologies/react' },
-                                    { label: 'PHP & Laravel', to: '/technologies/laravel' },
+                                    { label: 'PHP Quizzes', to: '/technologies/php' },
+                                    { label: 'Laravel', to: '/technologies/laravel' },
                                     { label: 'MySQL', to: '/technologies/mysql' },
                                     { label: 'MongoDB', to: '/technologies/mongodb' },
-                                    { label: 'Flutter & Dart', to: '/technologies/flutter' },
+                                    { label: 'Dart', to: '/technologies/dart' },
                                     { label: 'Python', to: '/technologies/python' },
                                     { label: 'Code Puzzle', to: '/games/code-puzzle' },
                                     { label: 'Find the Bug', to: '/games/find-the-bug' },

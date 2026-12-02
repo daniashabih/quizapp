@@ -673,6 +673,23 @@ export default function BlogDetail() {
                                 <span>Play Related Coding Challenge</span>
                             </Link>
                         )}
+
+                        {[
+                            { to: '/technologies/react', label: 'React.js Quizzes' },
+                            { to: '/technologies/mongodb', label: 'MongoDB Quizzes' },
+                            { to: '/technologies/python', label: 'Python Quizzes' },
+                            { to: '/technologies/mysql', label: 'MySQL Quizzes' }
+                        ]
+                            .filter(item => item.to !== techTarget.path)
+                            .map((item) => (
+                                <Link
+                                    key={item.to}
+                                    to={item.to}
+                                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-emerald-100 font-semibold text-xs inline-flex items-center gap-1.5 transition-all"
+                                >
+                                    <span>{item.label}</span>
+                                </Link>
+                            ))}
                     </div>
                 </section>
 

@@ -1016,17 +1016,37 @@ function resolveConfigPageMeta(cleanPath, seoConfig, structuredData) {
 function renderSemanticPageBodyHtml(meta) {
     const h1Text = ensureDistinctH1(meta.h1, meta.title);
     const intro = meta.introContent || meta.description || '';
+    const topicLabel = meta.primaryKeyword || h1Text || 'programming practice';
     const h2s = Array.isArray(meta.h2s) ? meta.h2s : [];
     const h3s = Array.isArray(meta.h3s) ? meta.h3s : [];
+    const secondaryKeywords = Array.isArray(meta.secondaryKeywords) ? meta.secondaryKeywords : [];
     const links = Array.isArray(meta.internalLinks) ? meta.internalLinks : [];
 
+    const summaryTopics = h3s.length > 0 ? h3s : secondaryKeywords;
+    const sectionParagraphs = [
+        intro || `Build practical developer proficiency in ${topicLabel} through structured self-assessment, code analysis, and instant technical feedback.`,
+        summaryTopics.length > 0
+            ? `Key learning outcomes covered in this track include ${summaryTopics.join(', ')}. Each focused session breaks concepts into manageable practice blocks with clear explanations.`
+            : `Focused practice sessions organize ${topicLabel} into clear modules so learners can review explanations, verify outputs, and steadily raise accuracy.`,
+        `Reinforce conceptual recall with browser-based coding puzzles, bug-spotting exercises, output prediction, and developer typing challenges synchronized across web and Android.`,
+        `Continue your learning path across related Hangbug technology tracks, step-by-step tutorials, and interactive practice games.`
+    ];
+
     const sectionsHtml = h2s.length > 0
-        ? h2s.map(h2 => `<section class="space-y-2"><h2 class="text-xl font-bold">${escapeHtmlText(h2)}</h2><p class="text-sm leading-relaxed">${escapeHtmlText(intro)}</p></section>`).join('\n')
+        ? h2s.map((h2, idx) => `<section class="space-y-2"><h2 class="text-xl font-bold">${escapeHtmlText(h2)}</h2><p class="text-sm leading-relaxed">${escapeHtmlText(sectionParagraphs[idx] || sectionParagraphs[sectionParagraphs.length - 1])}</p></section>`).join('\n')
         : '';
 
-    const subSectionsHtml = h3s.length > 0
-        ? `<section class="space-y-2">${h3s.map(h3 => `<h3 class="text-base font-semibold">${escapeHtmlText(h3)}</h3>`).join('\n')}</section>`
+    const subSectionsHtml = summaryTopics.length > 0
+        ? `<section class="space-y-2"><h2 class="text-xl font-bold">Core Learning Outcomes</h2><ul class="list-disc pl-5 space-y-1.5 text-sm">${summaryTopics.map(item => `<li><strong>${escapeHtmlText(item)}:</strong> Applied questions and practical code reasoning designed to strengthen real-world understanding.</li>`).join('\n')}</ul></section>`
         : '';
+
+    const faqHtml = `<section class="space-y-2">
+        <h2 class="text-xl font-bold">Frequently Asked Questions</h2>
+        <h3 class="text-base font-semibold">How do practice sessions and saved progress work?</h3>
+        <p class="text-sm leading-relaxed">Sessions save your progress automatically across web and mobile so you can pause, resume, and retake quizzes at your own pace.</p>
+        <h3 class="text-base font-semibold">How are score-based certificates earned?</h3>
+        <p class="text-sm leading-relaxed">When certificates are enabled for a published track, achieving the configured passing score (80% by default) unlocks a downloadable certificate with a unique verification ID.</p>
+    </section>`;
 
     const linksHtml = links.length > 0
         ? `<nav aria-label="Related resources" class="pt-4 border-t"><ul class="flex flex-wrap gap-3">${links.filter(l => l && l.to && l.label).map(l => `<li><a href="${escapeHtmlAttr(l.to)}"${l.rel ? ` rel="${escapeHtmlAttr(l.rel)}"` : ''}>${escapeHtmlText(l.label)}</a></li>`).join('\n')}</ul></nav>`
@@ -1037,6 +1057,7 @@ function renderSemanticPageBodyHtml(meta) {
         ${intro ? `<p class="text-base leading-relaxed">${escapeHtmlText(intro)}</p>` : ''}
         ${sectionsHtml}
         ${subSectionsHtml}
+        ${faqHtml}
         ${linksHtml}
     </main>`;
 }

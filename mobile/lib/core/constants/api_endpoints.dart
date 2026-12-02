@@ -55,7 +55,10 @@ class ApiEndpoints {
   // Admin Specific
   static const String adminUsers = '/admin/users';
   static const String adminTechnologies = '/admin/technologies';
+  static const String adminDisableEmptyCategories = '/admin/technologies/disable-empty';
   static const String adminQuestions = '/admin/questions';
+  static const String adminQuestionCoverage = '/admin/questions/coverage';
+  static const String adminSeedHighDemand = '/admin/questions/seed-high-demand';
   static const String adminCertificates = '/admin/certificates';
   static const String adminResults = '/admin/results';
 

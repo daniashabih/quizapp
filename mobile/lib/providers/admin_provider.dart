@@ -28,6 +28,11 @@ final adminQuestionsProvider = FutureProvider.autoDispose<List<QuestionModel>>((
   return await repo.getAllQuestions(category: cat, session: ses);
 });
 
+final adminQuestionCoverageProvider = FutureProvider.autoDispose<QuestionCoverageSummary>((ref) async {
+  final repo = ref.watch(adminRepositoryProvider);
+  return await repo.getQuestionCoverage();
+});
+
 class AdminController extends StateNotifier<AsyncValue<void>> {
   final Ref ref;
   String? lastErrorMessage;
@@ -158,6 +163,7 @@ class AdminController extends StateNotifier<AsyncValue<void>> {
       );
       ref.invalidate(adminQuestionsProvider);
       ref.invalidate(categoriesProvider);
+      ref.invalidate(adminQuestionCoverageProvider);
       ref.invalidate(adminDashboardProvider);
       state = const AsyncValue.data(null);
       return true;
@@ -165,6 +171,55 @@ class AdminController extends StateNotifier<AsyncValue<void>> {
       lastErrorMessage = e.toString();
       state = AsyncValue.error(e, st);
       return false;
+    }
+  }
+
+  Future<String?> seedHighDemandQuestions({
+    List<String>? categories,
+    bool onlyEmpty = true,
+  }) async {
+    lastErrorMessage = null;
+    state = const AsyncValue.loading();
+    try {
+      final repo = ref.read(adminRepositoryProvider);
+      final message = await repo.seedHighDemandQuestions(
+        categories: categories,
+        onlyEmpty: onlyEmpty,
+      );
+      ref.invalidate(adminQuestionsProvider);
+      ref.invalidate(categoriesProvider);
+      ref.invalidate(adminQuestionCoverageProvider);
+      ref.invalidate(adminDashboardProvider);
+      state = const AsyncValue.data(null);
+      return message;
+    } catch (e, st) {
+      lastErrorMessage = e.toString();
+      state = AsyncValue.error(e, st);
+      return null;
+    }
+  }
+
+  Future<String?> disableEmptyCategories({
+    List<String>? categoryIds,
+    bool onlyNonStarter = true,
+  }) async {
+    lastErrorMessage = null;
+    state = const AsyncValue.loading();
+    try {
+      final repo = ref.read(adminRepositoryProvider);
+      final message = await repo.disableEmptyCategories(
+        categoryIds: categoryIds,
+        onlyNonStarter: onlyNonStarter,
+      );
+      ref.invalidate(categoriesProvider);
+      ref.invalidate(adminQuestionCoverageProvider);
+      ref.invalidate(adminDashboardProvider);
+      state = const AsyncValue.data(null);
+      return message;
+    } catch (e, st) {
+      lastErrorMessage = e.toString();
+      state = AsyncValue.error(e, st);
+      return null;
     }
   }
 }

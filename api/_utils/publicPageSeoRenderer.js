@@ -5,6 +5,7 @@ const {
     SITE_ALTERNATE_NAME,
     OFFICIAL_DESCRIPTION,
     DEFAULT_LOGO_URL,
+    DEFAULT_POPULATED_TECH_LINKS,
     formatGameSeoTitle,
     normalizeCanonicalUrl,
     renderStaticNavbarHtml,
@@ -14,6 +15,8 @@ const {
     buildWebSiteNode,
     buildBreadcrumbListNode
 } = require('./blogSeoRenderer');
+
+const DEFAULT_POPULATED_TECH_SLUGS = new Set(DEFAULT_POPULATED_TECH_LINKS.map(t => t.slug));
 
 const GAMES_SEO_LIST = [
     {
@@ -192,6 +195,7 @@ const TECH_SEO_KEYS = [
     'flutter',
     'dart',
     'python',
+    'sql',
     'programming-fundamentals'
 ];
 
@@ -405,9 +409,39 @@ function generatePublicBodyHtml(pageConfig) {
       </section>
     `);
 
-    const safeInternalLinks = internalLinks.filter(link =>
-        !link.to.startsWith('/technologies/')
-    );
+    const allowedTechSlugs = pageConfig.populatedTechSlugs instanceof Set && pageConfig.populatedTechSlugs.size > 0
+        ? pageConfig.populatedTechSlugs
+        : DEFAULT_POPULATED_TECH_SLUGS;
+
+    const safeInternalLinks = internalLinks.filter(link => {
+        if (!link || !link.to) return false;
+        if (!link.to.startsWith('/technologies/')) return true;
+        const slug = link.to.slice('/technologies/'.length).split('?')[0].split('#')[0].replace(/\/+$/, '').toLowerCase();
+        return allowedTechSlugs.has(slug);
+    });
+
+    const outcomeItems = (h3s.length > 0 ? h3s : secondaryKeywords).slice(0, 4);
+    if (outcomeItems.length > 0) {
+        sections.push(`
+          <section class="my-6">
+            <h2 class="text-2xl font-bold text-[var(--foreground)] mb-3">Learning Outcomes &amp; Frequently Asked Questions</h2>
+            <p class="text-[var(--foreground-muted)] leading-relaxed mb-3">
+              Learners practicing ${primaryKeyword} on Hangbug build practical confidence across ${outcomeItems.join(', ')}. Each session checks answers immediately, highlights technical reasoning, and records score history across web and Android.
+            </p>
+            <dl class="space-y-3 text-[var(--foreground-muted)]">
+              <div>
+                <dt class="font-semibold text-[var(--foreground)]">How are quiz sessions structured and scored?</dt>
+                <dd>Questions are grouped into sequential topic sessions with instant answer explanations. You can pause and resume saved attempts or retake any session to improve accuracy.</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-[var(--foreground)]">How do score-based completion certificates work?</dt>
+                <dd>When certificates are enabled, achieving the configured passing threshold (80% by default) generates a downloadable certificate with a unique verification ID.</dd>
+              </div>
+            </dl>
+          </section>
+        `);
+    }
+
     if (safeInternalLinks.length > 0) {
         sections.push(`
           <nav aria-label="Related Topics and Practice Tracks" class="mt-8 pt-6 border-t border-[var(--border)]">
@@ -426,9 +460,12 @@ function generatePublicBodyHtml(pageConfig) {
     `;
 }
 
-function generateHomeBodyHtml(pageConfig, publishedBlogArticles = []) {
+function generateHomeBodyHtml(pageConfig, publishedBlogArticles = [], populatedTechLinks = null) {
     const { h1, introContent, internalLinks = [] } = pageConfig;
     const gameLinks = GAMES_SEO_LIST;
+    const techLinks = Array.isArray(populatedTechLinks) && populatedTechLinks.length > 0
+        ? populatedTechLinks.filter(t => t && t.slug && t.label)
+        : DEFAULT_POPULATED_TECH_LINKS;
     const blogLinks = Array.isArray(publishedBlogArticles) && publishedBlogArticles.length > 0
         ? publishedBlogArticles.filter(a => a && a.slug)
         : [
@@ -463,10 +500,11 @@ function generateHomeBodyHtml(pageConfig, publishedBlogArticles = []) {
         <section>
           <h2>Technology Quiz Categories Covered</h2>
           <p>
-            Start online coding practice across technology tracks with published questions. The live catalog shows which quiz tracks are currently available.
+            Start online coding practice across technology tracks with published questions. The live catalog shows which quiz tracks are currently available across frontend, backend, database, and mobile stacks.
           </p>
           <nav aria-label="Technology Quiz Guides">
             <a href="/technologies">Browse available technology quizzes</a>
+            ${techLinks.map(t => `<a href="/technologies/${escapeAttrPreserveEntities(t.slug)}">${escapeTextPreserveEntities(t.label)}</a>`).join('\n            ')}
           </nav>
         </section>
 
@@ -862,8 +900,41 @@ function buildLegalPageBodyHtml(pathname, meta) {
           </section>`,
         '/contact': `
           <section><h2>Contact Hangbug Support</h2>
-            <p>For questions about quizzes, certificates, account access, privacy requests, or technical issues, email <a href="mailto:support@hangbug.com">support@hangbug.com</a>.</p>
-            <p>The contact form is available on this page when JavaScript is enabled. If the form cannot be used, email support directly.</p>
+            <p>For questions about Hangbug technology quizzes, score-based certificates, coding games, account access, privacy requests, or technical bugs, use the interactive contact form on this page or email <a href="mailto:support@hangbug.com">support@hangbug.com</a> directly.</p>
+            <p>Our support team reviews inquiries in the order received and typically replies within 24 to 48 business hours. Including your account email, technology track, session number, or certificate ID helps us resolve your request faster without follow-up delays.</p>
+          </section>
+          <section><h2>Topics Our Support Team Helps With</h2>
+            <ul>
+              <li><strong>Quiz Questions &amp; Content Accuracy:</strong> Report an unclear explanation, typo, or edge case in any programming quiz session so our editorial team can review and correct it.</li>
+              <li><strong>Score-Based Certificates &amp; Verification:</strong> Get help downloading earned certificates, confirming passing thresholds, or resolving certificate verification link lookups.</li>
+              <li><strong>Account Access &amp; Cross-Platform Sync:</strong> Troubleshoot sign-in issues, password resets, or progress synchronization between the Hangbug web app and the Hangbug Android app.</li>
+              <li><strong>Privacy &amp; Account Deletion Requests:</strong> Ask questions about data handling, analytics disclosures, or removing your account and saved quiz records.</li>
+              <li><strong>Bug Reports &amp; Feature Suggestions:</strong> Share browser or Android issues, suggest new technology quiz tracks, or recommend new coding and typing challenges.</li>
+            </ul>
+          </section>
+          <section><h2>Frequently Asked Questions</h2>
+            <h3>How do Hangbug score-based certificates work?</h3>
+            <p>When certificates are enabled, completing a quiz session with a score at or above the configured passing threshold (80% by default) makes you eligible for a downloadable certificate containing a unique verification ID and public lookup link.</p>
+            <h3>Can I retake quizzes or resume saved progress later?</h3>
+            <p>Yes. You can save an in-progress quiz attempt and resume it later on web or Android, and you can retake completed sessions anytime to sharpen your accuracy and leaderboard standing.</p>
+            <h3>How do I report a question error or request account deletion?</h3>
+            <p>To flag a question, send us the technology name, session number, and a brief note describing the issue. For account removal, review the <a href="/delete-account" rel="nofollow">Account Deletion page</a> or our <a href="/privacy-policy">Privacy Policy</a>.</p>
+          </section>
+          <section><h2>Explore Quizzes, Coding Games &amp; Tutorials</h2>
+            <p>While you wait for a reply, continue practicing across Hangbug’s interactive learning tracks and beginner guides:</p>
+            <nav aria-label="Helpful Learning Resources">
+              <a href="/technologies">All Technology Quizzes</a> •
+              <a href="/technologies/html">HTML Quizzes</a> •
+              <a href="/technologies/javascript">JavaScript Quizzes</a> •
+              <a href="/technologies/react">React.js Quizzes</a> •
+              <a href="/technologies/mongodb">MongoDB Quizzes</a> •
+              <a href="/technologies/python">Python Quizzes</a> •
+              <a href="/technologies/mysql">MySQL Quizzes</a> •
+              <a href="/games">Interactive Coding Games</a> •
+              <a href="/blog">Developer Tutorials &amp; Guides</a> •
+              <a href="/about">About Hangbug</a> •
+              <a href="/terms">Terms of Service</a>
+            </nav>
           </section>`
     };
     const body = pages[pathname];

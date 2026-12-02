@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_text_styles.dart';
+import '../../models/admin_models.dart';
 import '../../models/question_model.dart';
 import '../../providers/admin_provider.dart';
 import '../../providers/dashboard_provider.dart';
@@ -22,11 +24,254 @@ class AdminQuestionsScreen extends ConsumerStatefulWidget {
 
 class _AdminQuestionsScreenState extends ConsumerState<AdminQuestionsScreen> {
   String _searchQuery = '';
+  bool _isSeeding = false;
+  bool _isDisablingEmpty = false;
+
+  Future<void> _handleSeedHighDemand([List<String>? targetCategories]) async {
+    if (_isSeeding || _isDisablingEmpty) return;
+    setState(() => _isSeeding = true);
+    try {
+      final msg = await ref
+          .read(adminControllerProvider.notifier)
+          .seedHighDemandQuestions(
+            categories: targetCategories,
+            onlyEmpty: targetCategories == null || targetCategories.isEmpty,
+          );
+      if (!mounted) return;
+      if (msg != null) {
+        AppNotificationService.success(
+          title: 'Questions Populated',
+          message: msg,
+        );
+      } else {
+        AppNotificationService.error(
+          title: 'Seed Failed',
+          message: ref.read(adminControllerProvider.notifier).lastErrorMessage ??
+              'Failed to populate starter questions.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isSeeding = false);
+    }
+  }
+
+  Future<void> _handleDisableEmpty([List<String>? categoryIds]) async {
+    if (_isSeeding || _isDisablingEmpty) return;
+    setState(() => _isDisablingEmpty = true);
+    try {
+      final msg = await ref
+          .read(adminControllerProvider.notifier)
+          .disableEmptyCategories(
+            categoryIds: categoryIds,
+            onlyNonStarter: categoryIds == null || categoryIds.isEmpty,
+          );
+      if (!mounted) return;
+      if (msg != null) {
+        AppNotificationService.success(
+          title: 'Categories Updated',
+          message: msg,
+        );
+      } else {
+        AppNotificationService.error(
+          title: 'Disable Failed',
+          message: ref.read(adminControllerProvider.notifier).lastErrorMessage ??
+              'Failed to disable empty categories.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isDisablingEmpty = false);
+    }
+  }
+
+  Widget _buildCoverageBanner(QuestionCoverageSummary coverage) {
+    final gaps = coverage.combinedGapCategories;
+    if (gaps.isEmpty) return const SizedBox.shrink();
+    final seedableCount = coverage.seedableEmptyCategories.length;
+    final unusedCount = coverage.unusedOrDuplicateCategories.length;
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: context.brandAccentColor.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: context.brandAccentColor.withValues(alpha: 0.28),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.auto_awesome_rounded,
+                  size: 18, color: context.brandAccentColor),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '${coverage.emptyCount} Empty Track(s)${unusedCount > 0 ? ' · $unusedCount Unused/Duplicate' : ''}',
+                  style: AppTextStyles.labelBold.copyWith(fontSize: 13.5),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Populate curated 25-question verified packs, generate with AI, or disable unused/duplicate empty tracks.',
+            style: AppTextStyles.bodySmall.copyWith(
+              color: context.textSecondaryColor,
+              fontSize: 11.5,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (seedableCount > 0)
+                FilledButton.icon(
+                  onPressed: (_isSeeding || _isDisablingEmpty)
+                      ? null
+                      : () => _handleSeedHighDemand(),
+                  icon: _isSeeding
+                      ? const SizedBox(
+                          width: 14,
+                          height: 14,
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2, color: Colors.white),
+                        )
+                      : const Icon(Icons.auto_awesome_rounded, size: 15),
+                  label: Text(_isSeeding
+                      ? 'Populating...'
+                      : 'Populate $seedableCount High-Demand Tracks'),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 8),
+                    textStyle: const TextStyle(
+                        fontSize: 12, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              if (unusedCount > 0)
+                OutlinedButton.icon(
+                  onPressed: (_isSeeding || _isDisablingEmpty)
+                      ? null
+                      : () => _handleDisableEmpty(),
+                  icon: const Icon(Icons.visibility_off_outlined, size: 15),
+                  label: Text(_isDisablingEmpty
+                      ? 'Disabling...'
+                      : 'Disable $unusedCount Unused/Duplicate'),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 8),
+                    textStyle: const TextStyle(
+                        fontSize: 12, fontWeight: FontWeight.w600),
+                  ),
+                ),
+              OutlinedButton.icon(
+                onPressed: () => context.push('/admin/ai-generator'),
+                icon: const Icon(Icons.bolt_rounded, size: 15),
+                label: const Text('AI Generator'),
+                style: OutlinedButton.styleFrom(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  textStyle: const TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 36,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: gaps.length > 18 ? 18 : gaps.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 6),
+              itemBuilder: (context, index) {
+                final item = gaps[index];
+                final hasPack = item.hasStarterPack &&
+                    (item.starterPackName?.isNotEmpty ?? false);
+                return Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  decoration: BoxDecoration(
+                    color: context.cardBgColor,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: context.borderColor),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        item.name,
+                        style: const TextStyle(
+                            fontSize: 11.5, fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(width: 6),
+                      if (hasPack)
+                        InkWell(
+                          onTap: (_isSeeding || _isDisablingEmpty)
+                              ? null
+                              : () => _handleSeedHighDemand(
+                                  [item.starterPackName ?? item.name]),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              '+${item.starterPackCount > 0 ? item.starterPackCount : 25}',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                      if (item.canDisable) ...[
+                        const SizedBox(width: 4),
+                        InkWell(
+                          onTap: (_isSeeding || _isDisablingEmpty)
+                              ? null
+                              : () => _handleDisableEmpty([item.id]),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: Colors.amber.withValues(alpha: 0.2),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              item.isDuplicateAlias ? 'Disable Alias' : 'Disable',
+                              style: TextStyle(
+                                color: Colors.amber.shade900,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final questionsAsync = ref.watch(adminQuestionsProvider);
     final categoriesAsync = ref.watch(categoriesProvider);
+    final coverageAsync = ref.watch(adminQuestionCoverageProvider);
     final selectedCategory = ref.watch(adminCategoryFilterProvider);
 
     return Scaffold(
@@ -36,7 +281,10 @@ class _AdminQuestionsScreenState extends ConsumerState<AdminQuestionsScreen> {
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
             tooltip: 'Refresh',
-            onPressed: () => ref.invalidate(adminQuestionsProvider),
+            onPressed: () {
+              ref.invalidate(adminQuestionsProvider);
+              ref.invalidate(adminQuestionCoverageProvider);
+            },
           ),
         ],
       ),
@@ -49,6 +297,11 @@ class _AdminQuestionsScreenState extends ConsumerState<AdminQuestionsScreen> {
       ),
       body: Column(
         children: [
+          coverageAsync.when(
+            data: (coverage) => _buildCoverageBanner(coverage),
+            loading: () => const SizedBox.shrink(),
+            error: (_, _) => const SizedBox.shrink(),
+          ),
           // Filter & Search Header
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

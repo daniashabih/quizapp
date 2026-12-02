@@ -103,3 +103,121 @@ class AdminDashboardModel {
     );
   }
 }
+
+class CategoryCoverageItem {
+  final String id;
+  final String name;
+  final bool isEnabled;
+  final int directQuestionCount;
+  final int questionCount;
+  final String? coveredByAlias;
+  final bool hasStarterPack;
+  final String? starterPackName;
+  final int starterPackCount;
+  final bool isCombinedTrack;
+  final bool isDuplicateAlias;
+  final bool missingCategoryRecord;
+  final String recommendedAction;
+
+  const CategoryCoverageItem({
+    required this.id,
+    required this.name,
+    this.isEnabled = true,
+    this.directQuestionCount = 0,
+    this.questionCount = 0,
+    this.coveredByAlias,
+    this.hasStarterPack = false,
+    this.starterPackName,
+    this.starterPackCount = 0,
+    this.isCombinedTrack = false,
+    this.isDuplicateAlias = false,
+    this.missingCategoryRecord = false,
+    this.recommendedAction = 'generate',
+  });
+
+  bool get canDisable =>
+      id.isNotEmpty &&
+      !id.startsWith('mem_cat_') &&
+      !id.startsWith('cat_') &&
+      !id.startsWith('pack_') &&
+      !missingCategoryRecord;
+
+  factory CategoryCoverageItem.fromJson(Map<String, dynamic> json) {
+    return CategoryCoverageItem(
+      id: json['id']?.toString() ?? '',
+      name: json['name']?.toString() ?? '',
+      isEnabled: json['isEnabled'] != false,
+      directQuestionCount:
+          int.tryParse(json['directQuestionCount']?.toString() ?? '0') ?? 0,
+      questionCount:
+          int.tryParse(json['questionCount']?.toString() ?? '0') ?? 0,
+      coveredByAlias: json['coveredByAlias']?.toString(),
+      hasStarterPack: json['hasStarterPack'] == true,
+      starterPackName: json['starterPackName']?.toString(),
+      starterPackCount:
+          int.tryParse(json['starterPackCount']?.toString() ?? '0') ?? 0,
+      isCombinedTrack: json['isCombinedTrack'] == true,
+      isDuplicateAlias: json['isDuplicateAlias'] == true,
+      missingCategoryRecord: json['missingCategoryRecord'] == true,
+      recommendedAction: json['recommendedAction']?.toString() ?? 'generate',
+    );
+  }
+}
+
+class QuestionCoverageSummary {
+  final int totalCategories;
+  final int populatedCount;
+  final int emptyCount;
+  final int lowCoverageCount;
+  final int unusedOrDuplicateCount;
+  final List<CategoryCoverageItem> emptyCategories;
+  final List<CategoryCoverageItem> unusedOrDuplicateCategories;
+
+  const QuestionCoverageSummary({
+    this.totalCategories = 0,
+    this.populatedCount = 0,
+    this.emptyCount = 0,
+    this.lowCoverageCount = 0,
+    this.unusedOrDuplicateCount = 0,
+    this.emptyCategories = const [],
+    this.unusedOrDuplicateCategories = const [],
+  });
+
+  List<CategoryCoverageItem> get seedableEmptyCategories => emptyCategories
+      .where((c) => c.hasStarterPack && (c.starterPackName?.isNotEmpty ?? false))
+      .toList();
+
+  List<CategoryCoverageItem> get combinedGapCategories {
+    final seen = <String>{};
+    final result = <CategoryCoverageItem>[];
+    for (final item in [...emptyCategories, ...unusedOrDuplicateCategories]) {
+      final key = item.id.isNotEmpty ? item.id : item.name;
+      if (seen.add(key)) result.add(item);
+    }
+    return result;
+  }
+
+  factory QuestionCoverageSummary.fromJson(Map<String, dynamic> json) {
+    final rawEmpty = json['emptyCategories'] as List? ?? [];
+    final rawUnused = json['unusedOrDuplicateCategories'] as List? ?? [];
+    return QuestionCoverageSummary(
+      totalCategories:
+          int.tryParse(json['totalCategories']?.toString() ?? '0') ?? 0,
+      populatedCount:
+          int.tryParse(json['populatedCount']?.toString() ?? '0') ?? 0,
+      emptyCount: int.tryParse(json['emptyCount']?.toString() ?? '0') ?? 0,
+      lowCoverageCount:
+          int.tryParse(json['lowCoverageCount']?.toString() ?? '0') ?? 0,
+      unusedOrDuplicateCount:
+          int.tryParse(json['unusedOrDuplicateCount']?.toString() ?? '0') ?? 0,
+      emptyCategories: rawEmpty
+          .whereType<Map<String, dynamic>>()
+          .map(CategoryCoverageItem.fromJson)
+          .toList(),
+      unusedOrDuplicateCategories: rawUnused
+          .whereType<Map<String, dynamic>>()
+          .map(CategoryCoverageItem.fromJson)
+          .toList(),
+    );
+  }
+}

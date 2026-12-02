@@ -187,6 +187,13 @@ export default function SeoIssueDetailModal({ issue, siteUrl = 'https://www.hang
                                     <BookOpen size={12} /> Questions Bank
                                 </Link>
                                 <Link
+                                    to="/admin?tab=categories"
+                                    onClick={onClose}
+                                    className="px-3 py-1.5 rounded-lg border border-[#E4EAE6] dark:border-[#2A3832] bg-white dark:bg-[#18221E] text-[#193D35] dark:text-emerald-300 text-xs font-semibold inline-flex items-center gap-1 hover:border-[#2F806B]"
+                                >
+                                    <Wrench size={12} /> Manage Categories
+                                </Link>
+                                <Link
                                     to="/admin?tab=ai&count=15"
                                     onClick={onClose}
                                     className="px-3 py-1.5 rounded-lg bg-[#2F806B] hover:bg-[#193D35] text-white text-xs font-semibold inline-flex items-center gap-1"

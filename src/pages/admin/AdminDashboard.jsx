@@ -111,6 +111,7 @@ const AdminDashboard = () => {
     const [coverageSummary, setCoverageSummary] = useState(null);
     const [isSeedingHighDemand, setIsSeedingHighDemand] = useState(false);
     const [seedingCategoryName, setSeedingCategoryName] = useState(null);
+    const [isDisablingEmpty, setIsDisablingEmpty] = useState(false);
 
     const fetchSettings = useCallback(async () => {
         setLoadingSettings(true);
@@ -548,6 +549,27 @@ const AdminDashboard = () => {
         } finally {
             setIsSeedingHighDemand(false);
             setSeedingCategoryName(null);
+        }
+    };
+
+    const handleDisableEmptyCategories = async (categoryIds = null, onlyNonStarter = true) => {
+        setIsDisablingEmpty(true);
+        try {
+            const res = await axios.post('/admin/technologies/disable-empty', {
+                ...(Array.isArray(categoryIds) && categoryIds.length > 0
+                    ? { categoryIds }
+                    : { onlyNonStarter })
+            });
+            toast.success(res.data?.message || 'Unused/duplicate empty categories disabled.');
+            await Promise.all([
+                fetchCategories(),
+                fetchQuestionCoverage(),
+                fetchAnalytics()
+            ]);
+        } catch (err) {
+            toast.error(err.response?.data?.message || 'Failed to disable empty categories.');
+        } finally {
+            setIsDisablingEmpty(false);
         }
     };
 
@@ -1073,8 +1095,13 @@ const AdminDashboard = () => {
                     {(() => {
                         const emptyList = coverageSummary?.emptyCategories
                             || categories.filter(c => c.isEnabled !== false && Number(c.questionCount || 0) === 0);
+                        const unusedDuplicates = coverageSummary?.unusedOrDuplicateCategories || [];
+                        const combinedGapList = [
+                            ...emptyList,
+                            ...unusedDuplicates.filter(d => !emptyList.some(e => (e.id || e.name) === (d.id || d.name)))
+                        ];
                         const seedableEmpty = emptyList.filter(c => c.hasStarterPack !== false && c.starterPackName);
-                        if (!emptyList || emptyList.length === 0) return null;
+                        if (!combinedGapList || combinedGapList.length === 0) return null;
                         return (
                             <div className="card p-4 rounded-2xl border border-[#BBE0CE] dark:border-[#2A3832] bg-[#E5F2EC]/45 dark:bg-[#193D35]/20 space-y-3">
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1083,31 +1110,49 @@ const AdminDashboard = () => {
                                             <Sparkles size={15} className="text-[#193D35] dark:text-emerald-300" />
                                             <h3 className="text-xs sm:text-sm font-display font-bold text-[#17221F] dark:text-[#F3F6F4]">
                                                 {emptyList.length} Enabled Technology Track(s) Have 0 Questions
+                                                {unusedDuplicates.length > 0 ? ` · ${unusedDuplicates.length} Unused/Duplicate` : ''}
                                             </h3>
                                         </div>
                                         <p className="text-[11px] text-[var(--foreground-muted)] mt-0.5">
-                                            Populate curated 25-question verified packs or jump straight into AI Generator / New Question for any empty track.
+                                            Populate curated 25-question verified packs, jump into AI Generator / New Question, or disable unused/duplicate empty categories.
                                         </p>
                                     </div>
-                                    {seedableEmpty.length > 0 && (
-                                        <button
-                                            type="button"
-                                            disabled={isSeedingHighDemand}
-                                            onClick={() => handleSeedHighDemand()}
-                                            className="btn-primary text-xs py-2 px-3.5 shrink-0 cursor-pointer"
-                                        >
-                                            {isSeedingHighDemand && seedingCategoryName === 'ALL' ? (
-                                                <><RefreshCw size={13} className="animate-spin" /> Populating...</>
-                                            ) : (
-                                                <><Sparkles size={13} /> Populate {seedableEmpty.length} High-Demand Tracks</>
-                                            )}
-                                        </button>
-                                    )}
+                                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                                        {seedableEmpty.length > 0 && (
+                                            <button
+                                                type="button"
+                                                disabled={isSeedingHighDemand || isDisablingEmpty}
+                                                onClick={() => handleSeedHighDemand()}
+                                                className="btn-primary text-xs py-2 px-3.5 shrink-0 cursor-pointer"
+                                            >
+                                                {isSeedingHighDemand && seedingCategoryName === 'ALL' ? (
+                                                    <><RefreshCw size={13} className="animate-spin" /> Populating...</>
+                                                ) : (
+                                                    <><Sparkles size={13} /> Populate {seedableEmpty.length} High-Demand Tracks</>
+                                                )}
+                                            </button>
+                                        )}
+                                        {unusedDuplicates.length > 0 && (
+                                            <button
+                                                type="button"
+                                                disabled={isDisablingEmpty || isSeedingHighDemand}
+                                                onClick={() => handleDisableEmptyCategories(null, true)}
+                                                className="btn-secondary text-xs py-2 px-3.5 shrink-0 cursor-pointer border-amber-500/40 text-amber-800 dark:text-amber-200"
+                                            >
+                                                {isDisablingEmpty ? (
+                                                    <><RefreshCw size={13} className="animate-spin" /> Disabling...</>
+                                                ) : (
+                                                    <>Disable {unusedDuplicates.length} Unused/Duplicate</>
+                                                )}
+                                            </button>
+                                        )}
+                                    </div>
                                 </div>
                                 <div className="flex flex-wrap gap-2">
-                                    {emptyList.slice(0, 18).map((c) => {
+                                    {combinedGapList.slice(0, 22).map((c) => {
                                         const hasPack = Boolean(c.hasStarterPack && c.starterPackName);
                                         const isBusy = isSeedingHighDemand && seedingCategoryName === c.name;
+                                        const canDisable = Boolean(c.id && !/^(mem_)?cat_|^pack_/.test(String(c.id)) && !c.missingCategoryRecord);
                                         return (
                                             <div
                                                 key={c.id || c.name}
@@ -1115,12 +1160,12 @@ const AdminDashboard = () => {
                                             >
                                                 <span className="font-bold text-[var(--foreground)]">{c.name}</span>
                                                 <span className="px-1.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
-                                                    0 Qs
+                                                    {c.isDuplicateAlias ? `Alias of ${c.coveredByAlias}` : '0 Qs'}
                                                 </span>
                                                 {hasPack && (
                                                     <button
                                                         type="button"
-                                                        disabled={isSeedingHighDemand}
+                                                        disabled={isSeedingHighDemand || isDisablingEmpty}
                                                         onClick={() => handleSeedHighDemand([c.starterPackName || c.name])}
                                                         className="px-2 py-0.5 rounded-lg bg-[#193D35] hover:bg-[#2F806B] text-white font-semibold cursor-pointer"
                                                         title={`Insert ${c.starterPackCount || 25} verified ${c.name} questions`}
@@ -1128,22 +1173,37 @@ const AdminDashboard = () => {
                                                         {isBusy ? '...' : `+${c.starterPackCount || 25} Pack`}
                                                     </button>
                                                 )}
-                                                <button
-                                                    type="button"
-                                                    onClick={() => launchAiGeneratorForTopic(c.name, 15)}
-                                                    className="px-2 py-0.5 rounded-lg bg-[#E5F2EC] dark:bg-[#1F352E] text-[#193D35] dark:text-emerald-300 font-semibold hover:opacity-85 cursor-pointer"
-                                                    title={`Generate ${c.name} questions with AI`}
-                                                >
-                                                    AI
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => openQuestionModal(null, c.name)}
-                                                    className="px-1.5 py-0.5 rounded-lg border border-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] font-semibold cursor-pointer"
-                                                    title={`Add manual question to ${c.name}`}
-                                                >
-                                                    +1
-                                                </button>
+                                                {!c.isDuplicateAlias && (
+                                                    <>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => launchAiGeneratorForTopic(c.name, 15)}
+                                                            className="px-2 py-0.5 rounded-lg bg-[#E5F2EC] dark:bg-[#1F352E] text-[#193D35] dark:text-emerald-300 font-semibold hover:opacity-85 cursor-pointer"
+                                                            title={`Generate ${c.name} questions with AI`}
+                                                        >
+                                                            AI
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => openQuestionModal(null, c.name)}
+                                                            className="px-1.5 py-0.5 rounded-lg border border-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] font-semibold cursor-pointer"
+                                                            title={`Add manual question to ${c.name}`}
+                                                        >
+                                                            +1
+                                                        </button>
+                                                    </>
+                                                )}
+                                                {canDisable && (
+                                                    <button
+                                                        type="button"
+                                                        disabled={isDisablingEmpty || isSeedingHighDemand}
+                                                        onClick={() => handleDisableEmptyCategories([c.id])}
+                                                        className="px-2 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-200 font-semibold cursor-pointer"
+                                                        title={`Disable unused/duplicate category "${c.name}"`}
+                                                    >
+                                                        Disable
+                                                    </button>
+                                                )}
                                             </div>
                                         );
                                     })}
@@ -1729,17 +1789,58 @@ const AdminDashboard = () => {
                     <div className="flex items-center justify-between pb-4 border-b border-[var(--card-border)]">
                         <div>
                             <h2 className="text-lg font-display font-bold text-[var(--foreground)]">Category Management</h2>
-                            <p className="text-xs text-[var(--foreground-muted)]">Add, rename, or delete quiz topics.</p>
+                            <p className="text-xs text-[var(--foreground-muted)]">Add, rename, enable/disable, or populate high-demand quiz topics.</p>
                         </div>
                         <button
                             type="button"
-                            onClick={fetchCategories}
+                            onClick={() => { fetchCategories(); fetchQuestionCoverage(); }}
                             title="Refresh Categories from DB"
                             className="btn-secondary text-xs py-1.5 px-3 flex items-center gap-1.5 cursor-pointer"
                         >
                             <RefreshCw size={13} /> Sync DB
                         </button>
                     </div>
+
+                    {(() => {
+                        const emptyList = coverageSummary?.emptyCategories || categories.filter(c => c.isEnabled !== false && Number(c.questionCount || 0) === 0);
+                        const seedableCount = emptyList.filter(c => c.hasStarterPack !== false && c.starterPackName).length;
+                        const unusedCount = (coverageSummary?.unusedOrDuplicateCategories || []).length;
+                        if (emptyList.length === 0 && unusedCount === 0) return null;
+                        return (
+                            <div className="p-3.5 rounded-xl bg-[#E5F2EC]/50 dark:bg-[#193D35]/20 border border-[#BBE0CE] dark:border-[#2A3832] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div className="text-xs">
+                                    <p className="font-bold text-[#17221F] dark:text-[#F3F6F4]">
+                                        {emptyList.length} empty enabled track(s){unusedCount > 0 ? ` · ${unusedCount} unused/duplicate` : ''}
+                                    </p>
+                                    <p className="text-[11px] text-[var(--foreground-muted)]">
+                                        Populate starter packs for high-demand stacks or disable unused/duplicate categories.
+                                    </p>
+                                </div>
+                                <div className="flex flex-wrap gap-2 shrink-0">
+                                    {seedableCount > 0 && (
+                                        <button
+                                            type="button"
+                                            disabled={isSeedingHighDemand || isDisablingEmpty}
+                                            onClick={() => handleSeedHighDemand()}
+                                            className="btn-primary text-[11px] py-1.5 px-3 cursor-pointer"
+                                        >
+                                            <Sparkles size={12} /> {isSeedingHighDemand ? 'Populating...' : `Seed ${seedableCount} Packs`}
+                                        </button>
+                                    )}
+                                    {unusedCount > 0 && (
+                                        <button
+                                            type="button"
+                                            disabled={isDisablingEmpty || isSeedingHighDemand}
+                                            onClick={() => handleDisableEmptyCategories(null, true)}
+                                            className="btn-secondary text-[11px] py-1.5 px-3 cursor-pointer border-amber-500/40 text-amber-800 dark:text-amber-200"
+                                        >
+                                            {isDisablingEmpty ? 'Disabling...' : `Disable ${unusedCount} Unused`}
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+                        );
+                    })()}
 
                     <form onSubmit={handleAddOrUpdateCategory} className="flex gap-3">
                         <input

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../models/seo_dashboard_model.dart';
 import 'seo_theme_tokens.dart';
@@ -119,6 +120,39 @@ void showSeoIssueDetailSheet(BuildContext context, SeoAuditIssue issue) {
                         body: issue.howToFix,
                       ),
                       const SizedBox(height: 14),
+                      if (issue.id == 'empty_tech_categories_opportunity') ...[
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            OutlinedButton.icon(
+                              onPressed: () {
+                                Navigator.of(ctx).pop();
+                                context.push('/admin/questions');
+                              },
+                              icon: const Icon(Icons.quiz_outlined, size: 16),
+                              label: const Text('Questions Bank'),
+                            ),
+                            OutlinedButton.icon(
+                              onPressed: () {
+                                Navigator.of(ctx).pop();
+                                context.push('/admin/categories');
+                              },
+                              icon: const Icon(Icons.category_outlined, size: 16),
+                              label: const Text('Manage Categories'),
+                            ),
+                            FilledButton.icon(
+                              onPressed: () {
+                                Navigator.of(ctx).pop();
+                                context.push('/admin/ai-generator');
+                              },
+                              icon: const Icon(Icons.auto_awesome_rounded, size: 16),
+                              label: const Text('AI Generator'),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 14),
+                      ],
                       Text(
                         'Source: ${issue.source}',
                         style: TextStyle(

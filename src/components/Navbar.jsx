@@ -270,6 +270,33 @@ const Navbar = () => {
                                     </>
                                 )}
                             </nav>
+
+                            <div className="pt-3 border-t border-[var(--card-border)] space-y-2">
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--foreground-muted)] px-1">
+                                    Popular Tracks &amp; Support
+                                </p>
+                                <div className="flex flex-wrap gap-1.5 px-1">
+                                    {[
+                                        { label: 'HTML', to: '/technologies/html' },
+                                        { label: 'JavaScript', to: '/technologies/javascript' },
+                                        { label: 'React.js', to: '/technologies/react' },
+                                        { label: 'Python', to: '/technologies/python' },
+                                        { label: 'MongoDB', to: '/technologies/mongodb' },
+                                        { label: 'MySQL', to: '/technologies/mysql' },
+                                        { label: 'About', to: '/about' },
+                                        { label: 'Contact', to: '/contact' },
+                                    ].map((item) => (
+                                        <Link
+                                            key={item.to}
+                                            to={item.to}
+                                            onClick={closeMobileMenu}
+                                            className="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--card-border)] text-[11px] font-semibold text-[var(--foreground-secondary)] hover:text-[#193D35] dark:hover:text-emerald-300"
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
 
                         <div className="pt-3.5 border-t border-[var(--card-border)] shrink-0">

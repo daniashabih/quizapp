@@ -709,8 +709,7 @@ const DEFAULT_POPULATED_TECH_LINKS = [
     { slug: 'mysql', label: 'MySQL Quizzes' },
     { slug: 'mongodb', label: 'MongoDB Quizzes' },
     { slug: 'dart', label: 'Dart Quizzes' },
-    { slug: 'python', label: 'Python Quizzes' },
-    { slug: 'sql', label: 'SQL Quizzes' }
+    { slug: 'python', label: 'Python Quizzes' }
 ];
 
 function renderStaticFooterHtml(publishedArticles = null, populatedTechLinks = null) {
@@ -815,7 +814,7 @@ const RELATED_TECH_BY_BLOG_CATEGORY = {
         { slug: 'laravel', label: 'Laravel Quizzes' },
         { slug: 'php', label: 'PHP Quizzes' },
         { slug: 'mysql', label: 'MySQL Quizzes' },
-        { slug: 'sql', label: 'SQL Quizzes' }
+        { slug: 'mongodb', label: 'MongoDB Quizzes' }
     ],
     flutter: [
         { slug: 'dart', label: 'Dart Quizzes' },

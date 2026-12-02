@@ -128,4 +128,45 @@ class AdminService {
       },
     );
   }
+
+  // Question Coverage & High-Demand Starter Packs
+  Future<QuestionCoverageSummary> getQuestionCoverage() async {
+    final response = await apiClient.get(ApiEndpoints.adminQuestionCoverage);
+    final data = response.data as Map<String, dynamic>? ?? {};
+    return QuestionCoverageSummary.fromJson(data);
+  }
+
+  Future<String> seedHighDemandQuestions({
+    List<String>? categories,
+    bool onlyEmpty = true,
+  }) async {
+    final response = await apiClient.post(
+      ApiEndpoints.adminSeedHighDemand,
+      data: categories != null && categories.isNotEmpty
+          ? {'categories': categories, 'onlyEmpty': false}
+          : {'onlyEmpty': onlyEmpty},
+    );
+    final data = response.data;
+    if (data is Map && data['message'] != null) {
+      return data['message'].toString();
+    }
+    return 'High-demand technology questions populated.';
+  }
+
+  Future<String> disableEmptyCategories({
+    List<String>? categoryIds,
+    bool onlyNonStarter = true,
+  }) async {
+    final response = await apiClient.post(
+      ApiEndpoints.adminDisableEmptyCategories,
+      data: categoryIds != null && categoryIds.isNotEmpty
+          ? {'categoryIds': categoryIds}
+          : {'onlyNonStarter': onlyNonStarter},
+    );
+    final data = response.data;
+    if (data is Map && data['message'] != null) {
+      return data['message'].toString();
+    }
+    return 'Unused/duplicate empty categories disabled.';
+  }
 }

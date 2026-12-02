@@ -588,6 +588,51 @@ export default function TechnologyDetail() {
                     </div>
                 </section>
 
+                {/* Section 3.5: Track Learning Outcomes & FAQs */}
+                <section className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-8 space-y-5">
+                    <div className="space-y-1">
+                        <h2 className="text-lg sm:text-xl font-display font-extrabold text-[var(--foreground)]">
+                            {seoConfig.name} Practice FAQs &amp; Study Path
+                        </h2>
+                        <p className="text-xs sm:text-sm text-[var(--foreground-muted)]">
+                            Practical answers about session format, scoring, certificates, and pairing {seoConfig.name} quizzes with tutorials and coding games.
+                        </p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+                        <div className="p-4 rounded-2xl bg-[var(--muted-bg)]/60 border border-[var(--card-border)] space-y-1.5">
+                            <h3 className="font-bold text-[var(--foreground)]">How are {seoConfig.name} quiz sessions organized?</h3>
+                            <p className="text-[var(--foreground-muted)]">
+                                Questions are grouped into structured topic sessions with immediate answer checking and technical explanations. Progress saves automatically so you can pause and resume across web and Android.
+                            </p>
+                        </div>
+                        <div className="p-4 rounded-2xl bg-[var(--muted-bg)]/60 border border-[var(--card-border)] space-y-1.5">
+                            <h3 className="font-bold text-[var(--foreground)]">How do I earn a {seoConfig.name} certificate?</h3>
+                            <p className="text-[var(--foreground-muted)]">
+                                When certificates are enabled for a published track, achieving the configured passing score (80% by default) generates a downloadable score-based certificate with a unique verification ID.
+                            </p>
+                        </div>
+                        <div className="p-4 rounded-2xl bg-[var(--muted-bg)]/60 border border-[var(--card-border)] space-y-1.5">
+                            <h3 className="font-bold text-[var(--foreground)]">Can I retake sessions to improve my score?</h3>
+                            <p className="text-[var(--foreground-muted)]">
+                                Yes. You can retake any published session as many times as needed to master missed concepts, sharpen accuracy, and climb the global developer leaderboard.
+                            </p>
+                        </div>
+                        <div className="p-4 rounded-2xl bg-[var(--muted-bg)]/60 border border-[var(--card-border)] space-y-1.5">
+                            <h3 className="font-bold text-[var(--foreground)]">Where should I review concepts before testing?</h3>
+                            <p className="text-[var(--foreground-muted)]">
+                                Pair your {seoConfig.name} practice with step-by-step{' '}
+                                <Link to={resolveGameTechnologyGuide(seoConfig.slug, seoConfig.name).blogTo} className="font-semibold text-[#193D35] dark:text-emerald-400 hover:underline">
+                                    {resolveGameTechnologyGuide(seoConfig.slug, seoConfig.name).blogLabel}
+                                </Link>{' '}
+                                and hands-on{' '}
+                                <Link to="/games" className="font-semibold text-[#193D35] dark:text-emerald-400 hover:underline">
+                                    interactive coding games
+                                </Link>.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
                 {/* Section 4: H2 Internal Links & Related Technology Tracks */}
                 <section className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-8 space-y-4">
                     <h2 className="text-lg sm:text-xl font-display font-extrabold text-[var(--foreground)]">
