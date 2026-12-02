@@ -4416,7 +4416,7 @@ B) Remove monitoring
 C) Extend delivery to production
 D) Delay releases
 Answer: C) Extend delivery to production
-Q26. Which is a DevOps pattern area?
+Q26. Which of the following is also a DevOps pattern area?
 A) Hide ops data
 B) Skip planning
 C) Isolate ops

@@ -1,0 +1,658 @@
+{
+  "category": "Agile & DevOps",
+  "session": 1,
+  "title": "Session 1: Software Characteristics",
+  "shortTitle": "Software Characteristics",
+  "totalQuestions": 59,
+  "questions": [
+    {
+      "questionText": "In which decade did electronic computers evolve?",
+      "options": [
+        "1950s",
+        "1940s",
+        "1960s",
+        "1930s"
+      ],
+      "correctAnswer": "1940s",
+      "explanation": "The correct answer is B) 1940s. (Software Characteristics)"
+    },
+    {
+      "questionText": "In the early days of computing, which area posed the major challenge?",
+      "options": [
+        "Networking",
+        "Software",
+        "Databases",
+        "Hardware"
+      ],
+      "correctAnswer": "Hardware",
+      "explanation": "The correct answer is D) Hardware. (Software Characteristics)"
+    },
+    {
+      "questionText": "The term \"software engineering\" was coined at conferences sponsored by which body?",
+      "options": [
+        "IEEE Computer Society",
+        "NATO Science Committee",
+        "ISO",
+        "ACM"
+      ],
+      "correctAnswer": "NATO Science Committee",
+      "explanation": "The correct answer is B) NATO Science Committee. (Software Characteristics)"
+    },
+    {
+      "questionText": "The term software engineering was coined in Europe in which year?",
+      "options": [
+        "1968",
+        "1960",
+        "1950",
+        "1975"
+      ],
+      "correctAnswer": "1960",
+      "explanation": "The correct answer is B) 1960. (Software Characteristics)"
+    },
+    {
+      "questionText": "The 'software crisis' arose because:",
+      "options": [
+        "Programmers refused to document",
+        "Techniques for simple programs could not scale to large software systems",
+        "Hardware became too costly",
+        "Languages were too high-level"
+      ],
+      "correctAnswer": "Techniques for simple programs could not scale to large software systems",
+      "explanation": "The correct answer is B) Techniques for simple programs could not scale to large software systems. (Software Characteristics)"
+    },
+    {
+      "questionText": "According to IEEE, software engineering is the application of a ______ approach to development, operation and maintenance of software.",
+      "options": [
+        "random, flexible",
+        "informal, creative",
+        "manual, sequential",
+        "systematic, disciplined, quantifiable"
+      ],
+      "correctAnswer": "systematic, disciplined, quantifiable",
+      "explanation": "The correct answer is D) systematic, disciplined, quantifiable. (Software Characteristics)"
+    },
+    {
+      "questionText": "Which discipline's goal is to deal with the software crisis?",
+      "options": [
+        "Hardware engineering",
+        "Data mining",
+        "Software engineering",
+        "Network engineering"
+      ],
+      "correctAnswer": "Software engineering",
+      "explanation": "The correct answer is C) Software engineering. (Software Characteristics)"
+    },
+    {
+      "questionText": "Software takes on a dual role. It is:",
+      "options": [
+        "A plan and a budget",
+        "A product and a vehicle to deliver a product",
+        "A tool and a toy",
+        "Hardware and firmware"
+      ],
+      "correctAnswer": "A product and a vehicle to deliver a product",
+      "explanation": "The correct answer is B) A product and a vehicle to deliver a product. (Software Characteristics)"
+    },
+    {
+      "questionText": "As a product, software is best described as an:",
+      "options": [
+        "Information transformer",
+        "Physical entity",
+        "Manufacturing line",
+        "Energy source"
+      ],
+      "correctAnswer": "Information transformer",
+      "explanation": "The correct answer is A) Information transformer. (Software Characteristics)"
+    },
+    {
+      "questionText": "Operating systems, networks and software tools are examples of software acting as:",
+      "options": [
+        "Hardware",
+        "The vehicle used to deliver a product",
+        "A manual process",
+        "A product only"
+      ],
+      "correctAnswer": "The vehicle used to deliver a product",
+      "explanation": "The correct answer is B) The vehicle used to deliver a product. (Software Characteristics)"
+    },
+    {
+      "questionText": "IEEE defines software as a collection of:",
+      "options": [
+        "Hardware and drivers",
+        "Only source code and compilers",
+        "Only computer programs",
+        "Programs, procedures, rules, and associated documentation and data"
+      ],
+      "correctAnswer": "Programs, procedures, rules, and associated documentation and data",
+      "explanation": "The correct answer is D) Programs, procedures, rules, and associated documentation and data. (Software Characteristics)"
+    },
+    {
+      "questionText": "Which of the following is NOT a component of software?",
+      "options": [
+        "Instructions or computer programs",
+        "Documentation",
+        "Hardware circuits",
+        "Data structures"
+      ],
+      "correctAnswer": "Hardware circuits",
+      "explanation": "The correct answer is C) Hardware circuits. (Software Characteristics)"
+    },
+    {
+      "questionText": "Data structures in software are used to:",
+      "options": [
+        "Store information required by programs to work upon",
+        "Test the code",
+        "Provide the desired features",
+        "Describe the use of programs"
+      ],
+      "correctAnswer": "Store information required by programs to work upon",
+      "explanation": "The correct answer is A) Store information required by programs to work upon. (Software Characteristics)"
+    },
+    {
+      "questionText": "Documentation in software describes:",
+      "options": [
+        "The hardware layout",
+        "The compiler options",
+        "The data types only",
+        "The operation and use of programs"
+      ],
+      "correctAnswer": "The operation and use of programs",
+      "explanation": "The correct answer is D) The operation and use of programs. (Software Characteristics)"
+    },
+    {
+      "questionText": "Unlike a simple program, a programming system product is generally used by:",
+      "options": [
+        "Only the author",
+        "Only hardware vendors",
+        "People other than the developers",
+        "Only testers"
+      ],
+      "correctAnswer": "People other than the developers",
+      "explanation": "The correct answer is C) People other than the developers. (Software Characteristics)"
+    },
+    {
+      "questionText": "Software falls under the category of:",
+      "options": [
+        "Manufactured good",
+        "Programming system product",
+        "Hardware product",
+        "Program"
+      ],
+      "correctAnswer": "Programming system product",
+      "explanation": "The correct answer is B) Programming system product. (Software Characteristics)"
+    },
+    {
+      "questionText": "Why is software generally provided with a proper user interface?",
+      "options": [
+        "To avoid testing",
+        "Users have different backgrounds",
+        "Because of hardware limits",
+        "To increase file size"
+      ],
+      "correctAnswer": "Users have different backgrounds",
+      "explanation": "The correct answer is B) Users have different backgrounds. (Software Characteristics)"
+    },
+    {
+      "questionText": "A software process is defined as:",
+      "options": [
+        "A framework for the tasks required to build high-quality software",
+        "A programming language",
+        "A set of hardware components",
+        "A user manual"
+      ],
+      "correctAnswer": "A framework for the tasks required to build high-quality software",
+      "explanation": "The correct answer is A) A framework for the tasks required to build high-quality software. (Software Characteristics)"
+    },
+    {
+      "questionText": "The desired result of a software process is:",
+      "options": [
+        "Complex code",
+        "Large documentation only",
+        "Fast but poor software",
+        "High-quality software at low cost"
+      ],
+      "correctAnswer": "High-quality software at low cost",
+      "explanation": "The correct answer is D) High-quality software at low cost. (Software Characteristics)"
+    },
+    {
+      "questionText": "The fundamental objectives of a software process are:",
+      "options": [
+        "Speed and secrecy",
+        "Simplicity and beauty",
+        "Optimality and scalability",
+        "Portability and security"
+      ],
+      "correctAnswer": "Optimality and scalability",
+      "explanation": "The correct answer is C) Optimality and scalability. (Software Characteristics)"
+    },
+    {
+      "questionText": "\"Optimality\" of a process means that it should:",
+      "options": [
+        "Be applicable for large projects",
+        "Support change",
+        "Be predictable",
+        "Produce high-quality software at low cost"
+      ],
+      "correctAnswer": "Produce high-quality software at low cost",
+      "explanation": "The correct answer is D) Produce high-quality software at low cost. (Software Characteristics)"
+    },
+    {
+      "questionText": "\"Scalability\" of a process means that it should:",
+      "options": [
+        "Be applicable for large software projects",
+        "Remove documentation",
+        "Reduce testing",
+        "Produce software at low cost"
+      ],
+      "correctAnswer": "Be applicable for large software projects",
+      "explanation": "The correct answer is A) Be applicable for large software projects. (Software Characteristics)"
+    },
+    {
+      "questionText": "A process that cannot handle large software projects is said to lack:",
+      "options": [
+        "Optimality",
+        "Portability",
+        "Maintainability",
+        "Scalability"
+      ],
+      "correctAnswer": "Scalability",
+      "explanation": "The correct answer is D) Scalability. (Software Characteristics)"
+    },
+    {
+      "questionText": "Which property determines how accurately the outcome of a project can be predicted before completion?",
+      "options": [
+        "Predictability",
+        "Maintainability",
+        "Portability",
+        "Testability"
+      ],
+      "correctAnswer": "Predictability",
+      "explanation": "The correct answer is A) Predictability. (Software Characteristics)"
+    },
+    {
+      "questionText": "A predictable process is also said to be under:",
+      "options": [
+        "Manual control",
+        "Statistical control",
+        "Hardware control",
+        "Legal control"
+      ],
+      "correctAnswer": "Statistical control",
+      "explanation": "The correct answer is B) Statistical control. (Software Characteristics)"
+    },
+    {
+      "questionText": "Which cost generally exceeds the development cost during the life of software?",
+      "options": [
+        "Licensing cost",
+        "Training cost",
+        "Maintenance cost",
+        "Hardware cost"
+      ],
+      "correctAnswer": "Maintenance cost",
+      "explanation": "The correct answer is C) Maintenance cost. (Software Characteristics)"
+    },
+    {
+      "questionText": "Which should be the goal of a process, according to the Bell Labs survey discussed?",
+      "options": [
+        "Reduce effort of design and coding",
+        "Eliminate all testing",
+        "Reduce the cost of testing and maintenance",
+        "Reduce documentation"
+      ],
+      "correctAnswer": "Reduce the cost of testing and maintenance",
+      "explanation": "The correct answer is C) Reduce the cost of testing and maintenance. (Software Characteristics)"
+    },
+    {
+      "questionText": "Errors should ideally be detected:",
+      "options": [
+        "In the phase in which they originated",
+        "During maintenance",
+        "Only during acceptance testing",
+        "After deployment"
+      ],
+      "correctAnswer": "In the phase in which they originated",
+      "explanation": "The correct answer is A) In the phase in which they originated. (Software Characteristics)"
+    },
+    {
+      "questionText": "The cost of correcting an error depends on:",
+      "options": [
+        "When the error is detected and corrected",
+        "The programming language",
+        "The hardware used",
+        "The size of the team"
+      ],
+      "correctAnswer": "When the error is detected and corrected",
+      "explanation": "The correct answer is A) When the error is detected and corrected. (Software Characteristics)"
+    },
+    {
+      "questionText": "If an error is corrected after coding, then:",
+      "options": [
+        "Only the code changes",
+        "Both design and code have to be changed",
+        "Nothing changes",
+        "Only requirements change"
+      ],
+      "correctAnswer": "Both design and code have to be changed",
+      "explanation": "The correct answer is B) Both design and code have to be changed. (Software Characteristics)"
+    },
+    {
+      "questionText": "A process that learns from previous projects and improves itself exhibits:",
+      "options": [
+        "Process improvement",
+        "Predictability",
+        "Scalability",
+        "Testability"
+      ],
+      "correctAnswer": "Process improvement",
+      "explanation": "The correct answer is A) Process improvement. (Software Characteristics)"
+    },
+    {
+      "questionText": "Why should a software process not be a static entity?",
+      "options": [
+        "Because languages change yearly",
+        "Because it must improve to satisfy goals such as quality improvement and cost reduction",
+        "Because hardware changes",
+        "Because users demand it"
+      ],
+      "correctAnswer": "Because it must improve to satisfy goals such as quality improvement and cost reduction",
+      "explanation": "The correct answer is B) Because it must improve to satisfy goals such as quality improvement and cost reduction. (Software Characteristics)"
+    },
+    {
+      "questionText": "The product of software engineering is a:",
+      "options": [
+        "Circuit",
+        "Dam",
+        "Plane",
+        "Software system"
+      ],
+      "correctAnswer": "Software system",
+      "explanation": "The correct answer is D) Software system. (Software Characteristics)"
+    },
+    {
+      "questionText": "Software, unlike other engineered products, is:",
+      "options": [
+        "A physical entity",
+        "Tangible",
+        "Always manufactured",
+        "A logical entity"
+      ],
+      "correctAnswer": "A logical entity",
+      "explanation": "The correct answer is D) A logical entity. (Software Characteristics)"
+    },
+    {
+      "questionText": "Software is developed or engineered; it is:",
+      "options": [
+        "Always automated",
+        "Cheap to manufacture",
+        "Manufactured on an assembly line",
+        "Not manufactured"
+      ],
+      "correctAnswer": "Not manufactured",
+      "explanation": "The correct answer is D) Not manufactured. (Software Characteristics)"
+    },
+    {
+      "questionText": "For software, \"manufacturing\" is a trivial process of:",
+      "options": [
+        "Design",
+        "Testing",
+        "Duplication",
+        "Assembly"
+      ],
+      "correctAnswer": "Duplication",
+      "explanation": "The correct answer is C) Duplication. (Software Characteristics)"
+    },
+    {
+      "questionText": "Software production primarily deals with:",
+      "options": [
+        "Hardware integration",
+        "Design and implementation",
+        "Manufacturing and packaging",
+        "Assembly and sales"
+      ],
+      "correctAnswer": "Design and implementation",
+      "explanation": "The correct answer is B) Design and implementation. (Software Characteristics)"
+    },
+    {
+      "questionText": "The characteristic that sets software apart from other engineering products, because it can be modified easily, is:",
+      "options": [
+        "Tangibility",
+        "Rigidity",
+        "Malleability",
+        "Durability"
+      ],
+      "correctAnswer": "Malleability",
+      "explanation": "The correct answer is C) Malleability. (Software Characteristics)"
+    },
+    {
+      "questionText": "A change in software should be viewed as a change in:",
+      "options": [
+        "Hardware",
+        "Code only",
+        "Design rather than code",
+        "Documentation only"
+      ],
+      "correctAnswer": "Design rather than code",
+      "explanation": "The correct answer is C) Design rather than code. (Software Characteristics)"
+    },
+    {
+      "questionText": "The hardware failure rate curve is commonly known as the:",
+      "options": [
+        "Bell curve",
+        "Bathtub curve",
+        "Learning curve",
+        "S-curve"
+      ],
+      "correctAnswer": "Bathtub curve",
+      "explanation": "The correct answer is B) Bathtub curve. (Software Characteristics)"
+    },
+    {
+      "questionText": "Hardware shows a high failure rate in its early life because of:",
+      "options": [
+        "Dust",
+        "Heat",
+        "Manufacturing or design defects",
+        "Wear and tear"
+      ],
+      "correctAnswer": "Manufacturing or design defects",
+      "explanation": "The correct answer is C) Manufacturing or design defects. (Software Characteristics)"
+    },
+    {
+      "questionText": "Hardware failure rate rises again over time because of:",
+      "options": [
+        "Software bugs",
+        "Better usage",
+        "Cumulative environmental effects like dust, vibration and temperature",
+        "Design defects"
+      ],
+      "correctAnswer": "Cumulative environmental effects like dust, vibration and temperature",
+      "explanation": "The correct answer is C) Cumulative environmental effects like dust, vibration and temperature. (Software Characteristics)"
+    },
+    {
+      "questionText": "Software is not susceptible to:",
+      "options": [
+        "Environmental maladies",
+        "Design defects",
+        "Errors",
+        "Changes"
+      ],
+      "correctAnswer": "Environmental maladies",
+      "explanation": "The correct answer is A) Environmental maladies. (Software Characteristics)"
+    },
+    {
+      "questionText": "In the actual software failure curve, spikes appear because:",
+      "options": [
+        "Hardware wears out",
+        "Power failures occur",
+        "Users misuse it",
+        "Changes made during maintenance introduce new defects"
+      ],
+      "correctAnswer": "Changes made during maintenance introduce new defects",
+      "explanation": "The correct answer is D) Changes made during maintenance introduce new defects. (Software Characteristics)"
+    },
+    {
+      "questionText": "Software is said to deteriorate because of:",
+      "options": [
+        "Overheating",
+        "Continuous change requests",
+        "Dust",
+        "Environmental wear"
+      ],
+      "correctAnswer": "Continuous change requests",
+      "explanation": "The correct answer is B) Continuous change requests. (Software Characteristics)"
+    },
+    {
+      "questionText": "When a hardware component wears out, it is replaced by a spare part. For software:",
+      "options": [
+        "Spare parts are readily available",
+        "Patches are called spare parts",
+        "Spare parts are free",
+        "No such spare parts exist"
+      ],
+      "correctAnswer": "No such spare parts exist",
+      "explanation": "The correct answer is D) No such spare parts exist. (Software Characteristics)"
+    },
+    {
+      "questionText": "Maintenance of software compared to hardware is:",
+      "options": [
+        "The same",
+        "Easier",
+        "Much more difficult",
+        "Not required"
+      ],
+      "correctAnswer": "Much more difficult",
+      "explanation": "The correct answer is C) Much more difficult. (Software Characteristics)"
+    },
+    {
+      "questionText": "Most software is:",
+      "options": [
+        "Always off the shelf",
+        "Assembled from existing components",
+        "Hardware-based",
+        "Custom-built"
+      ],
+      "correctAnswer": "Custom-built",
+      "explanation": "The correct answer is D) Custom-built. (Software Characteristics)"
+    },
+    {
+      "questionText": "The concept of building software from existing components is known as:",
+      "options": [
+        "Software deterioration",
+        "Software reusability",
+        "Software duplication",
+        "Software piracy"
+      ],
+      "correctAnswer": "Software reusability",
+      "explanation": "The correct answer is B) Software reusability. (Software Characteristics)"
+    },
+    {
+      "questionText": "Which technology has helped create software engineering components?",
+      "options": [
+        "Batch processing",
+        "Assembly language",
+        "Object-oriented technology",
+        "Procedural technology"
+      ],
+      "correctAnswer": "Object-oriented technology",
+      "explanation": "The correct answer is C) Object-oriented technology. (Software Characteristics)"
+    },
+    {
+      "questionText": "Software can be classified into which two categories?",
+      "options": [
+        "Hardware and firmware",
+        "Free and paid",
+        "Custom and packaged",
+        "Application and system software"
+      ],
+      "correctAnswer": "Application and system software",
+      "explanation": "The correct answer is D) Application and system software. (Software Characteristics)"
+    },
+    {
+      "questionText": "Which of the following is application software?",
+      "options": [
+        "Linker",
+        "Device driver",
+        "Web browser",
+        "Operating system"
+      ],
+      "correctAnswer": "Web browser",
+      "explanation": "The correct answer is C) Web browser. (Software Characteristics)"
+    },
+    {
+      "questionText": "Which is an example of system software?",
+      "options": [
+        "Web browser",
+        "Games",
+        "Office software",
+        "Debugger"
+      ],
+      "correctAnswer": "Debugger",
+      "explanation": "The correct answer is D) Debugger. (Software Characteristics)"
+    },
+    {
+      "questionText": "Copyrighted software distributed free for a trial period is called:",
+      "options": [
+        "Freeware",
+        "Custom software",
+        "Shareware",
+        "Public-domain software"
+      ],
+      "correctAnswer": "Shareware",
+      "explanation": "The correct answer is C) Shareware. (Software Characteristics)"
+    },
+    {
+      "questionText": "Tailor-made software developed at a user's request is:",
+      "options": [
+        "Custom software",
+        "Freeware",
+        "Shareware",
+        "Packaged software"
+      ],
+      "correctAnswer": "Custom software",
+      "explanation": "The correct answer is A) Custom software. (Software Characteristics)"
+    },
+    {
+      "questionText": "Software donated for public use with no copyright restrictions is:",
+      "options": [
+        "Shareware",
+        "Custom software",
+        "Public-domain software",
+        "Packaged software"
+      ],
+      "correctAnswer": "Public-domain software",
+      "explanation": "The correct answer is C) Public-domain software. (Software Characteristics)"
+    },
+    {
+      "questionText": "Copyrighted software provided at no cost is called:",
+      "options": [
+        "Custom software",
+        "Freeware",
+        "Shareware",
+        "Packaged software"
+      ],
+      "correctAnswer": "Freeware",
+      "explanation": "The correct answer is B) Freeware. (Software Characteristics)"
+    },
+    {
+      "questionText": "Software that serves as the interface between user, application software and hardware is:",
+      "options": [
+        "Browser",
+        "Compiler",
+        "Operating system",
+        "Utility software"
+      ],
+      "correctAnswer": "Operating system",
+      "explanation": "The correct answer is C) Operating system. (Software Characteristics)"
+    },
+    {
+      "questionText": "Anti-virus software, firewalls and disk defragmenters are examples of:",
+      "options": [
+        "Utility software",
+        "Custom software",
+        "Shareware",
+        "Application software"
+      ],
+      "correctAnswer": "Utility software",
+      "explanation": "The correct answer is A) Utility software. (Software Characteristics)"
+    }
+  ]
+}

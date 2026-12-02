@@ -1,0 +1,581 @@
+{
+  "category": "Agile & DevOps",
+  "session": 14,
+  "title": "Session 14: Continuous Integration and Delivery",
+  "shortTitle": "Continuous Integration and Delivery",
+  "totalQuestions": 52,
+  "questions": [
+    {
+      "questionText": "Continuous Integration (CI) is a practice that helps developers:",
+      "options": [
+        "Integrate their code into the repository multiple times a day",
+        "Deploy manually",
+        "Avoid committing",
+        "Integrate code once a month"
+      ],
+      "correctAnswer": "Integrate their code into the repository multiple times a day",
+      "explanation": "The correct answer is A) Integrate their code into the repository multiple times a day. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "In CI, if developer A works offline until the end and developer B commits earlier, then A will:",
+      "options": [
+        "Skip testing",
+        "Always be up to date",
+        "Be working on an old version while the repository has the latest",
+        "Have no conflict"
+      ],
+      "correctAnswer": "Be working on an old version while the repository has the latest",
+      "explanation": "The correct answer is C) Be working on an old version while the repository has the latest. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "A key advantage of CI is that developers can:",
+      "options": [
+        "Skip commits",
+        "Find out quickly where things went wrong and fix errors early",
+        "Avoid testing",
+        "Delay fixing errors"
+      ],
+      "correctAnswer": "Find out quickly where things went wrong and fix errors early",
+      "explanation": "The correct answer is B) Find out quickly where things went wrong and fix errors early. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "CI can be described as:",
+      "options": [
+        "A deployment tool",
+        "A one-time activity",
+        "Continuous communication between team members",
+        "A hardware setup"
+      ],
+      "correctAnswer": "Continuous communication between team members",
+      "explanation": "The correct answer is C) Continuous communication between team members. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Which CI best practice suggests preferably a single mainline per project?",
+      "options": [
+        "Automate the build",
+        "Fix broken builds",
+        "Maintain a single source repository",
+        "Keep the build fast"
+      ],
+      "correctAnswer": "Maintain a single source repository",
+      "explanation": "The correct answer is C) Maintain a single source repository. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Which CI best practice automates tasks like compiling, moving files and loading schemas?",
+      "options": [
+        "Make build self-testing",
+        "Keep build fast",
+        "Automate the build",
+        "Maintain a single repo"
+      ],
+      "correctAnswer": "Automate the build",
+      "explanation": "The correct answer is C) Automate the build. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Which CI practice says that if the self-test fails, the build must fail?",
+      "options": [
+        "Automate deployment",
+        "Make your build self-testing",
+        "Everyone can see",
+        "Keep the build fast"
+      ],
+      "correctAnswer": "Make your build self-testing",
+      "explanation": "The correct answer is B) Make your build self-testing. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "\"Everyone commits to the mainline every day\" lets developers:",
+      "options": [
+        "Delay integration",
+        "Avoid testing",
+        "Know about the latest changes made to the product",
+        "Hide changes"
+      ],
+      "correctAnswer": "Know about the latest changes made to the product",
+      "explanation": "The correct answer is C) Know about the latest changes made to the product. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Each commit should build the mainline on:",
+      "options": [
+        "A paper form",
+        "An integration machine",
+        "A phone",
+        "A personal laptop"
+      ],
+      "correctAnswer": "An integration machine",
+      "explanation": "The correct answer is B) An integration machine. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "When a mainline build fails, the developer should:",
+      "options": [
+        "Ignore it",
+        "Wait a week",
+        "Fix it immediately",
+        "Revert all changes"
+      ],
+      "correctAnswer": "Fix it immediately",
+      "explanation": "The correct answer is C) Fix it immediately. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "\"Keep the build fast\" means the build should take:",
+      "options": [
+        "As long as possible",
+        "No time",
+        "Exactly 1 hour",
+        "As little time as possible"
+      ],
+      "correctAnswer": "As little time as possible",
+      "explanation": "The correct answer is D) As little time as possible. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "\"Test in a clone of the production environment\" helps to:",
+      "options": [
+        "Get a feel for the correct output of the build",
+        "Save cost",
+        "Avoid testing",
+        "Hide errors"
+      ],
+      "correctAnswer": "Get a feel for the correct output of the build",
+      "explanation": "The correct answer is A) Get a feel for the correct output of the build. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "\"Make it easy for anyone to get the latest executable\" means:",
+      "options": [
+        "Only testers get it",
+        "Nothing should be hidden from the team",
+        "Only managers get it",
+        "Only customers get it"
+      ],
+      "correctAnswer": "Nothing should be hidden from the team",
+      "explanation": "The correct answer is B) Nothing should be hidden from the team. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "\"Everyone can see what is happening\" means each team member should:",
+      "options": [
+        "See nothing",
+        "Not see changes",
+        "Have a clear picture of the system's state and review changes",
+        "See only their work"
+      ],
+      "correctAnswer": "Have a clear picture of the system's state and review changes",
+      "explanation": "The correct answer is C) Have a clear picture of the system's state and review changes. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "\"Automate deployment\" means developers get scripts that:",
+      "options": [
+        "Test code",
+        "Delete builds",
+        "Write code",
+        "Easily deploy builds"
+      ],
+      "correctAnswer": "Easily deploy builds",
+      "explanation": "The correct answer is D) Easily deploy builds. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "CD can be achieved with the help of:",
+      "options": [
+        "Documentation",
+        "Continuous Integration",
+        "Waterfall",
+        "Manual deployment"
+      ],
+      "correctAnswer": "Continuous Integration",
+      "explanation": "The correct answer is B) Continuous Integration. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "In CI, developers must ensure the build is:",
+      "options": [
+        "Tested before uploading into the repository",
+        "Deleted",
+        "Rushed",
+        "Untested"
+      ],
+      "correctAnswer": "Tested before uploading into the repository",
+      "explanation": "The correct answer is A) Tested before uploading into the repository. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "A risk of CI is that:",
+      "options": [
+        "It needs no testing",
+        "It is too slow",
+        "It removes the repository",
+        "Faster speed may lead to insufficient testing"
+      ],
+      "correctAnswer": "Faster speed may lead to insufficient testing",
+      "explanation": "The correct answer is D) Faster speed may lead to insufficient testing. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Automating integration tasks ensures:",
+      "options": [
+        "Developers commit fewer errors",
+        "More errors",
+        "No tests",
+        "Slower delivery"
+      ],
+      "correctAnswer": "Developers commit fewer errors",
+      "explanation": "The correct answer is A) Developers commit fewer errors. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "The most appealing advantage of CI is:",
+      "options": [
+        "Less back-tracking of errors and fixing errors early",
+        "More errors",
+        "Higher cost",
+        "More manual work"
+      ],
+      "correctAnswer": "Less back-tracking of errors and fixing errors early",
+      "explanation": "The correct answer is A) Less back-tracking of errors and fixing errors early. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Frequent integration in CI is:",
+      "options": [
+        "Needed only once",
+        "Impossible",
+        "Not at all expensive",
+        "Very expensive"
+      ],
+      "correctAnswer": "Not at all expensive",
+      "explanation": "The correct answer is C) Not at all expensive. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Without CI, the time between integrations is:",
+      "options": [
+        "Constant",
+        "Shorter",
+        "Longer, making errors harder to identify and fix",
+        "Zero"
+      ],
+      "correctAnswer": "Longer, making errors harder to identify and fix",
+      "explanation": "The correct answer is C) Longer, making errors harder to identify and fix. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Continuous Delivery is a software development practice where developers:",
+      "options": [
+        "Release only manually in bulk",
+        "Develop software in short periods and ensure it can be reliably released at any time",
+        "Release once per year",
+        "Never release"
+      ],
+      "correctAnswer": "Develop software in short periods and ensure it can be reliably released at any time",
+      "explanation": "The correct answer is B) Develop software in short periods and ensure it can be reliably released at any time. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "In CD, changes may include:",
+      "options": [
+        "Only bug fixes",
+        "Only documentation",
+        "Only new features",
+        "New features, modified configuration or fixed errors"
+      ],
+      "correctAnswer": "New features, modified configuration or fixed errors",
+      "explanation": "The correct answer is D) New features, modified configuration or fixed errors. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "While performing CD, developers must ensure that the source code:",
+      "options": [
+        "Is hidden",
+        "Can always be deployed",
+        "Is obsolete",
+        "Never changes"
+      ],
+      "correctAnswer": "Can always be deployed",
+      "explanation": "The correct answer is B) Can always be deployed. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Which is a benefit of Continuous Delivery?",
+      "options": [
+        "Slower releases",
+        "Faster time to market",
+        "Lower quality",
+        "Higher cost"
+      ],
+      "correctAnswer": "Faster time to market",
+      "explanation": "The correct answer is B) Faster time to market. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Continuous Delivery ensures that software deployment is:",
+      "options": [
+        "Harder",
+        "Costlier",
+        "Easier and involves low risk",
+        "Riskier"
+      ],
+      "correctAnswer": "Easier and involves low risk",
+      "explanation": "The correct answer is C) Easier and involves low risk. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Tasks like deployment, environment provisioning and regression testing are automated in CD to:",
+      "options": [
+        "Increase errors",
+        "Reduce delivery time",
+        "Reduce quality",
+        "Delay delivery"
+      ],
+      "correctAnswer": "Reduce delivery time",
+      "explanation": "The correct answer is B) Reduce delivery time. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Due to automation of important stages, developers can achieve:",
+      "options": [
+        "More bugs",
+        "Lower quality",
+        "Higher quality",
+        "No difference"
+      ],
+      "correctAnswer": "Higher quality",
+      "explanation": "The correct answer is C) Higher quality. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "In CD, the cost of finding and fixing errors early is:",
+      "options": [
+        "Unknown",
+        "Substantially reduced",
+        "Unchanged",
+        "Increased"
+      ],
+      "correctAnswer": "Substantially reduced",
+      "explanation": "The correct answer is B) Substantially reduced. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Continuous Delivery results in \"Better products\" because:",
+      "options": [
+        "Users provide feedback while the product is still under development",
+        "Users are excluded",
+        "Fewer releases",
+        "No feedback"
+      ],
+      "correctAnswer": "Users provide feedback while the product is still under development",
+      "explanation": "The correct answer is A) Users provide feedback while the product is still under development. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "CD leads to \"Happier teams\" because:",
+      "options": [
+        "Developers gather user feedback and work to perfect the product",
+        "No releases",
+        "No users",
+        "Teams work overtime"
+      ],
+      "correctAnswer": "Developers gather user feedback and work to perfect the product",
+      "explanation": "The correct answer is A) Developers gather user feedback and work to perfect the product. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "In Continuous Delivery, the deployment to production is:",
+      "options": [
+        "Not done",
+        "Fully automated",
+        "Done by customer",
+        "A manual process"
+      ],
+      "correctAnswer": "A manual process",
+      "explanation": "The correct answer is D) A manual process. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Continuous Delivery doesn't complete the entire DevOps cycle because:",
+      "options": [
+        "It is too fast",
+        "It follows a manual deployment process",
+        "It has no code",
+        "It has no tests"
+      ],
+      "correctAnswer": "It follows a manual deployment process",
+      "explanation": "The correct answer is B) It follows a manual deployment process. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "In Continuous Testing, developers:",
+      "options": [
+        "Skip tests",
+        "Execute automated tests before delivering the product",
+        "Test after release",
+        "Test manually only"
+      ],
+      "correctAnswer": "Execute automated tests before delivering the product",
+      "explanation": "The correct answer is B) Execute automated tests before delivering the product. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "The goal of Continuous Testing is:",
+      "options": [
+        "Evaluating business risk coverage and rapid feedback about business risk in the latest build",
+        "Increasing cost",
+        "Writing code",
+        "Delaying release"
+      ],
+      "correctAnswer": "Evaluating business risk coverage and rapid feedback about business risk in the latest build",
+      "explanation": "The correct answer is A) Evaluating business risk coverage and rapid feedback about business risk in the latest build. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Continuous Testing acts as a borderline between:",
+      "options": [
+        "Integration and delivery",
+        "Design and test",
+        "Planning and coding",
+        "Release and retirement"
+      ],
+      "correctAnswer": "Integration and delivery",
+      "explanation": "The correct answer is A) Integration and delivery. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Continuous Testing evaluates the system requirements with respect to:",
+      "options": [
+        "Naming",
+        "Hardware",
+        "Business goals",
+        "Coding style"
+      ],
+      "correctAnswer": "Business goals",
+      "explanation": "The correct answer is C) Business goals. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Continuous Testing reduces delivery time by:",
+      "options": [
+        "Exposing and fixing risks early",
+        "Adding meetings",
+        "Adding steps",
+        "Skipping tests"
+      ],
+      "correctAnswer": "Exposing and fixing risks early",
+      "explanation": "The correct answer is A) Exposing and fixing risks early. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Because tests are automated, developers can concentrate on:",
+      "options": [
+        "Meetings",
+        "Enhancing the quality of the product",
+        "Manual reviews",
+        "Documentation"
+      ],
+      "correctAnswer": "Enhancing the quality of the product",
+      "explanation": "The correct answer is B) Enhancing the quality of the product. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "The last step in CI is:",
+      "options": [
+        "Release",
+        "Planning",
+        "Deployment",
+        "Integration of source code"
+      ],
+      "correctAnswer": "Integration of source code",
+      "explanation": "The correct answer is D) Integration of source code. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "In Continuous Deployment, deployment is:",
+      "options": [
+        "Automated",
+        "Manual",
+        "Done by customers",
+        "Skipped"
+      ],
+      "correctAnswer": "Automated",
+      "explanation": "The correct answer is A) Automated. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "In the SDLC, the correct order of CI, CD, and Continuous Deployment is:",
+      "options": [
+        "Continuous Deployment, CI, CD",
+        "CI, then CD, then Continuous Deployment",
+        "CI, Continuous Deployment, CD",
+        "CD, CI, Continuous Deployment"
+      ],
+      "correctAnswer": "CI, then CD, then Continuous Deployment",
+      "explanation": "The correct answer is B) CI, then CD, then Continuous Deployment. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "In Continuous Delivery, the lead time to deliver a change is:",
+      "options": [
+        "Zero",
+        "Low",
+        "High",
+        "Undefined"
+      ],
+      "correctAnswer": "High",
+      "explanation": "The correct answer is C) High. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Continuous Deployment involves ______ time to deliver a change.",
+      "options": [
+        "More",
+        "Less",
+        "Equal",
+        "Infinite"
+      ],
+      "correctAnswer": "Less",
+      "explanation": "The correct answer is B) Less. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Which of the following is NOT a CI best practice?",
+      "options": [
+        "Commit once a month",
+        "Fix broken builds immediately",
+        "Automate the build",
+        "Keep the build fast"
+      ],
+      "correctAnswer": "Commit once a month",
+      "explanation": "The correct answer is A) Commit once a month. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "The CI rule \"Fix broken builds immediately\" aims at:",
+      "options": [
+        "Adding bugs",
+        "Keeping the mainline healthy",
+        "Stopping builds",
+        "Delaying work"
+      ],
+      "correctAnswer": "Keeping the mainline healthy",
+      "explanation": "The correct answer is B) Keeping the mainline healthy. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Frequent integration reduces:",
+      "options": [
+        "Collaboration",
+        "Testing",
+        "Integration problems and rework",
+        "Code quality"
+      ],
+      "correctAnswer": "Integration problems and rework",
+      "explanation": "The correct answer is C) Integration problems and rework. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Version control flags a message when two developers:",
+      "options": [
+        "Save drafts",
+        "Work on separate files",
+        "Write different code",
+        "Commit changes to the same code simultaneously"
+      ],
+      "correctAnswer": "Commit changes to the same code simultaneously",
+      "explanation": "The correct answer is D) Commit changes to the same code simultaneously. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "CI helps ensure other team members can:",
+      "options": [
+        "Not see the changes",
+        "See nothing",
+        "Easily view the changes made",
+        "See only old code"
+      ],
+      "correctAnswer": "Easily view the changes made",
+      "explanation": "The correct answer is C) Easily view the changes made. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Which provides immediate feedback on business risks in the build?",
+      "options": [
+        "Contracts",
+        "Manual tests",
+        "Automated tests",
+        "User guides"
+      ],
+      "correctAnswer": "Automated tests",
+      "explanation": "The correct answer is C) Automated tests. (Continuous Integration and Delivery)"
+    },
+    {
+      "questionText": "Using CI, developers integrate:",
+      "options": [
+        "Only at release",
+        "Several times a day",
+        "Once a year",
+        "Once a quarter"
+      ],
+      "correctAnswer": "Several times a day",
+      "explanation": "The correct answer is B) Several times a day. (Continuous Integration and Delivery)"
+    }
+  ]
+}

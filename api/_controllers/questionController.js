@@ -537,11 +537,20 @@ async function computeQuestionCoverageSummary() {
     const enriched = resolveCategoryQuestionStats(categories, questionStats).map(item => {
         const packName = getHighDemandPackName(item.name);
         const packQuestions = packName ? getHighDemandPack(packName) : [];
+        const isCombinedTrack = String(item.name || '').includes(',');
+        const isDuplicateAlias = Number(item.directQuestionCount || 0) === 0 && Boolean(item.coveredByAlias);
+        const recommendedAction = item.questionCount === 0
+            ? (packName ? 'seed' : (isCombinedTrack ? 'disable' : 'generate'))
+            : (isDuplicateAlias ? 'disable' : 'keep');
+
         return {
             ...item,
             hasStarterPack: Boolean(packName),
             starterPackName: packName,
-            starterPackCount: packQuestions.length
+            starterPackCount: packQuestions.length,
+            isCombinedTrack,
+            isDuplicateAlias,
+            recommendedAction
         };
     });
 
@@ -560,6 +569,9 @@ async function computeQuestionCoverageSummary() {
                 hasStarterPack: true,
                 starterPackName: packName,
                 starterPackCount: packQuestions.length,
+                isCombinedTrack: false,
+                isDuplicateAlias: false,
+                recommendedAction: 'seed',
                 missingCategoryRecord: true
             });
         }
@@ -570,6 +582,12 @@ async function computeQuestionCoverageSummary() {
     const lowCoverageCategories = enabled.filter(c => c.questionCount > 0 && c.questionCount < 15);
     const populatedCategories = enabled.filter(c => c.questionCount > 0);
     const aliasCoveredCategories = enabled.filter(c => Boolean(c.coveredByAlias));
+    const unusedOrDuplicateCategories = enabled.filter(
+        c => !c.missingCategoryRecord && (
+            (c.questionCount === 0 && !c.hasStarterPack) ||
+            c.isDuplicateAlias
+        )
+    );
 
     return {
         totalCategories: enabled.length,
@@ -577,9 +595,11 @@ async function computeQuestionCoverageSummary() {
         emptyCount: emptyCategories.length,
         lowCoverageCount: lowCoverageCategories.length,
         aliasCoveredCount: aliasCoveredCategories.length,
+        unusedOrDuplicateCount: unusedOrDuplicateCategories.length,
         availableStarterPacks: HIGH_DEMAND_TECH_NAMES,
         emptyCategories,
         lowCoverageCategories,
+        unusedOrDuplicateCategories,
         categories: enriched
     };
 }

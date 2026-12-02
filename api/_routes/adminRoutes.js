@@ -5,7 +5,7 @@ const router = express.Router();
 const { authMiddleware, adminMiddleware } = require('../_middlewares/authMiddleware');
 
 const { getAllUsers } = require('../_controllers/authController');
-const { getCategories, createCategory, updateCategory, deleteCategory } = require('../_controllers/categoryController');
+const { getCategories, createCategory, updateCategory, deleteCategory, disableEmptyCategories } = require('../_controllers/categoryController');
 const {
     getQuestions,
     createQuestion,
@@ -155,6 +155,7 @@ router.put('/users/:id/role', async (req, res) => {
 // 2. /api/admin/technologies
 router.get('/technologies', getCategories);
 router.post('/technologies', createCategory);
+router.post('/technologies/disable-empty', disableEmptyCategories);
 router.put('/technologies/:id', updateCategory);
 router.delete('/technologies/:id', deleteCategory);
 

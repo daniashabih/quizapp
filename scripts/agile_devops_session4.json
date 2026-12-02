@@ -1,0 +1,669 @@
+{
+  "category": "Agile & DevOps",
+  "session": 4,
+  "title": "Session 4: Iterative Process Models",
+  "shortTitle": "Iterative Process Models",
+  "totalQuestions": 60,
+  "questions": [
+    {
+      "questionText": "Prototyping was developed to overcome the limitations of the:",
+      "options": [
+        "Scrum",
+        "Spiral model",
+        "XP",
+        "Waterfall model"
+      ],
+      "correctAnswer": "Waterfall model",
+      "explanation": "The correct answer is D) Waterfall model. (Iterative Process Models)"
+    },
+    {
+      "questionText": "A prototype is best described as:",
+      "options": [
+        "A model or simulation of the real thing",
+        "The final product",
+        "A test plan",
+        "A contract"
+      ],
+      "correctAnswer": "A model or simulation of the real thing",
+      "explanation": "The correct answer is A) A model or simulation of the real thing. (Iterative Process Models)"
+    },
+    {
+      "questionText": "A prototype may display functionality but may not actually hold:",
+      "options": [
+        "The actual logic/ full internals of the final product",
+        "A user interface",
+        "Any screens",
+        "Any users"
+      ],
+      "correctAnswer": "The actual logic/ full internals of the final product",
+      "explanation": "The correct answer is A) The actual logic/ full internals of the final product. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Software prototyping helps to know customer requirements at:",
+      "options": [
+        "Deployment",
+        "An initial stage",
+        "Only the end",
+        "Maintenance"
+      ],
+      "correctAnswer": "An initial stage",
+      "explanation": "The correct answer is B) An initial stage. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Which organizations are mentioned as following prototyping?",
+      "options": [
+        "Microsoft, Disney and Boeing",
+        "Google, Apple and Intel",
+        "Toyota, Ford and GM",
+        "Oracle, SAP and IBM"
+      ],
+      "correctAnswer": "Microsoft, Disney and Boeing",
+      "explanation": "The correct answer is A) Microsoft, Disney and Boeing. (Iterative Process Models)"
+    },
+    {
+      "questionText": "In the first step of designing a prototype, which requirements are identified?",
+      "options": [
+        "Performance and security details",
+        "Very basic requirements, especially user interface",
+        "Maintenance needs",
+        "Internal design details"
+      ],
+      "correctAnswer": "Very basic requirements, especially user interface",
+      "explanation": "The correct answer is B) Very basic requirements, especially user interface. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Which aspects are NOT considered in the basic requirements identification step?",
+      "options": [
+        "Basic features",
+        "User interface",
+        "Internal design, performance and security",
+        "Screens"
+      ],
+      "correctAnswer": "Internal design, performance and security",
+      "explanation": "The correct answer is C) Internal design, performance and security. (Iterative Process Models)"
+    },
+    {
+      "questionText": "The initial prototype illustrates:",
+      "options": [
+        "Very basic requirements and user interfaces",
+        "Final database",
+        "Deployment scripts",
+        "Marketing plans"
+      ],
+      "correctAnswer": "Very basic requirements and user interfaces",
+      "explanation": "The correct answer is A) Very basic requirements and user interfaces. (Iterative Process Models)"
+    },
+    {
+      "questionText": "In the review step of prototyping, the prototype is presented to:",
+      "options": [
+        "Only developers",
+        "Customer and other stakeholders",
+        "Only testers",
+        "Only managers"
+      ],
+      "correctAnswer": "Customer and other stakeholders",
+      "explanation": "The correct answer is B) Customer and other stakeholders. (Iterative Process Models)"
+    },
+    {
+      "questionText": "In the revision and enhancement step, factors negotiated with the customer include:",
+      "options": [
+        "Colors only",
+        "Time, budget constraints and technical feasibility",
+        "Logo only",
+        "Staff holidays"
+      ],
+      "correctAnswer": "Time, budget constraints and technical feasibility",
+      "explanation": "The correct answer is B) Time, budget constraints and technical feasibility. (Iterative Process Models)"
+    },
+    {
+      "questionText": "The prototype cycle repeats until:",
+      "options": [
+        "Budget ends",
+        "Customer is satisfied",
+        "Testing completes",
+        "Developers get bored"
+      ],
+      "correctAnswer": "Customer is satisfied",
+      "explanation": "The correct answer is B) Customer is satisfied. (Iterative Process Models)"
+    },
+    {
+      "questionText": "A vertical prototype is:",
+      "options": [
+        "A sales demo",
+        "A UI-level view of the entire system",
+        "A detailed explanation of a specific function or sub-system",
+        "A paper sketch"
+      ],
+      "correctAnswer": "A detailed explanation of a specific function or sub-system",
+      "explanation": "The correct answer is C) A detailed explanation of a specific function or sub-system. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Vertical prototypes are:",
+      "options": [
+        "Technical in nature",
+        "Only visual",
+        "Non-technical",
+        "Used for sales"
+      ],
+      "correctAnswer": "Technical in nature",
+      "explanation": "The correct answer is A) Technical in nature. (Iterative Process Models)"
+    },
+    {
+      "questionText": "A horizontal prototype displays:",
+      "options": [
+        "Test cases",
+        "Internal functions in depth",
+        "The user interface giving a wider view of the entire system",
+        "Database structure"
+      ],
+      "correctAnswer": "The user interface giving a wider view of the entire system",
+      "explanation": "The correct answer is C) The user interface giving a wider view of the entire system. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Horizontal prototypes may be used in:",
+      "options": [
+        "Unit testing",
+        "Deployment",
+        "Sales demos",
+        "Code review"
+      ],
+      "correctAnswer": "Sales demos",
+      "explanation": "The correct answer is C) Sales demos. (Iterative Process Models)"
+    },
+    {
+      "questionText": "The prototype model is best suited for projects that:",
+      "options": [
+        "Do heavy data processing with little UI",
+        "Need a lot of interaction with end users",
+        "Are embedded firmware",
+        "Have no users"
+      ],
+      "correctAnswer": "Need a lot of interaction with end users",
+      "explanation": "The correct answer is B) Need a lot of interaction with end users. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Which projects typically do NOT benefit from prototyping?",
+      "options": [
+        "Online systems",
+        "Heavy data processing with very little user interface",
+        "Web interfaces",
+        "HCI systems"
+      ],
+      "correctAnswer": "Heavy data processing with very little user interface",
+      "explanation": "The correct answer is B) Heavy data processing with very little user interface. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Prototyping is useful when users are:",
+      "options": [
+        "Hostile",
+        "Unwilling",
+        "Never available",
+        "Uncomfortable with hypothetical models"
+      ],
+      "correctAnswer": "Uncomfortable with hypothetical models",
+      "explanation": "The correct answer is D) Uncomfortable with hypothetical models. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Prototyping is considered when requirements are:",
+      "options": [
+        "Uncertain",
+        "Fixed",
+        "Frozen",
+        "Complete"
+      ],
+      "correctAnswer": "Uncertain",
+      "explanation": "The correct answer is A) Uncertain. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Prototyping is beneficial when the project has:",
+      "options": [
+        "A long development time",
+        "A fixed design",
+        "No users",
+        "Zero risk"
+      ],
+      "correctAnswer": "A long development time",
+      "explanation": "The correct answer is A) A long development time. (Iterative Process Models)"
+    },
+    {
+      "questionText": "A critical system needed immediately is a good case for prototyping because:",
+      "options": [
+        "It removes users",
+        "It avoids testing",
+        "It is cheaper",
+        "Prototyping tools are designed for quick implementation"
+      ],
+      "correctAnswer": "Prototyping tools are designed for quick implementation",
+      "explanation": "The correct answer is D) Prototyping tools are designed for quick implementation. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Which is an advantage of prototyping?",
+      "options": [
+        "No customer feedback",
+        "Active involvement of users",
+        "No iteration",
+        "Zero change requests"
+      ],
+      "correctAnswer": "Active involvement of users",
+      "explanation": "The correct answer is B) Active involvement of users. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Prototyping helps detect problems:",
+      "options": [
+        "Later",
+        "Earlier",
+        "Only after delivery",
+        "Never"
+      ],
+      "correctAnswer": "Earlier",
+      "explanation": "The correct answer is B) Earlier. (Iterative Process Models)"
+    },
+    {
+      "questionText": "The major disadvantage of prototyping is:",
+      "options": [
+        "Lack of user involvement",
+        "Excessive change requests",
+        "No early view",
+        "No feedback"
+      ],
+      "correctAnswer": "Excessive change requests",
+      "explanation": "The correct answer is B) Excessive change requests. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Why do users request repeated changes in prototyping?",
+      "options": [
+        "They dislike prototypes",
+        "They re-examine the prototype at each stage and think of new features",
+        "The team asks for it",
+        "It is required by law"
+      ],
+      "correctAnswer": "They re-examine the prototype at each stage and think of new features",
+      "explanation": "The correct answer is B) They re-examine the prototype at each stage and think of new features. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Evolutionary models are:",
+      "options": [
+        "Iterative",
+        "One-shot",
+        "Linear",
+        "Sequential"
+      ],
+      "correctAnswer": "Iterative",
+      "explanation": "The correct answer is A) Iterative. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Evolutionary models enable engineers to develop:",
+      "options": [
+        "Hardware",
+        "One version only",
+        "Only documents",
+        "Increasingly more complete versions of software"
+      ],
+      "correctAnswer": "Increasingly more complete versions of software",
+      "explanation": "The correct answer is D) Increasingly more complete versions of software. (Iterative Process Models)"
+    },
+    {
+      "questionText": "In the Waterfall model, tasks are contained:",
+      "options": [
+        "Randomly",
+        "Time-based",
+        "Functionally",
+        "Per user"
+      ],
+      "correctAnswer": "Functionally",
+      "explanation": "The correct answer is C) Functionally. (Iterative Process Models)"
+    },
+    {
+      "questionText": "In the iterative model, tasks are contained:",
+      "options": [
+        "Time-based",
+        "By user",
+        "Functionally",
+        "By document"
+      ],
+      "correctAnswer": "Time-based",
+      "explanation": "The correct answer is A) Time-based. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Unlike Waterfall, the iterative model does not start with:",
+      "options": [
+        "All requirements upfront",
+        "A part of the software",
+        "Implementation",
+        "Review"
+      ],
+      "correctAnswer": "All requirements upfront",
+      "explanation": "The correct answer is A) All requirements upfront. (Iterative Process Models)"
+    },
+    {
+      "questionText": "In an iterative process, a new version of software is created:",
+      "options": [
+        "Once per year",
+        "For each cycle",
+        "Only at the end",
+        "Never"
+      ],
+      "correctAnswer": "For each cycle",
+      "explanation": "The correct answer is B) For each cycle. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Every iteration acts like a:",
+      "options": [
+        "Maintenance task",
+        "Unit test",
+        "Mini waterfall model",
+        "Release"
+      ],
+      "correctAnswer": "Mini waterfall model",
+      "explanation": "The correct answer is C) Mini waterfall model. (Iterative Process Models)"
+    },
+    {
+      "questionText": "At the end of each iteration, what is delivered?",
+      "options": [
+        "Nothing",
+        "Working software",
+        "Only plans",
+        "Only documents"
+      ],
+      "correctAnswer": "Working software",
+      "explanation": "The correct answer is B) Working software. (Iterative Process Models)"
+    },
+    {
+      "questionText": "The key to successful iterative development is correct validation of requirements, verification and:",
+      "options": [
+        "Coding standards",
+        "Testing of each version against requirements",
+        "Team size",
+        "Budget cuts"
+      ],
+      "correctAnswer": "Testing of each version against requirements",
+      "explanation": "The correct answer is B) Testing of each version against requirements. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Which is a benefit of the iterative approach?",
+      "options": [
+        "It tolerates changing requirements",
+        "It is slower always",
+        "It forbids change",
+        "It has big-bang integration"
+      ],
+      "correctAnswer": "It tolerates changing requirements",
+      "explanation": "The correct answer is A) It tolerates changing requirements. (Iterative Process Models)"
+    },
+    {
+      "questionText": "In the iterative approach, integration is:",
+      "options": [
+        "Progressive",
+        "Done by customer",
+        "One big bang at the end",
+        "Never done"
+      ],
+      "correctAnswer": "Progressive",
+      "explanation": "The correct answer is A) Progressive. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Integration in non-iterative projects may take up to what portion of total effort?",
+      "options": [
+        "90%",
+        "40%",
+        "5%",
+        "10%"
+      ],
+      "correctAnswer": "40%",
+      "explanation": "The correct answer is B) 40%. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Iterative integration is broken into how many smaller integrations (per the text)?",
+      "options": [
+        "One",
+        "Two to three",
+        "Six to nine",
+        "Ten to twenty"
+      ],
+      "correctAnswer": "Six to nine",
+      "explanation": "The correct answer is C) Six to nine. (Iterative Process Models)"
+    },
+    {
+      "questionText": "In iterative development, risks are:",
+      "options": [
+        "Mitigated earlier",
+        "Ignored",
+        "Increased",
+        "Discovered at the end"
+      ],
+      "correctAnswer": "Mitigated earlier",
+      "explanation": "The correct answer is A) Mitigated earlier. (Iterative Process Models)"
+    },
+    {
+      "questionText": "In iterative development, testers start testing:",
+      "options": [
+        "Never",
+        "After release",
+        "Early",
+        "Late"
+      ],
+      "correctAnswer": "Early",
+      "explanation": "The correct answer is C) Early. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Iterative approach facilitates:",
+      "options": [
+        "Late testing",
+        "Reuse",
+        "Duplication",
+        "Rigid designs"
+      ],
+      "correctAnswer": "Reuse",
+      "explanation": "The correct answer is B) Reuse. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Iterative development results in a more:",
+      "options": [
+        "Fragile product",
+        "Robust product",
+        "Costly product always",
+        "Undocumented product"
+      ],
+      "correctAnswer": "Robust product",
+      "explanation": "The correct answer is B) Robust product. (Iterative Process Models)"
+    },
+    {
+      "questionText": "COTS stands for:",
+      "options": [
+        "Custom Off-The-Shelf",
+        "Common Open Technology Standard",
+        "Commercial-Off-the-Shelf",
+        "Cost of Time Savings"
+      ],
+      "correctAnswer": "Commercial-Off-the-Shelf",
+      "explanation": "The correct answer is C) Commercial-Off-the-Shelf. (Iterative Process Models)"
+    },
+    {
+      "questionText": "A problem of the initial release in evolutionary development is that it may be:",
+      "options": [
+        "Too secure",
+        "Optimized for demonstration, so architecture does not scale",
+        "Too detailed",
+        "Fully tested"
+      ],
+      "correctAnswer": "Optimized for demonstration, so architecture does not scale",
+      "explanation": "The correct answer is B) Optimized for demonstration, so architecture does not scale. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Initial releases often defer considerations such as:",
+      "options": [
+        "User interface",
+        "Screens",
+        "Security, fault-tolerance and distributed processing",
+        "Logos"
+      ],
+      "correctAnswer": "Security, fault-tolerance and distributed processing",
+      "explanation": "The correct answer is C) Security, fault-tolerance and distributed processing. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Which model was proposed by Boehm in 1988?",
+      "options": [
+        "Waterfall model",
+        "Prototype model",
+        "V-model",
+        "Spiral model"
+      ],
+      "correctAnswer": "Spiral model",
+      "explanation": "The correct answer is D) Spiral model. (Iterative Process Models)"
+    },
+    {
+      "questionText": "The spiral model couples the iterative nature of prototyping with:",
+      "options": [
+        "Controlled, systematic aspects of the linear sequential model",
+        "Scrum events",
+        "Kanban",
+        "Pair programming"
+      ],
+      "correctAnswer": "Controlled, systematic aspects of the linear sequential model",
+      "explanation": "The correct answer is A) Controlled, systematic aspects of the linear sequential model. (Iterative Process Models)"
+    },
+    {
+      "questionText": "A key feature that determines the next step in spiral model is:",
+      "options": [
+        "Risk assessment",
+        "Team size",
+        "Brand",
+        "Colour scheme"
+      ],
+      "correctAnswer": "Risk assessment",
+      "explanation": "The correct answer is A) Risk assessment. (Iterative Process Models)"
+    },
+    {
+      "questionText": "In the spiral model, inner cycles represent:",
+      "options": [
+        "Final testing",
+        "Deployment",
+        "Maintenance",
+        "Early phases such as requirements analysis and prototyping"
+      ],
+      "correctAnswer": "Early phases such as requirements analysis and prototyping",
+      "explanation": "The correct answer is D) Early phases such as requirements analysis and prototyping. (Iterative Process Models)"
+    },
+    {
+      "questionText": "The spiral model is divided into framework activities also called:",
+      "options": [
+        "Task regions",
+        "Sprints",
+        "Epics",
+        "Stories"
+      ],
+      "correctAnswer": "Task regions",
+      "explanation": "The correct answer is A) Task regions. (Iterative Process Models)"
+    },
+    {
+      "questionText": "How many task regions does the spiral model in the text contain?",
+      "options": [
+        "Six",
+        "Five",
+        "Four",
+        "Three"
+      ],
+      "correctAnswer": "Six",
+      "explanation": "The correct answer is A) Six. (Iterative Process Models)"
+    },
+    {
+      "questionText": "In the spiral model, which task region defines resources and timelines?",
+      "options": [
+        "Planning",
+        "Customer evaluation",
+        "Engineering",
+        "Risk analysis"
+      ],
+      "correctAnswer": "Planning",
+      "explanation": "The correct answer is A) Planning. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Which task region assesses technical and management risks?",
+      "options": [
+        "Risk analysis",
+        "Planning",
+        "Context",
+        "Construction"
+      ],
+      "correctAnswer": "Risk analysis",
+      "explanation": "The correct answer is A) Risk analysis. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Which task region builds representations of the application?",
+      "options": [
+        "Risk analysis",
+        "Engineering",
+        "Evaluation",
+        "Planning"
+      ],
+      "correctAnswer": "Engineering",
+      "explanation": "The correct answer is B) Engineering. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Which task region constructs, tests, installs and provides user support?",
+      "options": [
+        "Construction and release",
+        "Understanding the context",
+        "Risk analysis",
+        "Planning"
+      ],
+      "correctAnswer": "Construction and release",
+      "explanation": "The correct answer is A) Construction and release. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Which task region obtains customer feedback?",
+      "options": [
+        "Customer evaluation",
+        "Planning",
+        "Engineering",
+        "Risk analysis"
+      ],
+      "correctAnswer": "Customer evaluation",
+      "explanation": "The correct answer is A) Customer evaluation. (Iterative Process Models)"
+    },
+    {
+      "questionText": "In the spiral model, the team moves around the spiral in which direction?",
+      "options": [
+        "Top to bottom",
+        "Randomly",
+        "Counter-clockwise",
+        "Clockwise, beginning at the core"
+      ],
+      "correctAnswer": "Clockwise, beginning at the core",
+      "explanation": "The correct answer is D) Clockwise, beginning at the core. (Iterative Process Models)"
+    },
+    {
+      "questionText": "The spiral model uses prototyping as a:",
+      "options": [
+        "Final product",
+        "Test tool",
+        "Marketing tool",
+        "Risk reduction mechanism"
+      ],
+      "correctAnswer": "Risk reduction mechanism",
+      "explanation": "The correct answer is D) Risk reduction mechanism. (Iterative Process Models)"
+    },
+    {
+      "questionText": "A disadvantage of the spiral model is that it:",
+      "options": [
+        "Demands considerable risk assessment expertise",
+        "Is too simple",
+        "Needs no expertise",
+        "Ignores risk"
+      ],
+      "correctAnswer": "Demands considerable risk assessment expertise",
+      "explanation": "The correct answer is A) Demands considerable risk assessment expertise. (Iterative Process Models)"
+    },
+    {
+      "questionText": "Spiral model is suitable when the customer:",
+      "options": [
+        "Has fixed requirements",
+        "Is not sure of requirements",
+        "Has no requirements",
+        "Doesn't pay"
+      ],
+      "correctAnswer": "Is not sure of requirements",
+      "explanation": "The correct answer is B) Is not sure of requirements. (Iterative Process Models)"
+    }
+  ]
+}

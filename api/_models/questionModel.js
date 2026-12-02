@@ -124,6 +124,7 @@ const Question = {
         if (!category || !target) return null;
 
         let rows = [];
+        let dbUnavailable = false;
         try {
             const variations = getCategoryVariations(category);
             const where = variations.length > 1
@@ -140,7 +141,7 @@ const Question = {
                 }
             });
         } catch {
-            // DB fallback
+            dbUnavailable = true;
         }
 
         const excludeStr = excludeId ? String(excludeId) : null;
@@ -151,17 +152,19 @@ const Question = {
             }
         }
 
-        const catLower = String(category || '').trim().toLowerCase();
-        const fallbackList = isAgileDevOpsCategory(category)
-            ? AGILE_DEVOPS_QUESTIONS
-            : (catLower === 'c#' || catLower === 'csharp' || catLower === 'c sharp')
-                ? CSHARP_QUIZ_QUESTIONS
-                : [];
+        if (dbUnavailable) {
+            const catLower = String(category || '').trim().toLowerCase();
+            const fallbackList = isAgileDevOpsCategory(category)
+                ? AGILE_DEVOPS_QUESTIONS
+                : (catLower === 'c#' || catLower === 'csharp' || catLower === 'c sharp')
+                    ? CSHARP_QUIZ_QUESTIONS
+                    : [];
 
-        for (const q of fallbackList) {
-            if (excludeStr && String(q.id) === excludeStr) continue;
-            if (normalizeQuestionText(q.questionText) === target) {
-                return q;
+            for (const q of fallbackList) {
+                if (excludeStr && String(q.id) === excludeStr) continue;
+                if (normalizeQuestionText(q.questionText) === target) {
+                    return q;
+                }
             }
         }
 
@@ -339,7 +342,11 @@ const Question = {
             const targetCat = r.category || category;
             let sessionTitle = r.sessionTitle ? String(r.sessionTitle).trim() : '';
             if (!sessionTitle) {
-                if (isReactJsCategory(targetCat) && REACTJS_SESSIONS[sNum]) {
+                if (isAgileDevOpsCategory(targetCat) && AGILE_DEVOPS_SESSIONS[sNum]) {
+                    sessionTitle = AGILE_DEVOPS_SESSIONS[sNum];
+                } else if (isCSharp && CSHARP_QUIZ_SESSIONS[sNum]) {
+                    sessionTitle = CSHARP_QUIZ_SESSIONS[sNum];
+                } else if (isReactJsCategory(targetCat) && REACTJS_SESSIONS[sNum]) {
                     sessionTitle = REACTJS_SESSIONS[sNum];
                 } else if (isMaterialUiCategory(targetCat) && MATERIAL_UI_SESSIONS[sNum]) {
                     sessionTitle = MATERIAL_UI_SESSIONS[sNum];

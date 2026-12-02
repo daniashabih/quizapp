@@ -700,7 +700,20 @@ const DEFAULT_PUBLISHED_BLOG_LINKS = [
     { slug: 'flutter-dart-mobile-app-development', label: 'Flutter & Dart Guide' }
 ];
 
-function renderStaticFooterHtml(publishedArticles = null) {
+const DEFAULT_POPULATED_TECH_LINKS = [
+    { slug: 'html', label: 'HTML Quizzes' },
+    { slug: 'javascript', label: 'JavaScript Quizzes' },
+    { slug: 'react', label: 'React.js Quizzes' },
+    { slug: 'php', label: 'PHP Quizzes' },
+    { slug: 'laravel', label: 'Laravel Quizzes' },
+    { slug: 'mysql', label: 'MySQL Quizzes' },
+    { slug: 'mongodb', label: 'MongoDB Quizzes' },
+    { slug: 'dart', label: 'Dart Quizzes' },
+    { slug: 'python', label: 'Python Quizzes' },
+    { slug: 'sql', label: 'SQL Quizzes' }
+];
+
+function renderStaticFooterHtml(publishedArticles = null, populatedTechLinks = null) {
     const year = new Date().getFullYear();
     const blogLinks = Array.isArray(publishedArticles) && publishedArticles.length > 0
         ? publishedArticles
@@ -708,6 +721,9 @@ function renderStaticFooterHtml(publishedArticles = null) {
             .slice(0, 10)
             .map(a => ({ slug: a.slug, label: a.title || a.slug }))
         : DEFAULT_PUBLISHED_BLOG_LINKS;
+    const techLinks = Array.isArray(populatedTechLinks) && populatedTechLinks.length > 0
+        ? populatedTechLinks.filter(t => t && t.slug && t.label)
+        : DEFAULT_POPULATED_TECH_LINKS;
     return `
       <footer class="prerender-seo-footer w-full border-t border-[var(--card-border)] bg-[var(--card-bg)] pt-8 pb-6 px-4 sm:px-6 lg:px-8 shrink-0 mt-auto">
         <section class="max-w-7xl mx-auto space-y-6">
@@ -716,6 +732,7 @@ function renderStaticFooterHtml(publishedArticles = null) {
               <p class="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">Technologies</p>
               <ul class="space-y-1.5 text-xs text-[var(--foreground-muted)] font-medium">
                 <li><a href="/technologies" class="hover:text-[var(--foreground)] font-semibold">Browse Available Technology Quizzes</a></li>
+                ${techLinks.map(t => `<li><a href="/technologies/${escapeAttr(t.slug)}" class="hover:text-[var(--foreground)]">${escapeText(t.label)}</a></li>`).join('\n                ')}
               </ul>
             </section>
             <section class="space-y-2.5 lg:col-span-2">

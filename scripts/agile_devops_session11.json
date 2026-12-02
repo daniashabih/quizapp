@@ -1,0 +1,669 @@
+{
+  "category": "Agile & DevOps",
+  "session": 11,
+  "title": "Session 11: Agile Process Models - II",
+  "shortTitle": "Agile Process Models - II",
+  "totalQuestions": 60,
+  "questions": [
+    {
+      "questionText": "FDD is ideal for use by:",
+      "options": [
+        "Hardware teams",
+        "Single developers",
+        "Non-IT teams",
+        "Big teams working with object-oriented technology"
+      ],
+      "correctAnswer": "Big teams working with object-oriented technology",
+      "explanation": "The correct answer is D) Big teams working with object-oriented technology. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "FDD stands for:",
+      "options": [
+        "Fixed Date Development",
+        "Fast Delivery Design",
+        "Feature Driven Development",
+        "Function Design Delivery"
+      ],
+      "correctAnswer": "Feature Driven Development",
+      "explanation": "The correct answer is C) Feature Driven Development. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "After the overall model, FDD proceeds with a series of how long iterations of \"design by feature, build by feature\"?",
+      "options": [
+        "Two weeks",
+        "Two months",
+        "Two days",
+        "One year"
+      ],
+      "correctAnswer": "Two weeks",
+      "explanation": "The correct answer is A) Two weeks. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "In Domain Object Modeling, the best technique is considered to be:",
+      "options": [
+        "ER modeling",
+        "Modeling in Color",
+        "Black-box modeling",
+        "State modeling"
+      ],
+      "correctAnswer": "Modeling in Color",
+      "explanation": "The correct answer is B) Modeling in Color. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "In UML in Color, which color denotes the role assumed by a person in an organization?",
+      "options": [
+        "Blue",
+        "Green",
+        "Yellow",
+        "Pink"
+      ],
+      "correctAnswer": "Yellow",
+      "explanation": "The correct answer is C) Yellow. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "In UML in Color, which color stands for a party, place or thing?",
+      "options": [
+        "Yellow",
+        "Pink",
+        "Blue",
+        "Green"
+      ],
+      "correctAnswer": "Green",
+      "explanation": "The correct answer is D) Green. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "In UML in Color, auxiliary classes and interfaces are:",
+      "options": [
+        "Pink",
+        "Yellow",
+        "Not assigned any colors",
+        "Green"
+      ],
+      "correctAnswer": "Not assigned any colors",
+      "explanation": "The correct answer is C) Not assigned any colors. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "In FDD, a \"feature\" should be completable within:",
+      "options": [
+        "Two days",
+        "Two weeks",
+        "Two months",
+        "One year"
+      ],
+      "correctAnswer": "Two weeks",
+      "explanation": "The correct answer is B) Two weeks. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "A Feature Set is:",
+      "options": [
+        "A class",
+        "A group of business-related features",
+        "A single feature",
+        "A test"
+      ],
+      "correctAnswer": "A group of business-related features",
+      "explanation": "The correct answer is B) A group of business-related features. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "When a feature involves multiple classes, the ______ coordinates the efforts.",
+      "options": [
+        "Tester",
+        "Customer",
+        "Manager",
+        "Feature owner"
+      ],
+      "correctAnswer": "Feature owner",
+      "explanation": "The correct answer is D) Feature owner. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Which FDD best practice aims at publicizing good practices, conventions and culture?",
+      "options": [
+        "Regular builds",
+        "Reporting",
+        "Inspections",
+        "Configuration management"
+      ],
+      "correctAnswer": "Inspections",
+      "explanation": "The correct answer is C) Inspections. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Configuration management in FDD helps to:",
+      "options": [
+        "Write stories",
+        "Measure velocity",
+        "Identify latest versions of completed source code files",
+        "Plan sprints"
+      ],
+      "correctAnswer": "Identify latest versions of completed source code files",
+      "explanation": "The correct answer is C) Identify latest versions of completed source code files. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "The first FDD process is:",
+      "options": [
+        "Build a features list",
+        "Design by feature",
+        "Develop an overall model",
+        "Plan by feature"
+      ],
+      "correctAnswer": "Develop an overall model",
+      "explanation": "The correct answer is C) Develop an overall model. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "The five FDD processes include: Develop overall model, Build features list, Plan by feature, Design by feature and:",
+      "options": [
+        "Test by feature",
+        "Deploy by feature",
+        "Release by feature",
+        "Build by feature"
+      ],
+      "correctAnswer": "Build by feature",
+      "explanation": "The correct answer is D) Build by feature. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Which FDD role is the administrative head of the project?",
+      "options": [
+        "Project Manager",
+        "Chief Architect",
+        "Release Manager",
+        "Development Manager"
+      ],
+      "correctAnswer": "Project Manager",
+      "explanation": "The correct answer is A) Project Manager. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Which FDD role manages day-to-day development activities?",
+      "options": [
+        "Release Manager",
+        "Project Manager",
+        "Language Guru",
+        "Development Manager"
+      ],
+      "correctAnswer": "Development Manager",
+      "explanation": "The correct answer is D) Development Manager. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Which FDD role leads small teams through design and development?",
+      "options": [
+        "Class Owner",
+        "Tool Smith",
+        "System Administrator",
+        "Chief Programmer"
+      ],
+      "correctAnswer": "Chief Programmer",
+      "explanation": "The correct answer is D) Chief Programmer. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Which FDD role represents the knowledge database (users, sponsors, business analysts)?",
+      "options": [
+        "Domain Expert",
+        "Release Manager",
+        "Tool Smith",
+        "Class Owner"
+      ],
+      "correctAnswer": "Domain Expert",
+      "explanation": "The correct answer is A) Domain Expert. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Which FDD role sets up and runs the regular build process?",
+      "options": [
+        "Tool Smith",
+        "Language Guru",
+        "Release Manager",
+        "Build Engineer"
+      ],
+      "correctAnswer": "Build Engineer",
+      "explanation": "The correct answer is D) Build Engineer. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Which FDD role creates small development tools for teams?",
+      "options": [
+        "Tool Smith",
+        "Class Owner",
+        "Language Guru",
+        "Build Engineer"
+      ],
+      "correctAnswer": "Tool Smith",
+      "explanation": "The correct answer is A) Tool Smith. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "LSD stands for:",
+      "options": [
+        "Large Scale Delivery",
+        "Limited Scope Design",
+        "Low Speed Design",
+        "Lean Software Development"
+      ],
+      "correctAnswer": "Lean Software Development",
+      "explanation": "The correct answer is D) Lean Software Development. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "How many key principles form the backbone of LSD?",
+      "options": [
+        "Six",
+        "Nine",
+        "Seven",
+        "Five"
+      ],
+      "correctAnswer": "Seven",
+      "explanation": "The correct answer is C) Seven. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "The first principle of Lean is:",
+      "options": [
+        "Deliver fast",
+        "Eliminate waste",
+        "Amplify learning",
+        "Decide as late as possible"
+      ],
+      "correctAnswer": "Eliminate waste",
+      "explanation": "The correct answer is B) Eliminate waste. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Seven types of waste in software development include partially done work, extra features, relearning, handoffs, delays, task switching and:",
+      "options": [
+        "Planning",
+        "Defects",
+        "Meetings",
+        "Testing"
+      ],
+      "correctAnswer": "Defects",
+      "explanation": "The correct answer is B) Defects. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Which Lean tool detects waste by focusing on value-to-client products?",
+      "options": [
+        "Value Stream Mapping",
+        "Set-based development",
+        "Pair positioning",
+        "Queuing theory"
+      ],
+      "correctAnswer": "Value Stream Mapping",
+      "explanation": "The correct answer is A) Value Stream Mapping. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Which Lean principle encourages feedback, iterations, synchronization and set-based development?",
+      "options": [
+        "Empower the team",
+        "Amplify learning",
+        "Eliminate waste",
+        "See the whole"
+      ],
+      "correctAnswer": "Amplify learning",
+      "explanation": "The correct answer is B) Amplify learning. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "In synchronization, each team member should integrate:",
+      "options": [
+        "Monthly",
+        "Daily, with multiple teams synchronizing weekly",
+        "Yearly",
+        "Never"
+      ],
+      "correctAnswer": "Daily, with multiple teams synchronizing weekly",
+      "explanation": "The correct answer is B) Daily, with multiple teams synchronizing weekly. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Which Lean principle postpones decision-making as long as possible?",
+      "options": [
+        "Decide as late as possible",
+        "See the whole",
+        "Eliminate waste",
+        "Deliver fast"
+      ],
+      "correctAnswer": "Decide as late as possible",
+      "explanation": "The correct answer is A) Decide as late as possible. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "\"Last Responsible Moment\" is when:",
+      "options": [
+        "The project starts",
+        "After release",
+        "After testing",
+        "The possibility of failing to make a decision eliminates an important alternative"
+      ],
+      "correctAnswer": "The possibility of failing to make a decision eliminates an important alternative",
+      "explanation": "The correct answer is D) The possibility of failing to make a decision eliminates an important alternative. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "The fundamental measurement of a queue is:",
+      "options": [
+        "Defects",
+        "Velocity",
+        "Cost",
+        "Cycle time"
+      ],
+      "correctAnswer": "Cycle time",
+      "explanation": "The correct answer is D) Cycle time. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "\"Cost of Delay\" considers the effect of delays on:",
+      "options": [
+        "Profits and sales",
+        "Code size",
+        "Tools",
+        "Team size"
+      ],
+      "correctAnswer": "Profits and sales",
+      "explanation": "The correct answer is A) Profits and sales. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Which quote is from William McKnight, a 3M leader?",
+      "options": [
+        "\"Move fast.\"",
+        "\"Hire good people, and leave them alone.\"",
+        "\"Fail fast.\"",
+        "\"Plans are everything.\""
+      ],
+      "correctAnswer": "\"Hire good people, and leave them alone.\"",
+      "explanation": "The correct answer is B) \"Hire good people, and leave them alone.\". (Agile Process Models - II)"
+    },
+    {
+      "questionText": "\"Master developers\" in Lean leadership include chief programmers, architects and:",
+      "options": [
+        "Managers",
+        "Testers only",
+        "System engineers",
+        "Salespeople"
+      ],
+      "correctAnswer": "System engineers",
+      "explanation": "The correct answer is C) System engineers. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Conceptual integrity means:",
+      "options": [
+        "All tests pass",
+        "All code is documented",
+        "A design is part of the same overall design wherever you look",
+        "All components are the same"
+      ],
+      "correctAnswer": "A design is part of the same overall design wherever you look",
+      "explanation": "The correct answer is C) A design is part of the same overall design wherever you look. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Domain models understood by both users and developers, used in joint modeling, is called:",
+      "options": [
+        "Feature-Driven Design",
+        "Test-Driven Design",
+        "Model-Driven Design",
+        "Data-Driven Design"
+      ],
+      "correctAnswer": "Model-Driven Design",
+      "explanation": "The correct answer is C) Model-Driven Design. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Developer tests ensure that:",
+      "options": [
+        "The UI is nice",
+        "Code does what the developer intended",
+        "The system does what customers expect",
+        "The budget is met"
+      ],
+      "correctAnswer": "Code does what the developer intended",
+      "explanation": "The correct answer is B) Code does what the developer intended. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "In Lean \"See the Whole,\" it is not ideal to track defects per developer because less than ______ of defects are under the developer's control.",
+      "options": [
+        "20%",
+        "50%",
+        "80%",
+        "90%"
+      ],
+      "correctAnswer": "20%",
+      "explanation": "The correct answer is A) 20%. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Per the Standish Group study mentioned, up to ______ of delivered features are not used.",
+      "options": [
+        "45%",
+        "5%",
+        "80%",
+        "95%"
+      ],
+      "correctAnswer": "45%",
+      "explanation": "The correct answer is A) 45%. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Which model categorizes product attributes as must-be, performance and attractive factors?",
+      "options": [
+        "Spiral model",
+        "Kano model",
+        "V-model",
+        "RACI"
+      ],
+      "correctAnswer": "Kano model",
+      "explanation": "The correct answer is B) Kano model. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "The Kanban method emphasizes:",
+      "options": [
+        "Limiting work in progress",
+        "Large batches",
+        "Unlimited WIP",
+        "Contracts"
+      ],
+      "correctAnswer": "Limiting work in progress",
+      "explanation": "The correct answer is A) Limiting work in progress. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "AUP stands for:",
+      "options": [
+        "Agile Unified Process",
+        "Advanced Unified Process",
+        "Applied Unified Process",
+        "Agile Universal Practice"
+      ],
+      "correctAnswer": "Agile Unified Process",
+      "explanation": "The correct answer is A) Agile Unified Process. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "The AUP principle \"Your staff knows what they are doing\" means people:",
+      "options": [
+        "Respond better to training and high-level guidance than tedious documentation",
+        "Need supervision",
+        "Need heavy documentation",
+        "Need no training"
+      ],
+      "correctAnswer": "Respond better to training and high-level guidance than tedious documentation",
+      "explanation": "The correct answer is A) Respond better to training and high-level guidance than tedious documentation. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "The AUP overall development cycle consists of how many phases?",
+      "options": [
+        "Three",
+        "Four",
+        "Five",
+        "Six"
+      ],
+      "correctAnswer": "Four",
+      "explanation": "The correct answer is B) Four. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "The four AUP phases are:",
+      "options": [
+        "Plan, Do, Check, Act",
+        "Speculate, Collaborate, Learn, Adapt",
+        "Initiate, Execute, Monitor, Close",
+        "Inception, Elaboration, Construction, Transition"
+      ],
+      "correctAnswer": "Inception, Elaboration, Construction, Transition",
+      "explanation": "The correct answer is D) Inception, Elaboration, Construction, Transition. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "The Construction phase in AUP aims to develop:",
+      "options": [
+        "Working software in a frequent, incremental manner",
+        "Only documents",
+        "Only plans",
+        "Only prototypes"
+      ],
+      "correctAnswer": "Working software in a frequent, incremental manner",
+      "explanation": "The correct answer is A) Working software in a frequent, incremental manner. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "How many disciplines are performed in each AUP iteration?",
+      "options": [
+        "Five",
+        "Six",
+        "Nine",
+        "Seven"
+      ],
+      "correctAnswer": "Seven",
+      "explanation": "The correct answer is D) Seven. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Which AUP discipline covers RUP's Business Modeling, Requirements, and Analysis and Design?",
+      "options": [
+        "Deployment",
+        "Implementation",
+        "Test",
+        "Model"
+      ],
+      "correctAnswer": "Model",
+      "explanation": "The correct answer is D) Model. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Model storming sessions in AUP last a maximum of about:",
+      "options": [
+        "One week",
+        "Four hours",
+        "15 minutes (sometimes up to 30)",
+        "Two days"
+      ],
+      "correctAnswer": "15 minutes (sometimes up to 30)",
+      "explanation": "The correct answer is C) 15 minutes (sometimes up to 30). (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Who coined the term \"User Story\" in 1996?",
+      "options": [
+        "Alistair Cockburn",
+        "Kent Beck",
+        "Martin Fowler",
+        "Ken Schwaber"
+      ],
+      "correctAnswer": "Kent Beck",
+      "explanation": "The correct answer is B) Kent Beck. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "The user story template is:",
+      "options": [
+        "Who-What-When",
+        "As a <type of user>, I want <some goal> so that <some reason>",
+        "Given-When-Then",
+        "Input-Process-Output"
+      ],
+      "correctAnswer": "As a <type of user>, I want <some goal> so that <some reason>",
+      "explanation": "The correct answer is B) As a <type of user>, I want <some goal> so that <some reason>. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "In user stories, \"Conversations\" mainly deal with:",
+      "options": [
+        "Tools",
+        "Cost",
+        "Release dates",
+        "The details of the story"
+      ],
+      "correctAnswer": "The details of the story",
+      "explanation": "The correct answer is D) The details of the story. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Who usually has the final word on product vision and requirements in story conversations?",
+      "options": [
+        "Product Owner",
+        "Tester",
+        "Developer",
+        "Scrum Master"
+      ],
+      "correctAnswer": "Product Owner",
+      "explanation": "The correct answer is A) Product Owner. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "About what percentage of a sprint is assigned to preparation for the upcoming sprint (backlog refinement)?",
+      "options": [
+        "50%",
+        "90%",
+        "25%",
+        "10%"
+      ],
+      "correctAnswer": "10%",
+      "explanation": "The correct answer is D) 10%. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Failure to settle acceptance criteria before the sprint leads to:",
+      "options": [
+        "Faster delivery",
+        "Less work",
+        "Over-commitment by the team",
+        "Better planning"
+      ],
+      "correctAnswer": "Over-commitment by the team",
+      "explanation": "The correct answer is C) Over-commitment by the team. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "In the INVEST quality factors, \"Independent\" means:",
+      "options": [
+        "Stories are huge",
+        "Reduce dependencies between stories",
+        "Stories are hidden",
+        "Stories depend on each other"
+      ],
+      "correctAnswer": "Reduce dependencies between stories",
+      "explanation": "The correct answer is B) Reduce dependencies between stories. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "\"Negotiable\" in user stories means:",
+      "options": [
+        "Stories are contracts",
+        "Stories cannot change",
+        "Finer details can be filled in later",
+        "Stories are fixed"
+      ],
+      "correctAnswer": "Finer details can be filled in later",
+      "explanation": "The correct answer is C) Finer details can be filled in later. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Agile best practices recommend migration to Agile methodologies to be:",
+      "options": [
+        "Only by management order",
+        "Forced overnight",
+        "Never",
+        "Steady and gradual"
+      ],
+      "correctAnswer": "Steady and gradual",
+      "explanation": "The correct answer is D) Steady and gradual. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Under Agile best practices, the length of each iteration should be:",
+      "options": [
+        "The same",
+        "Different each time",
+        "Random",
+        "Doubled"
+      ],
+      "correctAnswer": "The same",
+      "explanation": "The correct answer is A) The same. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Under Agile, project value is gauged by:",
+      "options": [
+        "Budget and schedule",
+        "Lines of code",
+        "Customer feedback and return on investment",
+        "Team size"
+      ],
+      "correctAnswer": "Customer feedback and return on investment",
+      "explanation": "The correct answer is C) Customer feedback and return on investment. (Agile Process Models - II)"
+    },
+    {
+      "questionText": "Agile jargon recommends replacing \"requirements\" with:",
+      "options": [
+        "Specifications",
+        "Contracts",
+        "User stories",
+        "Documents"
+      ],
+      "correctAnswer": "User stories",
+      "explanation": "The correct answer is C) User stories. (Agile Process Models - II)"
+    }
+  ]
+}

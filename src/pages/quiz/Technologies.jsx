@@ -256,6 +256,8 @@ export default function Technologies() {
             if (isMongoDbQuery && (name === 'mongodb' || slug === 'mongodb')) return true;
             const isAzureQuery = q === 'microsoft azure' || q === 'ms azure' || q === 'windows azure' || q === 'azure';
             if (isAzureQuery && (name === 'azure' || slug === 'azure')) return true;
+            const isAgileDevOpsQuery = q === 'agile and devops' || q === 'agile & devops' || q === 'agile devops' || q === 'agile' || q === 'devops' || q === 'scrum' || q === 'ci/cd' || q === 'cicd';
+            if (isAgileDevOpsQuery && (name === 'agile & devops' || name === 'agile and devops' || slug === 'agile-devops')) return true;
             return name.includes(q) || slug.includes(q);
         });
 

@@ -1,0 +1,669 @@
+{
+  "category": "Agile & DevOps",
+  "session": 5,
+  "title": "Session 5: Specialized Process Models",
+  "shortTitle": "Specialized Process Models",
+  "totalQuestions": 60,
+  "questions": [
+    {
+      "questionText": "Traditional software engineering methods are considered:",
+      "options": [
+        "Obsolete",
+        "Informal",
+        "Process-heavy and cumbersome",
+        "Light and fast"
+      ],
+      "correctAnswer": "Process-heavy and cumbersome",
+      "explanation": "The correct answer is C) Process-heavy and cumbersome. (Specialized Process Models)"
+    },
+    {
+      "questionText": "RAD stands for:",
+      "options": [
+        "Rapid Application Development",
+        "Random Application Design",
+        "Real-time Application Delivery",
+        "Rapid Algorithm Deployment"
+      ],
+      "correctAnswer": "Rapid Application Development",
+      "explanation": "The correct answer is A) Rapid Application Development. (Specialized Process Models)"
+    },
+    {
+      "questionText": "RAD uses very little:",
+      "options": [
+        "Coding",
+        "Testing",
+        "Planning",
+        "Prototyping"
+      ],
+      "correctAnswer": "Planning",
+      "explanation": "The correct answer is C) Planning. (Specialized Process Models)"
+    },
+    {
+      "questionText": "RAD relies on the concept of:",
+      "options": [
+        "Waterfall",
+        "Spiral",
+        "Sequential only",
+        "Parallelism"
+      ],
+      "correctAnswer": "Parallelism",
+      "explanation": "The correct answer is D) Parallelism. (Specialized Process Models)"
+    },
+    {
+      "questionText": "In RAD, several prototypes representing functional modules are:",
+      "options": [
+        "Discarded",
+        "Never combined",
+        "Developed one at a time",
+        "Developed in parallel and later combined"
+      ],
+      "correctAnswer": "Developed in parallel and later combined",
+      "explanation": "The correct answer is D) Developed in parallel and later combined. (Specialized Process Models)"
+    },
+    {
+      "questionText": "RAD employs which development strategies?",
+      "options": [
+        "Big-bang",
+        "Random",
+        "Linear only",
+        "Iterative and incremental"
+      ],
+      "correctAnswer": "Iterative and incremental",
+      "explanation": "The correct answer is D) Iterative and incremental. (Specialized Process Models)"
+    },
+    {
+      "questionText": "RAD uses small dedicated teams working on:",
+      "options": [
+        "Only documentation",
+        "One shared module",
+        "Their own modules progressively",
+        "Only testing"
+      ],
+      "correctAnswer": "Their own modules progressively",
+      "explanation": "The correct answer is C) Their own modules progressively. (Specialized Process Models)"
+    },
+    {
+      "questionText": "How many main objectives does the RAD process meet in the text?",
+      "options": [
+        "Five",
+        "Two",
+        "Four",
+        "Three"
+      ],
+      "correctAnswer": "Three",
+      "explanation": "The correct answer is D) Three. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Which is a RAD objective?",
+      "options": [
+        "Timely and speedy delivery of a working application",
+        "Long delivery cycle",
+        "Maximum documentation",
+        "Zero user interaction"
+      ],
+      "correctAnswer": "Timely and speedy delivery of a working application",
+      "explanation": "The correct answer is A) Timely and speedy delivery of a working application. (Specialized Process Models)"
+    },
+    {
+      "questionText": "How many phases are there in the RAD model discussed?",
+      "options": [
+        "Five",
+        "Six",
+        "Three",
+        "Four"
+      ],
+      "correctAnswer": "Five",
+      "explanation": "The correct answer is A) Five. (Specialized Process Models)"
+    },
+    {
+      "questionText": "The first phase of RAD is:",
+      "options": [
+        "Data modeling",
+        "Process modeling",
+        "Application generation",
+        "Business modeling"
+      ],
+      "correctAnswer": "Business modeling",
+      "explanation": "The correct answer is D) Business modeling. (Specialized Process Models)"
+    },
+    {
+      "questionText": "In RAD, which phase identifies the flow of information between business functions?",
+      "options": [
+        "Data modeling",
+        "Process modeling",
+        "Business modeling",
+        "Testing and turnover"
+      ],
+      "correctAnswer": "Business modeling",
+      "explanation": "The correct answer is C) Business modeling. (Specialized Process Models)"
+    },
+    {
+      "questionText": "In RAD, which phase reviews gathered information in terms of data objects?",
+      "options": [
+        "Process modeling",
+        "Business modeling",
+        "Application generation",
+        "Data modeling"
+      ],
+      "correctAnswer": "Data modeling",
+      "explanation": "The correct answer is D) Data modeling. (Specialized Process Models)"
+    },
+    {
+      "questionText": "In a banking app, data objects such as customers and accounts are identified in:",
+      "options": [
+        "Testing",
+        "Data modeling",
+        "Business modeling",
+        "Application generation"
+      ],
+      "correctAnswer": "Data modeling",
+      "explanation": "The correct answer is B) Data modeling. (Specialized Process Models)"
+    },
+    {
+      "questionText": "In RAD, which phase describes how insertion, deletion or update is performed on a data object?",
+      "options": [
+        "Turnover",
+        "Business modeling",
+        "Process modeling",
+        "Data modeling"
+      ],
+      "correctAnswer": "Process modeling",
+      "explanation": "The correct answer is C) Process modeling. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Prototypes of actual systems are built in which RAD phase?",
+      "options": [
+        "Application generation",
+        "Business modeling",
+        "Data modeling",
+        "Process modeling"
+      ],
+      "correctAnswer": "Application generation",
+      "explanation": "The correct answer is A) Application generation. (Specialized Process Models)"
+    },
+    {
+      "questionText": "In RAD, testing time is reduced because:",
+      "options": [
+        "Only the final product is tested",
+        "Testing is skipped",
+        "Users test everything",
+        "Each prototype is tested independently"
+      ],
+      "correctAnswer": "Each prototype is tested independently",
+      "explanation": "The correct answer is D) Each prototype is tested independently. (Specialized Process Models)"
+    },
+    {
+      "questionText": "RAD is suitable when:",
+      "options": [
+        "Skilled staff are unavailable",
+        "A system needs to be delivered as working modules in short time",
+        "Requirements are unknown with no tools",
+        "Budget is very low"
+      ],
+      "correctAnswer": "A system needs to be delivered as working modules in short time",
+      "explanation": "The correct answer is B) A system needs to be delivered as working modules in short time. (Specialized Process Models)"
+    },
+    {
+      "questionText": "RAD requires resources such as:",
+      "options": [
+        "Unskilled staff",
+        "Only a low budget",
+        "No tools",
+        "Modeling designers, high budget and automated code-generating tools"
+      ],
+      "correctAnswer": "Modeling designers, high budget and automated code-generating tools",
+      "explanation": "The correct answer is D) Modeling designers, high budget and automated code-generating tools. (Specialized Process Models)"
+    },
+    {
+      "questionText": "An advantage of RAD is that:",
+      "options": [
+        "It ignores customers",
+        "It is cheapest for tiny projects",
+        "It requires no skills",
+        "Reusability of prototypes saves cost and time"
+      ],
+      "correctAnswer": "Reusability of prototypes saves cost and time",
+      "explanation": "The correct answer is D) Reusability of prototypes saves cost and time. (Specialized Process Models)"
+    },
+    {
+      "questionText": "A disadvantage of RAD is:",
+      "options": [
+        "No customer feedback",
+        "Too slow",
+        "No prototypes",
+        "Higher dependency on technical skills"
+      ],
+      "correctAnswer": "Higher dependency on technical skills",
+      "explanation": "The correct answer is D) Higher dependency on technical skills. (Specialized Process Models)"
+    },
+    {
+      "questionText": "RAD is not suitable for low-cost projects because:",
+      "options": [
+        "It lacks prototypes",
+        "It is too slow",
+        "Automated code generation cost is high",
+        "It lacks users"
+      ],
+      "correctAnswer": "Automated code generation cost is high",
+      "explanation": "The correct answer is C) Automated code generation cost is high. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Rapid development in RAD may compromise:",
+      "options": [
+        "Speed",
+        "Standardization, reliability and consistency",
+        "Customer involvement",
+        "Modularity"
+      ],
+      "correctAnswer": "Standardization, reliability and consistency",
+      "explanation": "The correct answer is B) Standardization, reliability and consistency. (Specialized Process Models)"
+    },
+    {
+      "questionText": "In component-based development, an application is built from:",
+      "options": [
+        "Only databases",
+        "Discrete executable components developed relatively independently",
+        "Only objects",
+        "One monolithic block"
+      ],
+      "correctAnswer": "Discrete executable components developed relatively independently",
+      "explanation": "The correct answer is B) Discrete executable components developed relatively independently. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Component-based development allows upgrading by:",
+      "options": [
+        "Reinstalling OS",
+        "Recompiling everything",
+        "Replacing the whole application",
+        "Upgrading only some of the components"
+      ],
+      "correctAnswer": "Upgrading only some of the components",
+      "explanation": "The correct answer is D) Upgrading only some of the components. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Sharing components between applications creates opportunities for reuse but also:",
+      "options": [
+        "Higher cost always",
+        "Inter-project dependencies",
+        "No benefit",
+        "Lower quality"
+      ],
+      "correctAnswer": "Inter-project dependencies",
+      "explanation": "The correct answer is B) Inter-project dependencies. (Specialized Process Models)"
+    },
+    {
+      "questionText": "The paradigm that models the real world as a series of objects is:",
+      "options": [
+        "Object-oriented",
+        "Logic",
+        "Procedural",
+        "Functional"
+      ],
+      "correctAnswer": "Object-oriented",
+      "explanation": "The correct answer is A) Object-oriented. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Object-oriented classes encapsulate:",
+      "options": [
+        "Only data",
+        "Data and the algorithms that manipulate them",
+        "Only UI",
+        "Only algorithms"
+      ],
+      "correctAnswer": "Data and the algorithms that manipulate them",
+      "explanation": "The correct answer is B) Data and the algorithms that manipulate them. (Specialized Process Models)"
+    },
+    {
+      "questionText": "The component assembly model incorporates many characteristics of the:",
+      "options": [
+        "V-model",
+        "Waterfall model",
+        "Spiral model",
+        "RAD model"
+      ],
+      "correctAnswer": "Spiral model",
+      "explanation": "The correct answer is C) Spiral model. (Specialized Process Models)"
+    },
+    {
+      "questionText": "The component assembly model builds applications from:",
+      "options": [
+        "Hand-written code only",
+        "Prepackaged software components (classes)",
+        "Documents",
+        "Hardware"
+      ],
+      "correctAnswer": "Prepackaged software components (classes)",
+      "explanation": "The correct answer is B) Prepackaged software components (classes). (Specialized Process Models)"
+    },
+    {
+      "questionText": "The engineering activity in component assembly begins with:",
+      "options": [
+        "Identification of candidate classes",
+        "Testing",
+        "Coding",
+        "Deployment"
+      ],
+      "correctAnswer": "Identification of candidate classes",
+      "explanation": "The correct answer is A) Identification of candidate classes. (Specialized Process Models)"
+    },
+    {
+      "questionText": "The component assembly model leads to:",
+      "options": [
+        "Software reuse",
+        "Less productivity",
+        "Code duplication",
+        "Longer cycles"
+      ],
+      "correctAnswer": "Software reuse",
+      "explanation": "The correct answer is A) Software reuse. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Reusability studies reported component assembly leads to what reduction in development cycle time?",
+      "options": [
+        "70%",
+        "20%",
+        "50%",
+        "5%"
+      ],
+      "correctAnswer": "70%",
+      "explanation": "The correct answer is A) 70%. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Which is an architecture commonly used in component-based development?",
+      "options": [
+        "CORBA",
+        "DFD",
+        "UML",
+        "ODBC"
+      ],
+      "correctAnswer": "CORBA",
+      "explanation": "The correct answer is A) CORBA. (Specialized Process Models)"
+    },
+    {
+      "questionText": "CORBA stands for:",
+      "options": [
+        "Common Open Resource Bus Architecture",
+        "Central Object Remote Binding API",
+        "Common Object Request Broker Architecture",
+        "Component Object Reuse Base Application"
+      ],
+      "correctAnswer": "Common Object Request Broker Architecture",
+      "explanation": "The correct answer is C) Common Object Request Broker Architecture. (Specialized Process Models)"
+    },
+    {
+      "questionText": "RMI stands for:",
+      "options": [
+        "Relay Message Interface",
+        "Remote Memory Interface",
+        "Remote Method Invocation",
+        "Rapid Module Integration"
+      ],
+      "correctAnswer": "Remote Method Invocation",
+      "explanation": "The correct answer is C) Remote Method Invocation. (Specialized Process Models)"
+    },
+    {
+      "questionText": "SOAP stands for:",
+      "options": [
+        "Service Oriented Access Pattern",
+        "System Operation Access Protocol",
+        "Simple Object Access Protocol",
+        "Standard Object Application Process"
+      ],
+      "correctAnswer": "Simple Object Access Protocol",
+      "explanation": "The correct answer is C) Simple Object Access Protocol. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Which is an advantage of component-based development?",
+      "options": [
+        "Reusable and easy to maintain",
+        "Hard to test",
+        "Not portable",
+        "Expensive"
+      ],
+      "correctAnswer": "Reusable and easy to maintain",
+      "explanation": "The correct answer is A) Reusable and easy to maintain. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Which way of reconfiguring component-based software removes unnecessary and redundant steps?",
+      "options": [
+        "Duplication",
+        "Integration",
+        "Simplification",
+        "Transformation"
+      ],
+      "correctAnswer": "Simplification",
+      "explanation": "The correct answer is C) Simplification. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Combining unconnected processes into a larger coordinated process is:",
+      "options": [
+        "Transformation",
+        "Simplification",
+        "Reduction",
+        "Integration"
+      ],
+      "correctAnswer": "Integration",
+      "explanation": "The correct answer is D) Integration. (Specialized Process Models)"
+    },
+    {
+      "questionText": "A disadvantage of component-based development is:",
+      "options": [
+        "Too much reuse",
+        "High cost of testing",
+        "Not enough standards governing middleware",
+        "Low flexibility only"
+      ],
+      "correctAnswer": "Not enough standards governing middleware",
+      "explanation": "The correct answer is C) Not enough standards governing middleware. (Specialized Process Models)"
+    },
+    {
+      "questionText": "AOSD stands for:",
+      "options": [
+        "Automated Object Software Design",
+        "Agile Object Software Development",
+        "Aspect-Oriented Software Development",
+        "Application-Oriented System Design"
+      ],
+      "correctAnswer": "Aspect-Oriented Software Development",
+      "explanation": "The correct answer is C) Aspect-Oriented Software Development. (Specialized Process Models)"
+    },
+    {
+      "questionText": "AOSD originated from research at:",
+      "options": [
+        "IBM Labs",
+        "Bell Labs",
+        "MIT",
+        "Xerox Palo Alto Research Center"
+      ],
+      "correctAnswer": "Xerox Palo Alto Research Center",
+      "explanation": "The correct answer is D) Xerox Palo Alto Research Center. (Specialized Process Models)"
+    },
+    {
+      "questionText": "AOSD separates secondary functions from the main program's:",
+      "options": [
+        "Database",
+        "Hardware",
+        "Business logic",
+        "User interface"
+      ],
+      "correctAnswer": "Business logic",
+      "explanation": "The correct answer is C) Business logic. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Cross-cutting concerns are changes that:",
+      "options": [
+        "Are isolated in one class",
+        "Are only in UI",
+        "Are only in database",
+        "Cannot be isolated in a particular class and appear at many places"
+      ],
+      "correctAnswer": "Cannot be isolated in a particular class and appear at many places",
+      "explanation": "The correct answer is D) Cannot be isolated in a particular class and appear at many places. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Any demand, requirement or expectation on a software system by a stakeholder is a:",
+      "options": [
+        "Aspect",
+        "Concern",
+        "Join point",
+        "Weaver"
+      ],
+      "correctAnswer": "Concern",
+      "explanation": "The correct answer is B) Concern. (Specialized Process Models)"
+    },
+    {
+      "questionText": "A module that contains a concern is called:",
+      "options": [
+        "A weaver",
+        "A pointcut",
+        "A join point",
+        "An aspect"
+      ],
+      "correctAnswer": "An aspect",
+      "explanation": "The correct answer is D) An aspect. (Specialized Process Models)"
+    },
+    {
+      "questionText": "A well-defined point in program execution where an aspect is applied is a:",
+      "options": [
+        "Weaver",
+        "Advice body",
+        "Join point",
+        "Pointcut"
+      ],
+      "correctAnswer": "Join point",
+      "explanation": "The correct answer is C) Join point. (Specialized Process Models)"
+    },
+    {
+      "questionText": "A specifically defined subset of join points is a:",
+      "options": [
+        "Aspect",
+        "Pointcut",
+        "Concern",
+        "Weaver"
+      ],
+      "correctAnswer": "Pointcut",
+      "explanation": "The correct answer is B) Pointcut. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Code executed when a join point is reached is the:",
+      "options": [
+        "Aspect",
+        "Pointcut",
+        "Weaver",
+        "Advice body"
+      ],
+      "correctAnswer": "Advice body",
+      "explanation": "The correct answer is D) Advice body. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Weavers are special compilers that:",
+      "options": [
+        "Test code",
+        "Compose the aspect's implementation with the main program",
+        "Compress code",
+        "Debug code"
+      ],
+      "correctAnswer": "Compose the aspect's implementation with the main program",
+      "explanation": "The correct answer is B) Compose the aspect's implementation with the main program. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Which is an advantage of AOSD?",
+      "options": [
+        "Overhead",
+        "Security risks",
+        "Increased modularity",
+        "Lack of UML support"
+      ],
+      "correctAnswer": "Increased modularity",
+      "explanation": "The correct answer is C) Increased modularity. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Which is a disadvantage of AOSD?",
+      "options": [
+        "Increased reusability",
+        "Increased maintainability",
+        "Lack of systematic methods of testing",
+        "Reduced code size"
+      ],
+      "correctAnswer": "Lack of systematic methods of testing",
+      "explanation": "The correct answer is C) Lack of systematic methods of testing. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Standardized processes are essential for:",
+      "options": [
+        "Higher costs",
+        "Predictability and good estimation",
+        "Randomness",
+        "Avoiding quality"
+      ],
+      "correctAnswer": "Predictability and good estimation",
+      "explanation": "The correct answer is B) Predictability and good estimation. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Tailoring is:",
+      "options": [
+        "Hiring staff",
+        "Testing",
+        "Adjusting an organization's standard process to suit a particular project",
+        "Writing code"
+      ],
+      "correctAnswer": "Adjusting an organization's standard process to suit a particular project",
+      "explanation": "The correct answer is C) Adjusting an organization's standard process to suit a particular project. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Process may be tailored with respect to scope, formality, frequency and:",
+      "options": [
+        "Granularity",
+        "Language",
+        "Region",
+        "Colour"
+      ],
+      "correctAnswer": "Granularity",
+      "explanation": "The correct answer is A) Granularity. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Which factor may need to be considered for tailoring a process?",
+      "options": [
+        "Only brand",
+        "Only colour",
+        "Skill level of the team, peak team size, and criticality of the application",
+        "Only location"
+      ],
+      "correctAnswer": "Skill level of the team, peak team size, and criticality of the application",
+      "explanation": "The correct answer is C) Skill level of the team, peak team size, and criticality of the application. (Specialized Process Models)"
+    },
+    {
+      "questionText": "Web Engineering is an ______ process.",
+      "options": [
+        "Rigid linear",
+        "Adaptable and incremental (evolutionary)",
+        "Manual",
+        "One-shot"
+      ],
+      "correctAnswer": "Adaptable and incremental (evolutionary)",
+      "explanation": "The correct answer is B) Adaptable and incremental (evolutionary). (Specialized Process Models)"
+    },
+    {
+      "questionText": "In Web engineering, which framework activity identifies goals and scope of the WebApp?",
+      "options": [
+        "Formulation",
+        "Planning",
+        "Page generation",
+        "Modeling"
+      ],
+      "correctAnswer": "Formulation",
+      "explanation": "The correct answer is A) Formulation. (Specialized Process Models)"
+    },
+    {
+      "questionText": "In Web engineering, the Modeling activity incorporates two parallel tasks: content design and:",
+      "options": [
+        "Database design",
+        "Cost design",
+        "Test design",
+        "User interface design"
+      ],
+      "correctAnswer": "User interface design",
+      "explanation": "The correct answer is D) User interface design. (Specialized Process Models)"
+    }
+  ]
+}

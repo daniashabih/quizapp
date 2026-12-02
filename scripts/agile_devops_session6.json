@@ -1,0 +1,669 @@
+{
+  "category": "Agile & DevOps",
+  "session": 6,
+  "title": "Session 6: Agile Software Development - I",
+  "shortTitle": "Agile Software Development - I",
+  "totalQuestions": 60,
+  "questions": [
+    {
+      "questionText": "Traditional models such as waterfall assume that:",
+      "options": [
+        "Every requirement must be identified before design and implementation begins",
+        "Customers are always involved",
+        "Design is skipped",
+        "Requirements evolve throughout"
+      ],
+      "correctAnswer": "Every requirement must be identified before design and implementation begins",
+      "explanation": "The correct answer is A) Every requirement must be identified before design and implementation begins. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Agile is a solution for businesses wanting development processes that are:",
+      "options": [
+        "Slow and detailed",
+        "Heavy and bureaucratic",
+        "Lightweight, fast and easy to understand",
+        "Document-driven"
+      ],
+      "correctAnswer": "Lightweight, fast and easy to understand",
+      "explanation": "The correct answer is C) Lightweight, fast and easy to understand. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Which industries benefit most from Agile due to rapidly changing needs?",
+      "options": [
+        "Civil construction",
+        "Heavy manufacturing",
+        "Mobile app development and Web-based applications",
+        "Aerospace hardware"
+      ],
+      "correctAnswer": "Mobile app development and Web-based applications",
+      "explanation": "The correct answer is C) Mobile app development and Web-based applications. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Goldman (1995) defined agility as:",
+      "options": [
+        "Dynamic, context-specific, aggressively change-embracing and growth-oriented",
+        "Static and predictable",
+        "Document-focused",
+        "Cost-cutting and efficiency"
+      ],
+      "correctAnswer": "Dynamic, context-specific, aggressively change-embracing and growth-oriented",
+      "explanation": "The correct answer is A) Dynamic, context-specific, aggressively change-embracing and growth-oriented. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Agile in software development is a style of adapting a process model that combines:",
+      "options": [
+        "Only contracts",
+        "Philosophy and a set of development guidelines",
+        "Only tools",
+        "Only documents"
+      ],
+      "correctAnswer": "Philosophy and a set of development guidelines",
+      "explanation": "The correct answer is B) Philosophy and a set of development guidelines. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "In an Agile paradigm, each aspect of development is:",
+      "options": [
+        "Ignored",
+        "Done once",
+        "Frozen early",
+        "Continually revisited throughout the life cycle"
+      ],
+      "correctAnswer": "Continually revisited throughout the life cycle",
+      "explanation": "The correct answer is D) Continually revisited throughout the life cycle. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "The \"analysis paralysis\" phenomenon is less likely in Agile because:",
+      "options": [
+        "Documents are mandatory",
+        "Plans are fixed",
+        "Teams skip analysis entirely",
+        "Teams develop software and gather requirements simultaneously"
+      ],
+      "correctAnswer": "Teams develop software and gather requirements simultaneously",
+      "explanation": "The correct answer is D) Teams develop software and gather requirements simultaneously. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "In the text, the work cycle in Agile is limited to about:",
+      "options": [
+        "Two months",
+        "Two weeks",
+        "Two years",
+        "Two days"
+      ],
+      "correctAnswer": "Two weeks",
+      "explanation": "The correct answer is B) Two weeks. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Agile SDLC follows the principle of:",
+      "options": [
+        "Increments and iterations",
+        "Prototype discard",
+        "One big release",
+        "Waterfall phases"
+      ],
+      "correctAnswer": "Increments and iterations",
+      "explanation": "The correct answer is A) Increments and iterations. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Short fixed-duration iterations in Agile are known as:",
+      "options": [
+        "Time-boxes",
+        "Epics",
+        "Phases",
+        "Releases"
+      ],
+      "correctAnswer": "Time-boxes",
+      "explanation": "The correct answer is A) Time-boxes. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Which key feature states each iteration is a mini-increment built on top of the previous one?",
+      "options": [
+        "Adaptive",
+        "Discipline",
+        "Fixed time",
+        "Iterative"
+      ],
+      "correctAnswer": "Iterative",
+      "explanation": "The correct answer is D) Iterative. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Which feature involves a lot of client involvement and face-to-face interaction?",
+      "options": [
+        "Discipline",
+        "Fixed time",
+        "Active customer involvement",
+        "Simplicity"
+      ],
+      "correctAnswer": "Active customer involvement",
+      "explanation": "The correct answer is C) Active customer involvement. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "The 80/20 rule in Agile is used to decide:",
+      "options": [
+        "The 20% of features used 80% of the time",
+        "Hardware",
+        "Budget",
+        "Team size"
+      ],
+      "correctAnswer": "The 20% of features used 80% of the time",
+      "explanation": "The correct answer is A) The 20% of features used 80% of the time. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "In Agile, high priority features are:",
+      "options": [
+        "Developed first",
+        "Developed last",
+        "Dropped",
+        "Not planned"
+      ],
+      "correctAnswer": "Developed first",
+      "explanation": "The correct answer is A) Developed first. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "In Agile, because the whole team is empowered to take decisions:",
+      "options": [
+        "A manager must approve everything",
+        "There is no separate team to manage the project",
+        "A separate PMO is needed",
+        "Decisions are delayed"
+      ],
+      "correctAnswer": "There is no separate team to manage the project",
+      "explanation": "The correct answer is B) There is no separate team to manage the project. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "\"People centric\" in Agile means more emphasis on:",
+      "options": [
+        "Processes",
+        "Tools",
+        "Contracts",
+        "Suitably skilled people than following processes"
+      ],
+      "correctAnswer": "Suitably skilled people than following processes",
+      "explanation": "The correct answer is D) Suitably skilled people than following processes. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Agile is based on ______ whereas traditional models are based on ______.",
+      "options": [
+        "Fixed; fixed",
+        "Linear; spiral",
+        "Predictive approach; adaptive methods",
+        "Adaptive methods; predictive approach"
+      ],
+      "correctAnswer": "Adaptive methods; predictive approach",
+      "explanation": "The correct answer is D) Adaptive methods; predictive approach. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Predictive teams depend entirely on:",
+      "options": [
+        "Planning and requirement analysis done at the beginning",
+        "Prototypes",
+        "Customer input",
+        "Daily feedback"
+      ],
+      "correctAnswer": "Planning and requirement analysis done at the beginning",
+      "explanation": "The correct answer is A) Planning and requirement analysis done at the beginning. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "In traditional models, changes in later stages go through:",
+      "options": [
+        "Strict prioritization and change control management",
+        "Immediate approval",
+        "No process",
+        "Free acceptance"
+      ],
+      "correctAnswer": "Strict prioritization and change control management",
+      "explanation": "The correct answer is A) Strict prioritization and change control management. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Agile teams typically are:",
+      "options": [
+        "Large and siloed",
+        "Separate by function",
+        "Co-located and collaborative",
+        "Always remote"
+      ],
+      "correctAnswer": "Co-located and collaborative",
+      "explanation": "The correct answer is C) Co-located and collaborative. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "In traditional development, requirements are:",
+      "options": [
+        "Unknown",
+        "Evolving",
+        "Fixed initially",
+        "Ignored"
+      ],
+      "correctAnswer": "Fixed initially",
+      "explanation": "The correct answer is C) Fixed initially. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "In Agile, requirements:",
+      "options": [
+        "Are fixed initially",
+        "Evolve during the life cycle",
+        "Are never written",
+        "Never change"
+      ],
+      "correctAnswer": "Evolve during the life cycle",
+      "explanation": "The correct answer is B) Evolve during the life cycle. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "The Agile manifesto emerged in which year?",
+      "options": [
+        "2001",
+        "2005",
+        "1995",
+        "1999"
+      ],
+      "correctAnswer": "2001",
+      "explanation": "The correct answer is A) 2001. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "The Agile manifesto emerged at a ski lodge in:",
+      "options": [
+        "Switzerland",
+        "Utah",
+        "Oregon",
+        "Colorado"
+      ],
+      "correctAnswer": "Utah",
+      "explanation": "The correct answer is B) Utah. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "How many principles does the Agile manifesto consist of?",
+      "options": [
+        "Eight",
+        "Ten",
+        "Twelve",
+        "Four"
+      ],
+      "correctAnswer": "Twelve",
+      "explanation": "The correct answer is C) Twelve. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "\"Individuals and interactions\" are valued over:",
+      "options": [
+        "Contracts",
+        "Documentation",
+        "Processes and tools",
+        "Plans"
+      ],
+      "correctAnswer": "Processes and tools",
+      "explanation": "The correct answer is C) Processes and tools. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "\"Working software\" is valued over:",
+      "options": [
+        "Customer collaboration",
+        "Individuals",
+        "Comprehensive documentation",
+        "Planning"
+      ],
+      "correctAnswer": "Comprehensive documentation",
+      "explanation": "The correct answer is C) Comprehensive documentation. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "\"Customer collaboration\" is valued over:",
+      "options": [
+        "Plans",
+        "Processes",
+        "Working software",
+        "Contract negotiation"
+      ],
+      "correctAnswer": "Contract negotiation",
+      "explanation": "The correct answer is D) Contract negotiation. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "In the manifesto, the items on the right have value, but the items on the left are valued:",
+      "options": [
+        "More",
+        "Equally",
+        "Not at all",
+        "Less"
+      ],
+      "correctAnswer": "More",
+      "explanation": "The correct answer is A) More. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Which is the first core value of the Agile manifesto?",
+      "options": [
+        "Working software over documentation",
+        "Customer collaboration over contracts",
+        "Individuals and interactions over processes and tools",
+        "Responding to change over plans"
+      ],
+      "correctAnswer": "Individuals and interactions over processes and tools",
+      "explanation": "The correct answer is C) Individuals and interactions over processes and tools. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Inspect-and-adapt cycles work only when team members exhibit respect, transparency, trust and:",
+      "options": [
+        "Competition",
+        "Isolation",
+        "Secrecy",
+        "Engagement"
+      ],
+      "correctAnswer": "Engagement",
+      "explanation": "The correct answer is D) Engagement. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Positive conflict in teams leads to:",
+      "options": [
+        "Lower productivity",
+        "Innovation and resolution of conflicting agendas",
+        "Chaos",
+        "Delay"
+      ],
+      "correctAnswer": "Innovation and resolution of conflicting agendas",
+      "explanation": "The correct answer is B) Innovation and resolution of conflicting agendas. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Agile promotes self-organization by encouraging members to:",
+      "options": [
+        "Wait for orders",
+        "Avoid planning",
+        "Select items from a prioritized work list and manage their own work",
+        "Skip reviews"
+      ],
+      "correctAnswer": "Select items from a prioritized work list and manage their own work",
+      "explanation": "The correct answer is C) Select items from a prioritized work list and manage their own work. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Industry data suggests Agile projects have about what success rate versus traditional projects?",
+      "options": [
+        "Ten times",
+        "Half",
+        "Twice as much",
+        "Same"
+      ],
+      "correctAnswer": "Twice as much",
+      "explanation": "The correct answer is C) Twice as much. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Industry reports predict more than what percent of product requirements change during development?",
+      "options": [
+        "60",
+        "90",
+        "30",
+        "10"
+      ],
+      "correctAnswer": "60",
+      "explanation": "The correct answer is A) 60. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "\"Humphrey's Law\" states that:",
+      "options": [
+        "More programmers speed delivery",
+        "Customers never know what they want until they see working software",
+        "A system's value grows as the square of users",
+        "Software reflects org structure"
+      ],
+      "correctAnswer": "Customers never know what they want until they see working software",
+      "explanation": "The correct answer is B) Customers never know what they want until they see working software. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Which law states that a system's value grows as approximately the square of the number of users?",
+      "options": [
+        "Humphrey's Law",
+        "Metcalfe's Law",
+        "Brooks's Law",
+        "Conway's Law"
+      ],
+      "correctAnswer": "Metcalfe's Law",
+      "explanation": "The correct answer is B) Metcalfe's Law. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "In Agile, 20% of features are said to hold ______ of the value.",
+      "options": [
+        "100%",
+        "80%",
+        "20%",
+        "50%"
+      ],
+      "correctAnswer": "80%",
+      "explanation": "The correct answer is B) 80%. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Approximately what percentage of developers use Agile today according to the text?",
+      "options": [
+        "95-100%",
+        "10-20%",
+        "30-40%",
+        "60-80%"
+      ],
+      "correctAnswer": "60-80%",
+      "explanation": "The correct answer is D) 60-80%. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Which Agile principle uses working software to measure progress?",
+      "options": [
+        "Principle 7",
+        "Principle 12",
+        "Principle 1",
+        "Principle 4"
+      ],
+      "correctAnswer": "Principle 7",
+      "explanation": "The correct answer is A) Principle 7. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Which Agile principle advocates sustainable development at a constant pace?",
+      "options": [
+        "Principle 9",
+        "Principle 5",
+        "Principle 3",
+        "Principle 8"
+      ],
+      "correctAnswer": "Principle 8",
+      "explanation": "The correct answer is D) Principle 8. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "The best architectures, requirements and designs arise from:",
+      "options": [
+        "Customers only",
+        "Self-organizing teams",
+        "Managers",
+        "Senior architects only"
+      ],
+      "correctAnswer": "Self-organizing teams",
+      "explanation": "The correct answer is B) Self-organizing teams. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Extreme Programming derives its name from taking successful traditional practices to:",
+      "options": [
+        "Minimal levels",
+        "Extreme levels",
+        "Fewer levels",
+        "Standard levels"
+      ],
+      "correctAnswer": "Extreme levels",
+      "explanation": "The correct answer is B) Extreme levels. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Scrum is described as:",
+      "options": [
+        "A modeling language",
+        "A testing tool",
+        "An iterative and incremental Agile framework for managing software projects",
+        "A linear model"
+      ],
+      "correctAnswer": "An iterative and incremental Agile framework for managing software projects",
+      "explanation": "The correct answer is C) An iterative and incremental Agile framework for managing software projects. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Scrum follows an ______ approach.",
+      "options": [
+        "Formal",
+        "Linear",
+        "Empirical",
+        "Predictive"
+      ],
+      "correctAnswer": "Empirical",
+      "explanation": "The correct answer is C) Empirical. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "ASD stands for:",
+      "options": [
+        "Agile Standard Delivery",
+        "Adaptive Software Development",
+        "Automated Software Design",
+        "Applied System Development"
+      ],
+      "correctAnswer": "Adaptive Software Development",
+      "explanation": "The correct answer is B) Adaptive Software Development. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "ASD is used in business transactions involving:",
+      "options": [
+        "Simple tasks",
+        "No risk",
+        "Low value",
+        "Considerable risks"
+      ],
+      "correctAnswer": "Considerable risks",
+      "explanation": "The correct answer is D) Considerable risks. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Lean advises making decisions:",
+      "options": [
+        "Never",
+        "Randomly",
+        "As late as possible",
+        "As early as possible"
+      ],
+      "correctAnswer": "As late as possible",
+      "explanation": "The correct answer is C) As late as possible. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "AUP is a simplified version of:",
+      "options": [
+        "XP",
+        "Scrum",
+        "RAD",
+        "Rational Unified Process (RUP)"
+      ],
+      "correctAnswer": "Rational Unified Process (RUP)",
+      "explanation": "The correct answer is D) Rational Unified Process (RUP). (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Crystal methodologies are mainly applied to teams of about:",
+      "options": [
+        "6-8 members",
+        "200+ members",
+        "50-100 members",
+        "1 member"
+      ],
+      "correctAnswer": "6-8 members",
+      "explanation": "The correct answer is A) 6-8 members. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Crystal is suitable for systems that are:",
+      "options": [
+        "Life-critical",
+        "Military only",
+        "Not life-critical",
+        "Safety-critical only"
+      ],
+      "correctAnswer": "Not life-critical",
+      "explanation": "The correct answer is C) Not life-critical. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "DSDM is mainly used for projects with:",
+      "options": [
+        "No requirements",
+        "A rigid schedule and budget",
+        "No schedule",
+        "Unlimited budget"
+      ],
+      "correctAnswer": "A rigid schedule and budget",
+      "explanation": "The correct answer is B) A rigid schedule and budget. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "DSDM's Pareto principle states that:",
+      "options": [
+        "20% from 80%",
+        "50% from 50%",
+        "100% from 100%",
+        "80% of business benefit comes from 20% of requirements"
+      ],
+      "correctAnswer": "80% of business benefit comes from 20% of requirements",
+      "explanation": "The correct answer is D) 80% of business benefit comes from 20% of requirements. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "DSDM stands for:",
+      "options": [
+        "Dynamic Systems Development Method",
+        "Dynamic Software Design Method",
+        "Distributed System Development Method",
+        "Digital Software Delivery Model"
+      ],
+      "correctAnswer": "Dynamic Systems Development Method",
+      "explanation": "The correct answer is A) Dynamic Systems Development Method. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Agile methods are NOT appropriate for projects that:",
+      "options": [
+        "Involve active customers",
+        "Need fast delivery",
+        "Have changing requirements",
+        "Have ample time for development"
+      ],
+      "correctAnswer": "Have ample time for development",
+      "explanation": "The correct answer is D) Have ample time for development. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Agile is not used for projects where documents must be:",
+      "options": [
+        "Visual",
+        "Informal",
+        "Short",
+        "Prepared and signed off at each stage"
+      ],
+      "correctAnswer": "Prepared and signed off at each stage",
+      "explanation": "The correct answer is D) Prepared and signed off at each stage. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "In the case study, Company B decided to:",
+      "options": [
+        "Use open source only",
+        "Outsource",
+        "Hire a chief software architect to come up with the design",
+        "Use whiteboarding"
+      ],
+      "correctAnswer": "Hire a chief software architect to come up with the design",
+      "explanation": "The correct answer is C) Hire a chief software architect to come up with the design. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "RUP was developed by:",
+      "options": [
+        "Oracle",
+        "Microsoft",
+        "Google",
+        "IBM"
+      ],
+      "correctAnswer": "IBM",
+      "explanation": "The correct answer is D) IBM. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "Which is NOT a RUP phase?",
+      "options": [
+        "Inception",
+        "Deployment",
+        "Transition",
+        "Elaboration"
+      ],
+      "correctAnswer": "Deployment",
+      "explanation": "The correct answer is B) Deployment. (Agile Software Development - I)"
+    },
+    {
+      "questionText": "In RUP, the project idea is defined and feasibility decided during:",
+      "options": [
+        "Construction",
+        "Transition",
+        "Inception",
+        "Elaboration"
+      ],
+      "correctAnswer": "Inception",
+      "explanation": "The correct answer is C) Inception. (Agile Software Development - I)"
+    }
+  ]
+}

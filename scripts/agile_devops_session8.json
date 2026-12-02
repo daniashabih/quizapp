@@ -1,0 +1,669 @@
+{
+  "category": "Agile & DevOps",
+  "session": 8,
+  "title": "Session 8: Extreme Programming",
+  "shortTitle": "Extreme Programming",
+  "totalQuestions": 60,
+  "questions": [
+    {
+      "questionText": "XP concentrates mainly on:",
+      "options": [
+        "Project management only",
+        "Hardware design",
+        "Marketing",
+        "Software development rather than project management"
+      ],
+      "correctAnswer": "Software development rather than project management",
+      "explanation": "The correct answer is D) Software development rather than project management. (Extreme Programming)"
+    },
+    {
+      "questionText": "The first XP project was started in:",
+      "options": [
+        "1990",
+        "2010",
+        "1996",
+        "2001"
+      ],
+      "correctAnswer": "1996",
+      "explanation": "The correct answer is C) 1996. (Extreme Programming)"
+    },
+    {
+      "questionText": "XP was designed so that organizations could adopt:",
+      "options": [
+        "Only one practice",
+        "The whole methodology or parts of it",
+        "Nothing",
+        "Only the whole"
+      ],
+      "correctAnswer": "The whole methodology or parts of it",
+      "explanation": "The correct answer is B) The whole methodology or parts of it. (Extreme Programming)"
+    },
+    {
+      "questionText": "The main focus of XP is on:",
+      "options": [
+        "Documentation",
+        "Tools",
+        "Customer satisfaction",
+        "Contracts"
+      ],
+      "correctAnswer": "Customer satisfaction",
+      "explanation": "The correct answer is C) Customer satisfaction. (Extreme Programming)"
+    },
+    {
+      "questionText": "An advantage of XP is that it empowers developers to handle changes in requirements:",
+      "options": [
+        "Confidently, even late in the life cycle",
+        "Never",
+        "With heavy approval",
+        "Only early"
+      ],
+      "correctAnswer": "Confidently, even late in the life cycle",
+      "explanation": "The correct answer is A) Confidently, even late in the life cycle. (Extreme Programming)"
+    },
+    {
+      "questionText": "In XP the customer:",
+      "options": [
+        "Is outside the project",
+        "Only signs contracts",
+        "Stays away",
+        "Is an integral part of the team and sits with the team"
+      ],
+      "correctAnswer": "Is an integral part of the team and sits with the team",
+      "explanation": "The correct answer is D) Is an integral part of the team and sits with the team. (Extreme Programming)"
+    },
+    {
+      "questionText": "The XP practice \"Sit together\" means:",
+      "options": [
+        "Developers work alone",
+        "Managers sit separately",
+        "The whole team works from one open space",
+        "Everyone works remotely"
+      ],
+      "correctAnswer": "The whole team works from one open space",
+      "explanation": "The correct answer is C) The whole team works from one open space. (Extreme Programming)"
+    },
+    {
+      "questionText": "The XP practice \"Energized team\" discourages:",
+      "options": [
+        "Overtime work",
+        "Design",
+        "Pair programming",
+        "Testing"
+      ],
+      "correctAnswer": "Overtime work",
+      "explanation": "The correct answer is A) Overtime work. (Extreme Programming)"
+    },
+    {
+      "questionText": "Pair programming refers to:",
+      "options": [
+        "Two teams on two projects",
+        "Two programmers working together at one computer on the same design",
+        "Two managers meeting",
+        "One programmer and one tester on two computers"
+      ],
+      "correctAnswer": "Two programmers working together at one computer on the same design",
+      "explanation": "The correct answer is B) Two programmers working together at one computer on the same design. (Extreme Programming)"
+    },
+    {
+      "questionText": "User stories in XP are:",
+      "options": [
+        "Short statements of customer-visible functionality",
+        "Test scripts",
+        "Design diagrams",
+        "Long specification documents"
+      ],
+      "correctAnswer": "Short statements of customer-visible functionality",
+      "explanation": "The correct answer is A) Short statements of customer-visible functionality. (Extreme Programming)"
+    },
+    {
+      "questionText": "In XP, who estimates the user stories?",
+      "options": [
+        "Developers",
+        "Tracker",
+        "Manager",
+        "Customer"
+      ],
+      "correctAnswer": "Developers",
+      "explanation": "The correct answer is A) Developers. (Extreme Programming)"
+    },
+    {
+      "questionText": "The XP \"Weekly cycle\" begins with:",
+      "options": [
+        "A deployment",
+        "A retrospective",
+        "A release",
+        "A meeting to review progress and decide stories for the week"
+      ],
+      "correctAnswer": "A meeting to review progress and decide stories for the week",
+      "explanation": "The correct answer is D) A meeting to review progress and decide stories for the week. (Extreme Programming)"
+    },
+    {
+      "questionText": "In the Quarterly cycle, the team picks:",
+      "options": [
+        "A single bug",
+        "A theme or themes for the quarter",
+        "The hardware",
+        "The tools"
+      ],
+      "correctAnswer": "A theme or themes for the quarter",
+      "explanation": "The correct answer is B) A theme or themes for the quarter. (Extreme Programming)"
+    },
+    {
+      "questionText": "\"Ten-minute build\" promotes:",
+      "options": [
+        "Regular testing by running tests within ten minutes",
+        "Manual testing",
+        "Long builds",
+        "Rare testing"
+      ],
+      "correctAnswer": "Regular testing by running tests within ten minutes",
+      "explanation": "The correct answer is A) Regular testing by running tests within ten minutes. (Extreme Programming)"
+    },
+    {
+      "questionText": "In \"Test-first programming\", a user story is fulfilled when:",
+      "options": [
+        "It passes the acceptance test",
+        "It is documented",
+        "It is coded",
+        "The manager approves"
+      ],
+      "correctAnswer": "It passes the acceptance test",
+      "explanation": "The correct answer is A) It passes the acceptance test. (Extreme Programming)"
+    },
+    {
+      "questionText": "TDD stands for:",
+      "options": [
+        "Task-Driven Delivery",
+        "Test-Deployment Design",
+        "Test-Driven Development",
+        "Time-Driven Design"
+      ],
+      "correctAnswer": "Test-Driven Development",
+      "explanation": "The correct answer is C) Test-Driven Development. (Extreme Programming)"
+    },
+    {
+      "questionText": "After a test passes in TDD, the developer:",
+      "options": [
+        "Deletes the test",
+        "Refactors the new code to acceptable standards",
+        "Ignores it",
+        "Ships it"
+      ],
+      "correctAnswer": "Refactors the new code to acceptable standards",
+      "explanation": "The correct answer is B) Refactors the new code to acceptable standards. (Extreme Programming)"
+    },
+    {
+      "questionText": "In Continuous integration, programmers check in code:",
+      "options": [
+        "Several times a day, only if all unit tests pass",
+        "Once a month",
+        "Without tests",
+        "Never"
+      ],
+      "correctAnswer": "Several times a day, only if all unit tests pass",
+      "explanation": "The correct answer is A) Several times a day, only if all unit tests pass. (Extreme Programming)"
+    },
+    {
+      "questionText": "Incremental design means:",
+      "options": [
+        "Designing only at the end",
+        "Never designing",
+        "Designing the system every day using experience gained rather than all in advance",
+        "Designing all upfront"
+      ],
+      "correctAnswer": "Designing the system every day using experience gained rather than all in advance",
+      "explanation": "The correct answer is C) Designing the system every day using experience gained rather than all in advance. (Extreme Programming)"
+    },
+    {
+      "questionText": "In XP, short use cases (stories) can be put on:",
+      "options": [
+        "An index card",
+        "A database",
+        "An email",
+        "A formal document"
+      ],
+      "correctAnswer": "An index card",
+      "explanation": "The correct answer is A) An index card. (Extreme Programming)"
+    },
+    {
+      "questionText": "User stories must be:",
+      "options": [
+        "Long and detailed",
+        "Technical only",
+        "Unordered",
+        "Testable, estimable and business-oriented"
+      ],
+      "correctAnswer": "Testable, estimable and business-oriented",
+      "explanation": "The correct answer is D) Testable, estimable and business-oriented. (Extreme Programming)"
+    },
+    {
+      "questionText": "An iteration in XP is typically:",
+      "options": [
+        "One day",
+        "One year",
+        "One to two weeks long",
+        "Three months"
+      ],
+      "correctAnswer": "One to two weeks long",
+      "explanation": "The correct answer is C) One to two weeks long. (Extreme Programming)"
+    },
+    {
+      "questionText": "How many values is XP based on?",
+      "options": [
+        "Five",
+        "Six",
+        "Three",
+        "Four"
+      ],
+      "correctAnswer": "Five",
+      "explanation": "The correct answer is A) Five. (Extreme Programming)"
+    },
+    {
+      "questionText": "The XP value \"Simplicity\" means:",
+      "options": [
+        "Ignore requirements",
+        "Build everything upfront",
+        "Add extras",
+        "Design and code only what is in the current requirements"
+      ],
+      "correctAnswer": "Design and code only what is in the current requirements",
+      "explanation": "The correct answer is D) Design and code only what is in the current requirements. (Extreme Programming)"
+    },
+    {
+      "questionText": "The XP value \"Feedback\" includes:",
+      "options": [
+        "Feedback after death phase",
+        "Only manager feedback",
+        "Customer feedback at the end of each iteration and release",
+        "No feedback"
+      ],
+      "correctAnswer": "Customer feedback at the end of each iteration and release",
+      "explanation": "The correct answer is C) Customer feedback at the end of each iteration and release. (Extreme Programming)"
+    },
+    {
+      "questionText": "How many phases are in the XP life cycle described?",
+      "options": [
+        "Seven",
+        "Five",
+        "Six",
+        "Four"
+      ],
+      "correctAnswer": "Six",
+      "explanation": "The correct answer is C) Six. (Extreme Programming)"
+    },
+    {
+      "questionText": "In the Exploration phase, customers write:",
+      "options": [
+        "Test cases",
+        "Source code",
+        "Release notes",
+        "Story cards for the first release"
+      ],
+      "correctAnswer": "Story cards for the first release",
+      "explanation": "The correct answer is D) Story cards for the first release. (Extreme Programming)"
+    },
+    {
+      "questionText": "In Exploration, the team builds a prototype to check:",
+      "options": [
+        "User training",
+        "Technology and architectural capabilities",
+        "Marketing",
+        "Pricing"
+      ],
+      "correctAnswer": "Technology and architectural capabilities",
+      "explanation": "The correct answer is B) Technology and architectural capabilities. (Extreme Programming)"
+    },
+    {
+      "questionText": "The Planning phase usually takes:",
+      "options": [
+        "Two weeks",
+        "One year",
+        "A couple of days",
+        "Several months"
+      ],
+      "correctAnswer": "A couple of days",
+      "explanation": "The correct answer is C) A couple of days. (Extreme Programming)"
+    },
+    {
+      "questionText": "In the Iterations to Release phase, each iteration takes:",
+      "options": [
+        "Six months",
+        "One day",
+        "One to four weeks",
+        "One year"
+      ],
+      "correctAnswer": "One to four weeks",
+      "explanation": "The correct answer is C) One to four weeks. (Extreme Programming)"
+    },
+    {
+      "questionText": "The first iteration in \"Iterations to Release\" creates:",
+      "options": [
+        "The final product",
+        "Nothing",
+        "A prototype of the whole system",
+        "Only documents"
+      ],
+      "correctAnswer": "A prototype of the whole system",
+      "explanation": "The correct answer is C) A prototype of the whole system. (Extreme Programming)"
+    },
+    {
+      "questionText": "In the Productionizing phase, the system goes through:",
+      "options": [
+        "Retirement",
+        "Requirement writing",
+        "Initial design",
+        "Extra testing and performance checks"
+      ],
+      "correctAnswer": "Extra testing and performance checks",
+      "explanation": "The correct answer is D) Extra testing and performance checks. (Extreme Programming)"
+    },
+    {
+      "questionText": "In the Maintenance phase, development velocity:",
+      "options": [
+        "Is unchanged",
+        "Increases",
+        "Decreases",
+        "Doubles"
+      ],
+      "correctAnswer": "Decreases",
+      "explanation": "The correct answer is C) Decreases. (Extreme Programming)"
+    },
+    {
+      "questionText": "In the Death phase:",
+      "options": [
+        "The project starts",
+        "Planning starts",
+        "Testing starts",
+        "Customer requirements are met and no more stories exist; documentation is done"
+      ],
+      "correctAnswer": "Customer requirements are met and no more stories exist; documentation is done",
+      "explanation": "The correct answer is D) Customer requirements are met and no more stories exist; documentation is done. (Extreme Programming)"
+    },
+    {
+      "questionText": "Which is NOT a reason for the Death phase?",
+      "options": [
+        "More stories are added",
+        "The system doesn't deliver desired output",
+        "The system becomes too expensive to develop further",
+        "Customer needs are met"
+      ],
+      "correctAnswer": "More stories are added",
+      "explanation": "The correct answer is A) More stories are added. (Extreme Programming)"
+    },
+    {
+      "questionText": "User story cards contain:",
+      "options": [
+        "Short requirement descriptions as a commitment to further conversation",
+        "Test results",
+        "Full requirement statements",
+        "Source code"
+      ],
+      "correctAnswer": "Short requirement descriptions as a commitment to further conversation",
+      "explanation": "The correct answer is A) Short requirement descriptions as a commitment to further conversation. (Extreme Programming)"
+    },
+    {
+      "questionText": "The task list represents:",
+      "options": [
+        "Defects",
+        "Releases",
+        "Meetings",
+        "Tasks of user stories for an iteration"
+      ],
+      "correctAnswer": "Tasks of user stories for an iteration",
+      "explanation": "The correct answer is D) Tasks of user stories for an iteration. (Extreme Programming)"
+    },
+    {
+      "questionText": "In XP, programmers are:",
+      "options": [
+        "Not assigned tasks but volunteer for them",
+        "Assigned by the coach",
+        "Assigned by tracker",
+        "Assigned tasks by the manager"
+      ],
+      "correctAnswer": "Not assigned tasks but volunteer for them",
+      "explanation": "The correct answer is A) Not assigned tasks but volunteer for them. (Extreme Programming)"
+    },
+    {
+      "questionText": "CRC cards are recorded during:",
+      "options": [
+        "A design brainstorming session",
+        "Maintenance",
+        "Deployment",
+        "Testing"
+      ],
+      "correctAnswer": "A design brainstorming session",
+      "explanation": "The correct answer is A) A design brainstorming session. (Extreme Programming)"
+    },
+    {
+      "questionText": "Customer Acceptance Tests are developed by:",
+      "options": [
+        "The tracker",
+        "The coach",
+        "The customer",
+        "The programmer"
+      ],
+      "correctAnswer": "The customer",
+      "explanation": "The correct answer is C) The customer. (Extreme Programming)"
+    },
+    {
+      "questionText": "Successful conclusion of customer acceptance tests denotes:",
+      "options": [
+        "Completion of a user story",
+        "A release delay",
+        "A bug",
+        "The start of a story"
+      ],
+      "correctAnswer": "Completion of a user story",
+      "explanation": "The correct answer is A) Completion of a user story. (Extreme Programming)"
+    },
+    {
+      "questionText": "Visible wall graphs usually depict:",
+      "options": [
+        "Office timings",
+        "Number of stories completed and test cases passed",
+        "Salaries",
+        "Hours worked"
+      ],
+      "correctAnswer": "Number of stories completed and test cases passed",
+      "explanation": "The correct answer is B) Number of stories completed and test cases passed. (Extreme Programming)"
+    },
+    {
+      "questionText": "Which XP role teaches the team the XP process and monitors it?",
+      "options": [
+        "Coach",
+        "Customer",
+        "Manager",
+        "Tester"
+      ],
+      "correctAnswer": "Coach",
+      "explanation": "The correct answer is A) Coach. (Extreme Programming)"
+    },
+    {
+      "questionText": "The coach in XP is basically a:",
+      "options": [
+        "Customer",
+        "Manager",
+        "Tester",
+        "Programmer, not a manager"
+      ],
+      "correctAnswer": "Programmer, not a manager",
+      "explanation": "The correct answer is D) Programmer, not a manager. (Extreme Programming)"
+    },
+    {
+      "questionText": "Which XP role traces estimates and provides feedback to improve future ones?",
+      "options": [
+        "Tester",
+        "Coach",
+        "Tracker",
+        "Manager"
+      ],
+      "correctAnswer": "Tracker",
+      "explanation": "The correct answer is C) Tracker. (Extreme Programming)"
+    },
+    {
+      "questionText": "Which XP role helps customers write tests, runs functional tests and broadcasts results?",
+      "options": [
+        "Manager",
+        "Coach",
+        "Tracker",
+        "Tester"
+      ],
+      "correctAnswer": "Tester",
+      "explanation": "The correct answer is D) Tester. (Extreme Programming)"
+    },
+    {
+      "questionText": "Which is an advantage of XP?",
+      "options": [
+        "Heavy planning",
+        "High documentation",
+        "Rigid process",
+        "Robustness"
+      ],
+      "correctAnswer": "Robustness",
+      "explanation": "The correct answer is D) Robustness. (Extreme Programming)"
+    },
+    {
+      "questionText": "XP bases cost estimates on:",
+      "options": [
+        "Team size",
+        "Number of meetings",
+        "Developer hours",
+        "Software features instead of developer activity"
+      ],
+      "correctAnswer": "Software features instead of developer activity",
+      "explanation": "The correct answer is D) Software features instead of developer activity. (Extreme Programming)"
+    },
+    {
+      "questionText": "In XP, resilience refers to:",
+      "options": [
+        "No changes",
+        "Readily adopting changed requirements",
+        "Rigid scope",
+        "Fixed contracts"
+      ],
+      "correctAnswer": "Readily adopting changed requirements",
+      "explanation": "The correct answer is B) Readily adopting changed requirements. (Extreme Programming)"
+    },
+    {
+      "questionText": "XP provides cost savings by:",
+      "options": [
+        "Longer cycles",
+        "Cutting unproductive activities like unnecessary paperwork and meetings",
+        "Adding more meetings",
+        "More documents"
+      ],
+      "correctAnswer": "Cutting unproductive activities like unnecessary paperwork and meetings",
+      "explanation": "The correct answer is B) Cutting unproductive activities like unnecessary paperwork and meetings. (Extreme Programming)"
+    },
+    {
+      "questionText": "XP reduces risk by:",
+      "options": [
+        "Using a single coder",
+        "Relying on one architect",
+        "More documentation",
+        "Distributing risk so there is less dependency on any one person"
+      ],
+      "correctAnswer": "Distributing risk so there is less dependency on any one person",
+      "explanation": "The correct answer is D) Distributing risk so there is less dependency on any one person. (Extreme Programming)"
+    },
+    {
+      "questionText": "A disadvantage of XP is that it is:",
+      "options": [
+        "Design-centric",
+        "Code-centric and not design-centric",
+        "Too slow",
+        "Too heavy"
+      ],
+      "correctAnswer": "Code-centric and not design-centric",
+      "explanation": "The correct answer is B) Code-centric and not design-centric. (Extreme Programming)"
+    },
+    {
+      "questionText": "A disadvantage of XP is that:",
+      "options": [
+        "It measures quality too much",
+        "It is too rigid",
+        "It does not measure or plan the quality aspect",
+        "It has too much documentation"
+      ],
+      "correctAnswer": "It does not measure or plan the quality aspect",
+      "explanation": "The correct answer is C) It does not measure or plan the quality aspect. (Extreme Programming)"
+    },
+    {
+      "questionText": "Too much refactoring in XP can be:",
+      "options": [
+        "A waste of time",
+        "Highly productive always",
+        "Free",
+        "Required"
+      ],
+      "correctAnswer": "A waste of time",
+      "explanation": "The correct answer is A) A waste of time. (Extreme Programming)"
+    },
+    {
+      "questionText": "In the case study, WDSGlobal formed regions in:",
+      "options": [
+        "Americas, Asia and Europe",
+        "Asia only",
+        "Africa, Asia and Europe",
+        "Americas and Europe only"
+      ],
+      "correctAnswer": "Americas, Asia and Europe",
+      "explanation": "The correct answer is A) Americas, Asia and Europe. (Extreme Programming)"
+    },
+    {
+      "questionText": "Which source control system had performance issues, taking up to 40 minutes to synchronize?",
+      "options": [
+        "Perforce",
+        "Git",
+        "CVS",
+        "SVN"
+      ],
+      "correctAnswer": "CVS",
+      "explanation": "The correct answer is C) CVS. (Extreme Programming)"
+    },
+    {
+      "questionText": "The new source control system chosen was:",
+      "options": [
+        "SVN",
+        "CVS",
+        "Perforce",
+        "Mercurial"
+      ],
+      "correctAnswer": "Perforce",
+      "explanation": "The correct answer is C) Perforce. (Extreme Programming)"
+    },
+    {
+      "questionText": "The \"Boot Camp\" was meant to:",
+      "options": [
+        "Buy equipment",
+        "Develop mutual trust by working together at the UK office",
+        "Reduce staff",
+        "Train managers"
+      ],
+      "correctAnswer": "Develop mutual trust by working together at the UK office",
+      "explanation": "The correct answer is B) Develop mutual trust by working together at the UK office. (Extreme Programming)"
+    },
+    {
+      "questionText": "\"Rotating Guru\" involved:",
+      "options": [
+        "Replacing the manager",
+        "A senior XP team member visiting regions to help",
+        "A guru from outside",
+        "Closing the UK office"
+      ],
+      "correctAnswer": "A senior XP team member visiting regions to help",
+      "explanation": "The correct answer is B) A senior XP team member visiting regions to help. (Extreme Programming)"
+    },
+    {
+      "questionText": "Which user acceptance testing framework was adopted in the case study?",
+      "options": [
+        "QTP",
+        "Cucumber",
+        "Selenium",
+        "JUnit"
+      ],
+      "correctAnswer": "Selenium",
+      "explanation": "The correct answer is C) Selenium. (Extreme Programming)"
+    }
+  ]
+}
