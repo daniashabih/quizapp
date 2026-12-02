@@ -65,7 +65,7 @@ class AnalyticsService {
   static void trackPageView({required String screenName, String? routePath}) {
     trackEvent('page_view', {
       'screen_name': screenName,
-      if (routePath != null) 'page_path': routePath,
+      'page_path': ?routePath,
     });
   }
 

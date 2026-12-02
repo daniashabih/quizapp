@@ -51,8 +51,8 @@ export const GamesHub = () => {
     const [categories, setCategories] = useState(FALLBACK_TECH_CATEGORIES);
     const [technologies, setTechnologies] = useState(FALLBACK_TECHNOLOGIES);
 
-    // Data State
-    const [games, setGames] = useState([]);
+    // Data State (initialized with canonical fallback catalog to prevent initial CLS)
+    const [games, setGames] = useState(FALLBACK_GAMES);
 
     const gameSchemaItems = useMemo(() => {
         const list = games.length > 0 ? games : FALLBACK_GAMES;
@@ -81,10 +81,14 @@ export const GamesHub = () => {
             items: gameSchemaItems
         } : null
     });
-    const [featuredGame, setFeaturedGame] = useState(null);
-    const [categoryCounts, setCategoryCounts] = useState({});
+    const [featuredGame, setFeaturedGame] = useState(() => FALLBACK_GAMES.find(g => g.isFeatured) || FALLBACK_GAMES[0] || null);
+    const [categoryCounts, setCategoryCounts] = useState(() => ({
+        'All Games': FALLBACK_GAMES.length,
+        'Coding Games': FALLBACK_GAMES.filter(g => g.category === 'Coding Games').length,
+        'Typing Games': FALLBACK_GAMES.filter(g => g.category === 'Typing Games').length
+    }));
     const [userStats, setUserStats] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [isOfflineMode, setIsOfflineMode] = useState(false);
 
@@ -556,13 +560,14 @@ export const GamesHub = () => {
 
                     {/* Search Bar */}
                     <div className="relative w-full md:w-80">
-                        <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--foreground-muted)] pointer-events-none" />
+                        <Search size={16} aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--foreground-muted)] pointer-events-none" />
                         <input
-                            type="text"
+                            type="search"
+                            aria-label="Search coding and typing games"
                             placeholder="Search 14 games, languages, skills..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] text-xs text-[var(--foreground)] placeholder-[var(--foreground-muted)] focus:outline-hidden focus:border-emerald-500 transition-all"
+                            className="w-full min-h-[42px] pl-10 pr-9 py-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] text-xs text-[var(--foreground)] placeholder-[var(--foreground-muted)] focus:outline-hidden focus:border-emerald-500 transition-all"
                         />
                         {searchQuery && (
                             <button

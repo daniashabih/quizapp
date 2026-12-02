@@ -1,7 +1,7 @@
 {
   "short_name": "Hangbug",
   "name": "HANGBUG – Programming Education and Coding Practice Platform",
-  "description": "HANGBUG is a Programming Education and Coding Practice Platform for programming quizzes, technology knowledge testing, coding practice, programming learning, coding games, quiz-based skill assessment, and score-based certificates where currently supported.",
+  "description": "HANGBUG is a programming quiz and coding practice platform where developers, students and technology enthusiasts can test their knowledge, practice programming concepts and challenge themselves through interactive learning experiences.",
   "icons": [
     {
       "src": "/favicon-32x32.png",

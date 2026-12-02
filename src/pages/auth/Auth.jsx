@@ -617,7 +617,6 @@ export default function Auth({ initialMode = 'login' }) {
                                                 type="button"
                                                 onClick={() => setShowPass(!showPass)}
                                                 className="input-suffix-action"
-                                                tabIndex={-1}
                                                 aria-label={showPass ? 'Hide password' : 'Show password'}
                                             >
                                                 {showPass ? <EyeOff size={15} /> : <Eye size={15} />}

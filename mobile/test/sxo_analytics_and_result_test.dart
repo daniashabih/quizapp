@@ -78,14 +78,15 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final result = QuizResultModel(
+    const result = QuizResultModel(
+      id: 'res-test-1',
       score: 15,
       total: 20,
       percentage: 75,
       category: 'HTML',
       session: 1,
-      isPassed: true,
-      isCertified: false,
+      passed: true,
+      isEligibleForCertificate: false,
     );
 
     await tester.pumpWidget(

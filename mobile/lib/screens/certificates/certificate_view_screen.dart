@@ -28,7 +28,7 @@ class _CertificateViewScreenState extends ConsumerState<CertificateViewScreen> {
     super.initState();
     AnalyticsService.trackCertificateView(
       category: widget.certificate.category,
-      percentage: widget.certificate.percentage,
+      percentage: widget.certificate.score.toDouble(),
     );
   }
 

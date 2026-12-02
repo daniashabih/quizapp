@@ -478,40 +478,52 @@ export default function Technologies() {
                     )}
                 </div>
 
-                {availableDomains.length > 2 && (
-                    <div role="group" aria-label="Filter technologies by domain" className="flex flex-wrap items-center justify-center gap-2">
-                        {availableDomains.map(domain => {
-                            const isActive = selectedDomain === domain.id;
-                            return (
-                                <button
-                                    key={domain.id}
-                                    type="button"
-                                    aria-pressed={isActive}
-                                    onClick={() => setSelectedDomain(domain.id)}
-                                    className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                                        isActive
-                                            ? 'bg-[#193D35] text-[#FCFAF4] border-[#193D35] shadow-xs'
-                                            : 'bg-[var(--card-bg)] text-[var(--foreground-muted)] border-[var(--card-border)] hover:border-[#193D35] dark:hover:border-emerald-400 hover:text-[var(--foreground)]'
-                                    }`}
-                                >
-                                    {domain.label}
-                                </button>
-                            );
-                        })}
-                    </div>
-                )}
+                <div role="group" aria-label="Filter technologies by domain" className="flex flex-nowrap overflow-x-auto sm:flex-wrap items-center justify-start sm:justify-center gap-2 min-h-[44px] pb-1">
+                    {(loading ? DOMAIN_FILTERS : availableDomains).map(domain => {
+                        const isActive = selectedDomain === domain.id;
+                        return (
+                            <button
+                                key={domain.id}
+                                type="button"
+                                aria-pressed={isActive}
+                                disabled={loading}
+                                onClick={() => setSelectedDomain(domain.id)}
+                                className={`shrink-0 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                                    isActive
+                                        ? 'bg-[#193D35] text-[#FCFAF4] border-[#193D35] shadow-xs'
+                                        : 'bg-[var(--card-bg)] text-[var(--foreground-muted)] border-[var(--card-border)] hover:border-[#193D35] dark:hover:border-emerald-400 hover:text-[var(--foreground)]'
+                                }`}
+                            >
+                                {domain.label}
+                            </button>
+                        );
+                    })}
+                </div>
 
-                {!loading && activeCategories.length > 0 && (
-                    <p className="text-center text-xs text-[var(--foreground-muted)]" role="status" aria-live="polite">
-                        Showing <strong className="text-[var(--foreground)]">{filtered.length}</strong> of {activeCategories.length} active technology quiz {activeCategories.length === 1 ? 'track' : 'tracks'}
-                    </p>
-                )}
+                <p className="text-center text-xs text-[var(--foreground-muted)] min-h-[18px]" role="status" aria-live="polite">
+                    {loading
+                        ? 'Loading active technology quiz tracks...'
+                        : activeCategories.length > 0
+                            ? <>Showing <strong className="text-[var(--foreground)]">{filtered.length}</strong> of {activeCategories.length} active technology quiz {activeCategories.length === 1 ? 'track' : 'tracks'}</>
+                            : null}
+                </p>
             </div>
 
             {loading ? (
-                <div className="flex flex-col items-center justify-center py-20">
-                    <Loader2 size={40} className="animate-spin text-[#193D35] dark:text-emerald-400 mx-auto mb-4" />
-                    <p className="text-sm font-medium text-[var(--foreground-muted)] animate-pulse text-center">Loading technologies...</p>
+                <div aria-busy="true" aria-label="Loading technology tracks" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    {Array.from({ length: 8 }).map((_, idx) => (
+                        <div
+                            key={idx}
+                            className="h-[236px] rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] p-5 animate-pulse flex flex-col justify-between"
+                        >
+                            <div className="space-y-3">
+                                <div className="w-11 h-11 rounded-xl bg-[var(--muted-bg)]" />
+                                <div className="h-5 w-2/3 rounded bg-[var(--muted-bg)]" />
+                                <div className="h-3 w-full rounded bg-[var(--muted-bg)]" />
+                            </div>
+                            <div className="h-10 w-full rounded-xl bg-[var(--muted-bg)]" />
+                        </div>
+                    ))}
                 </div>
             ) : error && safeCategories.length === 0 ? (
                 <div className="max-w-md mx-auto text-center py-14 card p-8 rounded-3xl space-y-4">
