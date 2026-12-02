@@ -1,9 +1,8 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 /**
  * Modern, accessible input component with prefix and suffix icon slots.
- * Guarantees zero overlapping between icons and text by using a flex container layout
- * rather than fragile absolute-positioned offsets.
+ * Guarantees programmatic label association, ARIA error states, and zero icon overlap.
  */
 export default function InputField({
     label,
@@ -25,12 +24,16 @@ export default function InputField({
     name,
     ...rest
 }) {
+    const generatedId = useId();
+    const inputId = id || generatedId;
+    const errorId = `${inputId}-error`;
+
     return (
         <div className={`space-y-1 ${className}`}>
             {(label || labelRight) && (
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                     {label && (
-                        <label htmlFor={id} className="input-label text-xs">
+                        <label htmlFor={inputId} className="input-label text-xs">
                             {label}
                         </label>
                     )}
@@ -44,7 +47,7 @@ export default function InputField({
                     </span>
                 )}
                 <input
-                    id={id}
+                    id={inputId}
                     name={name}
                     type={type}
                     value={value}
@@ -54,6 +57,8 @@ export default function InputField({
                     autoComplete={autoComplete}
                     autoFocus={autoFocus}
                     disabled={disabled}
+                    aria-invalid={error ? 'true' : undefined}
+                    aria-describedby={error ? errorId : undefined}
                     className={`input-core text-xs sm:text-sm ${inputClassName}`}
                     {...rest}
                 />
@@ -63,7 +68,11 @@ export default function InputField({
                     </div>
                 )}
             </div>
-            {error && <p className="text-xs text-[#EF4444] mt-1">{error}</p>}
+            {error && (
+                <p id={errorId} role="alert" className="text-xs font-medium text-red-600 dark:text-red-400 mt-1">
+                    {error}
+                </p>
+            )}
         </div>
     );
 }

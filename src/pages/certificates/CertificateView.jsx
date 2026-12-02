@@ -7,7 +7,7 @@ import BrandLogo from '../../components/BrandLogo';
 import usePageSeo from '../../hooks/usePageSeo';
 import { Download, Linkedin, ArrowLeft, Award, QrCode, Loader2, AlertCircle } from 'lucide-react';
 import { notify } from '../../services/notificationService';
-import { trackCertificateGeneration, trackCertificateDownload } from '../../utils/analytics';
+import { trackCertificateView, trackCertificateDownload } from '../../utils/analytics';
 
 export default function CertificateView() {
     const location = useLocation();
@@ -74,13 +74,13 @@ export default function CertificateView() {
     useEffect(() => {
         if (!loadingCert && !certError && fetchedCert && !hasTrackedViewRef.current) {
             hasTrackedViewRef.current = true;
-            trackCertificateGeneration({
+            trackCertificateView({
                 category,
                 percentage,
-                certificateId: certId
+                verificationStatus: 'verified'
             });
         }
-    }, [loadingCert, certError, fetchedCert, category, percentage, certId]);
+    }, [loadingCert, certError, fetchedCert, category, percentage]);
 
     const handleDownload = () => {
         trackCertificateDownload({ category, certificateId: certId });
@@ -88,8 +88,11 @@ export default function CertificateView() {
         notify.success({
             id: `cert-download-${certId}`,
             title: 'Certificate ready',
-            description: `Prepared your verified ${category} certificate (${certId}).`
+            description: `Opening print/PDF export for your verified ${category} certificate (${certId}).`
         });
+        if (typeof window !== 'undefined' && typeof window.print === 'function') {
+            window.print();
+        }
         setTimeout(() => setDownloaded(false), 3000);
     };
 
@@ -177,29 +180,29 @@ export default function CertificateView() {
 
     return (
         <div className="min-h-screen bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col">
-            <Navbar />
-            <main className="flex-1 pt-24 pb-12">
+            <div className="no-print"><Navbar /></div>
+            <main id="main-content" className="flex-1 pt-24 pb-12">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex items-center gap-3 mb-6">
-                        <Link to="/dashboard" className="inline-flex items-center gap-2 text-xs sm:text-sm text-[var(--foreground-muted)] hover:text-[#193D35] transition-colors">
-                            <ArrowLeft size={16} /> Back to Dashboard
+                    <div className="no-print flex flex-wrap items-center gap-3 mb-6">
+                        <Link to="/dashboard/certificates" className="inline-flex min-h-[44px] items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--foreground-muted)] hover:text-[#193D35] dark:hover:text-emerald-400 transition-colors">
+                            <ArrowLeft size={16} aria-hidden="true" /> My Certificates
                         </Link>
                         <div className="flex-1" />
-                        <button onClick={handleDownload} className="btn-primary text-sm">
-                            <Download size={15} /> {downloaded ? 'Downloaded!' : 'Download PDF'}
+                        <button type="button" onClick={handleDownload} className="btn-primary min-h-[44px] text-xs sm:text-sm cursor-pointer">
+                            <Download size={15} aria-hidden="true" /> {downloaded ? 'Ready to Save!' : 'Download / Print PDF'}
                         </button>
-                        <button onClick={shareLinkedIn} className="btn-secondary text-sm">
-                            <Linkedin size={15} /> Share
+                        <button type="button" onClick={shareLinkedIn} className="btn-secondary min-h-[44px] text-xs sm:text-sm cursor-pointer">
+                            <Linkedin size={15} aria-hidden="true" /> Share on LinkedIn
                         </button>
                     </div>
 
                     {/* Certificate Card */}
-                    <div ref={certRef} className="bg-[var(--card-bg)] border-8 border-[#193D35] dark:border-[#D19A45]/60 rounded-3xl p-8 lg:p-12 shadow-2xl relative overflow-hidden text-[var(--foreground)]">
+                    <div ref={certRef} className="certificate-paper bg-[var(--card-bg)] border-8 border-[#193D35] dark:border-[#D19A45]/60 rounded-3xl p-6 sm:p-8 lg:p-12 shadow-2xl relative overflow-hidden text-[var(--foreground)]">
                         {/* Decorative Top Bar */}
                         <div className="h-2 bg-[#193D35] dark:bg-[#D19A45]" />
 
                         {/* Watermark / Background Icon */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.04] pointer-events-none">
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.04] pointer-events-none" aria-hidden="true">
                             <Award size={400} className="text-[#193D35] dark:text-[#D19A45]" />
                         </div>
 
@@ -215,28 +218,28 @@ export default function CertificateView() {
                         {/* Body */}
                         <div className="text-center my-6 space-y-3">
                             <p className="text-xs font-semibold text-[var(--foreground-muted)] uppercase tracking-wider">This is to certify that</p>
-                            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-[#193D35] tracking-tight">
+                            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-[#193D35] dark:text-emerald-300 tracking-tight">
                                 {learnerName}
                             </h2>
                             <p className="text-xs sm:text-sm text-[var(--foreground-secondary)] max-w-md mx-auto leading-relaxed">
-                                has successfully completed the <strong className="text-[#193D35] font-bold">{category}</strong> assessment with a score of{' '}
-                                <strong className="text-[#193D35] font-bold">{percentage}%</strong>, demonstrating exceptional proficiency and mastery of core concepts.
+                                has successfully completed the <strong className="text-[#193D35] dark:text-emerald-300 font-bold">{category}</strong> assessment with a score of{' '}
+                                <strong className="text-[#193D35] dark:text-emerald-300 font-bold">{percentage}%</strong>, demonstrating strong command of core concepts.
                             </p>
                         </div>
 
                         {/* Footer Info Grid */}
-                        <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[var(--card-border)] text-center max-w-lg mx-auto">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-[var(--card-border)] text-center max-w-lg mx-auto">
                             <div>
-                                <p className="text-[9px] font-semibold text-[var(--foreground-muted)] uppercase tracking-wider">Score</p>
-                                <p className="text-sm sm:text-base font-display font-extrabold text-[#193D35]">{percentage}%</p>
+                                <p className="text-[10px] font-semibold text-[var(--foreground-muted)] uppercase tracking-wider">Score</p>
+                                <p className="text-sm sm:text-base font-display font-extrabold text-[#193D35] dark:text-emerald-300">{percentage}%</p>
                             </div>
                             <div>
-                                <p className="text-[9px] font-semibold text-[var(--foreground-muted)] uppercase tracking-wider">Issued Date</p>
-                                <p className="text-sm sm:text-base font-display font-extrabold text-[#193D35]">{issueDate}</p>
+                                <p className="text-[10px] font-semibold text-[var(--foreground-muted)] uppercase tracking-wider">Issued Date</p>
+                                <p className="text-sm sm:text-base font-display font-extrabold text-[#193D35] dark:text-emerald-300">{issueDate}</p>
                             </div>
                             <div>
-                                <p className="text-[9px] font-semibold text-[var(--foreground-muted)] uppercase tracking-wider">Verification ID</p>
-                                <p className="text-xs font-mono font-bold text-[var(--foreground-secondary)]">{certId}</p>
+                                <p className="text-[10px] font-semibold text-[var(--foreground-muted)] uppercase tracking-wider">Verification ID</p>
+                                <p className="text-xs font-mono font-bold text-[var(--foreground-secondary)] break-all">{certId}</p>
                             </div>
                         </div>
 

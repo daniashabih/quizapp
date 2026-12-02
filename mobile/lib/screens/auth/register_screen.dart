@@ -6,6 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../core/utils/validators.dart';
 import '../../providers/auth_provider.dart';
+import '../../services/analytics_service.dart';
 import '../../services/notification_service.dart';
 import '../../widgets/animated_theme_toggle.dart';
 import '../../widgets/app_button.dart';
@@ -52,6 +53,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         );
 
     if (success && mounted) {
+      AnalyticsService.trackSignUp(method: 'email');
       final auth = ref.read(authProvider);
       if (auth.isAdmin) {
         context.go('/admin');
@@ -95,46 +97,49 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Join ${AppConfig.appName} to practice technology assessments and earn verified credentials.',
+                      'Join ${AppConfig.appName} to practice technology assessments, sync progress across web and Android, and unlock score-based certificates at 80%+.',
                       style: AppTextStyles.bodyMedium.copyWith(
                         color: context.textSecondaryColor,
                         fontSize: 13,
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
 
                     // Error Banner
                     if (authState.error != null) ...[
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 10,
-                        ),
-                        decoration: BoxDecoration(
-                          color: context.errorBgColor,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: context.errorColor.withValues(alpha: 0.35),
+                      Semantics(
+                        liveRegion: true,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 10,
                           ),
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.error_outline_rounded,
-                              color: context.errorColor,
-                              size: 18,
+                          decoration: BoxDecoration(
+                            color: context.errorBgColor,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: context.errorColor.withValues(alpha: 0.35),
                             ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                authState.error!,
-                                style: AppTextStyles.bodySmall.copyWith(
-                                  color: context.errorColor,
-                                  fontWeight: FontWeight.w600,
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.error_outline_rounded,
+                                color: context.errorColor,
+                                size: 18,
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  authState.error!,
+                                  style: AppTextStyles.bodySmall.copyWith(
+                                    color: context.errorColor,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                       const SizedBox(height: 16),

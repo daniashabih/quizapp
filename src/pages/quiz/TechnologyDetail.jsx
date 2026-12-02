@@ -26,6 +26,7 @@ import { getAeoQuestionsByTrack, getTechnologyFaqs } from '../../services/aeoCon
 import { FALLBACK_GAMES, FALLBACK_TECHNOLOGIES } from '../../services/gameService';
 import TechIcon from '../games/components/TechIcon';
 import NotFound from '../NotFound';
+import { trackTechnologyView } from '../../utils/analytics';
 
 const TOPIC_DETAILS = {
     html: [
@@ -290,6 +291,16 @@ export default function TechnologyDetail() {
 
                 if (isMounted) {
                     setSessionsByCategory(sessionMap);
+                    const totalQ = matched.reduce((sum, c) => sum + Number(c.questionCount || 0), 0);
+                    const totalSess = Object.values(sessionMap).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+                    trackTechnologyView({
+                        technology: seoConfig.name,
+                        slug: seoConfig.slug,
+                        pagePath: seoConfig.path,
+                        source: 'technology_detail',
+                        questionCount: totalQ,
+                        sessionCount: totalSess
+                    });
                 }
             } catch (error) {
                 console.error('[Technology Availability Fetch Error]:', error);
@@ -493,6 +504,22 @@ export default function TechnologyDetail() {
                         >
                             View Full Quiz Directory <ArrowRight size={13} />
                         </Link>
+                    </div>
+
+                    {/* Concise Quiz Expectations Strip */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-[var(--muted-bg)]/60 border border-[var(--card-border)] text-xs text-[var(--foreground-muted)]">
+                        <div className="flex items-center gap-2">
+                            <CheckCircle2 size={15} className="text-[#193D35] dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                            <span><strong className="text-[var(--foreground)]">Instant Feedback:</strong> Answers lock with explanations</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Layers size={15} className="text-[#193D35] dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                            <span><strong className="text-[var(--foreground)]">Save &amp; Resume:</strong> Continue across web &amp; Android</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Award size={15} className="text-[#193D35] dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                            <span><strong className="text-[var(--foreground)]">Certificates:</strong> Unlock at 80%+ passing score</span>
+                        </div>
                     </div>
 
                     {loadingQuizzes ? (

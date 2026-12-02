@@ -5,13 +5,15 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
     Search, ArrowRight, ShieldCheck, Trophy, Sparkles, BrainCircuit,
     Award, BarChart3, Users, QrCode, Linkedin, CheckCircle2, Zap,
-    Code2, Gamepad2, Keyboard, BookOpen
+    Code2, Gamepad2, Keyboard, BookOpen, GraduationCap, Briefcase, BookmarkCheck, Play
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import BrandLogo from '../components/BrandLogo';
 import FaqSection from '../components/FaqSection';
 import usePageSeo from '../hooks/usePageSeo';
+import { useAuth } from '../context/AuthContext';
+import attemptService from '../services/attemptService';
 import { getTechnologySeoBySlug, SEO_PAGES_CONFIG } from '../config/seoPagesConfig';
 import { OFFICIAL_BRAND_DESCRIPTION, OFFICIAL_META_DESCRIPTION } from '../config/brandEntity';
 import { hasPublishedCategory } from '../utils/categoryAvailability';
@@ -67,6 +69,8 @@ export default function Landing() {
     const [searchQuery, setSearchQuery] = useState('');
     const [activeTab, setActiveTab] = useState('assessment');
     const [technologies, setTechnologies] = useState([]);
+    const [savedAttempts, setSavedAttempts] = useState([]);
+    const { user } = useAuth();
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -82,6 +86,24 @@ export default function Landing() {
         };
         fetchCategories();
     }, []);
+
+    useEffect(() => {
+        if (!user) {
+            setSavedAttempts([]);
+            return;
+        }
+        let isMounted = true;
+        attemptService.getInProgressAttempts()
+            .then(res => {
+                if (!isMounted) return;
+                const list = Array.isArray(res?.data) ? res.data : (Array.isArray(res) ? res : []);
+                setSavedAttempts(list.slice(0, 2));
+            })
+            .catch(() => {
+                if (isMounted) setSavedAttempts([]);
+            });
+        return () => { isMounted = false; };
+    }, [user]);
 
     // Filter only categories with active questions (> 0) and enabled
     const activeTechs = technologies.filter(t => t && t.isEnabled !== false && Number(t.questionCount || 0) > 0);
@@ -200,15 +222,62 @@ export default function Landing() {
 
                         {/* CTA Action Buttons */}
                         <div className="flex flex-wrap items-center gap-3 pt-2">
-                            <Link to="/register" className="btn-primary text-sm py-3 px-6 rounded-2xl shadow-md group">
-                                Start Free Assessment
-                                <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
-                            </Link>
-
-                            <Link to="/technologies" className="btn-secondary text-sm py-3 px-5 rounded-2xl">
-                                Browse {activeTechs.length > 0 ? `${activeTechs.length}+ Tech Tracks` : 'Technologies'}
+                            {user ? (
+                                <>
+                                    <Link to="/technologies" className="btn-primary min-h-[44px] text-sm py-3 px-6 rounded-2xl shadow-md group">
+                                        Start a Tech Quiz
+                                        <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                                    </Link>
+                                    <Link to="/dashboard" className="btn-secondary min-h-[44px] text-sm py-3 px-5 rounded-2xl">
+                                        Go to Dashboard
+                                    </Link>
+                                </>
+                            ) : (
+                                <>
+                                    <Link to="/technologies" className="btn-primary min-h-[44px] text-sm py-3 px-6 rounded-2xl shadow-md group">
+                                        Start Free Quiz
+                                        <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                                    </Link>
+                                    <Link to="/register" className="btn-secondary min-h-[44px] text-sm py-3 px-5 rounded-2xl">
+                                        Create Free Account
+                                    </Link>
+                                </>
+                            )}
+                            <Link to="/games" className="inline-flex min-h-[44px] items-center gap-1.5 px-3 text-xs sm:text-sm font-bold text-[#193D35] dark:text-emerald-400 hover:underline">
+                                <Gamepad2 size={15} aria-hidden="true" /> Play Coding Games
                             </Link>
                         </div>
+
+                        {/* Non-intrusive Resume Banner for Returning Logged-In Learners */}
+                        {savedAttempts.length > 0 && (
+                            <div className="p-3.5 rounded-2xl bg-[#F3E5C5]/60 dark:bg-[#193D35]/35 border border-[#D19A45]/40 flex flex-wrap items-center justify-between gap-3 max-w-lg">
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                    <BookmarkCheck size={18} className="text-[#193D35] dark:text-emerald-300 shrink-0" aria-hidden="true" />
+                                    <div className="min-w-0">
+                                        <p className="text-xs font-bold text-[var(--foreground)] truncate">
+                                            Continue {savedAttempts[0].category || savedAttempts[0].technology} ({savedAttempts[0].session === 0 ? 'All Sessions' : `Session ${savedAttempts[0].session}`})
+                                        </p>
+                                        <p className="text-[11px] text-[var(--foreground-muted)]">
+                                            {savedAttempts[0].answeredCount || 0} of {savedAttempts[0].totalQuestions || 0} questions answered
+                                        </p>
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => navigate('/quiz/start', {
+                                        state: {
+                                            attemptId: savedAttempts[0].id,
+                                            category: savedAttempts[0].category || savedAttempts[0].technology,
+                                            session: savedAttempts[0].session,
+                                            resumeDirect: true
+                                        }
+                                    })}
+                                    className="btn-primary text-xs py-2 px-3.5 rounded-xl min-h-[40px] cursor-pointer shrink-0"
+                                >
+                                    <Play size={12} className="fill-current" aria-hidden="true" /> Resume
+                                </button>
+                            </div>
+                        )}
 
                         {/* Quick Metrics Bar */}
                         <div className="pt-4 border-t border-[var(--card-border)] grid grid-cols-3 gap-4 max-w-lg">
@@ -480,9 +549,39 @@ export default function Landing() {
                                 </p>
                             </div>
                         </div>
+                        {/* Who Should Use Hangbug? */}
+                        <div className="pt-4 border-t border-[var(--card-border)] space-y-3">
+                            <h3 className="text-base sm:text-lg font-display font-extrabold text-[var(--foreground)]">
+                                Who Should Use Hangbug?
+                            </h3>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                                <div className="p-4 rounded-2xl bg-[var(--page-bg)] border border-[var(--card-border)] space-y-1.5">
+                                    <p className="text-xs font-extrabold text-[#193D35] dark:text-emerald-400 flex items-center gap-1.5">
+                                        <GraduationCap size={15} aria-hidden="true" /> CS &amp; Bootcamp Students
+                                    </p>
+                                    <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                                        Review coursework in HTML, JavaScript, SQL, PHP, Python, and Dart with structured session-based quizzes and immediate explanations.
+                                    </p>
+                                </div>
+                                <div className="p-4 rounded-2xl bg-[var(--page-bg)] border border-[var(--card-border)] space-y-1.5">
+                                    <p className="text-xs font-extrabold text-[#193D35] dark:text-emerald-400 flex items-center gap-1.5">
+                                        <Code2 size={15} aria-hidden="true" /> Self-Taught Learners
+                                    </p>
+                                    <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                                        Pair step-by-step developer tutorials with hands-on debugging, output prediction, and SQL challenges to turn reading into active skill.
+                                    </p>
+                                </div>
+                                <div className="p-4 rounded-2xl bg-[var(--page-bg)] border border-[var(--card-border)] space-y-1.5">
+                                    <p className="text-xs font-extrabold text-[#193D35] dark:text-emerald-400 flex items-center gap-1.5">
+                                        <Briefcase size={15} aria-hidden="true" /> Interview-Prepping Developers
+                                    </p>
+                                    <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                                        Benchmark full-stack, cloud, database, and DevOps readiness across web and Android, track accuracy trends, and earn score-based certificates.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
                     </section>
-
-                    {/* Section 2: Technology Quiz Categories */}
                     <section aria-labelledby="technology-quiz-categories" className="space-y-5">
                         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                             <div>
