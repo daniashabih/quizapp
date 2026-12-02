@@ -789,10 +789,56 @@ function renderStaticFooterHtml(publishedArticles = null, populatedTechLinks = n
       </footer>`;
 }
 
+const RELATED_TECH_BY_BLOG_CATEGORY = {
+    html: [
+        { slug: 'html', label: 'HTML Quizzes' },
+        { slug: 'javascript', label: 'JavaScript Quizzes' },
+        { slug: 'react', label: 'React.js Quizzes' }
+    ],
+    css: [
+        { slug: 'html', label: 'HTML Quizzes' },
+        { slug: 'javascript', label: 'JavaScript Quizzes' },
+        { slug: 'react', label: 'React.js Quizzes' }
+    ],
+    javascript: [
+        { slug: 'javascript', label: 'JavaScript Quizzes' },
+        { slug: 'react', label: 'React.js Quizzes' },
+        { slug: 'python', label: 'Python Quizzes' }
+    ],
+    php: [
+        { slug: 'php', label: 'PHP Quizzes' },
+        { slug: 'laravel', label: 'Laravel Quizzes' },
+        { slug: 'mysql', label: 'MySQL Quizzes' },
+        { slug: 'mongodb', label: 'MongoDB Quizzes' }
+    ],
+    laravel: [
+        { slug: 'laravel', label: 'Laravel Quizzes' },
+        { slug: 'php', label: 'PHP Quizzes' },
+        { slug: 'mysql', label: 'MySQL Quizzes' },
+        { slug: 'sql', label: 'SQL Quizzes' }
+    ],
+    flutter: [
+        { slug: 'dart', label: 'Dart Quizzes' },
+        { slug: 'react', label: 'React.js Quizzes' },
+        { slug: 'python', label: 'Python Quizzes' }
+    ],
+    dart: [
+        { slug: 'dart', label: 'Dart Quizzes' },
+        { slug: 'python', label: 'Python Quizzes' }
+    ]
+};
+
 function renderBlogDetailBodyHtml(article, relatedArticles = [], publishedSlugs = null, publishedArticles = null) {
     const category = article.category || 'Programming';
     const techPath = resolveTechQuizPath(article.category, article.relatedQuizCategory);
     const hasSpecificTech = techPath !== '/technologies';
+    const catKey = String(category || '').trim().toLowerCase();
+    const companionTechs = (RELATED_TECH_BY_BLOG_CATEGORY[catKey] || [
+        { slug: 'javascript', label: 'JavaScript Quizzes' },
+        { slug: 'react', label: 'React.js Quizzes' },
+        { slug: 'python', label: 'Python Quizzes' },
+        { slug: 'mongodb', label: 'MongoDB Quizzes' }
+    ]).filter(t => `/technologies/${t.slug}` !== techPath);
     const publishedIso = toIsoDate(article.publishedAt || article.createdAt);
     const publishedLabel = formatReadableDate(article.publishedAt || article.createdAt);
     const takeaways = Array.isArray(article.keyTakeaways) ? article.keyTakeaways.filter(Boolean) : [];
@@ -879,6 +925,7 @@ function renderBlogDetailBodyHtml(article, relatedArticles = [], publishedSlugs 
             <a href="/games/${escapeAttr(article.relatedGameSlug)}" class="px-5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2">
               <span>Play Related Coding Challenge</span>
             </a>` : ''}
+            ${companionTechs.map(t => `<a href="/technologies/${escapeAttr(t.slug)}" class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-emerald-100 font-semibold text-xs inline-flex items-center gap-1.5">${escapeText(t.label)}</a>`).join('\n            ')}
           </div>
         </section>
 
@@ -1010,6 +1057,7 @@ function renderBlogListBodyHtml({ articles = [], featuredArticle = null, categor
           </p>
           <div class="flex flex-wrap gap-2">
             <a href="/technologies" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-emerald-100">Browse Available Quiz Tracks</a>
+            ${DEFAULT_POPULATED_TECH_LINKS.map(t => `<a href="/technologies/${escapeAttr(t.slug)}" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-emerald-100">${escapeText(t.label)}</a>`).join('\n            ')}
             <a href="/games/code-puzzle" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-emerald-100">Code Puzzle</a>
             <a href="/games/find-the-bug" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-emerald-100">Find the Bug</a>
             <a href="/games/sql-challenge" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-emerald-100">SQL Challenge</a>
@@ -1562,6 +1610,7 @@ module.exports = {
     DEFAULT_LOGO_URL,
     BLOG_LIST_TITLE,
     BLOG_LIST_DESCRIPTION,
+    DEFAULT_POPULATED_TECH_LINKS,
     ensureMarkdownParser,
     loadEnvIfNeeded,
     isMongoUriConfigured,
