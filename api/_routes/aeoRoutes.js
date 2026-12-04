@@ -12,8 +12,21 @@ const {
     getGameFaqs
 } = require('../_data/aeoFaqData');
 const { GAMES_SEO_MAP } = require('../_utils/publicPageSeoRenderer');
+const BRAND_KB = require('../../src/config/brandKnowledgeBase.json');
 
 const router = express.Router();
+
+/**
+ * GET /api/aeo/brand-facts
+ * Returns the canonical Hangbug Brand Knowledge Base JSON for web, mobile, and discovery clients.
+ */
+router.get('/brand-facts', (_req, res) => {
+    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400');
+    return res.json({
+        success: true,
+        ...BRAND_KB
+    });
+});
 
 /**
  * GET /api/aeo/questions

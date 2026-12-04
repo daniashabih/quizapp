@@ -13,7 +13,8 @@ import { resolveGameTechnologyGuide, getTechnologySeoBySlug } from '../../config
 export default function Result() {
     usePageSeo({
         title: 'Coding Quiz Performance & Answer Results — Hangbug',
-        noindex: true
+        noindex: true,
+        disableStructuredData: true
     });
     const location = useLocation();
     const { settings } = useSettings();

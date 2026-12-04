@@ -22,16 +22,18 @@ import {
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import usePageSeo from '../../hooks/usePageSeo';
+import { BRAND_KNOWLEDGE, LAST_UPDATED_DISPLAY, OFFICIAL_BRAND_DESCRIPTION } from '../../config/brandEntity';
 
 export default function PrivacyPolicy() {
-    const lastUpdated = "November 26, 2026";
-    const supportEmail = "support@hangbug.com";
+    const lastUpdated = LAST_UPDATED_DISPLAY;
+    const supportEmail = BRAND_KNOWLEDGE.contact.supportEmail;
 
     usePageSeo({
         title: 'Privacy Policy — Hangbug Data Protection & Cookie Policy',
         description: 'Understand how Hangbug collects, utilizes, stores, and protects user data, authentication credentials, and advertising cookie disclosures.',
         canonicalPath: '/privacy-policy',
         schemaType: 'WebPage',
+        dateModified: BRAND_KNOWLEDGE.lastUpdated,
         breadcrumbs: [
             { name: 'Home', path: '/' },
             { name: 'Privacy Policy', path: '/privacy-policy' }
@@ -46,7 +48,7 @@ export default function PrivacyPolicy() {
         <div className="min-h-screen bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col transition-colors duration-300">
             <Navbar />
 
-            <main className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+            <main id="main-content" className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
                 {/* Back Link */}
                 <div className="mb-6 flex items-center justify-between">
                     <Link
@@ -124,7 +126,7 @@ export default function PrivacyPolicy() {
                             <h2>1. Introduction</h2>
                         </div>
                         <p className="text-[var(--foreground-muted)]">
-                            Welcome to <strong>Hangbug</strong> ("we", "our", or "us"). Hangbug is a <strong>Programming & Technology Quiz and Learning Platform</strong> designed to help developers, students, and technology enthusiasts test, benchmark, and certify their programming knowledge across a wide variety of technical disciplines.
+                            Welcome to <strong>Hangbug</strong> (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;). {OFFICIAL_BRAND_DESCRIPTION}
                         </p>
                         <p className="text-[var(--foreground-muted)]">
                             Through the Hangbug web and mobile applications, users can:

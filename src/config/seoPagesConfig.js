@@ -409,7 +409,7 @@ export const SEO_PAGES_CONFIG = {
         categoryMatcher: ['MongoDB', 'Mongo DB'],
         path: '/technologies/mongodb',
         title: 'Interactive MongoDB Quizzes: Free Practice & Certificates',
-        description: 'Practice MongoDB and NoSQL with quizzes on BSON, CRUD, indexes, replication, sharding, and aggregation pipelines.',
+        description: 'Practice free MongoDB and NoSQL quizzes online covering BSON document modeling, CRUD queries, compound indexes, replication, and aggregation pipelines.',
         primaryKeyword: 'MongoDB quizzes',
         secondaryKeywords: [
             'NoSQL database practice test',
@@ -1767,6 +1767,47 @@ export const SEO_PAGES_CONFIG = {
             { label: 'Azure Cloud Quizzes', to: '/technologies/azure' },
             { label: 'All Technology Quizzes', to: '/technologies' }
         ]
+    },
+
+    csharp: {
+        id: 'csharp',
+        slug: 'csharp',
+        name: 'C#',
+        categoryLabel: 'Backend & .NET Development',
+        categoryMatcher: ['C#', 'CSharp', 'C Sharp'],
+        path: '/technologies/csharp',
+        title: 'Interactive C# Quizzes: Free Practice & Certificates',
+        description: 'Test your C# and .NET skills with interactive quizzes and coding games covering OOP, generics, LINQ, async/await, and exception handling on Hangbug.',
+        primaryKeyword: 'C# programming quiz',
+        secondaryKeywords: [
+            'C# OOP practice test',
+            '.NET LINQ quiz questions',
+            'C# coding challenges online',
+            'C# interview questions and practice',
+            'C# generics and async quiz'
+        ],
+        h1: 'C# Programming Quizzes & Interactive .NET Practice',
+        h2s: [
+            'Core C# & .NET Topics Covered',
+            'Available C# Quiz Sessions & Assessments',
+            'Interactive C# Coding & Debugging Games',
+            'Related Backend & Programming Tracks'
+        ],
+        h3s: [
+            'Object-Oriented C#, Classes, Interfaces & Polymorphism',
+            'Generic Collections, LINQ Queries & Lambda Expressions',
+            'Exception Handling, Async/Await Tasks & .NET Runtime'
+        ],
+        introContent: 'Strengthen your C# and .NET engineering fundamentals with Hangbug interactive C# practice, direct-answer Q&A guides, and coding challenges covering classes, interfaces, generics, LINQ pipelines, and exception handling.',
+        imageAlt: 'C# and .NET programming quiz and coding practice icon on Hangbug',
+        internalLinks: [
+            { label: 'What Is C#? Complete Guide', to: '/questions/what-is-csharp' },
+            { label: 'Arrays in C# Q&A Guide', to: '/questions/what-are-arrays-in-csharp' },
+            { label: 'SQL Server Quizzes', to: '/technologies/sql-server' },
+            { label: 'Azure Cloud Quizzes', to: '/technologies/azure' },
+            { label: 'Interactive Coding Games', to: '/games' },
+            { label: 'All Technology Quizzes', to: '/technologies' }
+        ]
     }
 };
 
@@ -1802,6 +1843,7 @@ export const TECHNOLOGY_SEO_SLUGS = [
     'docker',
     'git',
     'github',
+    'csharp',
     'programming-fundamentals'
 ];
 
@@ -1824,7 +1866,7 @@ export function resolveGameTechnologyGuide(rawSlug, fallbackName = '') {
         dsa: { slug: 'programming-fundamentals', label: 'DSA & Logic Quiz', blogTo: '/blog/javascript-fundamentals-beginners-guide', blogLabel: 'Coding Fundamentals Guide' },
         'html-css': { slug: 'html', label: 'HTML & CSS Quiz', blogTo: '/blog/html-tutorial-for-beginners', blogLabel: 'HTML Tutorial' },
         'web-fundamentals': { slug: 'html', label: 'Web Fundamentals Quiz', blogTo: '/blog/html-tutorial-for-beginners', blogLabel: 'HTML & Web Guide' },
-        csharp: { slug: null, label: 'Browse C# & Tech Quizzes', blogTo: '/blog/php-programming-beginners-guide', blogLabel: 'Programming Tutorials' }
+        csharp: { slug: null, label: 'Browse C# & Tech Quizzes', blogTo: '/questions/what-is-csharp', blogLabel: 'What Is C#? Guide' }
     };
 
     const blogByCanonicalSlug = {
@@ -1920,7 +1962,11 @@ export function getTechnologySeoBySlug(slug) {
         'express js and node js': 'nodejs',
         'power bi': 'power-bi',
         'powerbi': 'power-bi',
-        'ms-excel': 'excel'
+        'ms-excel': 'excel',
+        'c#': 'csharp',
+        'c-sharp': 'csharp',
+        'c sharp': 'csharp',
+        'dotnet': 'csharp'
     };
     const key = aliasMap[clean] || clean;
     return TECHNOLOGY_SEO_SLUGS.includes(key) ? SEO_PAGES_CONFIG[key] : null;

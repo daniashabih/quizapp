@@ -30,7 +30,8 @@ export default function SeoDashboard() {
 
     usePageSeo({
         title: getSeoSectionTitle(activeSection),
-        noindex: true
+        noindex: true,
+        disableStructuredData: true
     });
     const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 

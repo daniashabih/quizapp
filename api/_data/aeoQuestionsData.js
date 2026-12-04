@@ -36,6 +36,21 @@ function getAeoQuestionsByTrack(trackIdOrSlug) {
     if (key === 'php' || key === 'laravel' || key === 'php-laravel') {
         return AEO_QUESTIONS.filter(q => q.trackId === 'php-laravel');
     }
+    if (key === 'dart' || key === 'flutter' || key === 'dart-flutter') {
+        return AEO_QUESTIONS.filter(q => q.trackId === 'dart-flutter');
+    }
+    if (key === 'react' || key === 'react.js' || key === 'reactjs') {
+        return AEO_QUESTIONS.filter(q => q.trackId === 'react');
+    }
+    if (key === 'nodejs' || key === 'node' || key === 'node.js' || key === 'express' || key === 'expressjs') {
+        return AEO_QUESTIONS.filter(q => q.trackId === 'nodejs');
+    }
+    if (key === 'csharp' || key === 'c#') {
+        return AEO_QUESTIONS.filter(q => q.trackId === 'csharp');
+    }
+    if (key === 'sql' || key === 'mysql' || key === 'sql-server') {
+        return AEO_QUESTIONS.filter(q => q.trackId === 'mysql');
+    }
     return AEO_QUESTIONS.filter(q => q.trackId === key || q.track.toLowerCase() === key);
 }
 

@@ -28,7 +28,7 @@ const {
 const { PAGE_FAQS } = require('../_data/aeoFaqData');
 
 const QUESTIONS_HUB_TITLE = 'Programming Q&A: Free Interactive Quiz Practice | Hangbug';
-const QUESTIONS_HUB_DESCRIPTION = 'Direct answers, code examples, and free interactive practice quizzes for HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and coding interviews on Hangbug.';
+const QUESTIONS_HUB_DESCRIPTION = 'Direct answers, code examples, and free interactive quizzes for HTML, CSS, JavaScript, React, PHP, Laravel, MySQL, MongoDB, Python, Dart, Node.js, and C#.';
 
 function countWordsInQuestion(q) {
     const parts = [
@@ -197,11 +197,11 @@ function renderComparisonTableHtml(table) {
         <table style="width:100%;border-collapse:collapse;font-size:14px;">
           <thead>
             <tr>
-              ${table.headers.map(h => `<th style="text-align:left;padding:10px 12px;border:1px solid #d5ddd8;background:#f4f7f5;font-weight:700;">${escapeText(h)}</th>`).join('')}
+              ${table.headers.map(h => `<th scope="col" style="text-align:left;padding:10px 12px;border:1px solid #d5ddd8;background:#f4f7f5;font-weight:700;">${escapeText(h)}</th>`).join('')}
             </tr>
           </thead>
           <tbody>
-            ${table.rows.map(row => `<tr>${row.map(cell => `<td style="padding:10px 12px;border:1px solid #d5ddd8;">${escapeText(cell)}</td>`).join('')}</tr>`).join('')}
+            ${table.rows.map(row => `<tr>${row.map((cell, cIdx) => cIdx === 0 ? `<th scope="row" style="text-align:left;padding:10px 12px;border:1px solid #d5ddd8;font-weight:600;">${escapeText(cell)}</th>` : `<td style="padding:10px 12px;border:1px solid #d5ddd8;">${escapeText(cell)}</td>`).join('')}</tr>`).join('')}
           </tbody>
         </table>
       </div>
@@ -272,7 +272,7 @@ function renderCompleteQuestionDetailHtml(baseTemplate, questionObj, publishedBl
         <article>
           <header style="margin-bottom:24px;">
             <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#193d35;margin-bottom:8px;">
-              ${escapeText(questionObj.track)} &bull; ${escapeText(questionObj.difficulty || 'Beginner')} &bull; ${questionObj.readingTimeMinutes || 4} min read
+              ${escapeText(questionObj.track)} &bull; ${escapeText(questionObj.difficulty || 'Beginner')} &bull; ${questionObj.readingTimeMinutes || 4} min read${questionObj.updatedAt ? ` &bull; Updated <time datetime="${escapeAttr(questionObj.updatedAt)}">${escapeText(String(questionObj.updatedAt).slice(0, 10))}</time>` : ''}
             </p>
             <h1 style="font-size:34px;font-weight:900;line-height:1.2;margin:0 0 18px 0;">${escapeText(questionObj.question)}</h1>
 
@@ -316,9 +316,10 @@ function renderCompleteQuestionDetailHtml(baseTemplate, questionObj, publishedBl
         ogImage: DEFAULT_LOGO_URL,
         ogImageAlt: `${questionObj.question} — Hangbug Programming Q&A`,
         articleMeta: {
-            publishedTime: questionObj.publishedAt,
-            modifiedTime: questionObj.updatedAt,
-            section: questionObj.track
+            datePublished: questionObj.publishedAt,
+            dateModified: questionObj.updatedAt || questionObj.publishedAt,
+            section: questionObj.track,
+            tags: Array.isArray(questionObj.keywords) ? questionObj.keywords : []
         },
         jsonLd,
         bodyHtml
@@ -372,7 +373,7 @@ function renderCompleteQuestionsHubHtml(baseTemplate, publishedBlogArticles = []
         <header style="margin-bottom:28px;">
           <h1 style="font-size:36px;font-weight:900;line-height:1.18;margin:0 0 12px 0;">Programming Questions &amp; Direct Answers</h1>
           <p style="font-size:16px;line-height:1.7;margin:0;max-width:740px;">
-            Get clear, accurate direct answers, side-by-side comparisons, and runnable code examples across HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and coding interview preparation—linked directly to Hangbug interactive quizzes and coding games.
+            Get clear, accurate direct answers, side-by-side comparisons, and runnable code examples across HTML, CSS, JavaScript, React.js, PHP, Laravel, MySQL, MongoDB, Python, Dart, Flutter, Node.js, C#, and coding interview preparation—linked directly to Hangbug interactive quizzes and coding games.
           </p>
         </header>
         ${groupedHtml}

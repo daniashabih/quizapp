@@ -74,7 +74,8 @@ function resolveCorrectOptionIndex(opts, rawCorrect) {
 const Quiz = () => {
     usePageSeo({
         title: 'Interactive Quiz Session in Progress — Hangbug',
-        noindex: true
+        noindex: true,
+        disableStructuredData: true
     });
     const location = useLocation();
     const navigate = useNavigate();
@@ -499,7 +500,8 @@ const Quiz = () => {
             trackQuizStart({
                 category: selectedCategory,
                 session: isAllSessions ? 'All' : selectedSession,
-                totalQuestions: snapshot.length
+                totalQuestions: snapshot.length,
+                isResumed: true
             });
         }
         const rawAnswers = activeAttempt.answers || {};

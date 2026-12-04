@@ -38,6 +38,13 @@ const ABOUT_FAQS = [
     }
 ];
 
+const ANDROID_PLATFORM = Array.isArray(BRAND_KNOWLEDGE.platforms)
+    ? BRAND_KNOWLEDGE.platforms.find(p => p.packageId === 'com.hangbug.app')
+    : BRAND_KNOWLEDGE.platforms?.android;
+const ANDROID_APP_VERSION = ANDROID_PLATFORM?.version || '1.3.3';
+const LAST_UPDATED_ISO = BRAND_KNOWLEDGE.lastUpdated || '2026-12-04';
+const LAST_UPDATED_LABEL = 'December 4, 2026';
+
 export default function AboutUs() {
     usePageSeo({
         title: SEO_PAGES_CONFIG.about.title,
@@ -45,7 +52,7 @@ export default function AboutUs() {
         canonicalPath: '/about',
         schemaType: 'WebPage',
         faqs: ABOUT_FAQS,
-        dateModified: BRAND_KNOWLEDGE.lastVerifiedDate,
+        dateModified: LAST_UPDATED_ISO,
         breadcrumbs: [
             { name: 'Home', path: '/' },
             { name: 'About Us', path: '/about' }
@@ -60,7 +67,7 @@ export default function AboutUs() {
         <div className="min-h-screen bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col transition-colors duration-300">
             <Navbar />
 
-            <main className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+            <main id="main-content" className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
                 {/* Back Link */}
                 <div className="mb-6">
                     <Link to="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--foreground-muted)] hover:text-[#193D35] transition-colors">
@@ -88,7 +95,7 @@ export default function AboutUs() {
                             What is Hangbug?
                         </h2>
                         <span className="text-[11px] font-semibold text-[var(--foreground-muted)]">
-                            Last updated: <time dateTime={BRAND_KNOWLEDGE.lastVerifiedDate}>December 2, 2026</time>
+                            Last updated: <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_LABEL}</time>
                         </span>
                     </div>
                     <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
@@ -126,7 +133,7 @@ export default function AboutUs() {
                                 </tr>
                                 <tr>
                                     <th scope="row" className="px-4 py-2.5 font-semibold text-[var(--foreground)]">Supported Platforms</th>
-                                    <td className="px-4 py-2.5">Web (<a href="https://www.hangbug.com/" className="underline">hangbug.com</a>) and Android mobile app (<code className="font-mono text-[11px]">com.hangbug.app</code>, v{BRAND_KNOWLEDGE.platforms.android.version})</td>
+                                    <td className="px-4 py-2.5">Web (<a href="https://www.hangbug.com/" className="underline">hangbug.com</a>) and Android mobile app (<code className="font-mono text-[11px]">com.hangbug.app</code>, v{ANDROID_APP_VERSION})</td>
                                 </tr>
                                 <tr>
                                     <th scope="row" className="px-4 py-2.5 font-semibold text-[var(--foreground)]">Editorial &amp; Policies</th>
@@ -134,6 +141,14 @@ export default function AboutUs() {
                                         <Link to="/editorial-guidelines" className="text-[#193D35] dark:text-emerald-400 font-semibold underline">Editorial Guidelines</Link> ·{' '}
                                         <Link to="/privacy-policy" className="underline">Privacy Policy</Link> ·{' '}
                                         <Link to="/terms" className="underline">Terms of Service</Link>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="px-4 py-2.5 font-semibold text-[var(--foreground)]">Machine-Readable Facts</th>
+                                    <td className="px-4 py-2.5">
+                                        <a href="/brand-facts.json" className="text-[#193D35] dark:text-emerald-400 font-semibold underline">brand-facts.json</a> ·{' '}
+                                        <a href="/llms.txt" className="underline">llms.txt</a> ·{' '}
+                                        <a href="/llms-full.txt" className="underline">llms-full.txt</a>
                                     </td>
                                 </tr>
                                 <tr>
@@ -241,16 +256,45 @@ export default function AboutUs() {
                 <section aria-labelledby="technology-quiz-categories" className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 mb-10 space-y-5 shadow-xs">
                     <div>
                         <h2 id="technology-quiz-categories" className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">
-                            Available Technology Quiz Categories
+                            Available Technology Quiz Categories &amp; Topic Resources
                         </h2>
                         <p className="text-xs sm:text-sm text-[var(--foreground-muted)] mt-1 leading-relaxed">
-                            The quiz catalog lists categories with published questions. Availability may change as question banks are updated.
+                            The quiz catalog publishes only categories with live questions ({BRAND_KNOWLEDGE.quizFunctionality.activePublishedTracksCount} active tracks). Subjects without standalone MCQ tracks yet (such as CSS, Flutter, and C#) are supported via published tutorials, Q&amp;A guides, and interactive coding games.
                         </p>
                     </div>
 
-                    <Link to="/technologies" className="btn-primary inline-flex items-center gap-2 text-xs py-2.5 px-4 rounded-xl">
-                        View available quiz tracks <ArrowRight size={14} />
-                    </Link>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        {BRAND_KNOWLEDGE.topicResources.map((topic) => (
+                            <div key={topic.id} className="p-4 rounded-2xl bg-[var(--muted-bg)]/50 border border-[var(--card-border)] space-y-2">
+                                <h3 className="text-sm font-display font-bold text-[var(--foreground)]">{topic.title}</h3>
+                                <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">{topic.summary}</p>
+                                <p className="text-[11px] font-semibold text-[#193D35] dark:text-emerald-400">{topic.availability}</p>
+                                <div className="flex flex-wrap gap-2 pt-1">
+                                    {(topic.links || []).slice(0, 3).map((link) => (
+                                        <Link
+                                            key={link.to}
+                                            to={link.to}
+                                            className="text-[11px] font-semibold text-[#193D35] dark:text-emerald-300 underline"
+                                        >
+                                            {link.label}
+                                        </Link>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3">
+                        <Link to="/technologies" className="btn-primary inline-flex items-center gap-2 text-xs py-2.5 px-4 rounded-xl">
+                            View available quiz tracks <ArrowRight size={14} />
+                        </Link>
+                        <Link to="/blog" className="btn-secondary inline-flex items-center gap-2 text-xs py-2.5 px-4 rounded-xl">
+                            Topic-Based Guides
+                        </Link>
+                        <Link to="/questions" className="btn-secondary inline-flex items-center gap-2 text-xs py-2.5 px-4 rounded-xl">
+                            Programming Q&amp;A Hub
+                        </Link>
+                    </div>
                 </section>
 
                 {/* Section 4: Coding & Typing Games + Score-Based Certificates */}
@@ -276,7 +320,7 @@ export default function AboutUs() {
                             Learners who complete a technology quiz with a score of <strong>80% or higher</strong> earn a Hangbug Certificate of Completion containing their name, technology category, score percentage, issue date, and verification ID.
                         </p>
                         <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                            Certificates can be verified online at <Link to="/certificate/view" className="text-[#193D35] font-semibold underline">/certificate/view</Link> and shared directly on LinkedIn. Hangbug certificates represent platform-based quiz completion and self-assessment achievements.
+                            Certificates can be verified online at <Link to="/certificate/view" rel="nofollow" className="text-[#193D35] font-semibold underline">/certificate/view</Link> and shared directly on LinkedIn. Hangbug certificates represent platform-based quiz completion and self-assessment achievements.
                         </p>
                     </section>
                 </div>
@@ -288,7 +332,7 @@ export default function AboutUs() {
                             Student &amp; Developer Learning Benefits — How to Get Started
                         </h2>
                         <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
-                            Active self-assessment helps computer science students and software developers identify knowledge gaps, reinforce syntax memory, and prepare for technical interviews. Getting started on Hangbug is free: explore the public <Link to="/technologies" className="text-[#193D35] font-semibold underline">technology quiz tracks</Link> or <Link to="/games" className="text-[#193D35] font-semibold underline">coding games</Link>, or create an account to save quiz progress, track your history, and earn score-based certificates.
+                            Active self-assessment helps computer science students and software developers identify knowledge gaps, reinforce syntax memory, and prepare for technical interviews. Getting started on Hangbug is free: explore the public <Link to="/technologies" className="text-[#193D35] font-semibold underline">technology quiz tracks</Link>, <Link to="/games" className="text-[#193D35] font-semibold underline">coding games</Link>, <Link to="/blog" className="text-[#193D35] font-semibold underline">developer tutorials and study guides</Link>, or <Link to="/questions" className="text-[#193D35] font-semibold underline">Programming Q&amp;A direct answers</Link>, or create an account to save quiz progress, track your history, and earn score-based certificates.
                         </p>
                     </div>
                     <div className="shrink-0 flex flex-col items-center gap-3">

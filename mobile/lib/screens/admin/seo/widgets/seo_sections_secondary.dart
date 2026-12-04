@@ -174,13 +174,14 @@ class _SeoTechnicalTabState extends State<SeoTechnicalTab> {
       {'path': '/technologies/react', 'label': '/technologies/react'},
       {'path': '/technologies/python', 'label': '/technologies/python'},
       {'path': '/technologies/html', 'label': '/technologies/html'},
-      {'path': '/technologies/css', 'label': '/technologies/css'},
-      {'path': '/technologies/csharp', 'label': '/technologies/csharp'},
+      {'path': '/technologies/sql-server', 'label': '/technologies/sql-server'},
+      {'path': '/technologies/dart', 'label': '/technologies/dart'},
       {'path': '/blog', 'label': '/blog (Published Articles)'},
+      {'path': '/questions', 'label': '/questions (Programming Q&A)'},
       {'path': '/games', 'label': '/games (Public Games Hub)'},
+      {'path': '/games/code-puzzle', 'label': '/games/code-puzzle'},
+      {'path': '/games/find-the-bug', 'label': '/games/find-the-bug'},
       {'path': '/games/memory-match', 'label': '/games/memory-match'},
-      {'path': '/games/code-jumble', 'label': '/games/code-jumble'},
-      {'path': '/games/bug-hunter', 'label': '/games/bug-hunter'},
     ];
   }
 

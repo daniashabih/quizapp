@@ -81,7 +81,7 @@ export default function ContactUs() {
         <div className="min-h-screen bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col transition-colors duration-300">
             <Navbar />
 
-            <main className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+            <main id="main-content" className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
                 {/* Back Link */}
                 <div className="mb-6">
                     <Link to="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--foreground-muted)] hover:text-[#193D35] transition-colors">
@@ -315,7 +315,9 @@ export default function ContactUs() {
                             { to: '/technologies/mysql', label: 'MySQL Quizzes' },
                             { to: '/games', label: 'Interactive Coding Games' },
                             { to: '/blog', label: 'Developer Tutorials & Guides' },
+                            { to: '/questions', label: 'Programming Q&A Guides' },
                             { to: '/about', label: 'About Hangbug' },
+                            { to: '/editorial-guidelines', label: 'Editorial Guidelines' },
                             { to: '/privacy-policy', label: 'Privacy Policy' },
                             { to: '/terms', label: 'Terms of Service' }
                         ].map((item) => (

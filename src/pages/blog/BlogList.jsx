@@ -340,55 +340,82 @@ export default function BlogList() {
                         </Link>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        {BRAND_KNOWLEDGE.topicResources.map((topic) => (
-                            <article
-                                key={topic.slug}
-                                className="rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] p-4 flex flex-col justify-between space-y-3 shadow-2xs"
-                            >
-                                <div className="space-y-2">
-                                    <h3 className="text-sm font-bold text-[var(--foreground)] leading-snug">
-                                        {topic.title}
-                                    </h3>
-                                    <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                                        {topic.summary}
-                                    </p>
-                                    {topic.availabilityNote && (
-                                        <p className="text-[11px] font-medium text-[#193D35] dark:text-emerald-400 leading-snug">
-                                            {topic.availabilityNote}
+                        {BRAND_KNOWLEDGE.topicResources.map((topic) => {
+                            const links = Array.isArray(topic.links) ? topic.links : [];
+                            const quizLinks = links.filter((l) => l.type === 'quiz');
+                            const guideLinks = links.filter((l) => l.type === 'guide');
+                            const gameLinks = links.filter((l) => l.type === 'game');
+                            const refs = Array.isArray(topic.references) ? topic.references : [];
+                            return (
+                                <article
+                                    key={topic.id}
+                                    className="rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] p-4 flex flex-col justify-between space-y-3 shadow-2xs"
+                                >
+                                    <div className="space-y-2">
+                                        <h3 className="text-sm font-bold text-[var(--foreground)] leading-snug">
+                                            {topic.title}
+                                        </h3>
+                                        <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                                            {topic.summary}
                                         </p>
-                                    )}
-                                </div>
-                                <div className="pt-2.5 border-t border-[var(--card-border)] flex flex-wrap gap-2 text-[11px] font-semibold">
-                                    {(topic.quizLinks || []).map((link) => (
-                                        <Link
-                                            key={link.to}
-                                            to={link.to}
-                                            className="px-2 py-0.5 rounded-md bg-[#193D35]/10 text-[#193D35] dark:text-emerald-300 hover:underline"
-                                        >
-                                            {link.label}
-                                        </Link>
-                                    ))}
-                                    {(topic.tutorialLinks || []).map((link) => (
-                                        <Link
-                                            key={link.to}
-                                            to={link.to}
-                                            className="px-2 py-0.5 rounded-md bg-[var(--muted-bg)] text-[var(--foreground)] hover:underline"
-                                        >
-                                            {link.label}
-                                        </Link>
-                                    ))}
-                                    {(topic.gameLinks || []).slice(0, 2).map((link) => (
-                                        <Link
-                                            key={link.to}
-                                            to={link.to}
-                                            className="px-2 py-0.5 rounded-md border border-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:underline"
-                                        >
-                                            {link.label}
-                                        </Link>
-                                    ))}
-                                </div>
-                            </article>
-                        ))}
+                                        {topic.availability && (
+                                            <p className="text-[11px] font-medium text-[#193D35] dark:text-emerald-400 leading-snug">
+                                                {topic.availability}
+                                            </p>
+                                        )}
+                                    </div>
+                                    <div className="pt-2.5 border-t border-[var(--card-border)] space-y-2">
+                                        <div className="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                                            {quizLinks.map((link) => (
+                                                <Link
+                                                    key={link.to}
+                                                    to={link.to}
+                                                    className="px-2 py-0.5 rounded-md bg-[#193D35]/10 text-[#193D35] dark:text-emerald-300 hover:underline"
+                                                >
+                                                    {link.label}
+                                                </Link>
+                                            ))}
+                                            {guideLinks.map((link) => (
+                                                <Link
+                                                    key={link.to}
+                                                    to={link.to}
+                                                    className="px-2 py-0.5 rounded-md bg-[var(--muted-bg)] text-[var(--foreground)] hover:underline"
+                                                >
+                                                    {link.label}
+                                                </Link>
+                                            ))}
+                                            {gameLinks.slice(0, 2).map((link) => (
+                                                <Link
+                                                    key={link.to}
+                                                    to={link.to}
+                                                    className="px-2 py-0.5 rounded-md border border-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:underline"
+                                                >
+                                                    {link.label}
+                                                </Link>
+                                            ))}
+                                        </div>
+                                        {refs.length > 0 && (
+                                            <p className="text-[10px] text-[var(--foreground-muted)] leading-snug">
+                                                Docs:{' '}
+                                                {refs.slice(0, 2).map((ref, idx) => (
+                                                    <React.Fragment key={ref.url}>
+                                                        {idx > 0 ? ' · ' : ''}
+                                                        <a
+                                                            href={ref.url}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="underline hover:text-[#193D35] dark:hover:text-emerald-400"
+                                                        >
+                                                            {ref.label}
+                                                        </a>
+                                                    </React.Fragment>
+                                                ))}
+                                            </p>
+                                        )}
+                                    </div>
+                                </article>
+                            );
+                        })}
                     </div>
                 </section>
 

@@ -15,13 +15,19 @@
       "id": "css",
       "label": "CSS",
       "slug": "css",
-      "techPath": "/technologies/css"
+      "techPath": "/blog/css-basics-beginners-guide"
     },
     {
       "id": "javascript",
       "label": "JavaScript",
       "slug": "javascript",
       "techPath": "/technologies/javascript"
+    },
+    {
+      "id": "react",
+      "label": "React.js",
+      "slug": "react",
+      "techPath": "/technologies/react"
     },
     {
       "id": "php-laravel",
@@ -34,6 +40,30 @@
       "label": "MySQL",
       "slug": "mysql",
       "techPath": "/technologies/mysql"
+    },
+    {
+      "id": "mongodb",
+      "label": "MongoDB",
+      "slug": "mongodb",
+      "techPath": "/technologies/mongodb"
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "slug": "python",
+      "techPath": "/technologies/python"
+    },
+    {
+      "id": "dart-flutter",
+      "label": "Dart & Flutter",
+      "slug": "dart-flutter",
+      "techPath": "/technologies/dart"
+    },
+    {
+      "id": "nodejs",
+      "label": "Node.js",
+      "slug": "nodejs",
+      "techPath": "/technologies/nodejs"
     },
     {
       "id": "csharp",
@@ -1957,6 +1987,858 @@
           "label": "Read Developer Guides",
           "to": "/blog",
           "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-react",
+      "question": "What is React?",
+      "seoTitle": "What Is React? Components & Free Quiz Practice | Hangbug",
+      "seoDescription": "React is an open-source JavaScript library for building interactive, component-based user interfaces using declarative JSX, props, hooks, and a Virtual DOM.",
+      "track": "React.js",
+      "trackId": "react",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-12-03T09:00:00.000Z",
+      "updatedAt": "2026-12-04T10:00:00.000Z",
+      "keywords": [
+        "what is React",
+        "React.js definition",
+        "React components and hooks",
+        "JSX Virtual DOM"
+      ],
+      "voiceQueries": [
+        "What is React used for in web development?",
+        "Is React a framework or a JavaScript library?"
+      ],
+      "directAnswer": "React (React.js) is an open-source JavaScript library created by Meta for building fast, interactive user interfaces from reusable components. Developers describe UI declaratively with JSX and manage dynamic data with props and hooks such as useState and useEffect while React efficiently updates only the changed parts of the DOM.",
+      "keyTakeaways": [
+        "React is a UI library—not a full framework—so teams pair it with routers, build tools, or frameworks like Next.js.",
+        "UIs are decomposed into small, reusable functional components that receive inputs via props and hold local memory via state.",
+        "One-way data flow (parent to child) makes state changes predictable and easier to debug as apps grow.",
+        "Hooks (useState, useEffect, useMemo, useContext) let functional components manage state and side effects cleanly."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "How React Components and Reconciliation Work",
+          "paragraphs": [
+            "Instead of mutating DOM nodes manually with imperative document.querySelector calls, React lets you write pure-looking UI functions that return JSX based on current props and state. When state changes via a setter like setScore(), React re-renders the affected component tree in memory, compares it against the previous render (reconciliation), and commits minimal DOM updates.",
+            "Always supply stable, unique key props when rendering lists so React can match list items accurately without losing input focus or re-creating elements unnecessarily."
+          ]
+        },
+        {
+          "heading": "Why Teams Choose React for Modern Web Apps",
+          "paragraphs": [
+            "React’s component model encourages shared design systems, predictable state updates, and strong ecosystem tooling across single-page apps, server-rendered sites, and cross-platform native interfaces."
+          ]
+        }
+      ],
+      "practicalExample": "In an online programming quiz interface, React renders a QuizQuestion component that holds the user’s selectedAnswer in useState, immediately highlights correct or incorrect feedback when clicked, and passes updated scores up to a parent ProgressBar.",
+      "codeExample": {
+        "language": "jsx",
+        "title": "Interactive Quiz Counter Component in React",
+        "code": "import { useState } from 'react';\n\nexport default function QuizScoreCard({ track = 'React.js' }) {\n  const [correct, setCorrect] = useState(0);\n\n  return (\n    <section>\n      <h2>{track} Practice</h2>\n      <p>Correct answers: {correct}</p>\n      <button type=\"button\" onClick={() => setCorrect(prev => prev + 1)}>\n        Mark Correct\n      </button>\n    </section>\n  );\n}",
+        "output": "Renders a heading, live score count starting at 0, and increments cleanly on each button click."
+      },
+      "relatedQuestionSlugs": [
+        "difference-between-props-and-state-in-react",
+        "what-is-javascript",
+        "what-are-javascript-closures",
+        "what-is-nodejs"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice React.js Quizzes",
+          "to": "/technologies/react",
+          "type": "quiz"
+        },
+        {
+          "label": "Play React Code Puzzle",
+          "to": "/games/code-puzzle?tech=react",
+          "type": "game"
+        },
+        {
+          "label": "Read JavaScript Fundamentals Guide",
+          "to": "/blog/javascript-fundamentals-beginners-guide",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "slug": "difference-between-props-and-state-in-react",
+      "question": "What is the difference between props and state in React?",
+      "seoTitle": "React Props vs State: Guide & Free Quiz Practice | Hangbug",
+      "seoDescription": "Compare props and state in React: props are read-only inputs passed from parent components, while state is mutable data owned inside a component.",
+      "track": "React.js",
+      "trackId": "react",
+      "searchIntent": "comparison",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-12-03T09:10:00.000Z",
+      "updatedAt": "2026-12-04T10:05:00.000Z",
+      "keywords": [
+        "React props vs state",
+        "difference between props and state",
+        "useState React",
+        "one-way data flow React"
+      ],
+      "voiceQueries": [
+        "What is the main difference between props and state in React?",
+        "When should I use props instead of state in React?"
+      ],
+      "directAnswer": "In React, props (properties) are read-only inputs passed down from a parent component to configure a child component, whereas state is internal, mutable data owned and updated by a component itself using hooks like useState or useReducer. Changing either triggers a re-render to keep the UI in sync.",
+      "keyTakeaways": [
+        "Props flow strictly top-down (parent to child) and must never be mutated inside the receiving child component.",
+        "State belongs locally to the component that declares it and should only be updated through its setter function (never direct mutation).",
+        "When two sibling components need the same changing value, lift state up to their closest common parent and pass it down as props.",
+        "Avoid duplicating props into state unless you intentionally want a disconnected initial draft value."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Side-by-Side Comparison: React Props vs. State",
+          "paragraphs": [
+            "Understanding which values belong in props versus state prevents stale UI bugs and unnecessary re-renders."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "Characteristic",
+              "Props",
+              "State"
+            ],
+            "rows": [
+              [
+                "Ownership",
+                "Passed in by parent component",
+                "Managed internally by the component"
+              ],
+              [
+                "Mutability inside component",
+                "Read-only (immutable)",
+                "Updatable via setState / dispatch"
+              ],
+              [
+                "Primary Purpose",
+                "Configure reusable components & pass callbacks",
+                "Track interactive values over time (inputs, toggles, scores)"
+              ],
+              [
+                "Triggers Re-render",
+                "Yes, when parent passes new values",
+                "Yes, when setter schedules an update"
+              ]
+            ]
+          }
+        }
+      ],
+      "practicalExample": "A QuestionCard component receives the question prompt and options as read-only props from its parent QuizRunner, while keeping an internal isExplanationOpen boolean in local state to toggle the explanation panel.",
+      "codeExample": {
+        "language": "jsx",
+        "title": "Combining Read-Only Props and Local State in React",
+        "code": "import { useState } from 'react';\n\nfunction HintBox({ hintText }) {\n  const [visible, setVisible] = useState(false);\n\n  return (\n    <div>\n      <button type=\"button\" onClick={() => setVisible(v => !v)}>\n        {visible ? 'Hide Hint' : 'Show Hint'}\n      </button>\n      {visible && <p>{hintText}</p>}\n    </div>\n  );\n}",
+        "output": "hintText arrives as a read-only prop while visible toggles in local component state."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-react",
+        "what-are-javascript-closures",
+        "difference-between-let-const-and-var",
+        "best-ways-to-prepare-for-programming-interviews"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice React.js Quizzes",
+          "to": "/technologies/react",
+          "type": "quiz"
+        },
+        {
+          "label": "Play React Find the Bug",
+          "to": "/games/find-the-bug?tech=react",
+          "type": "game"
+        },
+        {
+          "label": "Practice JavaScript Quizzes",
+          "to": "/technologies/javascript",
+          "type": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-python",
+      "question": "What is Python?",
+      "seoTitle": "What Is Python? Uses, Code & Free Quiz Practice | Hangbug",
+      "seoDescription": "Python is a high-level, readable, dynamically typed programming language widely used for web backends, automation, data analytics, and machine learning.",
+      "track": "Python",
+      "trackId": "python",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-12-03T09:20:00.000Z",
+      "updatedAt": "2026-12-04T10:10:00.000Z",
+      "keywords": [
+        "what is Python",
+        "Python programming language",
+        "Python features and uses",
+        "learn Python basics"
+      ],
+      "voiceQueries": [
+        "What is Python used for?",
+        "Why is Python popular for beginners?"
+      ],
+      "directAnswer": "Python is a high-level, interpreted, general-purpose programming language prized for clean, indentation-based syntax and a rich standard library. Developers use Python across web backend development (Django, FastAPI), scripting and automation, data analysis, scientific computing, and artificial intelligence.",
+      "keyTakeaways": [
+        "Python uses significant whitespace (indentation) instead of curly braces to define code blocks, keeping code readable.",
+        "It is dynamically typed at runtime yet strongly typed—meaning incompatible operations like adding a string and integer raise a TypeError.",
+        "Built-in data structures (lists, tuples, dicts, sets) and comprehensions let you express complex transformations concisely.",
+        "Python supports procedural, object-oriented, and functional programming styles across Windows, Linux, and macOS."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Why Python Excels for Both Beginners and Production Teams",
+          "paragraphs": [
+            "Python reduces syntactic noise so beginners focus on algorithms, control flow, and data structures instead of boilerplate declarations. At the same time, its mature package ecosystem (PyPI) powers production APIs, automated testing pipelines, and large-scale data workflows.",
+            "Understanding core Python behaviors—such as mutable vs. immutable types, list comprehensions, generators, and exception handling—is essential for writing bug-free scripts and passing technical interviews."
+          ]
+        }
+      ],
+      "practicalExample": "An educator can write a 10-line Python script to read student quiz CSV scores, filter learners who passed with 80% or higher, and compute the track average automatically.",
+      "codeExample": {
+        "language": "python",
+        "title": "Filtering Passing Quiz Scores with a Python List Comprehension",
+        "code": "scores = [72, 85, 91, 64, 88]\npassing = [s for s in scores if s >= 80]\naverage = sum(passing) / len(passing)\n\nprint(f\"Passing count: {len(passing)}\")\nprint(f\"Passing average: {average:.1f}%\")",
+        "output": "Passing count: 3\nPassing average: 88.0%"
+      },
+      "relatedQuestionSlugs": [
+        "difference-between-list-and-tuple-in-python",
+        "what-is-javascript",
+        "how-can-beginners-improve-coding-skills",
+        "where-can-i-practice-programming-quizzes-online"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice Python Quizzes",
+          "to": "/technologies/python",
+          "type": "quiz"
+        },
+        {
+          "label": "Play Python Output Predictor",
+          "to": "/games/output-predictor?tech=python",
+          "type": "game"
+        },
+        {
+          "label": "Play Python Find the Bug",
+          "to": "/games/find-the-bug?tech=python",
+          "type": "game"
+        }
+      ]
+    },
+    {
+      "slug": "difference-between-list-and-tuple-in-python",
+      "question": "What is the difference between a list and a tuple in Python?",
+      "seoTitle": "Python List vs Tuple: Guide & Free Quiz Practice | Hangbug",
+      "seoDescription": "Compare Python lists and tuples across mutability, syntax, memory usage, hashability as dictionary keys, and real-world use cases.",
+      "track": "Python",
+      "trackId": "python",
+      "searchIntent": "comparison",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-12-03T09:30:00.000Z",
+      "updatedAt": "2026-12-04T10:15:00.000Z",
+      "keywords": [
+        "Python list vs tuple",
+        "difference between list and tuple",
+        "mutable vs immutable Python",
+        "Python data structures"
+      ],
+      "voiceQueries": [
+        "When should I use a tuple instead of a list in Python?",
+        "What is the main difference between a list and a tuple in Python?"
+      ],
+      "directAnswer": "The primary difference between a Python list and a tuple is mutability: a list (written with square brackets [1, 2, 3]) is mutable so you can add, remove, or modify elements in place, whereas a tuple (written with parentheses (1, 2, 3)) is immutable, uses less memory, and can serve as a dictionary key when its items are immutable.",
+      "keyTakeaways": [
+        "Use a list for homogeneous collections that grow, shrink, or get sorted during program execution.",
+        "Use a tuple for fixed records—such as (latitude, longitude), RGB color values, or multiple return values from a function.",
+        "Because tuples are immutable, a tuple containing immutable items is hashable and valid as a dict key or set element; lists raise TypeError if hashed.",
+        "A single-element tuple requires a trailing comma—(42,)—otherwise Python treats (42) as a plain integer."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Side-by-Side Comparison: Python List vs. Tuple",
+          "paragraphs": [
+            "Both lists and tuples preserve insertion order and support indexing, slicing, and iteration, yet their mutability rules drive different design choices."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "Property",
+              "List ([...])",
+              "Tuple ((...))"
+            ],
+            "rows": [
+              [
+                "Mutability",
+                "Mutable (append, pop, sort in place)",
+                "Immutable (cannot reassign elements)"
+              ],
+              [
+                "Hashable / Dict Key",
+                "No (raises TypeError)",
+                "Yes, if all elements are immutable"
+              ],
+              [
+                "Memory Footprint",
+                "Slightly larger (over-allocated for growth)",
+                "More compact fixed allocation"
+              ],
+              [
+                "Best Use Case",
+                "Dynamic queues, filtered results, editable arrays",
+                "Fixed coordinates, config constants, composite keys"
+              ]
+            ]
+          }
+        }
+      ],
+      "practicalExample": "Store a student’s growing history of quiz attempts in a list so new scores can be appended, while representing each immutable coordinate pair or (track, session_number) composite dictionary key as a tuple.",
+      "codeExample": {
+        "language": "python",
+        "title": "Mutable List vs. Immutable Tuple Key in Python",
+        "code": "attempts = [75, 82]\nattempts.append(94)  # Lists are mutable\n\nsession_key = ('Python', 1)  # Tuples are immutable & hashable\nbest_scores = {session_key: max(attempts)}\n\nprint(attempts)\nprint(best_scores[('Python', 1)])",
+        "output": "[75, 82, 94]\n94"
+      },
+      "relatedQuestionSlugs": [
+        "what-is-python",
+        "what-are-arrays-in-csharp",
+        "difference-between-let-const-and-var",
+        "best-ways-to-prepare-for-programming-interviews"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice Python Quizzes",
+          "to": "/technologies/python",
+          "type": "quiz"
+        },
+        {
+          "label": "Play Python Code Puzzle",
+          "to": "/games/code-puzzle?tech=python",
+          "type": "game"
+        },
+        {
+          "label": "Browse All Technology Quizzes",
+          "to": "/technologies",
+          "type": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-mongodb",
+      "question": "What is MongoDB?",
+      "seoTitle": "What Is MongoDB? NoSQL Guide & Free Quiz Practice | Hangbug",
+      "seoDescription": "MongoDB is a document-oriented NoSQL database that stores JSON-like BSON records in flexible collections with indexing and aggregation pipelines.",
+      "track": "MongoDB",
+      "trackId": "mongodb",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-12-03T09:40:00.000Z",
+      "updatedAt": "2026-12-04T10:20:00.000Z",
+      "keywords": [
+        "what is MongoDB",
+        "MongoDB NoSQL database",
+        "BSON documents collections",
+        "MongoDB aggregation pipeline"
+      ],
+      "voiceQueries": [
+        "What is MongoDB used for?",
+        "How does MongoDB store data compared to MySQL?"
+      ],
+      "directAnswer": "MongoDB is an open-source, document-oriented NoSQL database that stores records as flexible JSON-like BSON documents inside collections rather than fixed SQL tables. It supports rich queries, secondary and compound indexes, aggregation pipelines, and horizontal sharding—making it popular for Node.js, React, and cloud-native APIs.",
+      "keyTakeaways": [
+        "A MongoDB database contains collections (roughly analogous to tables), and each collection stores BSON documents (roughly analogous to rows).",
+        "Every document has a unique _id primary identifier (an ObjectId by default) and can embed nested objects and arrays directly.",
+        "Embedding related child data reduces expensive multi-table joins for read-heavy workloads, while referencing preserves normalization when data grows unbounded.",
+        "Compound indexes following the ESR rule (Equality, Sort, Range) keep MongoDB queries fast at scale."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Document Modeling and Aggregation Pipelines",
+          "paragraphs": [
+            "Because MongoDB documents map closely to objects in JavaScript, Python, and Dart, developers can evolve fields without downtime-heavy ALTER TABLE migrations while still enforcing schema validation rules when needed.",
+            "For analytics and reporting, MongoDB’s Aggregation Pipeline processes documents through ordered stages—such as $match to filter, $group to summarize, $lookup to join collections, and $sort to rank outputs."
+          ]
+        }
+      ],
+      "practicalExample": "A quiz platform can store each multiple-choice question as a MongoDB document containing questionText, an embedded options array, correctAnswer, explanation, and category/session fields indexed for instant session loading.",
+      "codeExample": {
+        "language": "javascript",
+        "title": "Querying and Aggregating Passing Quiz Results in MongoDB",
+        "code": "db.results.aggregate([\n  { $match: { category: 'MongoDB', score: { $gte: 80 } } },\n  { $group: { _id: '$category', passingAttempts: { $sum: 1 }, avgScore: { $avg: '$score' } } }\n]);",
+        "output": "[{ _id: 'MongoDB', passingAttempts: 42, avgScore: 91.5 }]"
+      },
+      "relatedQuestionSlugs": [
+        "difference-between-sql-and-nosql",
+        "what-is-mysql",
+        "what-is-nodejs",
+        "what-is-a-primary-key"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice MongoDB Quizzes",
+          "to": "/technologies/mongodb",
+          "type": "quiz"
+        },
+        {
+          "label": "Practice MySQL Quizzes",
+          "to": "/technologies/mysql",
+          "type": "quiz"
+        },
+        {
+          "label": "Play Coding Games",
+          "to": "/games",
+          "type": "game"
+        }
+      ]
+    },
+    {
+      "slug": "difference-between-sql-and-nosql",
+      "question": "What is the difference between SQL and NoSQL databases?",
+      "seoTitle": "SQL vs NoSQL Databases: Guide & Free Practice | Hangbug",
+      "seoDescription": "Compare SQL (MySQL, SQL Server) and NoSQL (MongoDB) databases across schema structure, relationships, scaling, ACID guarantees, and real use cases.",
+      "track": "MongoDB",
+      "trackId": "mongodb",
+      "searchIntent": "comparison",
+      "difficulty": "Intermediate",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-12-03T09:50:00.000Z",
+      "updatedAt": "2026-12-04T10:25:00.000Z",
+      "keywords": [
+        "SQL vs NoSQL",
+        "difference between SQL and NoSQL",
+        "MySQL vs MongoDB",
+        "relational vs document database"
+      ],
+      "voiceQueries": [
+        "When should I choose SQL over NoSQL?",
+        "What is the difference between relational SQL and NoSQL databases?"
+      ],
+      "directAnswer": "SQL databases (such as MySQL and SQL Server) store structured data in predefined, normalized tables linked by primary and foreign keys with strict schemas, whereas NoSQL databases (such as MongoDB) store flexible documents, key-value pairs, or graphs designed for evolving schemas, nested data, and horizontal sharding.",
+      "keyTakeaways": [
+        "Choose SQL when your domain requires complex multi-table JOINs, strict relational constraints, and standardized analytical reporting.",
+        "Choose document NoSQL (like MongoDB) when entities are naturally hierarchical (JSON payloads, catalogs, content blocks) or schemas evolve rapidly.",
+        "Both modern SQL engines and MongoDB support ACID transactions, though relational databases enforce referential integrity across tables natively.",
+        "Many production architectures use both—combining relational billing tables with document-oriented content or telemetry stores."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Side-by-Side Comparison: SQL vs. NoSQL",
+          "paragraphs": [
+            "Evaluating data relationships, query patterns, and scaling needs helps you pick the right database early in system design."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "Dimension",
+              "SQL (MySQL, SQL Server)",
+              "NoSQL Document (MongoDB)"
+            ],
+            "rows": [
+              [
+                "Data Model",
+                "Normalized tables (rows & columns)",
+                "Collections of nested BSON/JSON documents"
+              ],
+              [
+                "Schema Enforcement",
+                "Strict predefined DDL schema",
+                "Flexible schema (optional JSON Schema validation)"
+              ],
+              [
+                "Relationships",
+                "Foreign keys + SQL JOINs",
+                "Embedded subdocuments or $lookup references"
+              ],
+              [
+                "Scaling Pattern",
+                "Primarily vertical + read replicas",
+                "Built-in horizontal sharding + replica sets"
+              ],
+              [
+                "Ideal Workloads",
+                "Banking, ERP, strict multi-entity reporting",
+                "Content catalogs, user profiles, real-time APIs"
+              ]
+            ]
+          }
+        }
+      ],
+      "practicalExample": "An accounting ledger with strict double-entry balances fits a relational SQL database like MySQL or SQL Server, whereas a quiz or CMS catalog whose questions contain varied arrays of code blocks and tags fits MongoDB documents naturally.",
+      "codeExample": {
+        "language": "sql",
+        "title": "Same Filter Query in SQL vs. MongoDB",
+        "code": "-- SQL (MySQL / SQL Server)\nSELECT name, score FROM learners WHERE track = 'JavaScript' AND score >= 80;\n\n-- MongoDB Equivalent\n// db.learners.find({ track: 'JavaScript', score: { $gte: 80 } }, { name: 1, score: 1 });",
+        "output": "Returns matching learners with JavaScript scores of 80 or above in each database syntax."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-mongodb",
+        "what-is-mysql",
+        "difference-between-sql-join-types",
+        "what-is-a-primary-key"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice MongoDB Quizzes",
+          "to": "/technologies/mongodb",
+          "type": "quiz"
+        },
+        {
+          "label": "Practice MySQL Quizzes",
+          "to": "/technologies/mysql",
+          "type": "quiz"
+        },
+        {
+          "label": "Play Interactive SQL Challenge",
+          "to": "/games/sql-challenge?tech=mysql",
+          "type": "game"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-flutter-and-dart",
+      "question": "What are Flutter and Dart?",
+      "seoTitle": "What Are Flutter & Dart? Guide & Free Quiz | Hangbug",
+      "seoDescription": "Flutter is Google’s cross-platform UI toolkit and Dart is its strongly typed, null-safe programming language used to build Android, iOS, web, and desktop apps.",
+      "track": "Dart & Flutter",
+      "trackId": "dart-flutter",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-12-03T10:00:00.000Z",
+      "updatedAt": "2026-12-04T10:30:00.000Z",
+      "keywords": [
+        "what is Flutter",
+        "what is Dart",
+        "Flutter and Dart mobile development",
+        "Dart sound null safety"
+      ],
+      "voiceQueries": [
+        "What is Flutter used for and why does it use Dart?",
+        "What is the difference between Flutter and Dart?"
+      ],
+      "directAnswer": "Flutter is Google’s open-source UI toolkit for compiling natively rendered mobile, web, and desktop applications from a single codebase, while Dart is the strongly typed, sound null-safe programming language that powers Flutter apps—offering fast Hot Reload in development and ahead-of-time (AOT) compiled performance in production.",
+      "keyTakeaways": [
+        "Dart is the programming language; Flutter is the UI framework and widget library written in Dart.",
+        "In Flutter, everything—buttons, padding, layouts, navigation, and themes—is composed from declarative widgets.",
+        "Dart’s sound null safety catches null-dereference bugs at compile time before apps ship to Android or iOS devices.",
+        "Stateful Hot Reload lets developers inspect UI edits in sub-second cycles without losing current app state."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "How Dart and Flutter Work Together",
+          "paragraphs": [
+            "During development, Dart runs in a Just-In-Time (JIT) VM that enables instant Hot Reload. When building a release Android App Bundle (.aab) or iOS binary, Dart compiles ahead-of-time (AOT) directly to native ARM machine code so animations stay smooth without a JavaScript bridge.",
+            "Core Dart features such as async/await Futures, Streams, final/const immutability, and mixins make managing API calls and declarative Flutter widget trees clean and maintainable."
+          ]
+        }
+      ],
+      "practicalExample": "The Hangbug Android mobile app itself is built with Flutter and Dart—sharing the same REST APIs and MongoDB Atlas data as hangbug.com while rendering native Material 3 quizzes, coding games, and study guides.",
+      "codeExample": {
+        "language": "dart",
+        "title": "Sound Null-Safe Dart Function Used in a Flutter Quiz App",
+        "code": "String formatResultBadge(int score, {String? trackName}) {\n  final label = trackName ?? 'General Track';\n  final status = score >= 80 ? 'Certificate Unlocked' : 'Keep Practicing';\n  return '$label: $score% ($status)';\n}\n\nvoid main() {\n  print(formatResultBadge(88, trackName: 'Dart'));\n}",
+        "output": "Dart: 88% (Certificate Unlocked)"
+      },
+      "relatedQuestionSlugs": [
+        "difference-between-stateless-and-stateful-widget-in-flutter",
+        "what-is-react",
+        "what-is-csharp",
+        "how-can-beginners-improve-coding-skills"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice Dart Quizzes",
+          "to": "/technologies/dart",
+          "type": "quiz"
+        },
+        {
+          "label": "Read Flutter & Dart Mobile Guide",
+          "to": "/blog/flutter-dart-mobile-app-development",
+          "type": "tutorial"
+        },
+        {
+          "label": "Play Dart Output Predictor",
+          "to": "/games/output-predictor?tech=dart",
+          "type": "game"
+        }
+      ]
+    },
+    {
+      "slug": "difference-between-stateless-and-stateful-widget-in-flutter",
+      "question": "What is the difference between StatelessWidget and StatefulWidget in Flutter?",
+      "seoTitle": "Stateless vs StatefulWidget in Flutter: Free Quiz | Hangbug",
+      "seoDescription": "Compare StatelessWidget and StatefulWidget in Flutter across mutability, State lifecycle, setState rebuilds, and when to use each widget type.",
+      "track": "Dart & Flutter",
+      "trackId": "dart-flutter",
+      "searchIntent": "comparison",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-12-03T10:10:00.000Z",
+      "updatedAt": "2026-12-04T10:35:00.000Z",
+      "keywords": [
+        "StatelessWidget vs StatefulWidget",
+        "Flutter widget lifecycle",
+        "Flutter setState",
+        "Dart Flutter interview questions"
+      ],
+      "voiceQueries": [
+        "When should I use StatelessWidget instead of StatefulWidget in Flutter?",
+        "What is the difference between Stateless and Stateful widgets in Flutter?"
+      ],
+      "directAnswer": "A StatelessWidget in Flutter describes immutable UI that depends solely on its constructor parameters and BuildContext, whereas a StatefulWidget pairs with a persistent State object that holds mutable values (such as timers, form controllers, or selected options) and calls setState() to rebuild the UI whenever that state changes.",
+      "keyTakeaways": [
+        "Prefer StatelessWidget by default whenever a widget only displays passed-in data without tracking local changes.",
+        "Use StatefulWidget when you need lifecycle hooks like initState() and dispose() (for TextEditingController, AnimationController, or Stream subscriptions).",
+        "Always mark StatelessWidget constructors as const where possible so Flutter can skip redundant rebuilds.",
+        "Calling setState() should wrap only the minimal state mutation—never execute heavy network requests inside build()."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Side-by-Side Comparison: StatelessWidget vs. StatefulWidget",
+          "paragraphs": [
+            "Choosing the lighter widget class keeps rebuild trees predictable and prevents controller memory leaks."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "Aspect",
+              "StatelessWidget",
+              "StatefulWidget"
+            ],
+            "rows": [
+              [
+                "Mutable Local State",
+                "None (all fields final)",
+                "Stored inside companion State<T> class"
+              ],
+              [
+                "Lifecycle Methods",
+                "build() only",
+                "initState(), didUpdateWidget(), build(), dispose()"
+              ],
+              [
+                "Triggering Rebuilds",
+                "Parent passes new props or inherited data changes",
+                "Internal setState() call or parent update"
+              ],
+              [
+                "Typical Use Case",
+                "Badges, static cards, headings, icons",
+                "Search inputs, quiz timers, animations, tabs"
+              ]
+            ]
+          }
+        }
+      ],
+      "practicalExample": "A CertificateBadge displaying a student’s name and score is a StatelessWidget, while a QuizSessionTimer that ticks down every second and cleans up its Timer in dispose() is a StatefulWidget.",
+      "codeExample": {
+        "language": "dart",
+        "title": "Stateless Badge vs. Stateful Counter in Flutter",
+        "code": "class TrackBadge extends StatelessWidget {\n  final String label;\n  const TrackBadge({super.key, required this.label});\n\n  @override\n  Widget build(BuildContext context) => Chip(label: Text(label));\n}\n\nclass AnswerToggle extends StatefulWidget {\n  const AnswerToggle({super.key});\n  @override\n  State<AnswerToggle> createState() => _AnswerToggleState();\n}\n\nclass _AnswerToggleState extends State<AnswerToggle> {\n  bool _revealed = false;\n  @override\n  Widget build(BuildContext context) => TextButton(\n    onPressed: () => setState(() => _revealed = !_revealed),\n    child: Text(_revealed ? 'Hide Answer' : 'Reveal Answer'),\n  );\n}",
+        "output": "TrackBadge renders static text cheaply, while AnswerToggle updates its label on tap via setState()."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-flutter-and-dart",
+        "difference-between-props-and-state-in-react",
+        "what-is-react",
+        "best-ways-to-prepare-for-programming-interviews"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice Dart Quizzes",
+          "to": "/technologies/dart",
+          "type": "quiz"
+        },
+        {
+          "label": "Read Flutter & Dart Mobile Guide",
+          "to": "/blog/flutter-dart-mobile-app-development",
+          "type": "tutorial"
+        },
+        {
+          "label": "Play Coding Games",
+          "to": "/games",
+          "type": "game"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-nodejs",
+      "question": "What is Node.js?",
+      "seoTitle": "What Is Node.js? Runtime & Free Quiz Practice | Hangbug",
+      "seoDescription": "Node.js is a cross-platform JavaScript runtime built on Chrome’s V8 engine for building fast, event-driven REST APIs, microservices, and CLI tools.",
+      "track": "Node.js",
+      "trackId": "nodejs",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 4,
+      "publishedAt": "2026-12-03T10:20:00.000Z",
+      "updatedAt": "2026-12-04T10:40:00.000Z",
+      "keywords": [
+        "what is Node.js",
+        "Node.js runtime V8",
+        "Express.js backend",
+        "non-blocking event loop Node"
+      ],
+      "voiceQueries": [
+        "What is Node JS used for in backend development?",
+        "How does Node.js handle many requests with a single thread?"
+      ],
+      "directAnswer": "Node.js is an open-source, cross-platform JavaScript runtime built on Chrome’s V8 engine that executes JavaScript outside the web browser. Using a single-threaded, event-driven, non-blocking I/O model, Node.js excels at building scalable REST APIs (with Express.js), real-time servers, build tools, and full-stack web backends.",
+      "keyTakeaways": [
+        "Node.js is a runtime environment—not a programming language or web framework—allowing teams to use JavaScript on both frontend and backend.",
+        "Non-blocking asynchronous I/O lets Node.js handle thousands of concurrent network or database calls without dedicating one OS thread per connection.",
+        "Express.js is the most widely used minimal web framework on Node.js for routing, middleware pipelines, and JSON APIs.",
+        "Avoid blocking the main event loop with heavy synchronous CPU loops; delegate CPU-intensive tasks to Worker Threads or background jobs."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Why Non-Blocking I/O Makes Node.js Fast for APIs",
+          "paragraphs": [
+            "Traditional thread-per-request servers pause an entire thread while waiting for a database query or file read. In Node.js, libuv offloads I/O operations to the operating system or thread pool and invokes your Promise or callback on the event loop as soon as results arrive.",
+            "Paired with npm, Express.js middleware, and databases like MongoDB or MySQL, Node.js powers fast JSON backends for web and mobile applications alike."
+          ]
+        }
+      ],
+      "practicalExample": "Hangbug’s own backend API runs on Node.js and Express—serving quiz categories, evaluating answers, syncing mobile attempts, and rendering public SEO pages over shared routes.",
+      "codeExample": {
+        "language": "javascript",
+        "title": "Minimal Express.js JSON API Endpoint in Node.js",
+        "code": "import express from 'express';\n\nconst app = express();\n\napp.get('/api/health', (req, res) => {\n  res.json({ status: 'ok', runtime: 'Node.js' });\n});\n\napp.listen(3000, () => console.log('API running on port 3000'));",
+        "output": "GET /api/health returns HTTP 200 with {\"status\":\"ok\",\"runtime\":\"Node.js\"}"
+      },
+      "relatedQuestionSlugs": [
+        "what-is-rest-api",
+        "what-is-javascript",
+        "what-is-mongodb",
+        "what-is-react"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice Node.js & Express Quizzes",
+          "to": "/technologies/nodejs",
+          "type": "quiz"
+        },
+        {
+          "label": "Practice JavaScript Quizzes",
+          "to": "/technologies/javascript",
+          "type": "quiz"
+        },
+        {
+          "label": "Play JS Output Predictor",
+          "to": "/games/output-predictor?tech=javascript",
+          "type": "game"
+        }
+      ]
+    },
+    {
+      "slug": "what-is-rest-api",
+      "question": "What is a REST API?",
+      "seoTitle": "What Is a REST API? HTTP Guide & Free Quiz | Hangbug",
+      "seoDescription": "A REST API is a stateless web interface that exposes resources over standard HTTP methods (GET, POST, PUT, PATCH, DELETE) and JSON status codes.",
+      "track": "Node.js",
+      "trackId": "nodejs",
+      "searchIntent": "definition",
+      "difficulty": "Beginner",
+      "readingTimeMinutes": 5,
+      "publishedAt": "2026-12-03T10:30:00.000Z",
+      "updatedAt": "2026-12-04T10:45:00.000Z",
+      "keywords": [
+        "what is a REST API",
+        "RESTful API HTTP methods",
+        "GET POST PUT DELETE",
+        "HTTP status codes REST"
+      ],
+      "voiceQueries": [
+        "What does REST API stand for and how does it work?",
+        "What are the main HTTP methods used in a REST API?"
+      ],
+      "directAnswer": "A REST API (Representational State Transfer Application Programming Interface) is a stateless architectural style for web services where clients and servers exchange resource representations—typically JSON—using standard HTTP verbs (GET, POST, PUT, PATCH, DELETE), clean noun-based URLs, and meaningful HTTP status codes.",
+      "keyTakeaways": [
+        "Statelessness means every HTTP request includes all information needed to process it (such as an Authorization Bearer token), making servers easy to scale horizontally.",
+        "Use plural nouns for resource URLs (for example, /api/questions or /api/quizzes/42) and let HTTP methods express the action.",
+        "Return accurate status codes: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found, and 500 Server Error.",
+        "GET, PUT, and DELETE should be idempotent—repeating the exact same request produces the same server state—whereas POST typically creates a new resource."
+      ],
+      "detailedExplanation": [
+        {
+          "heading": "Standard HTTP Methods in a REST API",
+          "paragraphs": [
+            "Mapping CRUD operations cleanly to HTTP verbs makes APIs predictable for web browsers, mobile apps, and automated tools."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "HTTP Method",
+              "CRUD Action",
+              "Idempotent?",
+              "Example Endpoint"
+            ],
+            "rows": [
+              [
+                "GET",
+                "Read resource(s)",
+                "Yes",
+                "GET /api/aeo/questions"
+              ],
+              [
+                "POST",
+                "Create a new resource",
+                "No",
+                "POST /api/results"
+              ],
+              [
+                "PUT",
+                "Replace an entire resource",
+                "Yes",
+                "PUT /api/users/42"
+              ],
+              [
+                "PATCH",
+                "Partially update fields",
+                "Usually yes",
+                "PATCH /api/attempts/9"
+              ],
+              [
+                "DELETE",
+                "Remove a resource",
+                "Yes",
+                "DELETE /api/attempts/9"
+              ]
+            ]
+          }
+        }
+      ],
+      "practicalExample": "When a learner finishes a quiz on either the Hangbug website or Android app, the client sends a POST request with JSON answers and a JWT header; the REST API scores the submission, saves it to MongoDB, and responds with HTTP 201 and the certificate eligibility payload.",
+      "codeExample": {
+        "language": "javascript",
+        "title": "Fetching a REST API Resource with async/await and fetch()",
+        "code": "async function loadQuestionGuide(slug) {\n  const res = await fetch(`https://www.hangbug.com/api/aeo/questions/${slug}`);\n  if (!res.ok) {\n    throw new Error(`HTTP ${res.status}`);\n  }\n  const data = await res.json();\n  return data.question.directAnswer;\n}",
+        "output": "Sends an HTTP GET request, verifies a 2xx response status, and parses the JSON directAnswer."
+      },
+      "relatedQuestionSlugs": [
+        "what-is-nodejs",
+        "what-is-mvc-architecture",
+        "what-is-laravel",
+        "best-ways-to-prepare-for-programming-interviews"
+      ],
+      "practiceLinks": [
+        {
+          "label": "Practice Node.js & Express Quizzes",
+          "to": "/technologies/nodejs",
+          "type": "quiz"
+        },
+        {
+          "label": "Practice Laravel Quizzes",
+          "to": "/technologies/laravel",
+          "type": "quiz"
+        },
+        {
+          "label": "Practice PHP Quizzes",
+          "to": "/technologies/php",
+          "type": "quiz"
         }
       ]
     }

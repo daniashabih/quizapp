@@ -45,14 +45,14 @@ class BrandKnowledgeBase {
       'Programming Education and Coding Practice Platform';
   static const String websiteUrl = 'https://www.hangbug.com/';
   static const String supportEmail = 'support@hangbug.com';
-  static const String lastUpdatedDate = '2026-12-02';
-  static const String lastUpdatedLabel = 'December 2, 2026';
+  static const String lastUpdatedDate = '2026-12-04';
+  static const String lastUpdatedLabel = 'December 4, 2026';
 
   static const String brandDescription =
       'HANGBUG is a programming quiz and coding practice platform where developers, students and technology enthusiasts can test their knowledge, practice programming concepts and challenge themselves through interactive learning experiences.';
 
   static const String disambiguation =
-      'Hangbug is strictly a programming education and coding practice platform. It is not a software bug-tracking tool, issue tracker, or cybersecurity vulnerability reporting service.';
+      'HANGBUG is an educational programming quiz and coding practice platform. It is not a software bug-tracking tool, issue tracker, or cybersecurity vulnerability reporting service.';
 
   static const String defaultAuthor = 'Hangbug Editorial Team';
   static const String editorialReviewSummary =
@@ -73,7 +73,11 @@ class BrandKnowledgeBase {
     ),
     BrandFactItem(
       label: 'Quiz Format',
-      value: 'Session-based MCQ assessments with instant explanations & saved progress',
+      value: '17 published tracks · Session-based MCQs with instant explanations & saved progress',
+    ),
+    BrandFactItem(
+      label: 'Learning Resources',
+      value: 'Study guides, 23 direct-answer Q&A pages & 14+ interactive coding/typing games',
     ),
     BrandFactItem(
       label: 'Certificates',

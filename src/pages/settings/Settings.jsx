@@ -6,7 +6,8 @@ import usePageSeo from '../../hooks/usePageSeo';
 const Settings = () => {
     usePageSeo({
         title: 'Account Theme Settings & Preferences — Hangbug',
-        noindex: true
+        noindex: true,
+        disableStructuredData: true
     });
     const { theme, resolvedTheme, setThemeMode } = useTheme();
 

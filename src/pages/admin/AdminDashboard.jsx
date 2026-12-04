@@ -47,7 +47,8 @@ const defaultQuizOptions = {
 const AdminDashboard = () => {
     usePageSeo({
         title: 'Admin Console: Questions & Platform Control — Hangbug',
-        noindex: true
+        noindex: true,
+        disableStructuredData: true
     });
     const { user } = useAuth();
     const navigate = useNavigate();

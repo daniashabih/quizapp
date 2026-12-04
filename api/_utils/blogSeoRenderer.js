@@ -31,6 +31,7 @@ const stripMarkdownToPlainText = (...args) => getMarkdownParser().stripMarkdownT
 const countPlainWords = (...args) => getMarkdownParser().countPlainWords(...args);
 
 const BRAND_KB = require('../../src/config/brandKnowledgeBase.json');
+const { PAGE_FAQS } = require('../_data/aeoFaqData');
 
 const BASE_URL = BRAND_KB.origin;
 const SITE_HOME_URL = BRAND_KB.websiteUrl;
@@ -353,9 +354,10 @@ function buildArticleBreadcrumbs(article) {
         { name: 'Blog', path: '/blog' }
     ];
     if (article?.category && String(article.category).trim()) {
+        const catPath = resolveTechQuizPath(article.category, article.relatedQuizCategory);
         crumbs.push({
             name: String(article.category).trim(),
-            path: `/blog?category=${encodeURIComponent(String(article.category).trim())}`
+            path: catPath !== '/technologies' ? catPath : '/blog'
         });
     }
     if (article?.title && article?.slug) {
@@ -616,9 +618,9 @@ function buildBlogArticleStructuredData(article) {
         dateModified: meta.dateModified
     };
 
-    const extractedFaqs = extractFaqsFromMarkdown(article.content || '');
-    const faqNode = buildFaqPageNode(extractedFaqs, pageUrl);
-
+    // Follow current Google structured data eligibility guidelines:
+    // emit eligible Organization, WebSite, BreadcrumbList, WebPage, and Article schemas
+    // without assuming FAQPage rich results on non-government/non-health educational content.
     const graph = [
         buildOrganizationNode(),
         buildWebSiteNode(),
@@ -626,9 +628,6 @@ function buildBlogArticleStructuredData(article) {
         webPageNode,
         articleNode
     ];
-    if (faqNode) {
-        graph.push(faqNode);
-    }
 
     return {
         '@context': 'https://schema.org',
@@ -737,6 +736,22 @@ function sanitizeInternalBlogHref(rawHref, publishedSlugSet = null) {
         '/technologies/js': '/technologies/javascript',
         '/technologies/html5': '/technologies/html',
         '/technologies/css3': '/technologies/css',
+        '/technologies/ts': '/technologies/typescript',
+        '/technologies/next.js': '/technologies/nextjs',
+        '/technologies/next': '/technologies/nextjs',
+        '/technologies/tailwind': '/technologies/tailwindcss',
+        '/technologies/tailwind-css': '/technologies/tailwindcss',
+        '/technologies/angularjs': '/technologies/angular',
+        '/technologies/vuejs': '/technologies/vue',
+        '/technologies/vue.js': '/technologies/vue',
+        '/technologies/mssql': '/technologies/sql-server',
+        '/technologies/sqlserver': '/technologies/sql-server',
+        '/technologies/express': '/technologies/nodejs',
+        '/technologies/expressjs': '/technologies/nodejs',
+        '/technologies/node': '/technologies/nodejs',
+        '/technologies/node.js': '/technologies/nodejs',
+        '/technologies/c-sharp': '/technologies/csharp',
+        '/technologies/dotnet': '/technologies/csharp',
         '/technologies/fundamentals': '/technologies/programming-fundamentals',
         '/technologies/programming-logic': '/technologies/programming-fundamentals',
         '/games/coding-memory-match': '/games/memory-match',
@@ -859,7 +874,10 @@ function renderStaticNavbarHtml({ activeNav = 'blog' } = {}) {
       <header class="fixed top-0 left-0 right-0 z-50 bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--card-border)]">
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <a href="/" aria-label="Hangbug Home" class="flex items-center gap-2 font-display font-extrabold text-lg text-[var(--foreground)]">
-            <img src="/branding/hangbug-logo-compact.png" alt="HangBug developer platform logo" width="140" height="48" class="h-8 w-auto object-contain" />
+            <picture>
+              <source srcset="/branding/hangbug-logo-compact.webp" type="image/webp" />
+              <img src="/branding/hangbug-logo-compact.png" alt="HangBug developer platform logo" width="140" height="48" loading="eager" decoding="async" fetchpriority="high" class="h-8 w-auto object-contain" />
+            </picture>
           </a>
           <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-[var(--muted-bg)]/80 p-1 rounded-xl border border-[var(--card-border)] text-xs font-semibold">
             <a href="/" class="${homeLinkClass}">Home</a>
@@ -883,7 +901,14 @@ const DEFAULT_PUBLISHED_BLOG_LINKS = [
     { slug: 'javascript-fundamentals-beginners-guide', label: 'JavaScript Fundamentals' },
     { slug: 'php-programming-beginners-guide', label: 'PHP Programming Guide' },
     { slug: 'laravel-basics-mvc-architecture', label: 'Laravel MVC Guide' },
-    { slug: 'flutter-dart-mobile-app-development', label: 'Flutter & Dart Guide' }
+    { slug: 'flutter-dart-mobile-app-development', label: 'Flutter & Dart Guide' },
+    { slug: 'html-interview-questions-and-answers', label: 'HTML Interview Q&A' },
+    { slug: 'javascript-programming-concepts', label: 'JavaScript Concepts' },
+    { slug: 'php-fundamentals-explained', label: 'PHP Fundamentals Explained' },
+    { slug: 'laravel-interview-preparation', label: 'Laravel Interview Prep' },
+    { slug: 'mysql-practice-questions-guide', label: 'MySQL Practice Questions' },
+    { slug: 'csharp-programming-fundamentals', label: 'C# Fundamentals' },
+    { slug: 'flutter-dart-learning-resources', label: 'Flutter & Dart Resources' }
 ];
 
 const DEFAULT_POPULATED_TECH_LINKS = [
@@ -911,7 +936,7 @@ function renderStaticFooterHtml(publishedArticles = null, populatedTechLinks = n
     const blogLinks = Array.isArray(publishedArticles) && publishedArticles.length > 0
         ? publishedArticles
             .filter(a => a && a.slug && a.isPublished !== false)
-            .slice(0, 10)
+            .slice(0, 14)
             .map(a => ({ slug: a.slug, label: a.title || a.slug }))
         : DEFAULT_PUBLISHED_BLOG_LINKS;
     const techLinks = Array.isArray(populatedTechLinks) && populatedTechLinks.length > 0
@@ -1017,6 +1042,22 @@ const RELATED_TECH_BY_BLOG_CATEGORY = {
     dart: [
         { slug: 'dart', label: 'Dart Quizzes' },
         { slug: 'python', label: 'Python Quizzes' }
+    ],
+    mysql: [
+        { slug: 'mysql', label: 'MySQL Quizzes' },
+        { slug: 'sql-server', label: 'SQL Server Quizzes' },
+        { slug: 'mongodb', label: 'MongoDB Quizzes' },
+        { slug: 'php', label: 'PHP Quizzes' }
+    ],
+    'c#': [
+        { slug: 'sql-server', label: 'SQL Server Quizzes' },
+        { slug: 'azure', label: 'Azure Cloud Quizzes' },
+        { slug: 'python', label: 'Python Quizzes' }
+    ],
+    python: [
+        { slug: 'python', label: 'Python Quizzes' },
+        { slug: 'mongodb', label: 'MongoDB Quizzes' },
+        { slug: 'javascript', label: 'JavaScript Quizzes' }
     ]
 };
 
@@ -1213,19 +1254,31 @@ function renderBlogListBodyHtml({ articles = [], featuredArticle = null, categor
             <p class="text-xs sm:text-sm text-[var(--foreground-muted)]">Each topic hub links only to active quizzes, tutorials, and interactive games currently published on Hangbug.</p>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${BRAND_KB.topicResources.map(topic => `
+            ${BRAND_KB.topicResources.map(topic => {
+              const allLinks = Array.isArray(topic.links) ? topic.links : [];
+              const featuredHref = featured ? `/blog/${featured.slug}` : '';
+              const quizLinks = (topic.quizLinks || allLinks.filter(l => l.type === 'quiz'));
+              const guideLinks = (topic.tutorialLinks || allLinks.filter(l => l.type === 'guide')).filter(l => l.to !== featuredHref);
+              const gameLinks = (topic.gameLinks || allLinks.filter(l => l.type === 'game')).slice(0, 2);
+              const availabilityText = topic.availability || topic.availabilityNote || '';
+              const refs = Array.isArray(topic.references) ? topic.references : [];
+              return `
             <article class="rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] p-4 flex flex-col justify-between space-y-3">
               <div class="space-y-2">
                 <h3 class="text-sm font-bold text-[var(--foreground)]">${escapeText(topic.title)}</h3>
                 <p class="text-xs text-[var(--foreground-muted)] leading-relaxed">${escapeText(topic.summary)}</p>
-                ${topic.availabilityNote ? `<p class="text-[11px] font-medium text-[#193D35] dark:text-emerald-400">${escapeText(topic.availabilityNote)}</p>` : ''}
+                ${availabilityText ? `<p class="text-[11px] font-medium text-[#193D35] dark:text-emerald-400">${escapeText(availabilityText)}</p>` : ''}
               </div>
-              <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap gap-2 text-[11px] font-semibold">
-                ${(topic.quizLinks || []).map(l => `<a href="${escapeAttr(l.to)}" class="text-[#193D35] dark:text-emerald-400 underline">${escapeText(l.label)}</a>`).join(' ')}
-                ${(topic.tutorialLinks || []).map(l => `<a href="${escapeAttr(l.to)}" class="text-[var(--foreground)] underline">${escapeText(l.label)}</a>`).join(' ')}
-                ${(topic.gameLinks || []).slice(0, 2).map(l => `<a href="${escapeAttr(l.to)}" class="text-[var(--foreground-muted)] underline">${escapeText(l.label)}</a>`).join(' ')}
+              <div class="pt-2 border-t border-[var(--card-border)] space-y-2">
+                <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                  ${quizLinks.map(l => `<a href="${escapeAttr(l.to)}" class="text-[#193D35] dark:text-emerald-400 underline">${escapeText(l.label)}</a>`).join(' ')}
+                  ${guideLinks.map(l => `<a href="${escapeAttr(l.to)}" class="text-[var(--foreground)] underline">${escapeText(l.label)}</a>`).join(' ')}
+                  ${gameLinks.map(l => `<a href="${escapeAttr(l.to)}" class="text-[var(--foreground-muted)] underline">${escapeText(l.label)}</a>`).join(' ')}
+                </div>
+                ${refs.length > 0 ? `<p class="text-[10px] text-[var(--foreground-muted)]">Docs: ${refs.slice(0, 2).map(r => `<a href="${escapeAttr(r.url)}" target="_blank" rel="noopener noreferrer" class="underline">${escapeText(r.label)}</a>`).join(' · ')}</p>` : ''}
               </div>
-            </article>`).join('\n            ')}
+            </article>`;
+            }).join('\n            ')}
           </div>
         </section>` : ''}
 
@@ -1303,18 +1356,10 @@ function renderBlogListBodyHtml({ articles = [], featuredArticle = null, categor
         <section class="rounded-3xl bg-[var(--card-bg)] border border-[var(--card-border)] p-6 sm:p-8 space-y-4">
           <h2 class="text-xl font-black text-[var(--foreground)]">Learning Resources Frequently Asked Questions</h2>
           <div class="space-y-3 text-sm text-[var(--foreground-muted)]">
-            <div>
-              <h3 class="font-bold text-[var(--foreground)]">How should I combine Hangbug tutorials with coding quizzes?</h3>
-              <p>Read one focused tutorial section, inspect the working code snippets, and immediately take the linked technology quiz session or coding game to test active recall while the concepts are fresh.</p>
-            </div>
-            <div>
-              <h3 class="font-bold text-[var(--foreground)]">What is the difference between Hangbug Blog Guides and Programming Q&amp;A pages?</h3>
-              <p>Blog guides provide long-form, step-by-step tutorials covering a full technology foundation, whereas Programming Q&amp;A pages deliver concise direct answers, comparison tables, and quick code examples for specific questions.</p>
-            </div>
-            <div>
-              <h3 class="font-bold text-[var(--foreground)]">Are Hangbug tutorials suited for coding interview preparation?</h3>
-              <p>Yes. Each guide highlights real-world architecture patterns, common syntax pitfalls, and hands-on practice links that align closely with junior and mid-level technical interview topics.</p>
-            </div>
+            ${(PAGE_FAQS.blog || []).map(item => `<div>
+              <h3 class="font-bold text-[var(--foreground)]">${escapeText(item.question)}</h3>
+              <p>${escapeText(item.answer)}</p>
+            </div>`).join('\n            ')}
           </div>
         </section>
       </main>

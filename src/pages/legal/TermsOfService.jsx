@@ -4,6 +4,7 @@ import { FileText, Award, AlertCircle, Scale, ArrowLeft, CheckCircle2 } from 'lu
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import usePageSeo from '../../hooks/usePageSeo';
+import { BRAND_KNOWLEDGE, LAST_UPDATED_DISPLAY } from '../../config/brandEntity';
 
 export default function TermsOfService() {
     usePageSeo({
@@ -11,6 +12,7 @@ export default function TermsOfService() {
         description: 'Review the Hangbug Terms of Service governing platform usage, score-based certificate verification, intellectual property, and community guidelines.',
         canonicalPath: '/terms',
         schemaType: 'WebPage',
+        dateModified: BRAND_KNOWLEDGE.lastUpdated,
         breadcrumbs: [
             { name: 'Home', path: '/' },
             { name: 'Terms of Service', path: '/terms' }
@@ -20,13 +22,13 @@ export default function TermsOfService() {
         window.scrollTo(0, 0);
     }, []);
 
-    const lastUpdated = "November 26, 2026";
+    const lastUpdated = LAST_UPDATED_DISPLAY;
 
     return (
         <div className="min-h-screen bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col transition-colors duration-300">
             <Navbar />
 
-            <main className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+            <main id="main-content" className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
                 {/* Back Link */}
                 <div className="mb-6">
                     <Link to="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--foreground-muted)] hover:text-[#193D35] transition-colors">

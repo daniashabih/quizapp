@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { toast } from '../../../services/notificationService';
 import { dialog } from '../../../services/dialogService';
+import usePageSeo from '../../../hooks/usePageSeo';
 import bookQuizService from '../../../services/bookQuizService';
 
 const EXTRACTION_STATUSES = ['uploaded', 'analyzing_pdf', 'ocr_processing', 'detecting_sessions'];
@@ -83,6 +84,12 @@ export default function AdminBookQuizGenerator({
     categories: propCategories = null,
     onQuestionsUploaded = null
 }) {
+    usePageSeo({
+        title: 'Admin Book Quiz Generator — Hangbug',
+        noindex: true,
+        disableStructuredData: true,
+        skip: !standalone
+    });
     const [categories, setCategories] = useState([]);
     const [selectedCategory, setSelectedCategory] = useState('');
     const [selectedFile, setSelectedFile] = useState(null);

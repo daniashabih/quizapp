@@ -98,8 +98,8 @@ export default function Auth({ initialMode = 'login' }) {
             ? 'Sign Up Free: Interactive Quizzes & Certificates | Hangbug'
             : 'Sign In: Free Interactive Quizzes & Certificates | Hangbug',
         description: isSignUp
-            ? 'Create your HangBug account to test your programming skills and earn verified certificates.'
-            : 'Sign in to HangBug to practice web development quizzes, track your progress, and view certificates.',
+            ? 'Create your Hangbug account to test your programming skills and earn verified certificates.'
+            : 'Sign in to Hangbug to practice web development quizzes, track your progress, and view certificates.',
         canonicalPath: isSignUp ? '/register' : '/login',
         noindex: true,
         disableStructuredData: true
@@ -407,7 +407,7 @@ export default function Auth({ initialMode = 'login' }) {
                     <div className="text-center mb-4 sm:mb-6">
                         <BrandLogo variant="mark" size="lg" className="mx-auto mb-2" />
                         <h1 className="text-2xl sm:text-3xl font-display font-bold text-[var(--foreground)] mb-1">
-                            {isSignUp ? 'Create your Account' : 'Welcome back to HangBug'}
+                            {isSignUp ? 'Create your Account' : 'Welcome back to Hangbug'}
                         </h1>
                         <p className="text-[var(--foreground-secondary)] text-xs sm:text-sm">
                             {isSignUp

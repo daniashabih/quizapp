@@ -286,7 +286,7 @@ export default function Landing() {
                                 <p className="text-[11px] text-[var(--foreground-muted)] font-semibold">Active Tech Tracks</p>
                             </div>
                             <div>
-                                <p className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">{totalQuestions > 0 ? `${totalQuestions}+` : '5,600+'}</p>
+                                <p className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">{totalQuestions > 0 ? `${totalQuestions}+` : '4,700+'}</p>
                                 <p className="text-[11px] text-[var(--foreground-muted)] font-semibold">Live Questions</p>
                             </div>
                             <div>
@@ -844,6 +844,81 @@ export default function Landing() {
                                     </div>
                                 </Link>
                             ))}
+                        </div>
+                        <div className="pt-2 space-y-3">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 className="text-base sm:text-lg font-display font-bold text-[var(--foreground)]">
+                                    Interview Preparation &amp; Technical Concept Guides
+                                </h3>
+                                <span className="text-[11px] font-semibold text-[var(--foreground-muted)]">
+                                    Structured references with tables, code examples &amp; Q&amp;As
+                                </span>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                                {[
+                                    {
+                                        title: 'HTML Interview Questions & Answers',
+                                        slug: 'html-interview-questions-and-answers',
+                                        summary: 'Standards Mode, semantic landmarks, script async vs. defer, and accessible HTML5 form rules.',
+                                        tech: 'HTML'
+                                    },
+                                    {
+                                        title: 'JavaScript Programming Concepts',
+                                        slug: 'javascript-programming-concepts',
+                                        summary: 'Lexical scope, closures, prototypes, and Event Loop microtask vs. macrotask ordering.',
+                                        tech: 'JavaScript'
+                                    },
+                                    {
+                                        title: 'PHP Fundamentals Explained',
+                                        slug: 'php-fundamentals-explained',
+                                        summary: 'PHP 8 strict typing, match expressions, OOP traits, PSR-4 autoloading, and PDO security.',
+                                        tech: 'PHP'
+                                    },
+                                    {
+                                        title: 'Laravel Interview Preparation',
+                                        slug: 'laravel-interview-preparation',
+                                        summary: 'Request lifecycle, Service Container DI, Eloquent eager loading, middleware, and Policies.',
+                                        tech: 'Laravel'
+                                    },
+                                    {
+                                        title: 'MySQL Practice Questions',
+                                        slug: 'mysql-practice-questions-guide',
+                                        summary: 'JOIN queries, GROUP BY vs. HAVING, window functions, composite indexes, and InnoDB transactions.',
+                                        tech: 'MySQL'
+                                    },
+                                    {
+                                        title: 'C# Programming Fundamentals',
+                                        slug: 'csharp-programming-fundamentals',
+                                        summary: 'Value vs. reference types, OOP interfaces, generic collections, deferred LINQ, and disposal.',
+                                        tech: 'C#'
+                                    },
+                                    {
+                                        title: 'Flutter & Dart Learning Resources',
+                                        slug: 'flutter-dart-learning-resources',
+                                        summary: 'Sound null safety, Flutter layout constraints, widget lifecycle, and async Futures/Streams.',
+                                        tech: 'Flutter & Dart'
+                                    }
+                                ].map((guide) => (
+                                    <Link
+                                        key={guide.slug}
+                                        to={`/blog/${guide.slug}`}
+                                        className="p-4 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] transition-all flex flex-col justify-between group shadow-2xs hover:shadow-sm"
+                                    >
+                                        <div className="space-y-1.5">
+                                            <div className="flex items-center justify-between text-[11px] font-bold text-[#193D35] dark:text-emerald-400">
+                                                <span>{guide.tech}</span>
+                                                <span className="text-[var(--foreground-muted)] font-normal group-hover:text-[#193D35] dark:group-hover:text-emerald-400 transition-colors">Study →</span>
+                                            </div>
+                                            <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] group-hover:text-[#193D35] dark:group-hover:text-emerald-400 transition-colors leading-snug">
+                                                {guide.title}
+                                            </h4>
+                                            <p className="text-[11px] text-[var(--foreground-muted)] line-clamp-2 leading-relaxed">
+                                                {guide.summary}
+                                            </p>
+                                        </div>
+                                    </Link>
+                                ))}
+                            </div>
                         </div>
                     </section>
 

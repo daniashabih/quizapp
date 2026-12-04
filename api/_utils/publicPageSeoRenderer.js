@@ -16,7 +16,7 @@ const {
     buildBreadcrumbListNode,
     buildFaqPageNode
 } = require('./blogSeoRenderer');
-const { AEO_QUESTIONS } = require('../_data/aeoQuestionsData');
+const { AEO_QUESTIONS, getAeoQuestionsByTrack } = require('../_data/aeoQuestionsData');
 const { PAGE_FAQS, getTechnologyFaqs, getGameFaqs } = require('../_data/aeoFaqData');
 const BRAND_KB = require('../../src/config/brandKnowledgeBase.json');
 const { getTechnologyGeoGuide } = require('./technologyGeoGuides');
@@ -264,7 +264,7 @@ function resolveContextualLinksForGame(game) {
     const gameCrossMap = {
         'code-puzzle': [
             { label: 'HTML Quizzes', to: '/technologies/html' },
-            { label: 'CSS Quizzes', to: '/technologies/css' },
+            { label: 'JavaScript Quizzes', to: '/technologies/javascript' },
             { label: 'CSS Basics Guide', to: '/blog/css-basics-beginners-guide' },
             { label: 'Find The Bug', to: '/games/find-the-bug' },
             { label: 'Code Scramble', to: '/games/code-scramble' }
@@ -291,7 +291,7 @@ function resolveContextualLinksForGame(game) {
             { label: 'Memory Match', to: '/games/memory-match' }
         ],
         'code-scramble': [
-            { label: 'Flutter Quizzes', to: '/technologies/flutter' },
+            { label: 'Dart Quizzes', to: '/technologies/dart' },
             { label: 'Python Quizzes', to: '/technologies/python' },
             { label: 'Flutter & Dart Guide', to: '/blog/flutter-dart-mobile-app-development' },
             { label: 'Code Puzzle', to: '/games/code-puzzle' },
@@ -305,14 +305,14 @@ function resolveContextualLinksForGame(game) {
             { label: 'Complete The Code', to: '/games/complete-the-code' }
         ],
         'logic-builder': [
-            { label: 'Programming Fundamentals', to: '/technologies/programming-fundamentals' },
+            { label: 'JavaScript Quizzes', to: '/technologies/javascript' },
             { label: 'Python Quizzes', to: '/technologies/python' },
             { label: 'JavaScript Fundamentals', to: '/blog/javascript-fundamentals-beginners-guide' },
             { label: 'Output Predictor', to: '/games/output-predictor' },
             { label: 'Code Scramble', to: '/games/code-scramble' }
         ],
         'memory-match': [
-            { label: 'Programming Fundamentals', to: '/technologies/programming-fundamentals' },
+            { label: 'HTML Quizzes', to: '/technologies/html' },
             { label: 'React.js Quizzes', to: '/technologies/react' },
             { label: 'HTML Tutorial', to: '/blog/html-tutorial-for-beginners' },
             { label: 'Logic Builder', to: '/games/logic-builder' },
@@ -324,8 +324,8 @@ function resolveContextualLinksForGame(game) {
 
     if (isCsharp) {
         return [
-            { label: 'Programming Fundamentals & OOP', to: '/technologies/programming-fundamentals' },
-            { label: 'PHP & OOP Guide', to: '/blog/php-programming-beginners-guide' },
+            { label: 'Technology Quizzes', to: '/technologies' },
+            { label: 'C# Programming Q&A', to: '/questions?track=csharp' },
             { label: 'Complete The Code', to: '/games/complete-the-code' },
             { label: 'C# OOP Challenge', to: '/games/csharp-oop-challenge' },
             { label: 'C# LINQ Challenge', to: '/games/csharp-linq-challenge' }
@@ -486,6 +486,23 @@ function generatePublicBodyHtml(pageConfig) {
     const geoGuide = pageConfig.slug ? getTechnologyGeoGuide(pageConfig.slug) : null;
     if (geoGuide) {
         sections.push(renderTechnologyGeoSectionsHtml(geoGuide));
+    }
+
+    if (pageConfig.slug && String(pageConfig.path || '').startsWith('/technologies/')) {
+        const trackQuestions = getAeoQuestionsByTrack(pageConfig.slug);
+        if (Array.isArray(trackQuestions) && trackQuestions.length > 0) {
+            sections.push(`
+              <section class="my-6">
+                <h2 class="text-2xl font-bold text-[var(--foreground)] mb-3">${escapeTextPreserveEntities(pageConfig.name || pageConfig.slug)} Direct-Answer Study Questions</h2>
+                <ul class="space-y-3 text-[var(--foreground-muted)]">
+                  ${trackQuestions.slice(0, 4).map(q => `<li>
+                    <h3 class="text-base font-bold text-[var(--foreground)]"><a href="/questions/${escapeAttrPreserveEntities(q.slug)}" class="underline">${escapeTextPreserveEntities(q.question)}</a></h3>
+                    <p class="text-sm leading-relaxed">${escapeTextPreserveEntities(q.directAnswer)}</p>
+                  </li>`).join('\n                  ')}
+                </ul>
+              </section>
+            `);
+        }
     }
 
     sections.push(`
@@ -657,11 +674,11 @@ function generateHomeBodyHtml(pageConfig, publishedBlogArticles = [], populatedT
         <section class="space-y-3">
           <h2 class="text-2xl font-bold text-[var(--foreground)]">Popular Programming Questions &amp; Direct Answers</h2>
           <p class="text-[var(--foreground-muted)] leading-relaxed">
-            Explore concise direct answers, comparison tables, and practical code examples across HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and coding interview preparation:
+            Explore concise direct answers, comparison tables, and practical code examples across HTML, CSS, JavaScript, React.js, PHP, Laravel, MySQL, MongoDB, Python, Dart, Flutter, Node.js, C#, and coding interview preparation:
           </p>
           <nav aria-label="Programming Q&amp;A Guides" class="flex flex-wrap gap-3 text-sm font-medium">
             <a href="/questions">Browse All Programming Q&amp;A Guides</a>
-            ${AEO_QUESTIONS.slice(0, 12).map(q => `<a href="/questions/${escapeAttrPreserveEntities(q.slug)}">${escapeTextPreserveEntities(q.question)}</a>`).join('\n            ')}
+            ${AEO_QUESTIONS.map(q => `<a href="/questions/${escapeAttrPreserveEntities(q.slug)}">${escapeTextPreserveEntities(q.question)}</a>`).join('\n            ')}
           </nav>
         </section>
 
@@ -759,7 +776,7 @@ function buildPublicPageStructuredDataFallback({
     canonicalPath = '/',
     includeApplicationSchema = false,
     softwareApplication = null,
-    faqs = null
+    course = null
 } = {}) {
     const pageUrl = normalizeCanonicalUrl(canonicalPath);
     const resolvedTitle = title || 'Hangbug: Free Interactive Quizzes, Practice & Certificates';
@@ -808,6 +825,36 @@ function buildPublicPageStructuredDataFallback({
         mainEntityId = gameNode['@id'];
     }
 
+    if (course && course.name && course.description) {
+        const courseUrl = normalizeCanonicalUrl(course.url || pageUrl);
+        const courseNode = {
+            '@type': 'Course',
+            '@id': `${courseUrl}#course`,
+            name: course.name,
+            description: course.description,
+            url: courseUrl,
+            inLanguage: 'en',
+            isAccessibleForFree: true,
+            provider: { '@id': `${BASE_URL}/#organization` },
+            offers: {
+                '@type': 'Offer',
+                category: 'Free',
+                price: '0',
+                priceCurrency: 'USD'
+            },
+            hasCourseInstance: {
+                '@type': 'CourseInstance',
+                courseMode: 'online',
+                courseWorkload: course.courseWorkload || 'PT1H'
+            }
+        };
+        if (course.educationalLevel) courseNode.educationalLevel = course.educationalLevel;
+        if (course.about) courseNode.about = course.about;
+        if (Array.isArray(course.teaches) && course.teaches.length > 0) courseNode.teaches = course.teaches;
+        graph.push(courseNode);
+        if (!mainEntityId) mainEntityId = courseNode['@id'];
+    }
+
     graph.push({
         '@type': 'WebPage',
         '@id': `${pageUrl}#webpage`,
@@ -824,11 +871,6 @@ function buildPublicPageStructuredDataFallback({
         breadcrumb: { '@id': breadcrumbNode['@id'] },
         ...(mainEntityId ? { mainEntity: { '@id': mainEntityId } } : {})
     });
-
-    if (Array.isArray(faqs) && faqs.length > 0) {
-        const faqNode = buildFaqPageNode(faqs, pageUrl);
-        if (faqNode) graph.push(faqNode);
-    }
 
     return {
         '@context': 'https://schema.org',
@@ -983,7 +1025,14 @@ function resolveCoreFallbackMeta(cleanPath = '/') {
             jsonLd: buildPublicPageStructuredDataFallback({
                 title,
                 description,
-                canonicalPath: clean
+                canonicalPath: clean,
+                course: {
+                    name: `${techName} Interactive Practice Track`,
+                    description,
+                    url: clean,
+                    educationalLevel: 'Beginner to Intermediate',
+                    about: techName
+                }
             })
         };
     }
@@ -1032,7 +1081,7 @@ function buildLegalPageBodyHtml(pathname, meta) {
     const pages = {
         '/about': `
           <section><h2>What is Hangbug?</h2>
-            <p>Last updated: <time datetime="2026-12-02">December 2, 2026</time></p>
+            <p>Last updated: <time datetime="${escapeAttrPreserveEntities(BRAND_KB.lastUpdated)}">December 4, 2026</time></p>
             <p>${escapeTextPreserveEntities(OFFICIAL_DESCRIPTION)}</p>
             <p>${escapeTextPreserveEntities(BRAND_KB.disambiguation)}</p>
             <figure class="overflow-x-auto rounded-2xl border border-[var(--card-border)] my-4">
@@ -1044,13 +1093,20 @@ function buildLegalPageBodyHtml(pathname, meta) {
                   <tr><th scope="row" class="px-4 py-2 font-semibold">Brand</th><td class="px-4 py-2">HANGBUG (Hangbug)</td></tr>
                   <tr><th scope="row" class="px-4 py-2 font-semibold">Category</th><td class="px-4 py-2">Programming Education and Coding Practice Platform</td></tr>
                   <tr><th scope="row" class="px-4 py-2 font-semibold">Official Website</th><td class="px-4 py-2"><a href="https://www.hangbug.com/">https://www.hangbug.com/</a></td></tr>
-                  <tr><th scope="row" class="px-4 py-2 font-semibold">Core Offerings</th><td class="px-4 py-2">Programming quizzes, technology knowledge testing, coding practice, topic-based tutorials, interactive coding and typing games, progress tracking, and score-based certificates (80% default threshold)</td></tr>
+                  <tr><th scope="row" class="px-4 py-2 font-semibold">Core Offerings</th><td class="px-4 py-2">Programming quizzes (17 active tracks), technology knowledge testing, coding practice, topic-based tutorials, 23 direct-answer Q&amp;A guides, 14 core coding and typing games plus 6 C# challenge modules, progress tracking, and score-based certificates (80% default threshold)</td></tr>
                   <tr><th scope="row" class="px-4 py-2 font-semibold">Supported Platforms</th><td class="px-4 py-2">Web (https://www.hangbug.com/) and Android mobile app (com.hangbug.app, v1.3.3)</td></tr>
                   <tr><th scope="row" class="px-4 py-2 font-semibold">Editorial Standards</th><td class="px-4 py-2"><a href="/editorial-guidelines">Editorial Guidelines</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></td></tr>
+                  <tr><th scope="row" class="px-4 py-2 font-semibold">Machine-Readable Facts</th><td class="px-4 py-2"><a href="/brand-facts.json">brand-facts.json</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></td></tr>
                   <tr><th scope="row" class="px-4 py-2 font-semibold">Support Contact</th><td class="px-4 py-2"><a href="mailto:support@hangbug.com">support@hangbug.com</a> · <a href="/contact">Contact Page</a></td></tr>
                 </tbody>
               </table>
             </figure>
+          </section>
+          <section><h2>Topic-Based Learning Resources</h2>
+            <p>Each resource hub below maps directly to live quiz tracks, published guides, direct-answer Q&amp;A pages, and active coding challenges on Hangbug:</p>
+            <ul class="list-disc pl-6 space-y-2">
+              ${(BRAND_KB.topicResources || []).map(t => `<li><strong>${escapeTextPreserveEntities(t.title)}:</strong> ${escapeTextPreserveEntities(t.summary)} <em>(${escapeTextPreserveEntities(t.availability || '')})</em></li>`).join('\n              ')}
+            </ul>
           </section>
           <section><h2>How Hangbug Works</h2>
             <ol class="list-decimal pl-6 space-y-2">
@@ -1073,7 +1129,7 @@ function buildLegalPageBodyHtml(pathname, meta) {
           </section>`,
         '/editorial-guidelines': `
           <section><h2>Our Editorial Commitment</h2>
-            <p>Last updated: <time datetime="2026-12-02">December 2, 2026</time></p>
+            <p>Last updated: <time datetime="${escapeAttrPreserveEntities(BRAND_KB.lastUpdated)}">December 4, 2026</time></p>
             <p>${escapeTextPreserveEntities(OFFICIAL_DESCRIPTION)}</p>
             <p>Every programming tutorial, quiz explanation, and interactive coding challenge published on Hangbug follows clear accuracy, transparency, and citation standards so developers and students can rely on what they read and practice.</p>
           </section>
@@ -1104,6 +1160,10 @@ function buildLegalPageBodyHtml(pathname, meta) {
             <p>If you spot an outdated API, typo, unclear explanation, or technical bug in any tutorial, quiz question, or coding game, please email <a href="mailto:support@hangbug.com">support@hangbug.com</a> or submit a report through the <a href="/contact">Contact page</a>. Verified corrections are applied promptly and reflected in the page's updated timestamp.</p>
           </section>`,
         '/privacy-policy': `
+          <section><h2>Introduction &amp; Scope</h2>
+            <p>Last updated: <time datetime="${escapeAttrPreserveEntities(BRAND_KB.lastUpdated)}">December 4, 2026</time></p>
+            <p>${escapeTextPreserveEntities(OFFICIAL_DESCRIPTION)} This Privacy Policy explains how Hangbug collects, uses, stores, and protects information across the website and Android application.</p>
+          </section>
           <section><h2>Information Hangbug processes</h2>
             <p>Hangbug processes account details you provide (such as your name, email address, and optional profile information), quiz answers and scores, progress, leaderboard information, and certificate records. Device, app, network, and diagnostic information may also be processed to operate and secure the service.</p>
             <p>If you contact support, Hangbug processes the name, email address, subject, and message you provide so the team can respond.</p>
@@ -1150,12 +1210,8 @@ function buildLegalPageBodyHtml(pathname, meta) {
             </ul>
           </section>
           <section><h2>Frequently Asked Questions</h2>
-            <h3>How do Hangbug score-based certificates work?</h3>
-            <p>When certificates are enabled, completing a quiz session with a score at or above the configured passing threshold (80% by default) makes you eligible for a downloadable certificate containing a unique verification ID and public lookup link.</p>
-            <h3>Can I retake quizzes or resume saved progress later?</h3>
-            <p>Yes. You can save an in-progress quiz attempt and resume it later on web or Android, and you can retake completed sessions anytime to sharpen your accuracy and leaderboard standing.</p>
-            <h3>How do I report a question error or request account deletion?</h3>
-            <p>To flag a question, send us the technology name, session number, and a brief note describing the issue. For account removal, review the <a href="/delete-account" rel="nofollow">Account Deletion page</a> or our <a href="/privacy-policy">Privacy Policy</a>.</p>
+            ${(PAGE_FAQS.contact || []).map(item => `<h3>${escapeTextPreserveEntities(item.question)}</h3>
+            <p>${escapeTextPreserveEntities(item.answer)}</p>`).join('\n            ')}
           </section>
           <section><h2>Explore Quizzes, Coding Games &amp; Tutorials</h2>
             <p>While you wait for a reply, continue practicing across Hangbug’s interactive learning tracks and beginner guides:</p>

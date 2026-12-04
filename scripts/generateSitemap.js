@@ -49,9 +49,14 @@ async function main() {
     fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf8');
     console.log('✓ Successfully generated public/sitemap.xml');
 
-    // 2. Sync public/robots.txt
+    // 2. Sync public/robots.txt and public/brand-facts.json from canonical source
     fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf8');
     console.log('✓ Successfully generated public/robots.txt');
+    const canonicalBrandKbPath = path.join(ROOT_DIR, 'src', 'config', 'brandKnowledgeBase.json');
+    if (fs.existsSync(canonicalBrandKbPath)) {
+        fs.copyFileSync(canonicalBrandKbPath, path.join(publicDir, 'brand-facts.json'));
+        console.log('✓ Synchronized public/brand-facts.json from src/config/brandKnowledgeBase.json');
+    }
 
     // 3. Sync dist/sitemap.xml, dist/robots.txt, dist/llms.txt, and dist/llms-full.txt if dist directory exists
     if (fs.existsSync(distDir)) {

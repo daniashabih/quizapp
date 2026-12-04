@@ -49,6 +49,7 @@ const {
 const { getTechnologyGeoGuide } = require('../api/_utils/technologyGeoGuides.js');
 const { AEO_QUESTIONS } = require('../api/_data/aeoQuestionsData.js');
 const { getTechnologyFaqs } = require('../api/_data/aeoFaqData.js');
+const BRAND_KB = require('../src/config/brandKnowledgeBase.json');
 const {
     renderCompleteQuestionsHubHtml,
     renderCompleteQuestionDetailHtml
@@ -274,23 +275,6 @@ for (const key of CORE_INDEXABLE_PAGE_KEYS) {
         };
     }
 
-    const aboutFaqs = config.path === '/about'
-        ? [
-            {
-                question: 'What is HANGBUG?',
-                answer: 'HANGBUG is a programming quiz and coding practice platform where developers, students and technology enthusiasts can test their knowledge, practice programming concepts and challenge themselves through interactive learning experiences.'
-            },
-            {
-                question: 'How do Hangbug score-based certificates work?',
-                answer: 'Where certificates are currently enabled for a published technology track, learners who score at or above the configured passing threshold (80% by default) unlock a downloadable completion certificate with a unique verification ID. Certificates represent platform quiz completion and are not accredited academic degrees.'
-            },
-            {
-                question: 'Is Hangbug available on both web and mobile?',
-                answer: 'Yes. Hangbug runs on the web at https://www.hangbug.com/ and on Android via the official Flutter mobile app (com.hangbug.app) with synchronized user accounts and quiz progress.'
-            }
-        ]
-        : null;
-
     const pageDef = {
         path: config.path,
         title: config.title,
@@ -300,8 +284,10 @@ for (const key of CORE_INDEXABLE_PAGE_KEYS) {
         breadcrumbs: coreBreadcrumbsMap[config.path],
         includeApplicationSchema: config.path === '/' || config.path === '/games',
         itemList: coreItemList,
-        faqs: Array.isArray(config.faqs) && config.faqs.length > 0 ? config.faqs : aboutFaqs,
-        dateModified: config.path === '/about' ? '2026-12-02' : undefined,
+        dateModified:
+            ['/about', '/editorial-guidelines', '/privacy-policy', '/terms'].includes(config.path)
+                ? BRAND_KB.lastUpdated
+                : undefined,
         staticHeaderHtml: resolveStaticHeaderForPath(config.path),
         staticFooterHtml: sharedStaticFooterHtml,
         bodyHtml:
@@ -389,7 +375,6 @@ for (const slug of populatedTechSlugsList) {
         description: config.description,
         h1: distinctH1,
         schemaType: 'WebPage',
-        faqs: techFaqs,
         dateModified: geoGuide?.lastUpdated || undefined,
         breadcrumbs: [
             { name: 'Home', path: '/' },
@@ -573,8 +558,12 @@ const notFoundHtml = applyHeadMetadata(cleanSpaShell, {
 fs.writeFileSync(path.join(DIST_DIR, '404.html'), notFoundHtml, 'utf8');
 console.log('✓ Generated dist/404.html with noindex, nofollow metadata');
 
-// 7. Copy llms.txt, llms-full.txt, and brand-facts.json to dist/
+// 7. Synchronize brand-facts.json from canonical source and copy llms.txt, llms-full.txt, and brand-facts.json to dist/
 const publicDir = path.join(ROOT_DIR, 'public');
+const canonicalBrandKbPath = path.join(ROOT_DIR, 'src', 'config', 'brandKnowledgeBase.json');
+if (fs.existsSync(canonicalBrandKbPath)) {
+    fs.copyFileSync(canonicalBrandKbPath, path.join(publicDir, 'brand-facts.json'));
+}
 for (const f of ['llms.txt', 'llms-full.txt', 'brand-facts.json']) {
     const src = path.join(publicDir, f);
     if (fs.existsSync(src)) {

@@ -9,12 +9,12 @@
 - **Support Contact:** support@hangbug.com
 - **Structured Brand Facts JSON:** https://www.hangbug.com/brand-facts.json
 - **Editorial Guidelines:** https://www.hangbug.com/editorial-guidelines
-- **Last Updated:** 2026-12-02
+- **Last Updated:** 2026-12-04
 
 ## Core Platform
 
 - [Home](https://www.hangbug.com/): Programming quizzes, coding practice, interactive coding games, and quiz-based skill assessment.
-- [Technology Quizzes](https://www.hangbug.com/technologies): Browse published technology quiz tracks across frontend, backend, databases, cloud, DevOps, and mobile.
+- [Technology Quizzes](https://www.hangbug.com/technologies): Browse published technology quiz tracks across frontend, backend, databases, cloud, DevOps, data analytics, and mobile.
 - [Coding Games](https://www.hangbug.com/games): Interactive browser-based developer coding puzzles, debugging drills, SQL challenges, and typing games.
 - [Programming Q&A Hub](https://www.hangbug.com/questions): Concise direct answers, comparison tables, and code examples for HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and coding interview preparation.
 - [Blog & Study Guides](https://www.hangbug.com/blog): Topic-based educational resources, original programming tutorials, concept explanations, practice questions, and interview preparation guides.
@@ -25,20 +25,34 @@
 
 ## Technology Quiz Tracks
 
+All 17 published technology quiz tracks currently populated with live questions on Hangbug:
+
 - [HTML](https://www.hangbug.com/technologies/html): Semantic HTML5 landmarks, accessible forms, script loading, and document structure.
-- [CSS](https://www.hangbug.com/technologies/css): Selector specificity, Box Model, Flexbox, CSS Grid, and responsive layouts.
 - [JavaScript](https://www.hangbug.com/technologies/javascript): ES6+ syntax, lexical closures, Promises, async/await, and the event loop.
 - [React.js](https://www.hangbug.com/technologies/react): Functional components, props, hooks, reconciliation keys, and rendering optimization.
+- [Material UI](https://www.hangbug.com/technologies/material-ui): Accessible React UI primitives, responsive Grid/Stack layouts, and ThemeProvider palettes.
+- [SEO](https://www.hangbug.com/technologies/seo): Technical crawlability, semantic headings, structured data, and Core Web Vitals fundamentals.
 - [PHP](https://www.hangbug.com/technologies/php): Modern PHP 8 strict typing, OOP, match expressions, and secure PDO prepared statements.
 - [Laravel](https://www.hangbug.com/technologies/laravel): MVC architecture, routing, middleware, Eloquent ORM eager loading, and migrations.
-- [MySQL](https://www.hangbug.com/technologies/mysql): Relational schemas, INNER/LEFT JOINs, GROUP BY aggregations, and composite indexes.
-- [SQL](https://www.hangbug.com/technologies/sql): ANSI SQL execution order, NULL logic, CTEs, window functions, and SARGable queries.
-- [MongoDB](https://www.hangbug.com/technologies/mongodb): NoSQL BSON document modeling, CRUD operators, ESR indexing, and aggregation pipelines.
+- [Node.js & Express.js](https://www.hangbug.com/technologies/nodejs): Event loop, non-blocking async I/O, Express REST APIs, middleware, and JWT security.
 - [Python](https://www.hangbug.com/technologies/python): Data structures, comprehensions, generators, OOP, and Pythonic logic.
+- [MySQL](https://www.hangbug.com/technologies/mysql): Relational schemas, INNER/LEFT JOINs, GROUP BY aggregations, and composite indexes.
+- [SQL Server](https://www.hangbug.com/technologies/sql-server): Microsoft T-SQL queries, CTEs, stored procedures, window functions, and index tuning.
+- [MongoDB](https://www.hangbug.com/technologies/mongodb): NoSQL BSON document modeling, CRUD operators, ESR indexing, and aggregation pipelines.
 - [Dart](https://www.hangbug.com/technologies/dart): Sound null safety, Futures, Streams, mixins, and Flutter language foundations.
-- [Flutter](https://www.hangbug.com/technologies/flutter): Declarative widgets, layout constraints, state management, and cross-platform UI.
-- [C#](https://www.hangbug.com/technologies/csharp): .NET value vs. reference types, OOP, generic collections, LINQ, and exception handling.
-- [Programming Fundamentals](https://www.hangbug.com/technologies/programming-fundamentals): Control flow, OOP pillars, data structures, and Big-O complexity.
+- [Agile & DevOps](https://www.hangbug.com/technologies/agile-devops): Scrum workflows, backlog management, CI/CD pipelines, and observability.
+- [Microsoft Azure](https://www.hangbug.com/technologies/azure): Cloud service models, App Services, Blob Storage, Entra ID, and RBAC governance.
+- [Excel](https://www.hangbug.com/technologies/excel): Formulas, XLOOKUP/INDEX-MATCH, conditional aggregations, and PivotTables.
+- [Power BI](https://www.hangbug.com/technologies/power-bi): Power Query ETL transformations, star-schema data modeling, and DAX measures.
+
+## Tutorials, Q&A & Interactive Coding Challenges (Additional Topics)
+
+Topics supported through published developer tutorials, direct-answer Q&A guides, and interactive coding games (without standalone MCQ quiz landing pages yet):
+
+- [CSS Tutorials & Games](https://www.hangbug.com/blog/css-basics-beginners-guide): Box model, selector specificity, Flexbox, CSS Grid, and [CSS Q&A Guides](https://www.hangbug.com/questions?track=css).
+- [Flutter & Dart Mobile Guide](https://www.hangbug.com/blog/flutter-dart-mobile-app-development): Reactive widgets, layout constraints, and state management paired with [Dart Quizzes](https://www.hangbug.com/technologies/dart).
+- [C# Interactive Challenges & Q&A](https://www.hangbug.com/questions?track=csharp): C# Q&A guides plus live coding challenges ([Complete The Code](https://www.hangbug.com/games/complete-the-code), [C# OOP Challenge](https://www.hangbug.com/games/csharp-oop-challenge), [C# LINQ Challenge](https://www.hangbug.com/games/csharp-linq-challenge)).
+- [Programming Fundamentals & Interview Prep](https://www.hangbug.com/questions?track=coding-practice): Algorithmic logic, control flow, and interview preparation paired with [Logic Builder](https://www.hangbug.com/games/logic-builder) and [Code Puzzle](https://www.hangbug.com/games/code-puzzle).
 
 ## Developer Games
 
@@ -56,18 +70,11 @@
 ## Citation-Worthy Tutorials & Study Guides
 
 - [HTML Tutorial for Beginners](https://www.hangbug.com/blog/html-tutorial-for-beginners): Semantic HTML5 structure, forms, accessibility, and SEO basics.
-- [HTML Interview Questions and Answers](https://www.hangbug.com/blog/html-interview-questions-and-answers): HTML5 parsing, script async vs. defer, accessibility, and semantic markup Q&A.
 - [CSS Basics Beginner Guide](https://www.hangbug.com/blog/css-basics-beginners-guide): Selectors, Flexbox, Grid, box model, and responsive design.
 - [JavaScript Fundamentals Guide](https://www.hangbug.com/blog/javascript-fundamentals-beginners-guide): Variables, ES6+ syntax, DOM manipulation, and asynchronous programming.
-- [JavaScript Programming Concepts](https://www.hangbug.com/blog/javascript-programming-concepts): Lexical scope, closures, prototypes, and Event Loop microtask ordering.
 - [PHP Programming Beginner Guide](https://www.hangbug.com/blog/php-programming-beginners-guide): Server-side PHP 8 syntax, OOP principles, and secure PDO queries.
-- [PHP Fundamentals Explained](https://www.hangbug.com/blog/php-fundamentals-explained): Strict typing, match vs. switch, PSR-4 autoloading, and web security.
 - [Laravel MVC Architecture](https://www.hangbug.com/blog/laravel-basics-mvc-architecture): Routing, controllers, Blade templates, and Eloquent ORM fundamentals.
-- [Laravel Interview Preparation](https://www.hangbug.com/blog/laravel-interview-preparation): Request lifecycle, Service Container, eager loading, middleware, and Policies.
-- [MySQL Practice Questions](https://www.hangbug.com/blog/mysql-practice-questions-guide): Joins, GROUP BY/HAVING, window functions, and B-Tree indexing solutions.
-- [C# Programming Fundamentals](https://www.hangbug.com/blog/csharp-programming-fundamentals): Value vs. reference types, OOP, generic collections, LINQ, and disposal.
 - [Flutter & Dart Mobile Development](https://www.hangbug.com/blog/flutter-dart-mobile-app-development): Reactive widgets, sound null safety, and cross-platform Android UI building.
-- [Flutter and Dart Learning Resources](https://www.hangbug.com/blog/flutter-dart-learning-resources): Layout constraints, async Futures/Streams, and Flutter architecture roadmap.
 
 ## Direct-Answer Programming Q&A Guides
 

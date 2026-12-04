@@ -181,6 +181,22 @@ function sanitizeBlogInternalPath(rawPath) {
         '/technologies/js': '/technologies/javascript',
         '/technologies/html5': '/technologies/html',
         '/technologies/css3': '/technologies/css',
+        '/technologies/ts': '/technologies/typescript',
+        '/technologies/next.js': '/technologies/nextjs',
+        '/technologies/next': '/technologies/nextjs',
+        '/technologies/tailwind': '/technologies/tailwindcss',
+        '/technologies/tailwind-css': '/technologies/tailwindcss',
+        '/technologies/angularjs': '/technologies/angular',
+        '/technologies/vuejs': '/technologies/vue',
+        '/technologies/vue.js': '/technologies/vue',
+        '/technologies/mssql': '/technologies/sql-server',
+        '/technologies/sqlserver': '/technologies/sql-server',
+        '/technologies/express': '/technologies/nodejs',
+        '/technologies/expressjs': '/technologies/nodejs',
+        '/technologies/node': '/technologies/nodejs',
+        '/technologies/node.js': '/technologies/nodejs',
+        '/technologies/c-sharp': '/technologies/csharp',
+        '/technologies/dotnet': '/technologies/csharp',
         '/technologies/fundamentals': '/technologies/programming-fundamentals',
         '/technologies/programming-logic': '/technologies/programming-fundamentals',
         '/games/coding-memory-match': '/games/memory-match',
@@ -505,13 +521,18 @@ export default function BlogDetail() {
         breadcrumbs: activeArticle ? [
             { name: 'Home', path: '/' },
             { name: 'Blog', path: '/blog' },
-            ...(activeArticle.category ? [{ name: activeArticle.category, path: `/blog?category=${encodeURIComponent(activeArticle.category)}` }] : []),
+            ...(activeArticle.category ? [{
+                name: activeArticle.category,
+                path: resolveTechQuizTarget(activeArticle).path !== '/technologies'
+                    ? resolveTechQuizTarget(activeArticle).path
+                    : '/blog'
+            }] : []),
             { name: activeArticle.title, path: `/blog/${canonicalBlogSlug}` }
         ] : undefined,
         article: activeArticle ? {
             headline: activeArticle.title,
             description: activeArticle.excerpt || seoDescription,
-            authorName: activeArticle.authorName || BRAND_KNOWLEDGE.editorialStandards.defaultAuthor,
+            authorName: activeArticle.authorName || BRAND_KNOWLEDGE.editorialStandards.defaultAuthorName,
             authorType: isOrganizationAuthor(activeArticle.authorName) ? 'Organization' : 'Person',
             authorUrl: BRAND_KNOWLEDGE.editorialStandards.guidelinesUrl,
             datePublished: datePublishedIso,
@@ -605,9 +626,9 @@ export default function BlogDetail() {
                                 {activeArticle.authorAvatar || 'HB'}
                             </div>
                             <div>
-                                <p className="text-xs font-bold text-[var(--foreground)]">{activeArticle.authorName || 'Hangbug Editorial Team'}</p>
+                                <p className="text-xs font-bold text-[var(--foreground)]">{activeArticle.authorName || BRAND_KNOWLEDGE.editorialStandards.defaultAuthorName}</p>
                                 <div className="flex items-center gap-2 text-[11px] text-[var(--foreground-muted)]">
-                                    <span>{activeArticle.authorRole || 'Technical Educators'}</span>
+                                    <span>{activeArticle.authorRole || BRAND_KNOWLEDGE.editorialStandards.defaultAuthorRole}</span>
                                     <span>•</span>
                                     <div className="flex items-center gap-1">
                                         <Calendar size={11} />
@@ -788,7 +809,7 @@ export default function BlogDetail() {
                             Authorship &amp; Editorial Review
                         </p>
                         <h3 className="text-base font-bold text-[var(--foreground)]">
-                            {activeArticle.authorName || BRAND_KNOWLEDGE.editorialStandards.defaultAuthor}
+                            {activeArticle.authorName || BRAND_KNOWLEDGE.editorialStandards.defaultAuthorName}
                         </h3>
                         <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
                             {activeArticle.authorBio || BRAND_KNOWLEDGE.editorialStandards.reviewProcessSummary}

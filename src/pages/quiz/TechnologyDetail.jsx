@@ -188,6 +188,11 @@ const TOPIC_DETAILS = {
         'Clean, merge, pivot, and transform raw source datasets inside Power Query Editor using reproducible ETL query steps.',
         'Design clean star-schema data models with fact/dimension tables, cardinality rules, and unambiguous filter propagation.',
         'Author accurate DAX measures and calculated columns using CALCULATE, time intelligence, and interactive report visuals.'
+    ],
+    csharp: [
+        'Model maintainable .NET applications using C# classes, structs, records, interfaces, inheritance, and polymorphism.',
+        'Transform data cleanly with generic collections (List<T>, Dictionary<K,V>), LINQ queries, lambda expressions, and deferred execution.',
+        'Write resilient C# services using try/catch/finally, custom exceptions, IDisposable patterns, and async/await Task workflows.'
     ]
 };
 
@@ -212,9 +217,14 @@ export default function TechnologyDetail() {
             : `${seoConfig.name}: Free Interactive Practice`)
         : '';
 
+    const techFaqs = seoConfig ? [
+        ...(Array.isArray(geoGuide?.commonQuestions) ? geoGuide.commonQuestions : []),
+        ...(getTechnologyFaqs(seoConfig.slug, seoConfig.name) || [])
+    ] : null;
+
     usePageSeo({
         title: !seoConfig
-            ? 'Free Interactive Coding Quizzes & Certificates | Hangbug'
+            ? SEO_PAGES_CONFIG.technologies.title
             : noAvailableQuizzes
                 ? noQuizTitle
                 : categoryLoadError
@@ -232,6 +242,8 @@ export default function TechnologyDetail() {
         disableStructuredData: !seoConfig,
         ogImageAlt: seoConfig ? seoConfig.imageAlt : 'Hangbug Technology Quiz & Practice Track',
         schemaType: 'WebPage',
+        dateModified: geoGuide?.lastUpdated || undefined,
+        faqs: seoConfig && !noAvailableQuizzes && !categoryLoadError ? techFaqs : null,
         course: seoConfig && !noAvailableQuizzes && !categoryLoadError ? {
             name: `${seoConfig.name} Interactive Practice Track`,
             description: seoConfig.description,

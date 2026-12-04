@@ -41,14 +41,15 @@ const DEFAULT_PRIORITIZED_URLS = [
     { path: '/technologies/react', label: 'React.js Quiz & Track (/technologies/react)', category: 'Important Technology Pages' },
     { path: '/technologies/python', label: 'Python Quiz & Track (/technologies/python)', category: 'Important Technology Pages' },
     { path: '/technologies/html', label: 'HTML5 Quiz & Track (/technologies/html)', category: 'Important Technology Pages' },
-    { path: '/technologies/css', label: 'CSS3 Quiz & Track (/technologies/css)', category: 'Important Technology Pages' },
     { path: '/technologies/php', label: 'PHP Quiz & Track (/technologies/php)', category: 'Important Technology Pages' },
-    { path: '/technologies/csharp', label: 'C# & .NET Quiz & Track (/technologies/csharp)', category: 'Important Technology Pages' },
+    { path: '/technologies/sql-server', label: 'SQL Server Quiz & Track (/technologies/sql-server)', category: 'Important Technology Pages' },
+    { path: '/technologies/dart', label: 'Dart Quiz & Track (/technologies/dart)', category: 'Important Technology Pages' },
     { path: '/blog', label: '/blog (Published Blog Articles Hub)', category: 'Published Blog Articles' },
+    { path: '/questions', label: '/questions (Programming Q&A Hub)', category: 'Published Blog Articles' },
     { path: '/games', label: '/games (Interactive Coding Games Hub)', category: 'Important Public Game Pages' },
-    { path: '/games/memory-match', label: 'Coding Memory Match (/games/memory-match)', category: 'Important Public Game Pages' },
-    { path: '/games/code-jumble', label: 'Code Jumble (/games/code-jumble)', category: 'Important Public Game Pages' },
-    { path: '/games/bug-hunter', label: 'Bug Hunter (/games/bug-hunter)', category: 'Important Public Game Pages' }
+    { path: '/games/code-puzzle', label: 'Code Puzzle (/games/code-puzzle)', category: 'Important Public Game Pages' },
+    { path: '/games/find-the-bug', label: 'Find The Bug (/games/find-the-bug)', category: 'Important Public Game Pages' },
+    { path: '/games/memory-match', label: 'Coding Memory Match (/games/memory-match)', category: 'Important Public Game Pages' }
 ];
 
 function isValidScore(val) {

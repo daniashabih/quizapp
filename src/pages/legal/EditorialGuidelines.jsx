@@ -28,22 +28,27 @@ const REFERENCE_GROUPS = [
         label: 'JavaScript, React & Node.js',
         refs: [
             ...(BRAND_KNOWLEDGE.externalReferencesByCategory.JavaScript || []),
-            ...(BRAND_KNOWLEDGE.externalReferencesByCategory.React || [])
+            ...(BRAND_KNOWLEDGE.externalReferencesByCategory.React || []),
+            ...(BRAND_KNOWLEDGE.externalReferencesByCategory['Node.js'] || [])
         ]
     },
     {
-        label: 'PHP, Laravel & MySQL',
+        label: 'PHP, Laravel & Databases',
         refs: [
             ...(BRAND_KNOWLEDGE.externalReferencesByCategory.PHP || []),
             ...(BRAND_KNOWLEDGE.externalReferencesByCategory.Laravel || []),
-            ...(BRAND_KNOWLEDGE.externalReferencesByCategory.MySQL || [])
+            ...(BRAND_KNOWLEDGE.externalReferencesByCategory.MySQL || []),
+            ...(BRAND_KNOWLEDGE.externalReferencesByCategory['SQL Server'] || []),
+            ...(BRAND_KNOWLEDGE.externalReferencesByCategory.MongoDB || [])
         ]
     },
     {
-        label: 'Flutter, Dart & C#',
+        label: 'Flutter, Dart, Python, C# & Cloud',
         refs: [
             ...(BRAND_KNOWLEDGE.externalReferencesByCategory.Flutter || []),
-            ...(BRAND_KNOWLEDGE.externalReferencesByCategory['C#'] || [])
+            ...(BRAND_KNOWLEDGE.externalReferencesByCategory['C#'] || []),
+            ...(BRAND_KNOWLEDGE.externalReferencesByCategory.Python || []),
+            ...(BRAND_KNOWLEDGE.externalReferencesByCategory['Cloud & DevOps'] || [])
         ]
     }
 ];
@@ -63,7 +68,7 @@ export default function EditorialGuidelines() {
         description: SEO_PAGES_CONFIG.editorialGuidelines.description,
         canonicalPath: '/editorial-guidelines',
         schemaType: 'WebPage',
-        dateModified: BRAND_KNOWLEDGE.lastVerifiedDate,
+        dateModified: BRAND_KNOWLEDGE.lastUpdated,
         breadcrumbs: [
             { name: 'Home', path: '/' },
             { name: 'Editorial Guidelines', path: '/editorial-guidelines' }
@@ -92,7 +97,7 @@ export default function EditorialGuidelines() {
                             <BookOpenCheck size={14} /> Content Quality &amp; Transparency
                         </span>
                         <span className="text-xs font-semibold text-[var(--foreground-muted)]">
-                            Last updated: <time dateTime="2026-12-02">December 2, 2026</time>
+                            Last updated: <time dateTime={BRAND_KNOWLEDGE.lastUpdated}>December 4, 2026</time>
                         </span>
                     </div>
                     <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight leading-tight">
@@ -113,7 +118,7 @@ export default function EditorialGuidelines() {
                         1. Authorship &amp; Honest Attribution
                     </h2>
                     <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
-                        Educational articles and technical study guides on Hangbug are created and maintained by the <strong>{BRAND_KNOWLEDGE.editorialStandards.defaultAuthor}</strong> unless attributed to a verified named contributor.
+                        Educational articles and technical study guides on Hangbug are created and maintained by the <strong>{BRAND_KNOWLEDGE.editorialStandards.defaultAuthorName}</strong> unless attributed to a verified named contributor.
                     </p>
                     <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
                         We never fabricate fictional author biographies, invented academic titles, unverified awards, fake user reviews, or non-existent partnerships. Every claim on Hangbug reflects the live production application.
@@ -190,7 +195,7 @@ export default function EditorialGuidelines() {
                         Multiple-choice quiz items are structured around a single unambiguous correct answer paired with concise reasoning so learners understand <em>why</em> an option is correct.
                     </p>
                     <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
-                        Where certificates are currently enabled, achieving the configured passing score ({BRAND_KNOWLEDGE.certificateFunctionality.defaultThresholdPercent}% by default) generates a Hangbug score-based completion certificate with a unique verification ID (<code className="font-mono text-xs">{BRAND_KNOWLEDGE.certificateFunctionality.idFormat}</code>) and public lookup link. Hangbug certificates document quiz completion on the platform and are not externally accredited academic degrees or third-party vendor certifications.
+                        Where certificates are currently enabled, achieving the configured passing score ({BRAND_KNOWLEDGE.certificateFunctionality.defaultPassingThresholdPercent}% by default) generates a Hangbug score-based completion certificate with a unique verification ID (<code className="font-mono text-xs">{BRAND_KNOWLEDGE.certificateFunctionality.verificationIdFormat}</code>) and public lookup link. Hangbug certificates document quiz completion on the platform and are not externally accredited academic degrees or third-party vendor certifications.
                     </p>
                 </section>
 

@@ -43,13 +43,13 @@ const CORE_PUBLIC_ROUTES = [
     { loc: '/technologies', changefreq: 'daily', priority: '0.9', lastmod: '2026-11-18T12:28:38.000Z' },
     { loc: '/games', changefreq: 'daily', priority: '0.9', lastmod: '2026-11-17T15:52:06.672Z' },
     { loc: '/leaderboard', changefreq: 'daily', priority: '0.8', lastmod: '2026-11-13T14:09:48.000Z' },
-    { loc: '/about', changefreq: 'monthly', priority: '0.7', lastmod: '2026-12-02T12:00:00.000Z' },
-    { loc: '/editorial-guidelines', changefreq: 'monthly', priority: '0.7', lastmod: '2026-12-02T12:00:00.000Z' },
+    { loc: '/about', changefreq: 'monthly', priority: '0.7', lastmod: '2026-12-04T12:00:00.000Z' },
+    { loc: '/editorial-guidelines', changefreq: 'monthly', priority: '0.7', lastmod: '2026-12-04T12:00:00.000Z' },
     { loc: '/contact', changefreq: 'monthly', priority: '0.7', lastmod: '2026-11-26T12:32:16.000Z' },
-    { loc: '/privacy-policy', changefreq: 'monthly', priority: '0.6', lastmod: '2026-11-26T12:32:16.000Z' },
-    { loc: '/terms', changefreq: 'monthly', priority: '0.6', lastmod: '2026-11-26T12:32:16.000Z' },
-    { loc: '/blog', changefreq: 'daily', priority: '0.9', lastmod: '2026-11-18T17:14:26.781Z' },
-    { loc: '/questions', changefreq: 'weekly', priority: '0.9', lastmod: '2026-12-01T11:50:00.000Z' }
+    { loc: '/privacy-policy', changefreq: 'monthly', priority: '0.6', lastmod: '2026-12-04T12:00:00.000Z' },
+    { loc: '/terms', changefreq: 'monthly', priority: '0.6', lastmod: '2026-12-04T12:00:00.000Z' },
+    { loc: '/blog', changefreq: 'daily', priority: '0.9', lastmod: '2026-12-04T12:00:00.000Z' },
+    { loc: '/questions', changefreq: 'weekly', priority: '0.9', lastmod: '2026-12-04T12:00:00.000Z' }
 ];
 
 const TECHNOLOGY_GUIDE_CONFIGS = [
@@ -84,7 +84,8 @@ const TECHNOLOGY_GUIDE_CONFIGS = [
     { slug: 'vue', matchers: ['vue', 'vue.js', 'vuejs', 'vue js'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
     { slug: 'django', matchers: ['django'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
     { slug: 'bootstrap', matchers: ['bootstrap'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
-    { slug: 'wordpress', matchers: ['wordpress', 'word press'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' }
+    { slug: 'wordpress', matchers: ['wordpress', 'word press'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'csharp', matchers: ['c#', 'csharp', 'c sharp'], defaultPopulated: false, fallbackLastmod: '2026-12-04T12:00:00.000Z' }
 ];
 
 const PUBLIC_ROUTES = [
@@ -208,7 +209,19 @@ const REDIRECT_OR_EXCLUDED_SITEMAP_PATHS = new Set([
     '/technologies/node',
     '/technologies/node.js',
     '/technologies/expressjs',
+    '/technologies/express',
     '/technologies/powerbi',
+    '/technologies/ts',
+    '/technologies/next.js',
+    '/technologies/next',
+    '/technologies/tailwind',
+    '/technologies/tailwind-css',
+    '/technologies/angularjs',
+    '/technologies/vuejs',
+    '/technologies/vue.js',
+    '/technologies/mssql',
+    '/technologies/c-sharp',
+    '/technologies/dotnet',
     '/games/coding-memory-match',
     '/games/csharp-complete-the-code',
     '/games/complete-the-code-csharp',
@@ -295,7 +308,7 @@ function buildSitemapXml(extraSlugs = [], extraBlogSlugs = [], options = {}) {
         ? options.techEntriesOverride
         : Array.isArray(options?.categoriesWithStats)
             ? resolvePopulatedTechnologyRoutes(options.categoriesWithStats)
-            : [];
+            : PUBLIC_ROUTES.filter(r => r.loc.startsWith('/technologies/'));
 
     const gameEntries = Array.isArray(options?.gameEntriesOverride)
         ? options.gameEntriesOverride
@@ -342,6 +355,10 @@ function buildSitemapXml(extraSlugs = [], extraBlogSlugs = [], options = {}) {
     const latestGameMs = gameEntries.reduce((max, g) => Math.max(max, new Date(g.lastmod).getTime() || 0), 0);
     const latestBlogMs = blogEntries.reduce((max, b) => Math.max(max, new Date(b.lastmod).getTime() || 0), 0);
     const latestTechMs = techRoutes.reduce((max, t) => Math.max(max, new Date(t.lastmod).getTime() || 0), 0);
+    const latestQuestionMs = AEO_QUESTIONS.reduce(
+        (max, q) => Math.max(max, new Date(q.updatedAt || q.publishedAt || 0).getTime() || 0),
+        0
+    );
 
     const resolvedCoreRoutes = CORE_PUBLIC_ROUTES.map(r => {
         let lastmod = routeLastmodOverrides[r.loc] || r.lastmod;
@@ -352,6 +369,8 @@ function buildSitemapXml(extraSlugs = [], extraBlogSlugs = [], options = {}) {
                 lastmod = new Date(latestBlogMs).toISOString();
             } else if (r.loc === '/technologies' && latestTechMs > 0) {
                 lastmod = new Date(latestTechMs).toISOString();
+            } else if (r.loc === '/questions' && latestQuestionMs > 0) {
+                lastmod = new Date(latestQuestionMs).toISOString();
             }
         }
         return { ...r, lastmod: toIsoLastmod(lastmod, r.lastmod) };
@@ -651,13 +670,16 @@ const KNOWN_EXACT_ROUTES = new Set([
     '/forgot-password',
     '/reset-password',
     '/admin',
+    '/admin/book-quiz-generator',
     '/admin/knowledge-base',
     '/admin/verification-reports',
     '/admin/ai-controls',
     '/dashboard',
     '/dashboard/technologies',
+    '/dashboard/technologies/level',
     '/dashboard/quizzes',
     '/dashboard/certificates',
+    '/dashboard/games',
     '/dashboard/leaderboard',
     '/dashboard/leaderboard/full',
     '/dashboard/profile',
@@ -673,11 +695,11 @@ const TECH_SLUGS = new Set([
     'mysql', 'mongodb', 'flutter', 'dart', 'python', 'programming-fundamentals',
     'typescript', 'nextjs', 'docker', 'sql', 'tailwindcss', 'git',
     'github', 'angular', 'vue', 'django', 'bootstrap', 'wordpress',
-    'agile-devops', 'sql-server', 'azure', 'seo', 'material-ui', 'nodejs', 'excel', 'power-bi',
+    'agile-devops', 'sql-server', 'azure', 'seo', 'material-ui', 'nodejs', 'excel', 'power-bi', 'csharp',
     // Aliases
     'reactjs', 'react.js', 'js', 'html5', 'css3', 'fundamentals', 'programming-logic',
     'ts', 'next.js', 'next', 'tailwind', 'tailwind-css', 'angularjs', 'vuejs', 'vue.js',
-    'agile-and-devops', 'sqlserver', 'mssql', 'mui', 'materialui', 'node', 'node.js', 'express', 'expressjs', 'powerbi'
+    'agile-and-devops', 'sqlserver', 'mssql', 'mui', 'materialui', 'node', 'node.js', 'express', 'expressjs', 'powerbi', 'c-sharp', 'dotnet'
 ]);
 
 const GAME_ALIAS_SLUGS = new Set([
@@ -716,13 +738,16 @@ const NOINDEX_EXACT_ROUTES = new Set([
     '/certificate/view',
     '/leaderboard/full',
     '/admin',
+    '/admin/book-quiz-generator',
     '/admin/knowledge-base',
     '/admin/verification-reports',
     '/admin/ai-controls',
     '/dashboard',
     '/dashboard/technologies',
+    '/dashboard/technologies/level',
     '/dashboard/quizzes',
     '/dashboard/certificates',
+    '/dashboard/games',
     '/dashboard/leaderboard',
     '/dashboard/leaderboard/full',
     '/dashboard/profile',
@@ -895,6 +920,11 @@ const NOINDEX_ROUTE_META = {
         description: 'Manage Hangbug quizzes, coding games, blog tutorials, AI verification, and platform settings.',
         h1: 'Hangbug Platform & Content Administration'
     },
+    '/admin/book-quiz-generator': {
+        title: 'Admin Book Quiz Generator — Hangbug',
+        description: 'Generate structured multiple-choice programming quizzes from technical books and chapters.',
+        h1: 'Book-to-Quiz Assessment Generator'
+    },
     '/admin/knowledge-base': {
         title: 'Admin Knowledge Base & PDF RAG Library — Hangbug',
         description: 'Manage indexed AI knowledge base documentation and training entries.',
@@ -968,9 +998,12 @@ function buildSsrStructuredData(structuredData, options = {}) {
 function buildGameRouteMeta(canonicalSlug, game, structuredData, descriptionText = null) {
     const cleanCanonicalSlug = String(canonicalSlug || game.slug || '').trim().toLowerCase();
     const gameTitle = formatGameSeoTitle(game.title, game.category);
-    const gameDesc = descriptionText !== null ? descriptionText : (game.description || '');
-    const canonicalPath = `/games/${cleanCanonicalSlug}`;
     const richGameMeta = GAMES_SEO_MAP.get(cleanCanonicalSlug);
+    const rawDesc = String(descriptionText !== null ? descriptionText : (game.description || '')).trim();
+    const gameDesc = rawDesc.length >= 110
+        ? rawDesc
+        : (richGameMeta?.description || rawDesc || 'Play interactive coding and typing games on Hangbug to strengthen programming logic and developer typing speed.');
+    const canonicalPath = `/games/${cleanCanonicalSlug}`;
     const softwareApplication = {
         slug: cleanCanonicalSlug,
         name: game.title,
@@ -1634,6 +1667,8 @@ async function resolveAppRoute(pathname) {
         if (!sub || sub.includes('/')) {
             return { statusCode: 404, noindex: true, cleanPath: clean };
         }
+        let dbGameChecked = false;
+        let dbGamePopulated = false;
         try {
             if (isMongoUriConfigured(process.env.MONGODB_URI)) {
                 const prisma = require('../_config/prisma');
@@ -1650,6 +1685,7 @@ async function resolveAppRoute(pathname) {
                             }
                         })
                     ).catch(() => null);
+                    dbGameChecked = true;
 
                     if (game) {
                         if (game.isPublished !== true) {
@@ -1671,44 +1707,53 @@ async function resolveAppRoute(pathname) {
                             meta: buildGameRouteMeta(canonicalSlug, game, structuredData, game.description || '')
                         };
                     }
+
+                    const totalGamesInDb = await withTimeout(prisma.game.count(), 2000).catch(() => 0);
+                    dbGamePopulated = totalGamesInDb > 0;
                 }
             }
         } catch {
             // Fall through to model fallback / alias resolution if DB check fails
+            dbGameChecked = false;
         }
 
         const GameModel = require('../_models/gameModel');
         const aliasMeta = GameModel.GAME_ALIASES && GameModel.GAME_ALIASES[sub];
-        if (aliasMeta) {
+        if (aliasMeta && String(aliasMeta.baseSlug || '').toLowerCase() !== sub) {
             const targetSlug = String(aliasMeta.baseSlug || sub).trim().toLowerCase();
+            const isExtraTargetUnpublished = dbGameChecked && dbGamePopulated && RUNTIME_EXTRA_GAME_SLUGS.has(targetSlug);
+            const routeMeta = buildGameRouteMeta(
+                targetSlug,
+                aliasMeta,
+                structuredData,
+                aliasMeta.description || ''
+            );
             return {
                 statusCode: 200,
-                noindex: false,
+                noindex: isExtraTargetUnpublished,
                 cleanPath: clean,
                 fromDb: false,
-                meta: buildGameRouteMeta(
-                    targetSlug,
-                    aliasMeta,
-                    structuredData,
-                    aliasMeta.description || ''
-                )
+                meta: isExtraTargetUnpublished ? { ...routeMeta, jsonLd: null } : routeMeta
             };
         }
 
         const fallbackGame = (GameModel.INITIAL_GAMES || []).find(g => g.slug === sub && g.isPublished !== false);
         if (fallbackGame) {
             const canonicalFallbackSlug = String(fallbackGame.slug || sub).trim().toLowerCase();
+            // Keep indexability strictly aligned with sitemap eligibility: runtime extra games not published in live DB remain playable (HTTP 200) but noindex
+            const isUnlistedExtraGame = dbGameChecked && dbGamePopulated && RUNTIME_EXTRA_GAME_SLUGS.has(canonicalFallbackSlug);
+            const routeMeta = buildGameRouteMeta(
+                canonicalFallbackSlug,
+                fallbackGame,
+                structuredData,
+                fallbackGame.description || ''
+            );
             return {
                 statusCode: 200,
-                noindex: false,
+                noindex: isUnlistedExtraGame,
                 cleanPath: `/games/${canonicalFallbackSlug}`,
                 fromDb: false,
-                meta: buildGameRouteMeta(
-                    canonicalFallbackSlug,
-                    fallbackGame,
-                    structuredData,
-                    fallbackGame.description || ''
-                )
+                meta: isUnlistedExtraGame ? { ...routeMeta, jsonLd: null } : routeMeta
             };
         }
     }

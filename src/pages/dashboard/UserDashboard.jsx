@@ -43,7 +43,8 @@ function formatTimeAgo(date) {
 export default function UserDashboard() {
     usePageSeo({
         title: 'Developer Overview & Learning Progress — Hangbug',
-        noindex: true
+        noindex: true,
+        disableStructuredData: true
     });
     const { user, updateUser } = useAuth();
     const navigate = useNavigate();
