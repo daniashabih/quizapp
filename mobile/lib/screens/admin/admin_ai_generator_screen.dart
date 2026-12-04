@@ -9,7 +9,14 @@ import '../../widgets/app_button.dart';
 import '../../widgets/app_text_field.dart';
 
 class AdminAiGeneratorScreen extends ConsumerStatefulWidget {
-  const AdminAiGeneratorScreen({super.key});
+  final String? initialTopic;
+  final int? initialCount;
+
+  const AdminAiGeneratorScreen({
+    super.key,
+    this.initialTopic,
+    this.initialCount,
+  });
 
   @override
   ConsumerState<AdminAiGeneratorScreen> createState() => _AdminAiGeneratorScreenState();
@@ -17,11 +24,22 @@ class AdminAiGeneratorScreen extends ConsumerStatefulWidget {
 
 class _AdminAiGeneratorScreenState extends ConsumerState<AdminAiGeneratorScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _topicController = TextEditingController(text: 'React Server Components');
+  late final TextEditingController _topicController;
   final _sessionController = TextEditingController(text: '1');
-  int _questionCount = 5;
+  late int _questionCount;
   bool _isGenerating = false;
   String? _successMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    final trimmedTopic = widget.initialTopic?.trim() ?? '';
+    _topicController = TextEditingController(
+      text: trimmedTopic.isNotEmpty ? trimmedTopic : 'JavaScript',
+    );
+    final rawCount = widget.initialCount ?? 10;
+    _questionCount = rawCount.clamp(1, 20);
+  }
 
   @override
   void dispose() {
@@ -32,6 +50,12 @@ class _AdminAiGeneratorScreenState extends ConsumerState<AdminAiGeneratorScreen>
 
   @override
   Widget build(BuildContext context) {
+    final coverageAsync = ref.watch(adminQuestionCoverageProvider);
+    final gapTracks = coverageAsync.valueOrNull?.combinedGapCategories
+            .where((c) => !c.isDuplicateAlias)
+            .take(12)
+            .toList() ??
+        const [];
     return Scaffold(
       appBar: AppBar(
         title: const Text('AI Question Generator'),
@@ -108,10 +132,41 @@ class _AdminAiGeneratorScreenState extends ConsumerState<AdminAiGeneratorScreen>
               AppTextField(
                 label: 'Technology / Topic',
                 controller: _topicController,
-                hint: 'e.g. Flutter State Management, Docker, GraphQL',
+                hint: 'e.g. CSS, TypeScript, Flutter, Docker, SQL',
                 prefixIcon: const Icon(Icons.code_rounded),
                 validator: (v) => v?.trim().isEmpty == true ? 'Topic is required' : null,
               ),
+
+              if (gapTracks.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Text(
+                  'Quick-fill empty or low-coverage tracks:',
+                  style: AppTextStyles.bodySmall.copyWith(
+                    color: context.textSecondaryColor,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: gapTracks.map((item) {
+                    return ActionChip(
+                      label: Text(
+                        '${item.name} (${item.questionCount} Qs)',
+                        style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600),
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _topicController.text = item.name;
+                          if (_questionCount < 15) _questionCount = 15;
+                        });
+                      },
+                    );
+                  }).toList(),
+                ),
+              ],
 
               const SizedBox(height: 16),
 
@@ -155,8 +210,8 @@ class _AdminAiGeneratorScreenState extends ConsumerState<AdminAiGeneratorScreen>
               Slider(
                 value: _questionCount.toDouble(),
                 min: 1,
-                max: 10,
-                divisions: 9,
+                max: 20,
+                divisions: 19,
                 label: '$_questionCount',
                 activeColor: context.brandAccentColor,
                 onChanged: (val) => setState(() => _questionCount = val.round()),

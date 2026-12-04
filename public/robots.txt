@@ -9,13 +9,13 @@ User-agent: *
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /brand-facts.json
 Allow: /favicon.ico
 Allow: /favicon-32x32.png
 Allow: /favicon-48x48.png
 Allow: /favicon.png
 Allow: /apple-touch-icon.png
 Allow: /branding/
-
 # Disallow private user dashboards, admin pages, active quiz sessions, authentication endpoints and APIs
 Disallow: /api/
 Disallow: /admin
@@ -40,6 +40,7 @@ User-agent: OAI-SearchBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /brand-facts.json
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/
@@ -59,6 +60,7 @@ User-agent: ChatGPT-User
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /brand-facts.json
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/
@@ -78,6 +80,7 @@ User-agent: PerplexityBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /brand-facts.json
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/
@@ -97,6 +100,7 @@ User-agent: Bingbot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /brand-facts.json
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/
@@ -116,6 +120,7 @@ User-agent: Claude-SearchBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /brand-facts.json
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/
@@ -131,12 +136,26 @@ Disallow: /quiz/start
 Disallow: /quiz/result
 
 User-agent: Googlebot-Image
+Allow: /
 Allow: /favicon.ico
 Allow: /favicon-32x32.png
 Allow: /favicon-48x48.png
 Allow: /favicon.png
 Allow: /apple-touch-icon.png
 Allow: /branding/
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /reset-password/
+Disallow: /quiz/start
+Disallow: /quiz/result
 
 # =============================================================================
 # AI Model-Training Crawlers (Restricted to protect proprietary question banks

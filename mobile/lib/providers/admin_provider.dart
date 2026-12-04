@@ -4,6 +4,7 @@ import '../models/question_model.dart';
 import '../models/user_model.dart';
 import 'core_providers.dart';
 import 'dashboard_provider.dart';
+import 'seo_provider.dart';
 
 final adminDashboardPeriodProvider = StateProvider<String>((ref) => '30d');
 
@@ -75,7 +76,9 @@ class AdminController extends StateNotifier<AsyncValue<void>> {
       );
       ref.invalidate(adminQuestionsProvider);
       ref.invalidate(categoriesProvider);
+      ref.invalidate(adminQuestionCoverageProvider);
       ref.invalidate(adminDashboardProvider);
+      ref.invalidate(seoDashboardProvider);
       state = const AsyncValue.data(null);
       return true;
     } catch (e, st) {
@@ -91,7 +94,10 @@ class AdminController extends StateNotifier<AsyncValue<void>> {
       final repo = ref.read(adminRepositoryProvider);
       await repo.deleteQuestion(questionId);
       ref.invalidate(adminQuestionsProvider);
+      ref.invalidate(categoriesProvider);
+      ref.invalidate(adminQuestionCoverageProvider);
       ref.invalidate(adminDashboardProvider);
+      ref.invalidate(seoDashboardProvider);
       state = const AsyncValue.data(null);
       return true;
     } catch (e, st) {
@@ -106,7 +112,9 @@ class AdminController extends StateNotifier<AsyncValue<void>> {
       final repo = ref.read(adminRepositoryProvider);
       await repo.createCategory(name);
       ref.invalidate(categoriesProvider);
+      ref.invalidate(adminQuestionCoverageProvider);
       ref.invalidate(adminDashboardProvider);
+      ref.invalidate(seoDashboardProvider);
       state = const AsyncValue.data(null);
       return true;
     } catch (e, st) {
@@ -121,7 +129,9 @@ class AdminController extends StateNotifier<AsyncValue<void>> {
       final repo = ref.read(adminRepositoryProvider);
       await repo.deleteCategory(categoryId);
       ref.invalidate(categoriesProvider);
+      ref.invalidate(adminQuestionCoverageProvider);
       ref.invalidate(adminDashboardProvider);
+      ref.invalidate(seoDashboardProvider);
       state = const AsyncValue.data(null);
       return true;
     } catch (e, st) {
@@ -136,7 +146,9 @@ class AdminController extends StateNotifier<AsyncValue<void>> {
       final repo = ref.read(adminRepositoryProvider);
       await repo.updateCategory(categoryId, isEnabled: isEnabled);
       ref.invalidate(categoriesProvider);
+      ref.invalidate(adminQuestionCoverageProvider);
       ref.invalidate(adminDashboardProvider);
+      ref.invalidate(seoDashboardProvider);
       state = const AsyncValue.data(null);
       return true;
     } catch (e, st) {
@@ -165,6 +177,7 @@ class AdminController extends StateNotifier<AsyncValue<void>> {
       ref.invalidate(categoriesProvider);
       ref.invalidate(adminQuestionCoverageProvider);
       ref.invalidate(adminDashboardProvider);
+      ref.invalidate(seoDashboardProvider);
       state = const AsyncValue.data(null);
       return true;
     } catch (e, st) {
@@ -177,6 +190,7 @@ class AdminController extends StateNotifier<AsyncValue<void>> {
   Future<String?> seedHighDemandQuestions({
     List<String>? categories,
     bool onlyEmpty = true,
+    bool includeLowCoverage = false,
   }) async {
     lastErrorMessage = null;
     state = const AsyncValue.loading();
@@ -185,11 +199,13 @@ class AdminController extends StateNotifier<AsyncValue<void>> {
       final message = await repo.seedHighDemandQuestions(
         categories: categories,
         onlyEmpty: onlyEmpty,
+        includeLowCoverage: includeLowCoverage,
       );
       ref.invalidate(adminQuestionsProvider);
       ref.invalidate(categoriesProvider);
       ref.invalidate(adminQuestionCoverageProvider);
       ref.invalidate(adminDashboardProvider);
+      ref.invalidate(seoDashboardProvider);
       state = const AsyncValue.data(null);
       return message;
     } catch (e, st) {
@@ -214,6 +230,7 @@ class AdminController extends StateNotifier<AsyncValue<void>> {
       ref.invalidate(categoriesProvider);
       ref.invalidate(adminQuestionCoverageProvider);
       ref.invalidate(adminDashboardProvider);
+      ref.invalidate(seoDashboardProvider);
       state = const AsyncValue.data(null);
       return message;
     } catch (e, st) {

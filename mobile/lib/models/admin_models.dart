@@ -171,6 +171,7 @@ class QuestionCoverageSummary {
   final int lowCoverageCount;
   final int unusedOrDuplicateCount;
   final List<CategoryCoverageItem> emptyCategories;
+  final List<CategoryCoverageItem> lowCoverageCategories;
   final List<CategoryCoverageItem> unusedOrDuplicateCategories;
 
   const QuestionCoverageSummary({
@@ -180,6 +181,7 @@ class QuestionCoverageSummary {
     this.lowCoverageCount = 0,
     this.unusedOrDuplicateCount = 0,
     this.emptyCategories = const [],
+    this.lowCoverageCategories = const [],
     this.unusedOrDuplicateCategories = const [],
   });
 
@@ -187,10 +189,29 @@ class QuestionCoverageSummary {
       .where((c) => c.hasStarterPack && (c.starterPackName?.isNotEmpty ?? false))
       .toList();
 
+  List<CategoryCoverageItem> get seedableLowCoverageCategories =>
+      lowCoverageCategories
+          .where((c) => c.hasStarterPack && (c.starterPackName?.isNotEmpty ?? false))
+          .toList();
+
+  List<CategoryCoverageItem> get seedableTargetCategories {
+    final seen = <String>{};
+    final result = <CategoryCoverageItem>[];
+    for (final item in [...seedableEmptyCategories, ...seedableLowCoverageCategories]) {
+      final key = item.starterPackName ?? item.name;
+      if (seen.add(key)) result.add(item);
+    }
+    return result;
+  }
+
   List<CategoryCoverageItem> get combinedGapCategories {
     final seen = <String>{};
     final result = <CategoryCoverageItem>[];
-    for (final item in [...emptyCategories, ...unusedOrDuplicateCategories]) {
+    for (final item in [
+      ...emptyCategories,
+      ...seedableLowCoverageCategories,
+      ...unusedOrDuplicateCategories,
+    ]) {
       final key = item.id.isNotEmpty ? item.id : item.name;
       if (seen.add(key)) result.add(item);
     }
@@ -199,6 +220,7 @@ class QuestionCoverageSummary {
 
   factory QuestionCoverageSummary.fromJson(Map<String, dynamic> json) {
     final rawEmpty = json['emptyCategories'] as List? ?? [];
+    final rawLow = json['lowCoverageCategories'] as List? ?? [];
     final rawUnused = json['unusedOrDuplicateCategories'] as List? ?? [];
     return QuestionCoverageSummary(
       totalCategories:
@@ -211,6 +233,10 @@ class QuestionCoverageSummary {
       unusedOrDuplicateCount:
           int.tryParse(json['unusedOrDuplicateCount']?.toString() ?? '0') ?? 0,
       emptyCategories: rawEmpty
+          .whereType<Map<String, dynamic>>()
+          .map(CategoryCoverageItem.fromJson)
+          .toList(),
+      lowCoverageCategories: rawLow
           .whereType<Map<String, dynamic>>()
           .map(CategoryCoverageItem.fromJson)
           .toList(),

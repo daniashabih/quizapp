@@ -137,6 +137,8 @@ class ApiEndpoints {
   // Admin SEO & Growth Studio
   static const String adminSeoDashboard = '/admin/seo/dashboard';
   static const String adminSeoAuditRun = '/admin/seo/audit/run';
+  static const String adminSeoFixEmptyCategories =
+      '/admin/seo/fix-empty-categories';
   static const String adminSeoAiVisibilityRefresh =
       '/admin/seo/ai-visibility/refresh';
   static const String adminSeoPageSpeedRun = '/admin/seo/pagespeed/run';

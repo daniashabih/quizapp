@@ -219,7 +219,7 @@ class LearningFooter extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Learn. Practice. Challenge Yourself.',
+            BrandKnowledgeBase.valueProposition,
             style: TextStyle(
               color: context.textPrimaryColor,
               fontSize: 11,

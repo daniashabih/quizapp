@@ -7,6 +7,7 @@ import { Trophy, Award, Flame, CheckCircle2, ChevronLeft, Lock } from 'lucide-re
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import usePageSeo from '../../hooks/usePageSeo';
+import { SEO_PAGES_CONFIG } from '../../config/seoPagesConfig';
 
 const LeaderboardPage = ({ mode: propMode }) => {
     const location = useLocation();
@@ -27,7 +28,7 @@ const LeaderboardPage = ({ mode: propMode }) => {
                 : 'Full Global Developer Leaderboard Directory — Hangbug')
             : (isDashboard
                 ? 'Dashboard Developer Standings & Ranks — Hangbug'
-                : 'Global Developer Leaderboard & Rankings — Hangbug'),
+                : SEO_PAGES_CONFIG.leaderboard.title),
         description: isFullMode
             ? 'Explore the complete directory of ranked software engineers and learners worldwide on Hangbug.'
             : 'See top ranked software engineers and learners worldwide. Track XP, accuracy, quiz streaks, and score-based certificates on Hangbug.',

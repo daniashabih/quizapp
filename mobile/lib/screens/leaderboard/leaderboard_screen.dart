@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../models/dashboard_model.dart';
 import '../../providers/auth_provider.dart';
@@ -34,9 +35,26 @@ class LeaderboardScreen extends ConsumerWidget {
               size: 22,
             ),
             const SizedBox(width: 8),
-            Text(
-              'Leaderboard',
-              style: AppTextStyles.displaySmall.copyWith(fontSize: 18),
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Leaderboard',
+                    style: AppTextStyles.displaySmall.copyWith(fontSize: 17),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    AppStrings.leaderboardSubtitle,
+                    style: AppTextStyles.bodySmall.copyWith(
+                      fontSize: 11,
+                      color: context.textSecondaryColor,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
             ),
           ],
         ),

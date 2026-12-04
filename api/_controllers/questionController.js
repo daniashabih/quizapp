@@ -588,6 +588,8 @@ async function computeQuestionCoverageSummary() {
             c.isDuplicateAlias
         )
     );
+    const seedableEmptyCategories = emptyCategories.filter(c => c.hasStarterPack && c.starterPackName);
+    const seedableLowCoverageCategories = lowCoverageCategories.filter(c => c.hasStarterPack && c.starterPackName);
 
     return {
         totalCategories: enabled.length,
@@ -596,6 +598,8 @@ async function computeQuestionCoverageSummary() {
         lowCoverageCount: lowCoverageCategories.length,
         aliasCoveredCount: aliasCoveredCategories.length,
         unusedOrDuplicateCount: unusedOrDuplicateCategories.length,
+        seedableEmptyCount: seedableEmptyCategories.length,
+        seedableLowCoverageCount: seedableLowCoverageCategories.length,
         availableStarterPacks: HIGH_DEMAND_TECH_NAMES,
         emptyCategories,
         lowCoverageCategories,
@@ -614,127 +618,203 @@ const getQuestionCoverage = async (req, res) => {
     }
 };
 
-const seedHighDemandQuestions = async (req, res) => {
-    try {
-        const { categories: requestedCategories, onlyEmpty = true } = req.body || {};
-        const coverage = await computeQuestionCoverageSummary();
+async function seedHighDemandQuestionsCore({
+    categories: requestedCategories = null,
+    onlyEmpty = true,
+    includeLowCoverage = false
+} = {}) {
+    const coverage = await computeQuestionCoverageSummary();
 
-        let targetPackNames = [];
-        if (Array.isArray(requestedCategories) && requestedCategories.length > 0) {
+    let targetPackNames = [];
+    if (Array.isArray(requestedCategories) && requestedCategories.length > 0) {
+        targetPackNames = Array.from(
+            new Set(
+                requestedCategories
+                    .map(c => getHighDemandPackName(c))
+                    .filter(Boolean)
+            )
+        );
+        if (targetPackNames.length === 0) {
+            const err = new Error(
+                `No curated starter pack matched requested categories. Available packs: ${HIGH_DEMAND_TECH_NAMES.join(', ')}`
+            );
+            err.status = 400;
+            throw err;
+        }
+    } else if (onlyEmpty) {
+        const emptyTargets = coverage.emptyCategories
+            .filter(c => c.hasStarterPack && c.starterPackName)
+            .map(c => c.starterPackName);
+        const lowTargets = includeLowCoverage
+            ? coverage.lowCoverageCategories
+                .filter(c => c.hasStarterPack && c.starterPackName)
+                .map(c => c.starterPackName)
+            : [];
+        targetPackNames = Array.from(new Set([...emptyTargets, ...lowTargets]));
+        if (targetPackNames.length === 0) {
+            // Fall back to any packs that have < 15 questions if none are at 0
             targetPackNames = Array.from(
                 new Set(
-                    requestedCategories
-                        .map(c => getHighDemandPackName(c))
-                        .filter(Boolean)
+                    coverage.lowCoverageCategories
+                        .filter(c => c.hasStarterPack && c.starterPackName)
+                        .map(c => c.starterPackName)
                 )
             );
-            if (targetPackNames.length === 0) {
-                return res.status(400).json({
-                    success: false,
-                    message: `No curated starter pack matched requested categories. Available packs: ${HIGH_DEMAND_TECH_NAMES.join(', ')}`
-                });
-            }
-        } else if (onlyEmpty) {
-            targetPackNames = coverage.emptyCategories
-                .filter(c => c.hasStarterPack && c.starterPackName)
-                .map(c => c.starterPackName);
-            targetPackNames = Array.from(new Set(targetPackNames));
-            if (targetPackNames.length === 0) {
-                // Fall back to any packs that have < 15 questions if none are at 0
-                targetPackNames = Array.from(
-                    new Set(
-                        coverage.lowCoverageCategories
-                            .filter(c => c.hasStarterPack && c.starterPackName)
-                            .map(c => c.starterPackName)
-                    )
-                );
-            }
-        } else {
-            targetPackNames = [...HIGH_DEMAND_TECH_NAMES];
         }
+    } else {
+        targetPackNames = [...HIGH_DEMAND_TECH_NAMES];
+    }
 
-        if (targetPackNames.length === 0) {
-            return res.json({
-                success: true,
-                message: 'All curated high-demand technology tracks already have verified questions.',
-                inserted: 0,
-                skipped: 0,
-                resultsByCategory: []
-            });
-        }
-
-        let totalInserted = 0;
-        let totalSkipped = 0;
-        const resultsByCategory = [];
-
-        for (const packName of targetPackNames) {
-            const packQuestions = getHighDemandPack(packName);
-            if (!packQuestions.length) continue;
-
-            // Reuse existing category casing in DB if present and ensure enabled
-            const existingCat = await Category.findByName(packName);
-            const targetCategoryName = existingCat && !/^(mem_)?cat_/.test(String(existingCat.id || ''))
-                ? existingCat.name
-                : packName;
-
-            await ensureCategoryExists(targetCategoryName);
-            if (existingCat && existingCat.id && !/^(mem_)?cat_/.test(String(existingCat.id)) && existingCat.isEnabled === false) {
-                await Category.update(existingCat.id, { isEnabled: true }).catch(() => {});
-            }
-
-            const existingRows = await Question.getFiltered({ category: targetCategoryName });
-            const seenNorm = new Set(
-                existingRows.map(item => Question.normalizeQuestionText(item.question_text || item.questionText))
-            );
-
-            let catInserted = 0;
-            let catSkipped = 0;
-
-            for (const q of packQuestions) {
-                const normText = Question.normalizeQuestionText(q.questionText);
-                if (!normText || seenNorm.has(normText)) {
-                    catSkipped++;
-                    continue;
-                }
-
-                await Question.create({
-                    category: targetCategoryName,
-                    session: q.session || 1,
-                    session_title: q.sessionTitle || '',
-                    topic: q.topic || '',
-                    difficulty: q.difficulty || 'beginner',
-                    question_text: q.questionText,
-                    options: q.options,
-                    correct_answer: q.correctAnswer,
-                    explanation: q.explanation || ''
-                });
-
-                seenNorm.add(normText);
-                catInserted++;
-            }
-
-            totalInserted += catInserted;
-            totalSkipped += catSkipped;
-            resultsByCategory.push({
-                category: targetCategoryName,
-                inserted: catInserted,
-                skipped: catSkipped,
-                totalInPack: packQuestions.length
-            });
-        }
-
-        res.json({
+    if (targetPackNames.length === 0) {
+        return {
             success: true,
-            message: totalInserted > 0
-                ? `Added ${totalInserted} verified questions across ${resultsByCategory.filter(r => r.inserted > 0).length} high-demand track(s)${totalSkipped > 0 ? ` (${totalSkipped} duplicate(s) skipped)` : ''}.`
-                : `All ${totalSkipped} questions were already present in MongoDB.`,
-            inserted: totalInserted,
-            skipped: totalSkipped,
-            resultsByCategory
+            message: 'All curated high-demand technology tracks already have verified questions.',
+            inserted: 0,
+            skipped: 0,
+            resultsByCategory: []
+        };
+    }
+
+    // Load existing categories once to avoid N redundant full-table lookups
+    const existingCategories = await prisma.category.findMany().catch(() => []);
+    const categoryByNorm = new Map(
+        existingCategories.map(cat => [normalizeCategoryKey(cat.name), cat])
+    );
+
+    let totalInserted = 0;
+    let totalSkipped = 0;
+    const resultsByCategory = [];
+
+    for (const packName of targetPackNames) {
+        const packQuestions = getHighDemandPack(packName);
+        if (!packQuestions.length) continue;
+
+        // Reuse existing category casing in DB if present and ensure enabled
+        const normPack = normalizeCategoryKey(packName);
+        let existingCat = categoryByNorm.get(normPack) || null;
+        if (!existingCat) {
+            try {
+                existingCat = await prisma.category.create({
+                    data: { name: packName, isEnabled: true }
+                });
+                categoryByNorm.set(normPack, existingCat);
+            } catch {
+                await ensureCategoryExists(packName);
+                existingCat = { name: packName, isEnabled: true };
+            }
+        } else if (existingCat.id && !/^(mem_)?cat_/.test(String(existingCat.id)) && existingCat.isEnabled === false) {
+            await Category.update(existingCat.id, { isEnabled: true }).catch(() => {});
+            existingCat.isEnabled = true;
+        }
+
+        const targetCategoryName = existingCat.name || packName;
+        const existingRows = await Question.getFiltered({ category: targetCategoryName });
+        const seenNorm = new Set(
+            existingRows.map(item => Question.normalizeQuestionText(item.question_text || item.questionText))
+        );
+
+        const rowsToInsert = [];
+        let catSkipped = 0;
+
+        for (const q of packQuestions) {
+            const normText = Question.normalizeQuestionText(q.questionText);
+            if (!normText || seenNorm.has(normText)) {
+                catSkipped++;
+                continue;
+            }
+            seenNorm.add(normText);
+            rowsToInsert.push({
+                category: targetCategoryName,
+                session: parseInt(q.session, 10) || 1,
+                sessionTitle: String(q.sessionTitle || '').trim(),
+                topic: String(q.topic || '').trim(),
+                difficulty: String(q.difficulty || 'beginner').trim(),
+                sourcePage: '',
+                sourceBook: '',
+                questionText: q.questionText,
+                options: JSON.stringify(Array.isArray(q.options) ? q.options : []),
+                correctAnswer: q.correctAnswer,
+                explanation: q.explanation || ''
+            });
+        }
+
+        let catInserted = 0;
+        if (rowsToInsert.length > 0) {
+            if (prisma?.question && typeof prisma.question.createMany === 'function') {
+                try {
+                    const batchRes = await prisma.question.createMany({ data: rowsToInsert });
+                    catInserted = Number(batchRes?.count ?? rowsToInsert.length);
+                } catch {
+                    for (const row of rowsToInsert) {
+                        await Question.create({
+                            category: row.category,
+                            session: row.session,
+                            session_title: row.sessionTitle,
+                            topic: row.topic,
+                            difficulty: row.difficulty,
+                            question_text: row.questionText,
+                            options: row.options,
+                            correct_answer: row.correctAnswer,
+                            explanation: row.explanation
+                        });
+                        catInserted++;
+                    }
+                }
+            } else {
+                for (const row of rowsToInsert) {
+                    await Question.create({
+                        category: row.category,
+                        session: row.session,
+                        session_title: row.sessionTitle,
+                        topic: row.topic,
+                        difficulty: row.difficulty,
+                        question_text: row.questionText,
+                        options: row.options,
+                        correct_answer: row.correctAnswer,
+                        explanation: row.explanation
+                    });
+                    catInserted++;
+                }
+            }
+        }
+
+        totalInserted += catInserted;
+        totalSkipped += catSkipped;
+        resultsByCategory.push({
+            category: targetCategoryName,
+            inserted: catInserted,
+            skipped: catSkipped,
+            totalInPack: packQuestions.length
         });
+    }
+
+    return {
+        success: true,
+        message: totalInserted > 0
+            ? `Added ${totalInserted} verified questions across ${resultsByCategory.filter(r => r.inserted > 0).length} high-demand track(s)${totalSkipped > 0 ? ` (${totalSkipped} duplicate(s) skipped)` : ''}.`
+            : `All ${totalSkipped} questions were already present in MongoDB.`,
+        inserted: totalInserted,
+        skipped: totalSkipped,
+        resultsByCategory
+    };
+}
+
+const seedHighDemandQuestions = async (req, res) => {
+    try {
+        const {
+            categories: requestedCategories,
+            onlyEmpty = true,
+            includeLowCoverage = false
+        } = req.body || {};
+        const result = await seedHighDemandQuestionsCore({
+            categories: requestedCategories,
+            onlyEmpty,
+            includeLowCoverage
+        });
+        res.json(result);
     } catch (error) {
         console.error('Seed High Demand Questions Error:', error);
-        res.status(500).json({
+        res.status(error?.status || 500).json({
             success: false,
             message: error?.message || 'Failed to populate high-demand quiz questions'
         });
@@ -752,5 +832,6 @@ module.exports = {
     checkNewQuestions,
     getQuestionCoverage,
     seedHighDemandQuestions,
+    seedHighDemandQuestionsCore,
     computeQuestionCoverageSummary
 };

@@ -9,7 +9,7 @@ export const SEO_PAGES_CONFIG = {
     home: {
         id: 'home',
         path: '/',
-        title: 'Hangbug: Free Interactive Quiz Practice & Certificates',
+        title: 'Hangbug: Free Interactive Quizzes, Practice & Certificates',
         description: OFFICIAL_META_DESCRIPTION,
         primaryKeyword: 'programming quizzes',
         secondaryKeywords: [
@@ -70,7 +70,7 @@ export const SEO_PAGES_CONFIG = {
     technologies: {
         id: 'technologies',
         path: '/technologies',
-        title: 'All Tech Quizzes: Free Interactive Practice & Certificates',
+        title: 'Interactive Tech Quizzes: Free Practice & Certificates',
         description: 'Practice free programming quizzes online across HTML, JavaScript, React, Azure, SQL Server, Agile & DevOps, MongoDB, and Dart with Hangbug certificates.',
         primaryKeyword: 'technology quizzes',
         secondaryKeywords: [
@@ -120,7 +120,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Frontend Development',
         categoryMatcher: ['HTML', 'HTML & CSS'],
         path: '/technologies/html',
-        title: 'Free HTML Quiz: Interactive Practice & Certificate',
+        title: 'Interactive HTML Quizzes: Free Practice & Certificates',
         description: 'Practice HTML5 semantic elements, web forms, accessibility attributes, and document structure with interactive HTML quizzes and coding challenges on Hangbug.',
         primaryKeyword: 'HTML quizzes',
         secondaryKeywords: [
@@ -162,7 +162,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Frontend Development',
         categoryMatcher: ['CSS', 'HTML & CSS'],
         path: '/technologies/css',
-        title: 'Free CSS Quiz: Interactive Practice & Certificate',
+        title: 'Interactive CSS Quizzes: Free Practice & Certificates',
         description: 'Test your CSS skills with interactive quizzes and coding games covering selector specificity, Flexbox, CSS Grid, positioning, and responsive layouts on Hangbug.',
         primaryKeyword: 'CSS quizzes',
         secondaryKeywords: [
@@ -203,7 +203,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Frontend & Full-Stack Development',
         categoryMatcher: ['JavaScript', 'PHP, XML JSON, Laravel, MySQL, JavaScript'],
         path: '/technologies/javascript',
-        title: 'Free JavaScript Quiz: Interactive Practice & Certificate',
+        title: 'Interactive JavaScript Quizzes: Free Practice & Certificates',
         description: 'Sharpen your JavaScript skills with session-based ES6+ quizzes and interactive coding games covering closures, Promises, async/await, and event loop execution.',
         primaryKeyword: 'JavaScript quizzes',
         secondaryKeywords: [
@@ -245,7 +245,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Frontend Development',
         categoryMatcher: ['React.js', 'React'],
         path: '/technologies/react',
-        title: 'Free React.js Quiz: Interactive Practice & Certificate',
+        title: 'Interactive React.js Quizzes: Free Practice & Certificates',
         description: 'Practice React.js with interactive quizzes and coding games covering useState, useEffect, custom hooks, component lifecycle, props, and rendering optimization.',
         primaryKeyword: 'React.js quizzes',
         secondaryKeywords: [
@@ -286,7 +286,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Backend Development',
         categoryMatcher: ['PHP', 'PHP, XML JSON, Laravel, MySQL, JavaScript'],
         path: '/technologies/php',
-        title: 'Free PHP Quiz: Interactive Practice & Certificate',
+        title: 'Interactive PHP Quizzes: Free Practice & Certificates',
         description: 'Practice server-side PHP programming with interactive quizzes and coding games covering arrays, OOP, superglobals, form handling, and PDO database security.',
         primaryKeyword: 'PHP quizzes',
         secondaryKeywords: [
@@ -327,7 +327,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Backend Development',
         categoryMatcher: ['Laravel', 'PHP, XML JSON, Laravel, MySQL, JavaScript'],
         path: '/technologies/laravel',
-        title: 'Free Laravel Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Laravel Quizzes: Free Practice & Certificates',
         description: 'Test your Laravel framework skills with interactive practice covering MVC routing, middleware, Eloquent ORM relationships, Blade templates, and Artisan CLI.',
         primaryKeyword: 'Laravel quizzes',
         secondaryKeywords: [
@@ -368,7 +368,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Database Engineering',
         categoryMatcher: ['MySQL', 'PHP, XML JSON, Laravel, MySQL, JavaScript'],
         path: '/technologies/mysql',
-        title: 'Free MySQL Quiz: Interactive Practice & Certificate',
+        title: 'Interactive MySQL Quizzes: Free Practice & Certificates',
         description: 'Practice MySQL and relational database queries with interactive quizzes and SQL coding challenges covering SELECT, JOINs, GROUP BY aggregations, and indexing.',
         primaryKeyword: 'MySQL quizzes',
         secondaryKeywords: [
@@ -408,7 +408,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Database Engineering',
         categoryMatcher: ['MongoDB', 'Mongo DB'],
         path: '/technologies/mongodb',
-        title: 'Free MongoDB Quiz: Interactive Practice & Certificate',
+        title: 'Interactive MongoDB Quizzes: Free Practice & Certificates',
         description: 'Practice MongoDB and NoSQL with quizzes on BSON, CRUD, indexes, replication, sharding, and aggregation pipelines.',
         primaryKeyword: 'MongoDB quizzes',
         secondaryKeywords: [
@@ -448,7 +448,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Mobile Development',
         categoryMatcher: ['Flutter'],
         path: '/technologies/flutter',
-        title: 'Free Flutter Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Flutter Quizzes: Free Practice & Certificates',
         description: 'Practice cross-platform mobile development with Hangbug Flutter quizzes and coding games covering StatelessWidget, StatefulWidget, layout trees, and navigation.',
         primaryKeyword: 'Flutter quizzes',
         secondaryKeywords: [
@@ -489,7 +489,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Mobile & Language Development',
         categoryMatcher: ['Dart'],
         path: '/technologies/dart',
-        title: 'Free Dart Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Dart Quizzes: Free Practice & Certificates',
         description: 'Sharpen your Dart programming skills with interactive coding games and practice covering sound null safety, Futures, Streams, classes, mixins, and collections.',
         primaryKeyword: 'Dart quizzes',
         secondaryKeywords: [
@@ -530,7 +530,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Backend & General Programming',
         categoryMatcher: ['Python'],
         path: '/technologies/python',
-        title: 'Free Python Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Python Quizzes: Free Practice & Certificates',
         description: 'Test your Python programming skills with multi-session quizzes and interactive coding games covering lists, dictionaries, generators, OOP, and Pythonic logic.',
         primaryKeyword: 'Python quizzes',
         secondaryKeywords: [
@@ -571,7 +571,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Computer Science Foundations',
         categoryMatcher: ['Programming Fundamentals', 'Programming Logic', 'OOP', 'DSA'],
         path: '/technologies/programming-fundamentals',
-        title: 'Free Interactive Fundamentals Quiz & Certificate',
+        title: 'Interactive Fundamentals Quiz: Free Practice & Certificates',
         description: 'Build strong computer science foundations with interactive practice in programming logic, Object-Oriented Programming (OOP), and Data Structures & Algorithms.',
         primaryKeyword: 'programming fundamentals quiz',
         secondaryKeywords: [
@@ -608,7 +608,7 @@ export const SEO_PAGES_CONFIG = {
     games: {
         id: 'games',
         path: '/games',
-        title: 'Free Interactive Coding & Typing Games | Hangbug',
+        title: 'Interactive Coding & Typing Games: Free Practice | Hangbug',
         description: 'Play interactive coding and typing games on Hangbug to build coding logic, debug code, predict output, practice SQL, and improve developer typing speed.',
         primaryKeyword: 'coding games',
         secondaryKeywords: [
@@ -661,7 +661,7 @@ export const SEO_PAGES_CONFIG = {
     certificateInfo: {
         id: 'certificateInfo',
         path: '/certificate/view',
-        title: 'Free Coding Certificates: Earn & Verify Online | Hangbug',
+        title: 'Earn Free Interactive Quiz Certificates Online | Hangbug',
         description: 'Learn how to earn, view, and verify Hangbug programming completion certificates. Score 80% or higher on technology quizzes to unlock shareable QR credentials.',
         primaryKeyword: 'programming certificates',
         secondaryKeywords: [
@@ -698,7 +698,7 @@ export const SEO_PAGES_CONFIG = {
     about: {
         id: 'about',
         path: '/about',
-        title: 'About Hangbug: Free Interactive Quizzes & Certificates',
+        title: 'About Hangbug: Free Interactive Quiz Practice & Certificates',
         description: 'HANGBUG is a programming quiz and coding practice platform for developers, students, and tech enthusiasts to test skills and earn certificates.',
         primaryKeyword: 'interactive coding quiz platform',
         secondaryKeywords: [
@@ -769,7 +769,7 @@ export const SEO_PAGES_CONFIG = {
     contact: {
         id: 'contact',
         path: '/contact',
-        title: 'Contact Hangbug Support — Quiz & Certificate Help',
+        title: 'Contact Hangbug: Quiz Practice & Certificate Support',
         description: 'Get in touch with the Hangbug team for questions regarding technology quizzes, score-based certificates, coding games, or technical support.',
         faqs: [
             {
@@ -817,7 +817,7 @@ export const SEO_PAGES_CONFIG = {
     leaderboard: {
         id: 'leaderboard',
         path: '/leaderboard',
-        title: 'Global Developer Leaderboard & Rankings — Hangbug',
+        title: 'Quiz Leaderboard: Free Practice & Certificates | Hangbug',
         description: 'See top ranked software engineers and learners worldwide. Track XP, accuracy, quiz streaks, and score-based certificates on Hangbug.',
         primaryKeyword: 'developer leaderboard',
         secondaryKeywords: [
@@ -922,8 +922,8 @@ export const SEO_PAGES_CONFIG = {
     resources: {
         id: 'blog',
         path: '/blog',
-        title: 'Free Coding Tutorials & Programming Guides | Hangbug',
-        description: 'Learn programming step-by-step with practical tutorials, coding guides, and interview prep on HTML, CSS, JavaScript, PHP, Laravel, Flutter, C#, and databases.',
+        title: 'Coding Tutorials & Free Interactive Quiz Practice | Hangbug',
+        description: 'Learn coding step-by-step with practical tutorials, free interactive practice quizzes, and score-based certificates across web, backend, and mobile.',
         primaryKeyword: 'programming learning resources',
         secondaryKeywords: [
             'coding practice study guides',
@@ -978,7 +978,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Frontend & Full-Stack Development',
         categoryMatcher: ['TypeScript'],
         path: '/technologies/typescript',
-        title: 'Free TypeScript Quiz: Interactive Practice & Certificate',
+        title: 'Interactive TypeScript Quizzes: Free Practice & Certificates',
         description: 'Practice TypeScript static typing, interfaces, type narrowing, generics, utility types, and strict compiler checks with interactive Hangbug quizzes.',
         primaryKeyword: 'TypeScript quizzes',
         secondaryKeywords: [
@@ -1019,7 +1019,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Full-Stack React Framework',
         categoryMatcher: ['Next.js', 'NextJS'],
         path: '/technologies/nextjs',
-        title: 'Free Next.js Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Next.js Quizzes: Free Practice & Certificates',
         description: 'Test your Next.js expertise across App Router layouts, React Server Components, Server Actions, caching, middleware, and production SEO optimization.',
         primaryKeyword: 'Next.js quizzes',
         secondaryKeywords: [
@@ -1059,7 +1059,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'DevOps & Cloud Containers',
         categoryMatcher: ['Docker'],
         path: '/technologies/docker',
-        title: 'Free Docker Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Docker Quizzes: Free Practice & Certificates',
         description: 'Practice Docker containers, Dockerfiles, persistent volumes, bridge networking, Docker Compose, multi-stage builds, and container security on Hangbug.',
         primaryKeyword: 'Docker quizzes',
         secondaryKeywords: [
@@ -1099,7 +1099,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Database Engineering',
         categoryMatcher: ['SQL'],
         path: '/technologies/sql',
-        title: 'Free SQL Quiz: Interactive Practice & Certificate',
+        title: 'Interactive SQL Quizzes: Free Practice & Certificates',
         description: 'Master ANSI SQL queries with interactive quizzes covering SELECT execution order, JOINs, GROUP BY, ACID transactions, CTEs, window functions, and indexes.',
         primaryKeyword: 'SQL quizzes',
         secondaryKeywords: [
@@ -1139,7 +1139,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Frontend Styling Framework',
         categoryMatcher: ['Tailwind CSS', 'TailwindCSS'],
         path: '/technologies/tailwindcss',
-        title: 'Free Tailwind CSS Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Tailwind CSS Quiz: Free Practice & Certificates',
         description: 'Test your Tailwind CSS knowledge across utility spacing scales, mobile-first breakpoints, dark mode variants, Flexbox/Grid gaps, and arbitrary values.',
         primaryKeyword: 'Tailwind CSS quizzes',
         secondaryKeywords: [
@@ -1180,7 +1180,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Version Control & DevOps',
         categoryMatcher: ['Git'],
         path: '/technologies/git',
-        title: 'Free Git Quiz: Interactive Practice & Certificate | Hangbug',
+        title: 'Interactive Git Quizzes: Free Practice & Certificates',
         description: 'Practice Git version control with interactive quizzes covering staging, branching, fetch vs. pull, merge vs. rebase, reset modes, bisect, and reflog recovery.',
         primaryKeyword: 'Git quizzes',
         secondaryKeywords: [
@@ -1219,7 +1219,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Developer Collaboration & CI/CD',
         categoryMatcher: ['GitHub'],
         path: '/technologies/github',
-        title: 'Free GitHub Quiz: Interactive Practice & Certificate',
+        title: 'Interactive GitHub Quizzes: Free Practice & Certificates',
         description: 'Test your GitHub workflow skills covering forks, Pull Requests, branch rulesets, CODEOWNERS, Dependabot, OIDC auth, and GitHub Actions CI/CD security.',
         primaryKeyword: 'GitHub quizzes',
         secondaryKeywords: [
@@ -1258,7 +1258,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Frontend Framework',
         categoryMatcher: ['Angular', 'AngularJS'],
         path: '/technologies/angular',
-        title: 'Free Angular Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Angular Quizzes: Free Practice & Certificates',
         description: 'Practice modern Angular development with quizzes covering standalone components, @for/@if control flow, Dependency Injection, RxJS operators, Signals, and OnPush.',
         primaryKeyword: 'Angular quizzes',
         secondaryKeywords: [
@@ -1298,7 +1298,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Frontend Framework',
         categoryMatcher: ['Vue', 'Vue.js', 'VueJS'],
         path: '/technologies/vue',
-        title: 'Free Vue.js Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Vue.js Quizzes: Free Practice & Certificates',
         description: 'Sharpen your Vue 3 skills with quizzes covering Single-File Components, v-if vs. v-show, ref vs. reactive, computed watchers, Pinia stores, and Teleport.',
         primaryKeyword: 'Vue.js quizzes',
         secondaryKeywords: [
@@ -1338,7 +1338,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Backend Python Framework',
         categoryMatcher: ['Django'],
         path: '/technologies/django',
-        title: 'Free Django Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Django Quizzes: Free Practice & Certificates',
         description: 'Practice Python Django web engineering with quizzes covering MVT routing, migrations, QuerySets, select_related vs. prefetch_related, transactions, and DRF.',
         primaryKeyword: 'Django quizzes',
         secondaryKeywords: [
@@ -1377,7 +1377,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Frontend CSS Framework',
         categoryMatcher: ['Bootstrap'],
         path: '/technologies/bootstrap',
-        title: 'Free Bootstrap 5 Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Bootstrap 5 Quiz: Free Practice & Certificates',
         description: 'Test your Bootstrap 5 expertise covering the 12-column Flexbox grid, breakpoints, logical spacing utilities, floating forms, modals, and Sass customization.',
         primaryKeyword: 'Bootstrap quizzes',
         secondaryKeywords: [
@@ -1417,7 +1417,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'CMS & PHP Platform',
         categoryMatcher: ['WordPress'],
         path: '/technologies/wordpress',
-        title: 'Free WordPress Quiz: Interactive Practice & Certificate',
+        title: 'Interactive WordPress Quizzes: Free Practice & Certificates',
         description: 'Practice WordPress development with quizzes covering Template Hierarchy, Actions vs. Filters, Custom Post Types, WP_Query, Nonces, $wpdb prepare, and REST API.',
         primaryKeyword: 'WordPress quizzes',
         secondaryKeywords: [
@@ -1457,7 +1457,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Software Delivery & DevOps',
         categoryMatcher: ['Agile & DevOps', 'Agile and DevOps'],
         path: '/technologies/agile-devops',
-        title: 'Free Interactive Agile & DevOps Quiz & Certificate',
+        title: 'Interactive Agile & DevOps Quiz: Free Practice & Certificate',
         description: 'Practice Agile methodologies, Scrum ceremonies, CI/CD pipelines, DevOps automation, release workflows, and cloud delivery with interactive Hangbug quizzes.',
         primaryKeyword: 'Agile and DevOps quizzes',
         secondaryKeywords: [
@@ -1497,7 +1497,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Enterprise Database Engineering',
         categoryMatcher: ['SQL Server'],
         path: '/technologies/sql-server',
-        title: 'Free Interactive SQL Server Quiz & Certificate',
+        title: 'Interactive SQL Server Quizzes: Free Practice & Certificates',
         description: 'Master Microsoft SQL Server and T-SQL with multi-session quizzes covering JOINs, stored procedures, triggers, indexes, views, and transaction management.',
         primaryKeyword: 'SQL Server quizzes',
         secondaryKeywords: [
@@ -1538,7 +1538,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Cloud Computing',
         categoryMatcher: ['Azure', 'Microsoft Azure'],
         path: '/technologies/azure',
-        title: 'Free Azure Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Azure Quizzes: Free Practice & Certificates',
         description: 'Prepare for Microsoft Azure cloud concepts with interactive multi-session quizzes covering App Services, storage, virtual networks, IAM, and cloud security.',
         primaryKeyword: 'Microsoft Azure quizzes',
         secondaryKeywords: [
@@ -1578,7 +1578,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Search & Web Optimization',
         categoryMatcher: ['SEO'],
         path: '/technologies/seo',
-        title: 'Free SEO Quiz: Interactive Practice & Certificate',
+        title: 'Interactive SEO Quizzes: Free Practice & Certificates',
         description: 'Test your Search Engine Optimization skills with interactive quizzes covering technical SEO, crawlability, keyword research, on-page structure, and analytics.',
         primaryKeyword: 'SEO quizzes',
         secondaryKeywords: [
@@ -1618,7 +1618,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Frontend Component Library',
         categoryMatcher: ['Material UI', 'MaterialUI', 'MUI'],
         path: '/technologies/material-ui',
-        title: 'Free Interactive Material UI Quiz & Certificate',
+        title: 'Interactive Material UI Quiz: Free Practice & Certificates',
         description: 'Practice Material UI (MUI) for React with interactive quizzes covering theming, sx prop styling, responsive Grid layouts, data components, and accessibility.',
         primaryKeyword: 'Material UI quizzes',
         secondaryKeywords: [
@@ -1658,7 +1658,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Backend JavaScript Runtime',
         categoryMatcher: ['Express JS and Node JS', 'Node.js', 'NodeJS', 'Express.js'],
         path: '/technologies/nodejs',
-        title: 'Free Node.js & Express Interactive Quiz & Certificate',
+        title: 'Interactive Node & Express Quiz: Free Practice & Certificate',
         description: 'Practice Node.js and Express.js backend development with quizzes covering event loop internals, REST APIs, middleware, routing, async I/O, and security.',
         primaryKeyword: 'Node.js and Express.js quizzes',
         secondaryKeywords: [
@@ -1698,7 +1698,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Data & Spreadsheet Analytics',
         categoryMatcher: ['Excel', 'Microsoft Excel'],
         path: '/technologies/excel',
-        title: 'Free Excel Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Excel Quizzes: Free Practice & Certificates',
         description: 'Test your Microsoft Excel skills with interactive quizzes covering formulas, lookup functions, PivotTables, data validation, and spreadsheet analysis.',
         primaryKeyword: 'Microsoft Excel quizzes',
         secondaryKeywords: [
@@ -1737,7 +1737,7 @@ export const SEO_PAGES_CONFIG = {
         categoryLabel: 'Business Intelligence & Analytics',
         categoryMatcher: ['Power BI', 'PowerBI'],
         path: '/technologies/power-bi',
-        title: 'Free Power BI Quiz: Interactive Practice & Certificate',
+        title: 'Interactive Power BI Quizzes: Free Practice & Certificates',
         description: 'Practice Microsoft Power BI with interactive quizzes covering Power Query transformations, DAX calculations, star-schema data modeling, and dashboards.',
         primaryKeyword: 'Power BI quizzes',
         secondaryKeywords: [
@@ -1927,6 +1927,34 @@ export function getTechnologySeoBySlug(slug) {
 }
 
 export const SEO_NOT_FOUND_TITLE = '404 Page Not Found — Hangbug Programming Quizzes';
+export const QUESTIONS_HUB_TITLE = 'Programming Q&A: Free Interactive Quiz Practice | Hangbug';
+
+const LEGACY_BLOG_SEO_TITLE_UPGRADES = {
+    'html tutorial for beginners: learn html5 | hangbug': 'HTML Tutorial for Beginners: Free Interactive Quiz | Hangbug',
+    "css basics: beginner's guide to website styling | hangbug": 'CSS Basics Guide & Free Interactive Practice | Hangbug',
+    'javascript fundamentals every beginner should know | hangbug': 'JavaScript Fundamentals & Free Interactive Quiz | Hangbug',
+    'php programming: complete beginner’s guide | hangbug': 'PHP Beginner Guide & Free Interactive Quiz | Hangbug',
+    "php programming: complete beginner's guide | hangbug": 'PHP Beginner Guide & Free Interactive Quiz | Hangbug',
+    'laravel basics: understanding mvc architecture | hangbug': 'Laravel MVC Guide & Free Interactive Quiz | Hangbug',
+    'flutter and dart: mobile app development guide | hangbug': 'Flutter & Dart Guide: Free Interactive Quiz | Hangbug',
+    'c# programming for beginners: core basics | hangbug': 'C# Beginner Guide & Free Interactive Practice | Hangbug',
+    'mysql tutorial: relational database basics | hangbug': 'MySQL Tutorial & Free Interactive Quiz Practice | Hangbug',
+    'top programming interview questions for beginners | hangbug': 'Coding Interview Questions & Free Quiz Practice | Hangbug',
+    'how to improve programming skills through practice | hangbug': 'Improve Coding Skills: Free Interactive Practice | Hangbug',
+    'html interview questions and answers guide | hangbug': 'HTML Interview Q&A & Free Interactive Quiz | Hangbug',
+    'javascript programming concepts explained | hangbug': 'JavaScript Concepts & Free Interactive Quiz | Hangbug',
+    'php fundamentals explained: php 8 & pdo guide | hangbug': 'PHP 8 Fundamentals & Free Interactive Quiz | Hangbug',
+    'laravel interview preparation & eloquent guide | hangbug': 'Laravel Interview Prep & Free Interactive Quiz | Hangbug',
+    'mysql practice questions with sql solutions | hangbug': 'MySQL Practice Questions & Free Interactive Quiz | Hangbug',
+    'c# programming fundamentals: oop & linq guide | hangbug': 'C# Fundamentals & Free Interactive Practice | Hangbug',
+    'flutter and dart learning resources guide | hangbug': 'Flutter & Dart Resources: Free Quiz Practice | Hangbug',
+    '50 html interview questions & answers guide | hangbug': '50 HTML Interview Q&A & Free Interactive Quiz | Hangbug',
+    '50 css interview questions & answers guide | hangbug': '50 CSS Interview Q&A & Free Interactive Practice | Hangbug',
+    'javascript mcqs for beginners: 30 questions | hangbug': '30 JavaScript MCQs: Free Interactive Quiz | Hangbug',
+    'php interview questions & modern php 8 guide | hangbug': 'PHP 8 Interview Q&A & Free Interactive Quiz | Hangbug',
+    'laravel interview questions: eloquent & di | hangbug': 'Laravel Interview Q&A & Free Interactive Quiz | Hangbug',
+    'mysql practice questions & sql solutions | hangbug': '25 MySQL Practice Queries & Free Quiz | Hangbug'
+};
 
 function clipSeoPhrase(text, maxLength) {
     const clean = String(text || '').replace(/\s+/g, ' ').trim();
@@ -1945,7 +1973,7 @@ function removeDanglingSeoWords(text) {
 
 export function formatSeoTitleWithBrand(rawTitle, brand = 'Hangbug', maxLength = 60) {
     const clean = String(rawTitle || '').replace(/\s+/g, ' ').trim();
-    if (!clean) return `Developer Tutorials & Coding Guides | ${brand}`;
+    if (!clean) return `Coding Tutorials & Free Interactive Quiz Practice | ${brand}`;
     const hasBrand = /\s+[|—\-]\s*hangbug/i.test(clean);
     const withoutBrand = clean.replace(/\s*[|—\-]\s*hangbug.*$/i, '').trim() || clean;
     const completeTitle = removeDanglingSeoWords(withoutBrand);
@@ -1962,18 +1990,33 @@ export function formatSeoTitleWithBrand(rawTitle, brand = 'Hangbug', maxLength =
 
 export function formatGameSeoTitle(rawTitle = '', category = '') {
     const title = String(rawTitle || '').trim();
-    if (!title) return 'Play Free Interactive Coding & Typing Games | Hangbug';
+    if (!title) return 'Interactive Coding & Typing Games: Free Practice | Hangbug';
     const isTyping = String(category || '').toLowerCase().includes('typing');
-    const longSuffix = isTyping
-        ? ' — Developer Typing Challenge | Hangbug'
-        : ' — Interactive Coding Game | Hangbug';
-    if (`${title}${longSuffix}`.length <= 60) {
-        return `${title}${longSuffix}`;
-    }
-    const shortSuffix = isTyping ? ' — Typing Game | Hangbug' : ' — Coding Game | Hangbug';
-    if (`${title}${shortSuffix}`.length <= 60) {
-        return `${title}${shortSuffix}`;
-    }
+    const hasFree = /\bfree\b/i.test(title);
+    const candidates = isTyping
+        ? (hasFree
+            ? [
+                `${title}: Interactive Typing Practice | Hangbug`,
+                `${title}: Interactive Practice | Hangbug`
+            ]
+            : [
+                `${title}: Free Interactive Typing Practice | Hangbug`,
+                `${title}: Free Interactive Typing Practice`,
+                `${title}: Free Typing Practice | Hangbug`
+            ])
+        : (hasFree
+            ? [
+                `${title}: Interactive Coding Practice | Hangbug`,
+                `${title}: Interactive Practice | Hangbug`
+            ]
+            : [
+                `${title}: Free Interactive Coding Practice | Hangbug`,
+                `${title}: Free Interactive Practice | Hangbug`,
+                `${title}: Free Interactive Coding Practice`,
+                `${title}: Free Interactive Practice`
+            ]);
+    const matched = candidates.find(c => c.length <= 60);
+    if (matched) return matched;
     return formatSeoTitleWithBrand(title);
 }
 
@@ -1981,7 +2024,8 @@ export function formatBlogSeoTitle(rawSeoTitle = '', fallbackArticleTitle = '') 
     const seo = String(rawSeoTitle || '').trim();
     const rawArticle = String(fallbackArticleTitle || '').trim();
     if (seo) {
-        return formatSeoTitleWithBrand(seo);
+        const upgraded = LEGACY_BLOG_SEO_TITLE_UPGRADES[seo.toLowerCase()];
+        return formatSeoTitleWithBrand(upgraded || seo);
     }
     return formatSeoTitleWithBrand(rawArticle || 'Developer Guide');
 }

@@ -22,6 +22,7 @@ import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import FaqSection from '../../components/FaqSection';
 import usePageSeo from '../../hooks/usePageSeo';
+import { SEO_PAGES_CONFIG } from '../../config/seoPagesConfig';
 import blogService from '../../services/blogService';
 import { INITIAL_BLOG_ARTICLES } from '../../services/blogArticles';
 import { PAGE_FAQS } from '../../services/aeoContent';
@@ -105,8 +106,8 @@ export default function BlogList() {
         : INITIAL_BLOG_ARTICLES.filter(a => a && a.isPublished !== false).slice(0, 9);
 
     usePageSeo({
-        title: 'Free Coding Tutorials & Interactive Quiz Practice | Hangbug',
-        description: 'Learn programming step-by-step with practical tutorials, coding guides, and interview prep on HTML, CSS, JavaScript, PHP, Laravel, Flutter, C#, and databases.',
+        title: SEO_PAGES_CONFIG.resources.title,
+        description: SEO_PAGES_CONFIG.resources.description,
         canonicalPath: '/blog',
         schemaType: 'WebPage',
         breadcrumbs: [

@@ -5,6 +5,7 @@ import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import BrandLogo from '../../components/BrandLogo';
 import usePageSeo from '../../hooks/usePageSeo';
+import { SEO_PAGES_CONFIG } from '../../config/seoPagesConfig';
 import { Download, Linkedin, ArrowLeft, Award, QrCode, Loader2, AlertCircle } from 'lucide-react';
 import { notify } from '../../services/notificationService';
 import { trackCertificateView, trackCertificateDownload } from '../../utils/analytics';
@@ -25,7 +26,7 @@ export default function CertificateView() {
     const [certError, setCertError] = useState(null);
 
     usePageSeo({
-        title: 'Free Coding Certificates: Earn & Verify Online | Hangbug',
+        title: SEO_PAGES_CONFIG.certificateInfo.title,
         description: 'Verify the authentic developer credentials, test scores, and issue dates of Hangbug skill assessment certificates.',
         noindex: true,
         disableStructuredData: true

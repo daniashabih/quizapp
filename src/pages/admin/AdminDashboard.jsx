@@ -510,7 +510,7 @@ const AdminDashboard = () => {
                 session: parseInt(aiSession, 10) || 1,
                 count: Number(aiCount),
                 difficulty: aiDifficulty
-            });
+            }, { timeout: 60000 });
             toast.success(res.data.message || `Generated ${aiCount} questions for ${aiTopic}!`);
             fetchQuestions();
             fetchCategories();
@@ -524,7 +524,7 @@ const AdminDashboard = () => {
         }
     };
 
-    const handleSeedHighDemand = async (targetCategories = null) => {
+    const handleSeedHighDemand = async (targetCategories = null, includeLowCoverage = false) => {
         const isSingle = Array.isArray(targetCategories) && targetCategories.length === 1;
         setIsSeedingHighDemand(true);
         setSeedingCategoryName(isSingle ? targetCategories[0] : 'ALL');
@@ -532,8 +532,8 @@ const AdminDashboard = () => {
             const res = await axios.post('/admin/questions/seed-high-demand', {
                 ...(Array.isArray(targetCategories) && targetCategories.length > 0
                     ? { categories: targetCategories, onlyEmpty: false }
-                    : { onlyEmpty: true })
-            });
+                    : { onlyEmpty: true, includeLowCoverage })
+            }, { timeout: 60000 });
             toast.success(res.data?.message || 'High-demand quiz questions populated!');
             await Promise.all([
                 fetchQuestions(),
@@ -559,7 +559,7 @@ const AdminDashboard = () => {
                 ...(Array.isArray(categoryIds) && categoryIds.length > 0
                     ? { categoryIds }
                     : { onlyNonStarter })
-            });
+            }, { timeout: 30000 });
             toast.success(res.data?.message || 'Unused/duplicate empty categories disabled.');
             await Promise.all([
                 fetchCategories(),
@@ -1095,12 +1095,22 @@ const AdminDashboard = () => {
                     {(() => {
                         const emptyList = coverageSummary?.emptyCategories
                             || categories.filter(c => c.isEnabled !== false && Number(c.questionCount || 0) === 0);
+                        const lowCoverageList = (coverageSummary?.lowCoverageCategories || []).filter(
+                            c => c.hasStarterPack && c.starterPackName
+                        );
                         const unusedDuplicates = coverageSummary?.unusedOrDuplicateCategories || [];
                         const combinedGapList = [
                             ...emptyList,
-                            ...unusedDuplicates.filter(d => !emptyList.some(e => (e.id || e.name) === (d.id || d.name)))
+                            ...lowCoverageList.filter(l => !emptyList.some(e => (e.id || e.name) === (l.id || l.name))),
+                            ...unusedDuplicates.filter(d =>
+                                !emptyList.some(e => (e.id || e.name) === (d.id || d.name)) &&
+                                !lowCoverageList.some(l => (l.id || l.name) === (d.id || d.name))
+                            )
                         ];
-                        const seedableEmpty = emptyList.filter(c => c.hasStarterPack !== false && c.starterPackName);
+                        const seedableTargets = [
+                            ...emptyList.filter(c => c.hasStarterPack !== false && c.starterPackName),
+                            ...lowCoverageList
+                        ];
                         if (!combinedGapList || combinedGapList.length === 0) return null;
                         return (
                             <div className="card p-4 rounded-2xl border border-[#BBE0CE] dark:border-[#2A3832] bg-[#E5F2EC]/45 dark:bg-[#193D35]/20 space-y-3">
@@ -1110,6 +1120,7 @@ const AdminDashboard = () => {
                                             <Sparkles size={15} className="text-[#193D35] dark:text-emerald-300" />
                                             <h3 className="text-xs sm:text-sm font-display font-bold text-[#17221F] dark:text-[#F3F6F4]">
                                                 {emptyList.length} Enabled Technology Track(s) Have 0 Questions
+                                                {lowCoverageList.length > 0 ? ` · ${lowCoverageList.length} Low Coverage (<15 Qs)` : ''}
                                                 {unusedDuplicates.length > 0 ? ` · ${unusedDuplicates.length} Unused/Duplicate` : ''}
                                             </h3>
                                         </div>
@@ -1118,17 +1129,17 @@ const AdminDashboard = () => {
                                         </p>
                                     </div>
                                     <div className="flex flex-wrap items-center gap-2 shrink-0">
-                                        {seedableEmpty.length > 0 && (
+                                        {seedableTargets.length > 0 && (
                                             <button
                                                 type="button"
                                                 disabled={isSeedingHighDemand || isDisablingEmpty}
-                                                onClick={() => handleSeedHighDemand()}
+                                                onClick={() => handleSeedHighDemand(null, true)}
                                                 className="btn-primary text-xs py-2 px-3.5 shrink-0 cursor-pointer"
                                             >
                                                 {isSeedingHighDemand && seedingCategoryName === 'ALL' ? (
                                                     <><RefreshCw size={13} className="animate-spin" /> Populating...</>
                                                 ) : (
-                                                    <><Sparkles size={13} /> Populate {seedableEmpty.length} High-Demand Tracks</>
+                                                    <><Sparkles size={13} /> Populate {seedableTargets.length} High-Demand Tracks</>
                                                 )}
                                             </button>
                                         )}
@@ -1149,10 +1160,16 @@ const AdminDashboard = () => {
                                     </div>
                                 </div>
                                 <div className="flex flex-wrap gap-2">
-                                    {combinedGapList.slice(0, 22).map((c) => {
+                                    {combinedGapList.slice(0, 26).map((c) => {
                                         const hasPack = Boolean(c.hasStarterPack && c.starterPackName);
                                         const isBusy = isSeedingHighDemand && seedingCategoryName === c.name;
-                                        const canDisable = Boolean(c.id && !/^(mem_)?cat_|^pack_/.test(String(c.id)) && !c.missingCategoryRecord);
+                                        const qCount = Number(c.questionCount || 0);
+                                        const canDisable = Boolean(
+                                            (qCount === 0 || c.isDuplicateAlias) &&
+                                            c.id &&
+                                            !/^(mem_)?cat_|^pack_/.test(String(c.id)) &&
+                                            !c.missingCategoryRecord
+                                        );
                                         return (
                                             <div
                                                 key={c.id || c.name}
@@ -1160,7 +1177,7 @@ const AdminDashboard = () => {
                                             >
                                                 <span className="font-bold text-[var(--foreground)]">{c.name}</span>
                                                 <span className="px-1.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
-                                                    {c.isDuplicateAlias ? `Alias of ${c.coveredByAlias}` : '0 Qs'}
+                                                    {c.isDuplicateAlias ? `Alias of ${c.coveredByAlias}` : `${qCount} Qs`}
                                                 </span>
                                                 {hasPack && (
                                                     <button
@@ -1803,14 +1820,15 @@ const AdminDashboard = () => {
 
                     {(() => {
                         const emptyList = coverageSummary?.emptyCategories || categories.filter(c => c.isEnabled !== false && Number(c.questionCount || 0) === 0);
-                        const seedableCount = emptyList.filter(c => c.hasStarterPack !== false && c.starterPackName).length;
+                        const lowCoverageCount = (coverageSummary?.lowCoverageCategories || []).filter(c => c.hasStarterPack && c.starterPackName).length;
+                        const seedableCount = emptyList.filter(c => c.hasStarterPack !== false && c.starterPackName).length + lowCoverageCount;
                         const unusedCount = (coverageSummary?.unusedOrDuplicateCategories || []).length;
-                        if (emptyList.length === 0 && unusedCount === 0) return null;
+                        if (emptyList.length === 0 && lowCoverageCount === 0 && unusedCount === 0) return null;
                         return (
                             <div className="p-3.5 rounded-xl bg-[#E5F2EC]/50 dark:bg-[#193D35]/20 border border-[#BBE0CE] dark:border-[#2A3832] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div className="text-xs">
                                     <p className="font-bold text-[#17221F] dark:text-[#F3F6F4]">
-                                        {emptyList.length} empty enabled track(s){unusedCount > 0 ? ` · ${unusedCount} unused/duplicate` : ''}
+                                        {emptyList.length} empty enabled track(s){lowCoverageCount > 0 ? ` · ${lowCoverageCount} low (<15 Qs)` : ''}{unusedCount > 0 ? ` · ${unusedCount} unused/duplicate` : ''}
                                     </p>
                                     <p className="text-[11px] text-[var(--foreground-muted)]">
                                         Populate starter packs for high-demand stacks or disable unused/duplicate categories.
@@ -1821,7 +1839,7 @@ const AdminDashboard = () => {
                                         <button
                                             type="button"
                                             disabled={isSeedingHighDemand || isDisablingEmpty}
-                                            onClick={() => handleSeedHighDemand()}
+                                            onClick={() => handleSeedHighDemand(null, true)}
                                             className="btn-primary text-[11px] py-1.5 px-3 cursor-pointer"
                                         >
                                             <Sparkles size={12} /> {isSeedingHighDemand ? 'Populating...' : `Seed ${seedableCount} Packs`}

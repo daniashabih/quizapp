@@ -62,7 +62,9 @@ class AdminCategoriesScreen extends ConsumerWidget {
 
           final coverage = coverageAsync.valueOrNull;
           final hasBanner = coverage != null &&
-              (coverage.emptyCount > 0 || coverage.unusedOrDuplicateCount > 0);
+              (coverage.emptyCount > 0 ||
+                  coverage.seedableLowCoverageCategories.isNotEmpty ||
+                  coverage.unusedOrDuplicateCount > 0);
 
           return RefreshIndicator(
             onRefresh: () async {
@@ -92,7 +94,8 @@ class AdminCategoriesScreen extends ConsumerWidget {
     WidgetRef ref,
     QuestionCoverageSummary coverage,
   ) {
-    final seedableCount = coverage.seedableEmptyCategories.length;
+    final seedableCount = coverage.seedableTargetCategories.length;
+    final lowCount = coverage.seedableLowCoverageCategories.length;
     final unusedCount = coverage.unusedOrDuplicateCategories.length;
     return Container(
       padding: const EdgeInsets.all(14),
@@ -107,7 +110,7 @@ class AdminCategoriesScreen extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${coverage.emptyCount} Empty Enabled Track(s)${unusedCount > 0 ? ' · $unusedCount Unused/Duplicate' : ''}',
+            '${coverage.emptyCount} Empty Enabled Track(s)${lowCount > 0 ? ' · $lowCount Low (<15 Qs)' : ''}${unusedCount > 0 ? ' · $unusedCount Unused/Duplicate' : ''}',
             style: AppTextStyles.labelBold.copyWith(fontSize: 13.5),
           ),
           const SizedBox(height: 4),
@@ -128,7 +131,10 @@ class AdminCategoriesScreen extends ConsumerWidget {
                   onPressed: () async {
                     final msg = await ref
                         .read(adminControllerProvider.notifier)
-                        .seedHighDemandQuestions(onlyEmpty: true);
+                        .seedHighDemandQuestions(
+                          onlyEmpty: true,
+                          includeLowCoverage: true,
+                        );
                     if (context.mounted) {
                       if (msg != null) {
                         AppNotificationService.success(

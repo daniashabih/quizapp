@@ -129,3 +129,113 @@ test('3. Recommended Fix #3: Zero orphan sitemap pages in pre-rendered HTML & fu
     assert.ok(mobileFooter.includes("'/technologies/sql'"), 'Mobile LearningFooter must include SQL technology link');
     assert.ok(mobileFooter.includes("'/technologies/typescript'"), 'Mobile LearningFooter must include high-demand technology links');
 });
+
+test('4. Curated High-Demand Starter Packs cover 20 flagship tracks (500 verified MCQs, zero duplicates, valid answers)', () => {
+    const {
+        HIGH_DEMAND_TECH_NAMES,
+        getHighDemandPackName,
+        getHighDemandPack,
+        getAllHighDemandQuestions
+    } = require('../api/_models/techQuestions');
+    const Question = require('../api/_models/questionModel');
+
+    assert.strictEqual(HIGH_DEMAND_TECH_NAMES.length, 20, `Expected 20 curated packs, got ${HIGH_DEMAND_TECH_NAMES.length}`);
+    for (const requiredTrack of [
+        'CSS', 'Tailwind CSS', 'Bootstrap', 'TypeScript', 'Next.js',
+        'Angular', 'Vue', 'Laravel', 'Django', 'WordPress',
+        'Flutter', 'Docker', 'SQL', 'Git', 'GitHub',
+        'JavaScript', 'Python', 'Node.js', 'MySQL', 'Programming Fundamentals'
+    ]) {
+        assert.ok(
+            HIGH_DEMAND_TECH_NAMES.includes(requiredTrack),
+            `Missing starter pack for high-demand track: ${requiredTrack}`
+        );
+    }
+
+    assert.strictEqual(getHighDemandPackName('nodejs'), 'Node.js');
+    assert.strictEqual(getHighDemandPackName('tailwindcss'), 'Tailwind CSS');
+    assert.strictEqual(getHighDemandPackName('nextjs'), 'Next.js');
+    assert.strictEqual(getHighDemandPackName('vue.js'), 'Vue');
+
+    const allQuestions = getAllHighDemandQuestions();
+    assert.strictEqual(allQuestions.length, 500, `Expected 500 total starter questions, got ${allQuestions.length}`);
+
+    for (const track of HIGH_DEMAND_TECH_NAMES) {
+        const pack = getHighDemandPack(track);
+        assert.strictEqual(pack.length, 25, `Expected 25 questions for ${track}, got ${pack.length}`);
+        const seen = new Set();
+        const sessions = new Set();
+        for (const q of pack) {
+            assert.ok(q.questionText && q.questionText.length > 10, `Empty questionText in ${track}`);
+            const norm = Question.normalizeQuestionText(q.questionText);
+            assert.ok(!seen.has(norm), `Duplicate question detected in ${track}: ${q.questionText}`);
+            seen.add(norm);
+            assert.ok(Array.isArray(q.options) && q.options.length === 4, `Expected 4 options in ${track}`);
+            assert.ok(q.options.includes(q.correctAnswer), `correctAnswer not in options for ${track}: ${q.questionText}`);
+            assert.ok(q.explanation && q.explanation.length > 10, `Missing explanation in ${track}`);
+            sessions.add(q.session);
+        }
+        assert.deepStrictEqual([...sessions].sort(), [1, 2, 3], `${track} must span Sessions 1, 2, and 3`);
+    }
+});
+
+test('5. One-click SEO Empty/Low-Coverage Tech Auto-Fix works consistently across Backend, Web, and Mobile', () => {
+    const adminRoutes = readFile('api/_routes/adminRoutes.js');
+    assert.ok(adminRoutes.includes("'/seo/fix-empty-categories'"), 'adminRoutes.js must expose POST /seo/fix-empty-categories');
+
+    const seoController = readFile('api/_controllers/seoDashboardController.js');
+    assert.ok(seoController.includes('exports.fixEmptyTechCategories'), 'seoDashboardController.js must export fixEmptyTechCategories');
+    assert.ok(seoController.includes('seedHighDemandQuestionsCore'), 'fixEmptyTechCategories must call seedHighDemandQuestionsCore');
+    assert.ok(seoController.includes('disableEmptyCategoriesCore'), 'fixEmptyTechCategories must call disableEmptyCategoriesCore');
+
+    const auditService = require('../api/_services/seoAuditService');
+    const enriched = auditService.enrichCategoriesWithQuestionCounts(
+        [
+            { id: '1', name: 'React.js', isEnabled: true },
+            { id: '2', name: 'React', isEnabled: true },
+            { id: '3', name: 'JavaScript', isEnabled: true },
+            { id: '4', name: 'CSS', isEnabled: true },
+            { id: '5', name: 'Azure, Agile and DevOps, Dart', isEnabled: true }
+        ],
+        [
+            { category: 'React.js', _count: { _all: 399 } },
+            { category: 'JavaScript', _count: { _all: 6 } }
+        ]
+    );
+    const reactAlias = enriched.find(c => c.name === 'React');
+    const jsLow = enriched.find(c => c.name === 'JavaScript');
+    const cssEmpty = enriched.find(c => c.name === 'CSS');
+    const unusedCombined = enriched.find(c => c.name.includes(','));
+    assert.strictEqual(reactAlias.isDuplicateAlias, true, 'React should be flagged as duplicate alias of React.js');
+    assert.strictEqual(reactAlias.coveredByAlias, 'React.js');
+    assert.strictEqual(jsLow.hasStarterPack, true, 'JavaScript must expose a starter pack');
+    assert.strictEqual(jsLow.recommendedAction, 'seed', 'Low-coverage JavaScript (<15 Qs) should recommend seed');
+    assert.strictEqual(cssEmpty.hasStarterPack, true, 'CSS must expose a starter pack');
+    assert.strictEqual(unusedCombined.recommendedAction, 'disable', 'Empty combined track should recommend disable');
+
+    // Web parity checks
+    const webSeoService = readFile('src/services/seoService.js');
+    assert.ok(webSeoService.includes('/admin/seo/fix-empty-categories'), 'Web seoService must call /admin/seo/fix-empty-categories');
+    const webSeoDashboard = readFile('src/pages/seo/SeoDashboard.jsx');
+    assert.ok(webSeoDashboard.includes('handleFixEmptyCategories'), 'Web SeoDashboard must wire handleFixEmptyCategories');
+    const webSeoAudit = readFile('src/components/seo/SeoAuditSection.jsx');
+    assert.ok(webSeoAudit.includes('Auto-Fix & Re-Audit'), 'Web SeoAuditSection must offer Auto-Fix & Re-Audit');
+    assert.ok(webSeoAudit.includes('/admin?tab=categories'), 'Web SeoAuditSection must link to Manage Categories');
+    const webSeoContent = readFile('src/components/seo/SeoContentSection.jsx');
+    assert.ok(webSeoContent.includes('onFixEmptyCategories'), 'Web SeoContentSection must wire one-click starter pack & disable actions');
+
+    // Mobile parity checks
+    const mobileEndpoints = readFile('mobile/lib/core/constants/api_endpoints.dart');
+    assert.ok(mobileEndpoints.includes('/admin/seo/fix-empty-categories'), 'Mobile ApiEndpoints must include adminSeoFixEmptyCategories');
+    const mobileSeoService = readFile('mobile/lib/services/seo_service.dart');
+    assert.ok(mobileSeoService.includes('fixEmptyCategories'), 'Mobile SeoService must implement fixEmptyCategories');
+    const mobileSeoScreen = readFile('mobile/lib/screens/admin/seo/admin_seo_dashboard_screen.dart');
+    assert.ok(mobileSeoScreen.includes('_fixEmptyCategories'), 'Mobile AdminSeoDashboardScreen must wire _fixEmptyCategories');
+    const mobilePrimary = readFile('mobile/lib/screens/admin/seo/widgets/seo_sections_primary.dart');
+    assert.ok(mobilePrimary.includes('Technology Track Quiz Coverage'), 'Mobile SeoContentTab must render Technology Track Quiz Coverage');
+    assert.ok(mobilePrimary.includes('Auto-Fix & Re-Audit'), 'Mobile SeoAuditTab must offer Auto-Fix & Re-Audit');
+    const mobileSecondary = readFile('mobile/lib/screens/admin/seo/widgets/seo_sections_secondary.dart');
+    assert.ok(mobileSecondary.includes('audit_empty_tech_categories_opportunity'), 'Mobile SeoRecommendationsTab must surface quick actions');
+    const mobileAiGen = readFile('mobile/lib/screens/admin/admin_ai_generator_screen.dart');
+    assert.ok(mobileAiGen.includes('initialTopic') && mobileAiGen.includes('max: 20'), 'Mobile AdminAiGeneratorScreen must accept initialTopic and support up to 20 questions');
+});

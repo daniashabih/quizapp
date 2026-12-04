@@ -94,7 +94,7 @@ export default function Technologies() {
 
     usePageSeo({
         title: isDashboard
-            ? 'Dashboard Practice Quizzes & Tech Tracks | Hangbug'
+            ? 'Dashboard: Free Interactive Quizzes & Practice | Hangbug'
             : SEO_PAGES_CONFIG.technologies.title,
         description: isDashboard ? 'Practice your saved and available technology quiz tracks on Hangbug.' : technologyDescription,
         canonicalPath: isDashboard ? undefined : '/technologies',

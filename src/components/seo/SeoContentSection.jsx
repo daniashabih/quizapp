@@ -6,10 +6,19 @@ import {
     AlertTriangle,
     CheckCircle2,
     BookOpen,
-    ExternalLink
+    ExternalLink,
+    Sparkles,
+    EyeOff,
+    RefreshCw,
+    Wrench
 } from 'lucide-react';
 
-export default function SeoContentSection({ data, onNavigate }) {
+export default function SeoContentSection({
+    data,
+    onNavigate,
+    onFixEmptyCategories,
+    isFixingCategories = false
+}) {
     const content = data?.content || {};
     const articles = content.bestPerformingArticles || [];
     const organicPages = content.organicPages || [];
@@ -18,8 +27,19 @@ export default function SeoContentSection({ data, onNavigate }) {
     const missingMeta = content.missingMetaDescriptions || [];
     const titleIssues = content.duplicateOrMissingTitles || [];
     const techCoverage = Array.isArray(content.technologyCoverage) ? content.technologyCoverage : [];
-    const emptyTechTracks = techCoverage.filter(c => c.isEnabled !== false && Number(c.questionCount || 0) === 0);
-    const populatedTechTracks = techCoverage.filter(c => c.isEnabled !== false && Number(c.questionCount || 0) > 0);
+    const enabledTechTracks = techCoverage.filter(c => c.isEnabled !== false);
+    const emptyTechTracks = enabledTechTracks.filter(c => Number(c.questionCount || 0) === 0);
+    const lowCoverageTechTracks = enabledTechTracks.filter(c => {
+        const count = Number(c.questionCount || 0);
+        return count > 0 && count < 15;
+    });
+    const populatedTechTracks = enabledTechTracks.filter(c => Number(c.questionCount || 0) > 0);
+    const seedableGapTracks = enabledTechTracks.filter(
+        c => Boolean(c.hasStarterPack) && Number(c.questionCount || 0) < 15
+    );
+    const unusedOrDuplicateTracks = enabledTechTracks.filter(
+        c => (Number(c.questionCount || 0) === 0 && !c.hasStarterPack) || Boolean(c.isDuplicateAlias)
+    );
 
     return (
         <div className="space-y-6 animate-fade-up">
@@ -264,13 +284,35 @@ export default function SeoContentSection({ data, onNavigate }) {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h3 className="text-sm font-display font-bold text-[#17221F] dark:text-[#F3F6F4]">
-                                Technology Track Quiz Coverage ({populatedTechTracks.length} Populated · {emptyTechTracks.length} Empty)
+                                Technology Track Quiz Coverage ({populatedTechTracks.length} Populated · {emptyTechTracks.length} Empty{lowCoverageTechTracks.length > 0 ? ` · ${lowCoverageTechTracks.length} Low (<15)` : ''})
                             </h3>
                             <p className="text-[11px] text-[#75817C] dark:text-[#8FA69C]">
-                                Enabled MongoDB categories and live quiz question counts. Populate 0-question tracks via Questions Bank or AI Generator.
+                                Enabled MongoDB categories and live quiz question counts. Populate 0-question or low-coverage tracks via starter packs, Questions Bank, or AI Generator, or disable unused/duplicate categories.
                             </p>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                            {onFixEmptyCategories && seedableGapTracks.length > 0 && (
+                                <button
+                                    type="button"
+                                    disabled={isFixingCategories}
+                                    onClick={() => onFixEmptyCategories({ mode: 'seed', includeLowCoverage: true })}
+                                    className="px-3 py-1.5 rounded-xl bg-[#193D35] hover:bg-[#2F806B] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                                >
+                                    {isFixingCategories ? <RefreshCw size={12} className="animate-spin" /> : <Sparkles size={12} />}
+                                    <span>Seed {seedableGapTracks.length} High-Demand Packs</span>
+                                </button>
+                            )}
+                            {onFixEmptyCategories && unusedOrDuplicateTracks.length > 0 && (
+                                <button
+                                    type="button"
+                                    disabled={isFixingCategories}
+                                    onClick={() => onFixEmptyCategories({ mode: 'disable', onlyNonStarter: true })}
+                                    className="px-3 py-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                                >
+                                    <EyeOff size={12} />
+                                    <span>Disable {unusedOrDuplicateTracks.length} Unused</span>
+                                </button>
+                            )}
                             <Link
                                 to="/admin?tab=questions"
                                 className="px-3 py-1.5 rounded-xl border border-[#E4EAE6] dark:border-[#2A3832] bg-[#F7F8F6] dark:bg-[#141D19] text-xs font-semibold text-[#193D35] dark:text-emerald-300 hover:border-[#2F806B]"
@@ -278,8 +320,14 @@ export default function SeoContentSection({ data, onNavigate }) {
                                 Questions Bank
                             </Link>
                             <Link
+                                to="/admin?tab=categories"
+                                className="px-3 py-1.5 rounded-xl border border-[#E4EAE6] dark:border-[#2A3832] bg-[#F7F8F6] dark:bg-[#141D19] text-xs font-semibold text-[#193D35] dark:text-emerald-300 hover:border-[#2F806B] inline-flex items-center gap-1"
+                            >
+                                <Wrench size={11} /> Manage Categories
+                            </Link>
+                            <Link
                                 to="/admin?tab=ai&count=15"
-                                className="px-3 py-1.5 rounded-xl bg-[#193D35] hover:bg-[#2F806B] text-white text-xs font-semibold"
+                                className="px-3 py-1.5 rounded-xl bg-[#2F806B] hover:bg-[#193D35] text-white text-xs font-semibold"
                             >
                                 AI Generator
                             </Link>
@@ -287,38 +335,69 @@ export default function SeoContentSection({ data, onNavigate }) {
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
-                        {techCoverage.filter(c => c.isEnabled !== false).map((cat) => {
+                        {enabledTechTracks.map((cat) => {
                             const count = Number(cat.questionCount || 0);
                             const isEmpty = count === 0;
                             const isLow = count > 0 && count < 15;
+                            const isAlias = Boolean(cat.isDuplicateAlias);
+                            const hasPack = Boolean(cat.hasStarterPack && (isEmpty || isLow));
                             return (
                                 <div
                                     key={cat.id || cat.name}
                                     className={`p-3 rounded-xl border flex flex-col justify-between gap-2 ${
-                                        isEmpty
+                                        isEmpty || isAlias
                                             ? 'bg-[#FEF5E7]/70 dark:bg-amber-950/25 border-[#F8DFB6] dark:border-amber-800/40'
                                             : isLow
-                                                ? 'bg-[#F7F8F6] dark:bg-[#141D19] border-[#E4EAE6] dark:border-[#2A3832]'
+                                                ? 'bg-[#F7F8F6] dark:bg-[#141D19] border-amber-300/60 dark:border-amber-700/40'
                                                 : 'bg-[#E5F2EC]/45 dark:bg-[#1F352E]/40 border-[#BBE0CE] dark:border-[#2A3832]'
                                     }`}
                                 >
                                     <div className="min-w-0">
-                                        <p className="font-semibold text-[#17221F] dark:text-[#F3F6F4] truncate">{cat.name}</p>
+                                        <p className="font-semibold text-[#17221F] dark:text-[#F3F6F4] truncate" title={cat.name}>{cat.name}</p>
                                         <p className={`text-[11px] font-bold mt-0.5 ${
-                                            isEmpty ? 'text-[#B45309]' : isLow ? 'text-[#75817C]' : 'text-[#2F806B]'
+                                            isEmpty || isAlias ? 'text-[#B45309]' : isLow ? 'text-amber-700 dark:text-amber-300' : 'text-[#2F806B]'
                                         }`}>
-                                            {count} Qs
+                                            {isAlias ? `Alias of ${cat.coveredByAlias}` : `${count} Qs${isLow ? ' (Low)' : ''}`}
                                         </p>
                                     </div>
-                                    {isEmpty && (
-                                        <Link
-                                            to={`/admin?tab=ai&topic=${encodeURIComponent(cat.name)}&count=15`}
-                                            className="text-[11px] font-semibold text-[#193D35] dark:text-emerald-300 hover:underline inline-flex items-center gap-1"
-                                        >
-                                            <span>Fill via AI</span>
-                                            <ExternalLink size={10} />
-                                        </Link>
-                                    )}
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        {hasPack && onFixEmptyCategories && (
+                                            <button
+                                                type="button"
+                                                disabled={isFixingCategories}
+                                                onClick={() => onFixEmptyCategories({
+                                                    mode: 'seed',
+                                                    categories: [cat.starterPackName || cat.name],
+                                                    onlyEmpty: false
+                                                })}
+                                                className="px-2 py-0.5 rounded-md bg-[#193D35] hover:bg-[#2F806B] text-white text-[10px] font-semibold cursor-pointer disabled:opacity-60"
+                                            >
+                                                +{cat.starterPackCount || 25} Pack
+                                            </button>
+                                        )}
+                                        {(isEmpty || isLow) && !isAlias && (
+                                            <Link
+                                                to={`/admin?tab=ai&topic=${encodeURIComponent(cat.name)}&count=15`}
+                                                className="text-[10px] font-semibold text-[#193D35] dark:text-emerald-300 hover:underline inline-flex items-center gap-0.5"
+                                            >
+                                                <span>Fill via AI</span>
+                                                <ExternalLink size={10} />
+                                            </Link>
+                                        )}
+                                        {(isEmpty || isAlias) && cat.id && onFixEmptyCategories && (
+                                            <button
+                                                type="button"
+                                                disabled={isFixingCategories}
+                                                onClick={() => onFixEmptyCategories({
+                                                    mode: 'disable',
+                                                    categoryIds: [cat.id]
+                                                })}
+                                                className="px-1.5 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-200 text-[10px] font-semibold cursor-pointer disabled:opacity-60"
+                                            >
+                                                Disable
+                                            </button>
+                                        )}
+                                    </div>
                                 </div>
                             );
                         })}

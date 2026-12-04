@@ -26,7 +26,8 @@ const {
     getLatestAndPreviousAuditRuns,
     buildPrioritizedRecommendations,
     toggleRecommendationState,
-    inspectTargetUrlLive
+    inspectTargetUrlLive,
+    reconcileLiveTechCoverageIntoAudit
 } = require('../_services/seoAuditService');
 const {
     listCompetitors,
@@ -34,6 +35,11 @@ const {
     refreshCompetitor,
     deleteCompetitor
 } = require('../_services/seoCompetitorService');
+const {
+    seedHighDemandQuestionsCore,
+    computeQuestionCoverageSummary
+} = require('./questionController');
+const { disableEmptyCategoriesCore } = require('./categoryController');
 
 function buildOverviewMetrics({ config, latestAudit, previousAudit, gscData, ga4Data, backlinksData }) {
     const technicalIssuesCount = latestAudit ? (latestAudit.criticalCount + latestAudit.warningCount) : 0;
@@ -377,6 +383,8 @@ exports.getSeoDashboard = async (req, res) => {
                 gscData,
                 useLiveHttp: false // Fast deterministic initial audit on first open; user clicks "Run New Audit" for full live HTTP crawl
             });
+        } else {
+            latestAudit = await reconcileLiveTechCoverageIntoAudit(latestAudit);
         }
 
         const aiVisibility = await getAiVisibilityData(config, latestAudit?.summary?.aiReadinessChecks || []);
@@ -887,6 +895,102 @@ exports.clearImportedBacklinks = async (req, res) => {
         res.status(400).json({
             success: false,
             message: error.message || 'Unable to clear imported GSC Links report.'
+        });
+    }
+};
+
+/**
+ * POST /api/admin/seo/fix-empty-categories
+ * One-click resolution for the SEO Audit "empty_tech_categories_opportunity" finding:
+ * populates verified high-demand starter packs, disables unused/duplicate empty categories,
+ * and re-runs a fast deterministic SEO audit so Web & Mobile SEO Dashboards reflect updates immediately.
+ */
+exports.fixEmptyTechCategories = async (req, res) => {
+    try {
+        const {
+            domain: rawDomain,
+            mode = 'both',
+            categories = null,
+            categoryIds = null,
+            onlyEmpty = true,
+            includeLowCoverage = false,
+            onlyNonStarter = true,
+            reaudit = true
+        } = req.body || {};
+
+        const cleanMode = ['seed', 'disable', 'both'].includes(String(mode || '').toLowerCase())
+            ? String(mode).toLowerCase()
+            : 'both';
+        const domain = normalizeDomain(rawDomain || DEFAULT_DOMAIN);
+
+        let seeded = null;
+        let disabled = null;
+
+        if (cleanMode === 'seed' || cleanMode === 'both') {
+            seeded = await seedHighDemandQuestionsCore({
+                categories: Array.isArray(categories) && categories.length > 0 ? categories : null,
+                onlyEmpty: Array.isArray(categories) && categories.length > 0 ? false : Boolean(onlyEmpty),
+                includeLowCoverage: Boolean(includeLowCoverage)
+            });
+        }
+
+        if (cleanMode === 'disable' || cleanMode === 'both') {
+            disabled = await disableEmptyCategoriesCore({
+                categoryIds: Array.isArray(categoryIds) && categoryIds.length > 0 ? categoryIds : null,
+                onlyNonStarter: Array.isArray(categoryIds) && categoryIds.length > 0 ? false : Boolean(onlyNonStarter)
+            });
+        }
+
+        const coverage = await computeQuestionCoverageSummary();
+        let auditRun = null;
+
+        if (reaudit !== false) {
+            const config = await getProjectConfig(domain);
+            const dateRange = resolveDateRange('28d');
+            const gscData = await fetchSearchConsolePerformance(config, dateRange).catch(() => null);
+            auditRun = await runFullSeoAudit({
+                domain,
+                config,
+                gscData,
+                useLiveHttp: false
+            });
+        }
+
+        const summaryParts = [];
+        if (seeded) {
+            if (seeded.inserted > 0) {
+                const tracksPopulated = (seeded.resultsByCategory || []).filter(r => r.inserted > 0).length;
+                summaryParts.push(`Added ${seeded.inserted} verified question(s) across ${tracksPopulated} high-demand track(s)`);
+            } else if (cleanMode === 'seed') {
+                summaryParts.push(seeded.message);
+            }
+        }
+        if (disabled) {
+            if (disabled.disabledCount > 0) {
+                summaryParts.push(`disabled ${disabled.disabledCount} unused/duplicate empty categor${disabled.disabledCount === 1 ? 'y' : 'ies'}`);
+            } else if (cleanMode === 'disable') {
+                summaryParts.push(disabled.message);
+            }
+        }
+
+        const combinedMessage = summaryParts.length > 0
+            ? `${summaryParts.join(' and ')}.${auditRun ? ' SEO audit refreshed.' : ''}`
+            : `All curated high-demand tracks are already populated and no unused/duplicate categories needed disabling.${auditRun ? ' SEO audit refreshed.' : ''}`;
+
+        res.json({
+            success: true,
+            mode: cleanMode,
+            message: combinedMessage,
+            seeded,
+            disabled,
+            coverage,
+            audit: auditRun
+        });
+    } catch (error) {
+        console.error('[SEO Fix Empty Categories Error]:', redactPageSpeedApiKey(error?.message || 'Fix error'));
+        res.status(error?.status || 500).json({
+            success: false,
+            message: redactPageSpeedApiKey(error?.message || 'Failed to apply recommended technology coverage fix.')
         });
     }
 };

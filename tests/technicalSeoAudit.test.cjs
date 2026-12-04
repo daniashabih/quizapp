@@ -13,17 +13,19 @@ function readFile(relPath) {
 test('1. Technical SEO: Unique titles and meta descriptions for public pages', () => {
     const seoConfigContent = readFile('src/config/seoPagesConfig.js');
     const publicPages = [
-        { file: 'src/pages/Landing.jsx', title: 'SEO_PAGES_CONFIG.home.title' },
-        { file: 'src/pages/quiz/Technologies.jsx', title: 'SEO_PAGES_CONFIG.technologies.title', configTitle: 'All Tech Quizzes: Free Interactive Practice & Certificates' },
-        { file: 'src/pages/quiz/TechnologyDetail.jsx', title: 'Free Interactive Tech Quiz Practice & Certificates | Hangbug' },
-        { file: 'src/pages/games/GamesHub.jsx', title: 'Free Interactive Coding Games & Typing Practice | Hangbug' },
-        { file: 'src/pages/games/GamePlayer.jsx', title: 'formatGameSeoTitle(', configTitle: 'Developer Typing Challenge' },
-        { file: 'src/pages/leaderboard/Leaderboard.jsx', title: 'Global Developer Leaderboard & Rankings — Hangbug' },
-        { file: 'src/pages/legal/AboutUs.jsx', title: 'About Hangbug: Free Interactive Quizzes & Certificates' },
-        { file: 'src/pages/legal/ContactUs.jsx', title: 'Contact Support & Inquiries — Hangbug Coding Quiz Platform' },
+        { file: 'src/pages/Landing.jsx', title: 'SEO_PAGES_CONFIG.home.title', configTitle: 'Hangbug: Free Interactive Quizzes, Practice & Certificates' },
+        { file: 'src/pages/quiz/Technologies.jsx', title: 'SEO_PAGES_CONFIG.technologies.title', configTitle: 'Interactive Tech Quizzes: Free Practice & Certificates' },
+        { file: 'src/pages/quiz/TechnologyDetail.jsx', title: 'SEO_PAGES_CONFIG.technologies.title' },
+        { file: 'src/pages/games/GamesHub.jsx', title: 'SEO_PAGES_CONFIG.games.title', configTitle: 'Interactive Coding & Typing Games: Free Practice | Hangbug' },
+        { file: 'src/pages/games/GamePlayer.jsx', title: 'formatGameSeoTitle(', configTitle: 'Free Interactive Typing Practice' },
+        { file: 'src/pages/leaderboard/Leaderboard.jsx', title: 'SEO_PAGES_CONFIG.leaderboard.title', configTitle: 'Quiz Leaderboard: Free Practice & Certificates | Hangbug' },
+        { file: 'src/pages/legal/AboutUs.jsx', title: 'SEO_PAGES_CONFIG.about.title', configTitle: 'About Hangbug: Free Interactive Quiz Practice & Certificates' },
+        { file: 'src/pages/legal/ContactUs.jsx', title: 'SEO_PAGES_CONFIG.contact.title', configTitle: 'Contact Hangbug: Quiz Practice & Certificate Support' },
         { file: 'src/pages/legal/PrivacyPolicy.jsx', title: 'Privacy Policy — Hangbug Data Protection & Cookie Policy' },
         { file: 'src/pages/legal/TermsOfService.jsx', title: 'Terms of Service — Hangbug Platform Terms & Conditions' },
-        { file: 'src/pages/certificates/CertificateView.jsx', title: 'Free Coding Certificates: Earn & Verify Online | Hangbug' }
+        { file: 'src/pages/certificates/CertificateView.jsx', title: 'SEO_PAGES_CONFIG.certificateInfo.title', configTitle: 'Earn Free Interactive Quiz Certificates Online | Hangbug' },
+        { file: 'src/pages/blog/BlogList.jsx', title: 'SEO_PAGES_CONFIG.resources.title', configTitle: 'Coding Tutorials & Free Interactive Quiz Practice | Hangbug' },
+        { file: 'src/pages/questions/QuestionsHub.jsx', title: 'QUESTIONS_HUB_TITLE', configTitle: 'Programming Q&A: Free Interactive Quiz Practice | Hangbug' }
     ];
 
     for (const page of publicPages) {
@@ -384,9 +386,9 @@ test('18. Brand Identity & AI Overview Accuracy: Official Hangbug title, meta de
     const landing = readFile('src/pages/Landing.jsx');
     const about = readFile('src/pages/legal/AboutUs.jsx');
 
-    const officialTitle = 'Free Interactive Coding Quiz Practice & Certificates';
+    const officialTitle = 'Hangbug: Free Interactive Quizzes, Practice & Certificates';
     const officialTitleHtml = officialTitle.replace(/&/g, '&amp;');
-    const officialDesc = 'Learn programming, practice interactive technology quizzes, play coding games, track your progress, and earn score-based certificates with Hangbug.';
+    const officialDesc = 'HANGBUG is a programming quiz and coding practice platform where developers, students and technology enthusiasts test knowledge through quizzes and games.';
 
     assert.ok(indexHtml.includes(`<title>${officialTitleHtml}</title>`), 'index.html must use official Hangbug title');
     assert.ok(indexHtml.includes(`content="${officialDesc}"`), 'index.html must use official Hangbug meta description');
@@ -634,9 +636,9 @@ test('28. Homepage SEO Verification: Metadata, H1 hierarchy, canonical, Open Gra
         require('node:url').pathToFileURL(path.join(ROOT_DIR, 'src', 'utils', 'structuredData.js')).href
     );
 
-    const expectedTitle = 'Free Interactive Coding Quiz Practice & Certificates';
+    const expectedTitle = 'Hangbug: Free Interactive Quizzes, Practice & Certificates';
     const expectedTitleHtml = expectedTitle.replace(/&/g, '&amp;');
-    const expectedDesc = 'Learn programming, practice interactive technology quizzes, play coding games, track your progress, and earn score-based certificates with Hangbug.';
+    const expectedDesc = 'HANGBUG is a programming quiz and coding practice platform where developers, students and technology enthusiasts test knowledge through quizzes and games.';
     const expectedH1 = 'Learn Programming, Practice Tech Quizzes & Earn Certificates';
 
     const distHome = readFile('dist/index.html');
@@ -935,33 +937,111 @@ test('31. Structured Data Coverage: Public pages pass schemaType/breadcrumbs/art
     assert.ok(!/<script id="hangbug-jsonld"/i.test(noindexHtml), '/login noindex SSR HTML must omit #hangbug-jsonld');
 });
 
-test('29. CTR Title Messaging: core and technology titles highlight interactive quizzes, free practice, and certificates', async () => {
-    const { SEO_PAGES_CONFIG, TECHNOLOGY_SEO_SLUGS } = await import(
+test('32. CTR Title Messaging: all core, technology, game, blog, Q&A, and mobile titles highlight interactive quizzes, free practice, and certificates', async () => {
+    const {
+        SEO_PAGES_CONFIG,
+        TECHNOLOGY_SEO_SLUGS,
+        QUESTIONS_HUB_TITLE,
+        formatGameSeoTitle,
+        formatBlogSeoTitle
+    } = await import(
         require('node:url').pathToFileURL(path.join(ROOT_DIR, 'src', 'config', 'seoPagesConfig.js')).href
     );
-    const { buildTechnologyQuizFallbackTitle } = require('../api/_utils/publicPageSeoRenderer');
+    const {
+        GAMES_SEO_LIST,
+        buildTechnologyQuizFallbackTitle
+    } = require('../api/_utils/publicPageSeoRenderer');
+    const {
+        BLOG_LIST_TITLE,
+        buildArticleSeoTitle,
+        formatGameSeoTitle: serverFormatGameSeoTitle
+    } = require('../api/_utils/blogSeoRenderer');
+    const { QUESTIONS_HUB_TITLE: SERVER_QUESTIONS_HUB_TITLE } = require('../api/_utils/aeoSeoRenderer');
+    const { INITIAL_BLOG_ARTICLES } = require('../api/_models/blogArticles/initialBlogArticles');
+    const { AEO_QUESTIONS } = require('../api/_data/aeoQuestionsData');
 
-    const assertCtrMessaging = (label, title) => {
+    const assertFullCtrMessaging = (label, title) => {
         assert.ok(title.length >= 45 && title.length <= 60, `${label} title length ${title.length} outside 45–60: ${title}`);
         assert.ok(/\bfree\b/i.test(title), `${label} title must mention Free: ${title}`);
         assert.ok(/\bquiz(zes)?\b/i.test(title), `${label} title must mention Quiz/Quizzes: ${title}`);
+        assert.ok(/\bpractice\b/i.test(title), `${label} title must mention Practice: ${title}`);
         assert.ok(/\bcertificates?\b/i.test(title), `${label} title must mention Certificate(s): ${title}`);
         assert.ok(/\binteractive\b/i.test(title), `${label} title must mention Interactive: ${title}`);
     };
 
-    assertCtrMessaging('home', SEO_PAGES_CONFIG.home.title);
-    assert.ok(/\bpractice\b/i.test(SEO_PAGES_CONFIG.home.title), 'home title must mention Practice');
-    assertCtrMessaging('technologies', SEO_PAGES_CONFIG.technologies.title);
-    assert.ok(/\bpractice\b/i.test(SEO_PAGES_CONFIG.technologies.title), 'technologies title must mention Practice');
-    assertCtrMessaging('about', SEO_PAGES_CONFIG.about.title);
+    assertFullCtrMessaging('home', SEO_PAGES_CONFIG.home.title);
+    assertFullCtrMessaging('technologies', SEO_PAGES_CONFIG.technologies.title);
+    assertFullCtrMessaging('about', SEO_PAGES_CONFIG.about.title);
 
     for (const slug of TECHNOLOGY_SEO_SLUGS) {
-        assertCtrMessaging(`technology ${slug}`, SEO_PAGES_CONFIG[slug].title);
+        assertFullCtrMessaging(`technology ${slug}`, SEO_PAGES_CONFIG[slug].title);
     }
 
+    // Core non-legal pages
+    assert.strictEqual(SEO_PAGES_CONFIG.resources.title, BLOG_LIST_TITLE);
+    assert.strictEqual(QUESTIONS_HUB_TITLE, SERVER_QUESTIONS_HUB_TITLE);
+    for (const [label, title] of [
+        ['games', SEO_PAGES_CONFIG.games.title],
+        ['blog', BLOG_LIST_TITLE],
+        ['questions', QUESTIONS_HUB_TITLE],
+        ['leaderboard', SEO_PAGES_CONFIG.leaderboard.title],
+        ['certificateInfo', SEO_PAGES_CONFIG.certificateInfo.title],
+        ['contact', SEO_PAGES_CONFIG.contact.title]
+    ]) {
+        assert.ok(title.length >= 45 && title.length <= 60, `${label} title length ${title.length} outside 45–60: ${title}`);
+    }
+    assert.ok(/interactive/i.test(SEO_PAGES_CONFIG.games.title) && /free practice/i.test(SEO_PAGES_CONFIG.games.title));
+    assert.ok(/free/i.test(SEO_PAGES_CONFIG.leaderboard.title) && /quiz/i.test(SEO_PAGES_CONFIG.leaderboard.title) && /certificates/i.test(SEO_PAGES_CONFIG.leaderboard.title));
+    assert.ok(/free/i.test(SEO_PAGES_CONFIG.certificateInfo.title) && /interactive/i.test(SEO_PAGES_CONFIG.certificateInfo.title) && /quiz/i.test(SEO_PAGES_CONFIG.certificateInfo.title) && /certificates/i.test(SEO_PAGES_CONFIG.certificateInfo.title));
+    assert.ok(/free interactive quiz practice/i.test(BLOG_LIST_TITLE));
+    assert.ok(/free interactive quiz practice/i.test(QUESTIONS_HUB_TITLE));
+
+    // Games titles (Web & Server parity)
+    for (const game of GAMES_SEO_LIST) {
+        const clientTitle = formatGameSeoTitle(game.name, game.category);
+        const serverTitle = serverFormatGameSeoTitle(game.name, game.category);
+        assert.strictEqual(clientTitle, serverTitle, `Game title mismatch for ${game.slug}`);
+        assert.ok(clientTitle.length >= 45 && clientTitle.length <= 60, `Game ${game.slug} title length ${clientTitle.length} outside 45–60: ${clientTitle}`);
+        assert.ok(/\bfree\b/i.test(clientTitle) && /\binteractive\b/i.test(clientTitle) && /\bpractice\b/i.test(clientTitle), `Game ${game.slug} must highlight Free Interactive Practice: ${clientTitle}`);
+    }
+
+    // Blog article titles & legacy DB title upgrade compatibility
+    for (const article of INITIAL_BLOG_ARTICLES) {
+        const title = buildArticleSeoTitle(article);
+        assert.ok(title.length >= 45 && title.length <= 60, `Blog ${article.slug} title length ${title.length} outside 45–60: ${title}`);
+        assert.ok(/\bfree\b/i.test(title) && (/\bquiz\b/i.test(title) || /\bpractice\b/i.test(title)), `Blog ${article.slug} title must highlight free quiz/practice: ${title}`);
+    }
+    assert.strictEqual(
+        buildArticleSeoTitle({ title: 'HTML Tutorial for Beginners', seoTitle: 'HTML Tutorial for Beginners: Learn HTML5 | Hangbug' }),
+        'HTML Tutorial for Beginners: Free Interactive Quiz | Hangbug'
+    );
+    assert.strictEqual(
+        formatBlogSeoTitle('HTML Tutorial for Beginners: Learn HTML5 | Hangbug', 'HTML Tutorial for Beginners'),
+        'HTML Tutorial for Beginners: Free Interactive Quiz | Hangbug'
+    );
+    assert.strictEqual(
+        buildArticleSeoTitle({ title: 'Custom Guide', seoTitle: 'Custom Admin Title | Hangbug' }),
+        'Custom Admin Title | Hangbug'
+    );
+
+    // AEO question titles
+    for (const q of AEO_QUESTIONS) {
+        assert.ok(q.seoTitle.length >= 45 && q.seoTitle.length <= 60, `AEO ${q.slug} seoTitle length ${q.seoTitle.length} outside 45–60: ${q.seoTitle}`);
+        assert.ok(/\bfree\b/i.test(q.seoTitle) || /\bpractice\b/i.test(q.seoTitle), `AEO ${q.slug} seoTitle must highlight free/practice: ${q.seoTitle}`);
+    }
+
+    // Dynamic fallback titles for arbitrary technologies
     for (const name of ['C#', 'Node.js', 'SQL Server', 'Material UI', 'Programming Logic']) {
         const fallback = buildTechnologyQuizFallbackTitle(name);
         assert.ok(fallback.length <= 60, `Fallback title for ${name} must be <= 60 chars: ${fallback}`);
-        assert.ok(/free/i.test(fallback) && /quiz/i.test(fallback) && /certificate/i.test(fallback), `Fallback title for ${name} must highlight free quiz + certificate: ${fallback}`);
+        assert.ok(/free/i.test(fallback) && /interactive/i.test(fallback) && /quiz/i.test(fallback) && /certificate/i.test(fallback), `Fallback title for ${name} must highlight free interactive quiz + certificate: ${fallback}`);
     }
+
+    // Cross-platform Flutter mobile parity check
+    const mobileKb = readFile('mobile/lib/core/constants/brand_knowledge_base.dart');
+    const mobileStrings = readFile('mobile/lib/core/constants/app_strings.dart');
+    assert.ok(mobileKb.includes(SEO_PAGES_CONFIG.home.title), 'Mobile BrandKnowledgeBase must mirror official homepage title');
+    assert.ok(mobileStrings.includes('Free Interactive Quizzes & Certificates'), 'Mobile AppStrings must include Explore subtitle');
+    assert.ok(mobileStrings.includes('Free Interactive Coding Practice'), 'Mobile AppStrings must include Games subtitle');
+    assert.ok(mobileStrings.includes('Free Interactive Quiz Credentials'), 'Mobile AppStrings must include Certificates subtitle');
 });

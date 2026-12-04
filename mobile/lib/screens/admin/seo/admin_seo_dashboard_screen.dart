@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/app_text_styles.dart';
 import '../../../models/seo_dashboard_model.dart';
+import '../../../providers/admin_provider.dart';
+import '../../../providers/dashboard_provider.dart';
 import '../../../providers/seo_provider.dart';
 import '../../../services/notification_service.dart';
 import '../../../widgets/animated_theme_toggle.dart';
@@ -24,6 +26,7 @@ class _AdminSeoDashboardScreenState
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool _runningAudit = false;
   bool _refreshingAiVisibility = false;
+  bool _fixingEmptyCategories = false;
 
   Future<void> _runAudit() async {
     if (_runningAudit) return;
@@ -47,6 +50,49 @@ class _AdminSeoDashboardScreenState
       );
     } finally {
       if (mounted) setState(() => _runningAudit = false);
+    }
+  }
+
+  Future<void> _fixEmptyCategories({
+    String mode = 'both',
+    List<String>? categories,
+    List<String>? categoryIds,
+    bool onlyEmpty = true,
+    bool includeLowCoverage = false,
+    bool onlyNonStarter = true,
+  }) async {
+    if (_fixingEmptyCategories) return;
+    setState(() => _fixingEmptyCategories = true);
+    try {
+      final domain = ref.read(seoDomainProvider);
+      final msg = await ref.read(seoServiceProvider).fixEmptyCategories(
+            domain: domain,
+            mode: mode,
+            categories: categories,
+            categoryIds: categoryIds,
+            onlyEmpty: onlyEmpty,
+            includeLowCoverage: includeLowCoverage,
+            onlyNonStarter: onlyNonStarter,
+            reaudit: true,
+          );
+      ref.invalidate(seoDashboardProvider);
+      ref.invalidate(categoriesProvider);
+      ref.invalidate(adminQuestionCoverageProvider);
+      ref.invalidate(adminQuestionsProvider);
+      ref.invalidate(adminDashboardProvider);
+      AppNotificationService.success(
+        id: 'seo-fix-empty-ok',
+        title: 'Technology Coverage Updated',
+        message: msg,
+      );
+    } catch (e) {
+      AppNotificationService.error(
+        id: 'seo-fix-empty-err',
+        title: 'Update Failed',
+        message: e.toString().replaceFirst('Exception: ', ''),
+      );
+    } finally {
+      if (mounted) setState(() => _fixingEmptyCategories = false);
     }
   }
 
@@ -347,11 +393,17 @@ class _AdminSeoDashboardScreenState
           data: data,
           isAuditing: _runningAudit,
           onRunAudit: _runAudit,
+          onFixEmptyCategories: _fixEmptyCategories,
+          isFixingCategories: _fixingEmptyCategories,
         );
       case 'indexing':
         return SeoIndexingTab(data: data, onInspectUrl: _inspectUrl);
       case 'content':
-        return SeoContentTab(data: data);
+        return SeoContentTab(
+          data: data,
+          onFixEmptyCategories: _fixEmptyCategories,
+          isFixingCategories: _fixingEmptyCategories,
+        );
       case 'technical':
         return SeoTechnicalTab(
           data: data,
@@ -387,6 +439,8 @@ class _AdminSeoDashboardScreenState
         return SeoRecommendationsTab(
           data: data,
           onToggle: _toggleRecommendation,
+          onFixEmptyCategories: _fixEmptyCategories,
+          isFixingCategories: _fixingEmptyCategories,
         );
       case 'settings':
         final settingsAsync = ref.watch(seoSettingsProvider);

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../providers/aeo_provider.dart';
 import '../../widgets/error_state_widget.dart';
@@ -45,7 +46,21 @@ class _QuestionsHubScreenState extends ConsumerState<QuestionsHubScreen> {
     return Scaffold(
       backgroundColor: context.scaffoldBgColor,
       appBar: AppBar(
-        title: const Text('Programming Q&A'),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('Programming Q&A'),
+            Text(
+              AppStrings.questionsSubtitle,
+              style: AppTextStyles.bodySmall.copyWith(
+                fontSize: 11,
+                color: context.textSecondaryColor,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
         centerTitle: false,
       ),
       body: catalogAsync.when(

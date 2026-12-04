@@ -27,7 +27,10 @@ class _AdminQuestionsScreenState extends ConsumerState<AdminQuestionsScreen> {
   bool _isSeeding = false;
   bool _isDisablingEmpty = false;
 
-  Future<void> _handleSeedHighDemand([List<String>? targetCategories]) async {
+  Future<void> _handleSeedHighDemand([
+    List<String>? targetCategories,
+    bool includeLowCoverage = true,
+  ]) async {
     if (_isSeeding || _isDisablingEmpty) return;
     setState(() => _isSeeding = true);
     try {
@@ -36,6 +39,7 @@ class _AdminQuestionsScreenState extends ConsumerState<AdminQuestionsScreen> {
           .seedHighDemandQuestions(
             categories: targetCategories,
             onlyEmpty: targetCategories == null || targetCategories.isEmpty,
+            includeLowCoverage: includeLowCoverage,
           );
       if (!mounted) return;
       if (msg != null) {
@@ -86,7 +90,8 @@ class _AdminQuestionsScreenState extends ConsumerState<AdminQuestionsScreen> {
   Widget _buildCoverageBanner(QuestionCoverageSummary coverage) {
     final gaps = coverage.combinedGapCategories;
     if (gaps.isEmpty) return const SizedBox.shrink();
-    final seedableCount = coverage.seedableEmptyCategories.length;
+    final seedableCount = coverage.seedableTargetCategories.length;
+    final lowCount = coverage.seedableLowCoverageCategories.length;
     final unusedCount = coverage.unusedOrDuplicateCategories.length;
 
     return Container(
@@ -109,7 +114,7 @@ class _AdminQuestionsScreenState extends ConsumerState<AdminQuestionsScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  '${coverage.emptyCount} Empty Track(s)${unusedCount > 0 ? ' · $unusedCount Unused/Duplicate' : ''}',
+                  '${coverage.emptyCount} Empty Track(s)${lowCount > 0 ? ' · $lowCount Low (<15 Qs)' : ''}${unusedCount > 0 ? ' · $unusedCount Unused/Duplicate' : ''}',
                   style: AppTextStyles.labelBold.copyWith(fontSize: 13.5),
                 ),
               ),
@@ -232,7 +237,33 @@ class _AdminQuestionsScreenState extends ConsumerState<AdminQuestionsScreen> {
                             ),
                           ),
                         ),
-                      if (item.canDisable) ...[
+                      if (!item.isDuplicateAlias) ...[
+                        const SizedBox(width: 4),
+                        InkWell(
+                          onTap: () => context.push(
+                            '/admin/ai-generator?topic=${Uri.encodeComponent(item.name)}&count=15',
+                          ),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: context.brandAccentColor
+                                  .withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              'AI',
+                              style: TextStyle(
+                                color: context.brandAccentColor,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                      if (item.canDisable &&
+                          (item.questionCount == 0 || item.isDuplicateAlias)) ...[
                         const SizedBox(width: 4),
                         InkWell(
                           onTap: (_isSeeding || _isDisablingEmpty)

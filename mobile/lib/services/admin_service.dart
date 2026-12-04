@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import '../core/constants/api_endpoints.dart';
 import '../core/network/api_client.dart';
 import '../models/admin_models.dart';
@@ -126,6 +127,7 @@ class AdminService {
         'difficulty': difficulty,
         'count': count,
       },
+      options: Options(receiveTimeout: const Duration(seconds: 60)),
     );
   }
 
@@ -139,12 +141,17 @@ class AdminService {
   Future<String> seedHighDemandQuestions({
     List<String>? categories,
     bool onlyEmpty = true,
+    bool includeLowCoverage = false,
   }) async {
     final response = await apiClient.post(
       ApiEndpoints.adminSeedHighDemand,
       data: categories != null && categories.isNotEmpty
           ? {'categories': categories, 'onlyEmpty': false}
-          : {'onlyEmpty': onlyEmpty},
+          : {
+              'onlyEmpty': onlyEmpty,
+              'includeLowCoverage': includeLowCoverage,
+            },
+      options: Options(receiveTimeout: const Duration(seconds: 60)),
     );
     final data = response.data;
     if (data is Map && data['message'] != null) {
@@ -162,6 +169,7 @@ class AdminService {
       data: categoryIds != null && categoryIds.isNotEmpty
           ? {'categoryIds': categoryIds}
           : {'onlyNonStarter': onlyNonStarter},
+      options: Options(receiveTimeout: const Duration(seconds: 30)),
     );
     final data = response.data;
     if (data is Map && data['message'] != null) {

@@ -27,8 +27,8 @@ const {
 } = require('../_data/aeoQuestionsData');
 const { PAGE_FAQS } = require('../_data/aeoFaqData');
 
-const QUESTIONS_HUB_TITLE = 'Programming Questions & Direct Answers Hub | Hangbug';
-const QUESTIONS_HUB_DESCRIPTION = 'Concise direct answers, code examples, and practice guides for HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and coding interview prep on Hangbug.';
+const QUESTIONS_HUB_TITLE = 'Programming Q&A: Free Interactive Quiz Practice | Hangbug';
+const QUESTIONS_HUB_DESCRIPTION = 'Direct answers, code examples, and free interactive practice quizzes for HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and coding interviews on Hangbug.';
 
 function countWordsInQuestion(q) {
     const parts = [

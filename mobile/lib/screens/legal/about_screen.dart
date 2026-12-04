@@ -50,6 +50,15 @@ class AboutScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       Text(
+                        BrandKnowledgeBase.officialTitle,
+                        style: AppTextStyles.displaySmall.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          height: 1.3,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
                         AppStrings.brandCategory,
                         style: AppTextStyles.labelBold.copyWith(
                           color: context.brandAccentColor,

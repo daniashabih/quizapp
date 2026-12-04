@@ -16,6 +16,33 @@ const seoService = {
         return res.data;
     },
 
+    fixEmptyCategories: async ({
+        domain = 'www.hangbug.com',
+        mode = 'both',
+        categories = null,
+        categoryIds = null,
+        onlyEmpty = true,
+        includeLowCoverage = false,
+        onlyNonStarter = true,
+        reaudit = true
+    } = {}) => {
+        const res = await axios.post(
+            '/admin/seo/fix-empty-categories',
+            {
+                domain,
+                mode,
+                ...(Array.isArray(categories) && categories.length > 0 ? { categories } : {}),
+                ...(Array.isArray(categoryIds) && categoryIds.length > 0 ? { categoryIds } : {}),
+                onlyEmpty,
+                includeLowCoverage,
+                onlyNonStarter,
+                reaudit
+            },
+            { timeout: 60000 }
+        );
+        return res.data;
+    },
+
     runPageSpeed: async ({ domain = 'www.hangbug.com', url = '', strategy = 'mobile', forceRefresh = false } = {}) => {
         const res = await axios.post('/admin/seo/pagespeed/run', { domain, url, strategy, forceRefresh }, { timeout: 60000 });
         return res.data;

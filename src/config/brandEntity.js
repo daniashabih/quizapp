@@ -16,7 +16,7 @@ export const BRAND_KNOWLEDGE = {
         'HANGBUG is a programming quiz and coding practice platform where developers, students and technology enthusiasts test knowledge through quizzes and games.',
     category: 'Programming Education and Coding Practice Platform',
     shortTagline: 'Programming Education and Coding Practice Platform',
-    officialTitle: 'Hangbug: Free Interactive Quiz Practice & Certificates',
+    officialTitle: 'Hangbug: Free Interactive Quizzes, Practice & Certificates',
     platformPurpose:
         'Enable developers, students, and technology enthusiasts to test programming knowledge through session-based multiple-choice quizzes, practice debugging and syntax through interactive coding and typing games, review step-by-step tutorials, track learning accuracy across web and Android, and earn score-based completion certificates.',
     disambiguation:

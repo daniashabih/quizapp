@@ -391,7 +391,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/admin/ai-generator',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const AdminAiGeneratorScreen(),
+        builder: (context, state) {
+          final topic = state.uri.queryParameters['topic'];
+          final count = int.tryParse(state.uri.queryParameters['count'] ?? '');
+          return AdminAiGeneratorScreen(
+            initialTopic: topic,
+            initialCount: count,
+          );
+        },
       ),
       GoRoute(
         path: '/admin/book-quiz-generator',

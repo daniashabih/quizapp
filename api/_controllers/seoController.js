@@ -433,13 +433,13 @@ User-agent: *
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /brand-facts.json
 Allow: /favicon.ico
 Allow: /favicon-32x32.png
 Allow: /favicon-48x48.png
 Allow: /favicon.png
 Allow: /apple-touch-icon.png
 Allow: /branding/
-
 # Disallow private user dashboards, admin pages, active quiz sessions, authentication endpoints and APIs
 ${privateDisallows}
 
@@ -452,6 +452,7 @@ User-agent: OAI-SearchBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /brand-facts.json
 ${privateDisallows}
 
 # OpenAI user-initiated live retrieval
@@ -459,6 +460,7 @@ User-agent: ChatGPT-User
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /brand-facts.json
 ${privateDisallows}
 
 # Perplexity AI search discovery
@@ -466,6 +468,7 @@ User-agent: PerplexityBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /brand-facts.json
 ${privateDisallows}
 
 # Microsoft Bing & Microsoft Copilot search discovery
@@ -473,6 +476,7 @@ User-agent: Bingbot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /brand-facts.json
 ${privateDisallows}
 
 # Anthropic search discovery
@@ -480,15 +484,18 @@ User-agent: Claude-SearchBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /brand-facts.json
 ${privateDisallows}
 
 User-agent: Googlebot-Image
+Allow: /
 Allow: /favicon.ico
 Allow: /favicon-32x32.png
 Allow: /favicon-48x48.png
 Allow: /favicon.png
 Allow: /apple-touch-icon.png
 Allow: /branding/
+${privateDisallows}
 
 # =============================================================================
 # AI Model-Training Crawlers (Restricted to protect proprietary question banks
@@ -779,17 +786,17 @@ const SEO_DASHBOARD_SECTION_META = {
 
 const NOINDEX_ROUTE_META = {
     '/login': {
-        title: 'Sign In to Your Developer Account — Hangbug Quizzes',
+        title: 'Sign In: Free Interactive Quizzes & Certificates | Hangbug',
         description: 'Sign in to your Hangbug developer account to save quiz progress, track streaks, and earn verified programming certificates.',
         h1: 'Sign In to Your Hangbug Coding Account'
     },
     '/register': {
-        title: 'Sign Up Free: Coding Quizzes & Certificates | Hangbug',
+        title: 'Sign Up Free: Interactive Quizzes & Certificates | Hangbug',
         description: 'Create your free Hangbug account to practice technology quizzes, play coding games, and build verifiable software engineering credentials.',
         h1: 'Create Your Free Hangbug Developer Account'
     },
     '/signup': {
-        title: 'Sign Up Free: Coding Quizzes & Certificates | Hangbug',
+        title: 'Sign Up Free: Interactive Quizzes & Certificates | Hangbug',
         description: 'Create your free Hangbug account to practice technology quizzes, play coding games, and build verifiable software engineering credentials.',
         h1: 'Create Your Free Hangbug Developer Account'
     },
@@ -819,7 +826,7 @@ const NOINDEX_ROUTE_META = {
         h1: 'Delete Your Hangbug Account & Data'
     },
     '/certificate/view': {
-        title: 'Free Coding Certificates: Earn & Verify Online | Hangbug',
+        title: 'Earn Free Interactive Quiz Certificates Online | Hangbug',
         description: 'Verify the authenticity of Hangbug developer completion certificates by credential ID.',
         h1: 'Hangbug Developer Certificate Verification & Credential Lookup'
     },
@@ -844,7 +851,7 @@ const NOINDEX_ROUTE_META = {
         h1: 'Your Hangbug Learning Progress & Quiz History'
     },
     '/dashboard/technologies': {
-        title: 'Dashboard Practice Quizzes & Tech Tracks — Hangbug',
+        title: 'Dashboard: Free Interactive Quizzes & Practice | Hangbug',
         description: 'Browse programming language and framework tracks inside your Hangbug dashboard.',
         h1: 'Dashboard Technology Quizzes & Practice Tracks'
     },
@@ -1901,7 +1908,7 @@ function renderStatusHtml(resolution = { statusCode: 404, noindex: true }) {
     return renderPublicPageHtml(baseHtml, {
         path: indexablePath,
         canonicalPath: indexablePath,
-        title: 'Hangbug — Interactive Tech Quizzes & Coding Games',
+        title: 'Hangbug: Free Interactive Quizzes, Practice & Certificates',
         robots: robotsDirective,
         omitCanonical: false,
         omitJsonLd: false,

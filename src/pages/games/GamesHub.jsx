@@ -31,6 +31,7 @@ import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import FaqSection from '../../components/FaqSection';
 import usePageSeo from '../../hooks/usePageSeo';
+import { SEO_PAGES_CONFIG } from '../../config/seoPagesConfig';
 import { PAGE_FAQS } from '../../services/aeoContent';
 
 const CATEGORIES = [
@@ -66,8 +67,8 @@ export const GamesHub = () => {
     }, [games]);
 
     usePageSeo({
-        title: 'Free Interactive Coding & Typing Games | Hangbug',
-        description: 'Play interactive coding and typing games on Hangbug to build coding logic, debug code, predict output, practice SQL, and improve developer typing speed.',
+        title: SEO_PAGES_CONFIG.games.title,
+        description: SEO_PAGES_CONFIG.games.description,
         canonicalPath: '/games',
         schemaType: 'WebPage',
         includeApplicationSchema: true,

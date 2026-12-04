@@ -79,10 +79,12 @@ class AdminRepository {
   Future<String> seedHighDemandQuestions({
     List<String>? categories,
     bool onlyEmpty = true,
+    bool includeLowCoverage = false,
   }) async {
     return await adminService.seedHighDemandQuestions(
       categories: categories,
       onlyEmpty: onlyEmpty,
+      includeLowCoverage: includeLowCoverage,
     );
   }
 

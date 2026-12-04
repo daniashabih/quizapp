@@ -129,7 +129,7 @@ export const GamePlayer = () => {
         skip: loading && !seoGame,
         title: seoGame
             ? formatGameSeoTitle(seoGame.title, seoGame.category)
-            : 'Play Free Interactive Coding & Typing Games | Hangbug',
+            : 'Interactive Coding & Typing Games: Free Practice | Hangbug',
         description: seoGame?.description
             || 'Play interactive coding and typing games on Hangbug to sharpen programming logic and keyboard speed.',
         canonicalPath: canonicalGameSlug ? `/games/${canonicalGameSlug}` : undefined,

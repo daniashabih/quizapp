@@ -4,7 +4,21 @@ import '../../../../core/constants/app_text_styles.dart';
 import '../../../../models/seo_dashboard_model.dart';
 import 'seo_theme_tokens.dart';
 
-void showSeoIssueDetailSheet(BuildContext context, SeoAuditIssue issue) {
+typedef SeoFixEmptyCategoriesCallback = Future<void> Function({
+  String mode,
+  List<String>? categories,
+  List<String>? categoryIds,
+  bool onlyEmpty,
+  bool includeLowCoverage,
+  bool onlyNonStarter,
+});
+
+void showSeoIssueDetailSheet(
+  BuildContext context,
+  SeoAuditIssue issue, {
+  SeoFixEmptyCategoriesCallback? onFixEmptyCategories,
+  bool isFixingCategories = false,
+}) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
@@ -125,6 +139,39 @@ void showSeoIssueDetailSheet(BuildContext context, SeoAuditIssue issue) {
                           spacing: 8,
                           runSpacing: 8,
                           children: [
+                            if (onFixEmptyCategories != null) ...[
+                              FilledButton.icon(
+                                onPressed: isFixingCategories
+                                    ? null
+                                    : () {
+                                        Navigator.of(ctx).pop();
+                                        onFixEmptyCategories(
+                                          mode: 'both',
+                                          includeLowCoverage: true,
+                                          onlyNonStarter: true,
+                                        );
+                                      },
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: SeoColors.primaryDarkGreen,
+                                  foregroundColor: Colors.white,
+                                ),
+                                icon: const Icon(Icons.auto_fix_high_rounded, size: 16),
+                                label: const Text('Auto-Fix & Re-Audit'),
+                              ),
+                              OutlinedButton.icon(
+                                onPressed: isFixingCategories
+                                    ? null
+                                    : () {
+                                        Navigator.of(ctx).pop();
+                                        onFixEmptyCategories(
+                                          mode: 'disable',
+                                          onlyNonStarter: true,
+                                        );
+                                      },
+                                icon: const Icon(Icons.visibility_off_outlined, size: 16),
+                                label: const Text('Disable Unused'),
+                              ),
+                            ],
                             OutlinedButton.icon(
                               onPressed: () {
                                 Navigator.of(ctx).pop();
@@ -144,7 +191,12 @@ void showSeoIssueDetailSheet(BuildContext context, SeoAuditIssue issue) {
                             FilledButton.icon(
                               onPressed: () {
                                 Navigator.of(ctx).pop();
-                                context.push('/admin/ai-generator');
+                                context.push(
+                                  Uri(
+                                    path: '/admin/ai-generator',
+                                    queryParameters: const {'count': '15'},
+                                  ).toString(),
+                                );
                               },
                               icon: const Icon(Icons.auto_awesome_rounded, size: 16),
                               label: const Text('AI Generator'),

@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../models/seo_dashboard_model.dart';
 import 'seo_charts.dart';
+import 'seo_issue_detail_sheet.dart';
 import 'seo_theme_tokens.dart';
 
 const String kPageSpeedQuotaExhaustedMessage =
@@ -570,6 +572,19 @@ class _SeoTechnicalTabState extends State<SeoTechnicalTab> {
               .map((e) => e.toString())
               .where((e) => e.isNotEmpty)
               .toList();
+          final allowedAiSearchBots = (map['allowedAiSearchBots'] as List? ?? [])
+              .map((e) => e.toString())
+              .where((e) => e.isNotEmpty)
+              .toList();
+          final blockedAiSearchBots = (map['blockedAiSearchBots'] as List? ?? [])
+              .map((e) => e.toString())
+              .where((e) => e.isNotEmpty)
+              .toList();
+          final restrictedTrainingBots =
+              (map['restrictedTrainingBots'] as List? ?? [])
+                  .map((e) => e.toString())
+                  .where((e) => e.isNotEmpty)
+                  .toList();
           final affectedUrls = (map['affectedUrls'] as List? ?? [])
               .whereType<Map>()
               .map((e) => {
@@ -636,6 +651,38 @@ class _SeoTechnicalTabState extends State<SeoTechnicalTab> {
                           ),
                         )
                         .toList(),
+                  ),
+                ],
+                if (allowedAiSearchBots.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    'Allowed AI Search Discovery: ${allowedAiSearchBots.join(', ')}',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: SeoColors.primaryBrand(context),
+                    ),
+                  ),
+                ],
+                if (blockedAiSearchBots.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    'Blocked AI Search Discovery: ${blockedAiSearchBots.join(', ')}',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFFC96155),
+                    ),
+                  ),
+                ],
+                if (restrictedTrainingBots.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    'Restricted Model-Training Bots: ${restrictedTrainingBots.join(', ')}',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: SeoColors.textMuted(context),
+                    ),
                   ),
                 ],
                 if (affectedUrls.isNotEmpty) ...[
@@ -1848,11 +1895,15 @@ class _SeoCompetitorsTabState extends State<SeoCompetitorsTab> {
 class SeoRecommendationsTab extends StatefulWidget {
   final SeoDashboardPayload data;
   final Future<void> Function(SeoRecommendationItem item) onToggle;
+  final SeoFixEmptyCategoriesCallback? onFixEmptyCategories;
+  final bool isFixingCategories;
 
   const SeoRecommendationsTab({
     super.key,
     required this.data,
     required this.onToggle,
+    this.onFixEmptyCategories,
+    this.isFixingCategories = false,
   });
 
   @override
@@ -1991,6 +2042,109 @@ class _SeoRecommendationsTabState extends State<SeoRecommendationsTab> {
                       color: SeoColors.primaryBrand(context),
                     ),
                   ),
+                  if (rec.recKey == 'audit_empty_tech_categories_opportunity') ...[
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        if (widget.onFixEmptyCategories != null)
+                          FilledButton.icon(
+                            onPressed: widget.isFixingCategories
+                                ? null
+                                : () => widget.onFixEmptyCategories!(
+                                      mode: 'both',
+                                      includeLowCoverage: true,
+                                      onlyNonStarter: true,
+                                    ),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: SeoColors.primaryDarkGreen,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 6),
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              textStyle: const TextStyle(
+                                  fontSize: 11, fontWeight: FontWeight.w700),
+                            ),
+                            icon: widget.isFixingCategories
+                                ? const SizedBox(
+                                    width: 12,
+                                    height: 12,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : const Icon(Icons.auto_fix_high_rounded,
+                                    size: 13),
+                            label: Text(widget.isFixingCategories
+                                ? 'Applying Fix...'
+                                : 'Auto-Fix & Re-Audit'),
+                          ),
+                        if (widget.onFixEmptyCategories != null)
+                          OutlinedButton.icon(
+                            onPressed: widget.isFixingCategories
+                                ? null
+                                : () => widget.onFixEmptyCategories!(
+                                      mode: 'disable',
+                                      onlyNonStarter: true,
+                                    ),
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 6),
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              textStyle: const TextStyle(
+                                  fontSize: 11, fontWeight: FontWeight.w600),
+                            ),
+                            icon: const Icon(Icons.visibility_off_outlined,
+                                size: 13),
+                            label: const Text('Disable Unused'),
+                          ),
+                        OutlinedButton.icon(
+                          onPressed: () => context.push('/admin/questions'),
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 6),
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            textStyle: const TextStyle(
+                                fontSize: 11, fontWeight: FontWeight.w600),
+                          ),
+                          icon: const Icon(Icons.quiz_outlined, size: 13),
+                          label: const Text('Questions Bank'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () => context.push('/admin/categories'),
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 6),
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            textStyle: const TextStyle(
+                                fontSize: 11, fontWeight: FontWeight.w600),
+                          ),
+                          icon: const Icon(Icons.category_outlined, size: 13),
+                          label: const Text('Manage Categories'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () =>
+                              context.push('/admin/ai-generator?count=15'),
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 6),
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            textStyle: const TextStyle(
+                                fontSize: 11, fontWeight: FontWeight.w600),
+                          ),
+                          icon: const Icon(Icons.auto_awesome_rounded, size: 13),
+                          label: const Text('AI Generator'),
+                        ),
+                      ],
+                    ),
+                  ],
                   if (rec.affectedPages.isNotEmpty)
                     SeoAffectedChipsWrap(
                       label: 'Affected pages:',
@@ -2189,9 +2343,14 @@ class _SeoSettingsTabState extends State<SeoSettingsTab> {
     final psiKeySource = isPsiTest
         ? (_testResult?['apiKeySource']?.toString() ?? s['pagespeedApiKeySource']?.toString() ?? 'none')
         : (s['pagespeedApiKeySource']?.toString() ?? 'none');
-    final psiApiEnabled = isPsiTest ? _testResult?['apiEnabled'] : s['pagespeedApiEnabled'];
-    final psiMobilePerf = isPsiTest ? _testResult?['mobilePerformance'] : s['pagespeedMobilePerformance'];
-    final psiDesktopPerf = isPsiTest ? _testResult?['desktopPerformance'] : s['pagespeedDesktopPerformance'];
+    final psiApiEnabled =
+        isPsiTest ? (_testResult?['apiEnabled']) : s['pagespeedApiEnabled'];
+    final psiMobilePerf = isPsiTest
+        ? (_testResult?['mobilePerformance'])
+        : s['pagespeedMobilePerformance'];
+    final psiDesktopPerf = isPsiTest
+        ? (_testResult?['desktopPerformance'])
+        : s['pagespeedDesktopPerformance'];
     final psiLastTestedAt = isPsiTest
         ? (_testResult?['checkedAt']?.toString() ?? s['pagespeedLastTestedAt']?.toString())
         : s['pagespeedLastTestedAt']?.toString();

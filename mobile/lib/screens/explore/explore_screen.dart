@@ -3,6 +3,7 @@ import 'package:hangbug/widgets/tech_logo_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../data/technology_guides.dart';
 import '../../models/category_model.dart';
@@ -557,12 +558,27 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       backgroundColor: context.scaffoldBgColor,
       appBar: AppBar(
         titleSpacing: 16,
-        title: Text(
-          'Explore Technologies',
-          style: AppTextStyles.displaySmall.copyWith(
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
-          ),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Explore Technologies',
+              style: AppTextStyles.displaySmall.copyWith(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+            Text(
+              AppStrings.exploreSubtitle,
+              style: AppTextStyles.bodySmall.copyWith(
+                fontSize: 11,
+                color: context.textSecondaryColor,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
         ),
         actions: [
           const AnimatedThemeToggleButton(

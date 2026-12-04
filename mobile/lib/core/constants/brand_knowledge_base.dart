@@ -37,6 +37,10 @@ class ExternalReferenceItem {
 class BrandKnowledgeBase {
   static const String brandName = 'HANGBUG';
   static const String displayName = 'Hangbug';
+  static const String officialTitle =
+      'Hangbug: Free Interactive Quizzes, Practice & Certificates';
+  static const String valueProposition =
+      'Interactive Quizzes · Free Practice · Certificates';
   static const String category =
       'Programming Education and Coding Practice Platform';
   static const String websiteUrl = 'https://www.hangbug.com/';

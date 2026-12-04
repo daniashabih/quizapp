@@ -762,7 +762,7 @@ function buildPublicPageStructuredDataFallback({
     faqs = null
 } = {}) {
     const pageUrl = normalizeCanonicalUrl(canonicalPath);
-    const resolvedTitle = title || 'Hangbug: Free Interactive Quiz Practice & Certificates';
+    const resolvedTitle = title || 'Hangbug: Free Interactive Quizzes, Practice & Certificates';
     const resolvedDescription = description || OFFICIAL_DESCRIPTION;
     const breadcrumbNode = buildBreadcrumbListNode(deriveBreadcrumbs(canonicalPath, resolvedTitle), pageUrl);
 
@@ -865,7 +865,7 @@ function buildGameBodyHtml(game, { canonicalSlug, title, h1, description } = {})
 const CORE_INDEXABLE_FALLBACK_META = {
     '/': {
         canonicalPath: '/',
-        title: 'Hangbug: Free Interactive Quiz Practice & Certificates',
+        title: 'Hangbug: Free Interactive Quizzes, Practice & Certificates',
         description: BRAND_KB.metaDescription,
         h1: 'Learn Programming, Practice Tech Quizzes & Earn Certificates',
         primaryKeyword: 'online coding practice platform',
@@ -873,14 +873,14 @@ const CORE_INDEXABLE_FALLBACK_META = {
     },
     '/technologies': {
         canonicalPath: '/technologies',
-        title: 'All Tech Quizzes: Free Interactive Practice & Certificates',
+        title: 'Interactive Tech Quizzes: Free Practice & Certificates',
         description: 'Practice free programming quizzes online across HTML, JavaScript, React, Azure, SQL Server, Agile & DevOps, MongoDB, and Dart with Hangbug certificates.',
         h1: 'Choose Your Technology Track & Start Coding Practice',
         primaryKeyword: 'programming and framework quizzes'
     },
     '/games': {
         canonicalPath: '/games',
-        title: 'Free Interactive Coding & Typing Games | Hangbug',
+        title: 'Interactive Coding & Typing Games: Free Practice | Hangbug',
         description: 'Play interactive browser-based coding puzzles, bug-finding challenges, SQL query games, and developer typing speed tests on Hangbug.',
         h1: 'Interactive Coding & Typing Games for Software Developers',
         primaryKeyword: 'developer coding and typing games',
@@ -888,14 +888,14 @@ const CORE_INDEXABLE_FALLBACK_META = {
     },
     '/leaderboard': {
         canonicalPath: '/leaderboard',
-        title: 'Global Developer Leaderboard & Rankings — Hangbug',
+        title: 'Quiz Leaderboard: Free Practice & Certificates | Hangbug',
         description: 'See top ranked software engineers and learners worldwide. Track XP, accuracy, quiz streaks, and score-based certificates on Hangbug.',
         h1: 'Global Developer Rankings & Top Quiz Performers',
         primaryKeyword: 'developer leaderboard'
     },
     '/about': {
         canonicalPath: '/about',
-        title: 'About Hangbug: Free Interactive Quizzes & Certificates',
+        title: 'About Hangbug: Free Interactive Quiz Practice & Certificates',
         description: 'HANGBUG is a programming quiz and coding practice platform for developers, students, and tech enthusiasts to test skills and earn certificates.',
         h1: 'About Hangbug: Interactive Coding Quizzes, Games & Skill Practice',
         primaryKeyword: 'interactive coding quiz platform'
@@ -909,7 +909,7 @@ const CORE_INDEXABLE_FALLBACK_META = {
     },
     '/contact': {
         canonicalPath: '/contact',
-        title: 'Contact Hangbug Support — Quiz & Certificate Help',
+        title: 'Contact Hangbug: Quiz Practice & Certificate Support',
         description: 'Get in touch with the Hangbug team for questions regarding technology quizzes, score-based certificates, coding games, or technical support.',
         h1: 'Get in Touch with the Hangbug Support Team',
         primaryKeyword: 'contact Hangbug support'
@@ -932,13 +932,14 @@ const CORE_INDEXABLE_FALLBACK_META = {
 
 /**
  * Builds a CTR-focused technology quiz title (<= 60 chars) that highlights
- * free interactive practice and certificates, keeping the brand when it fits.
+ * interactive quizzes, free practice, and certificates.
  */
 function buildTechnologyQuizFallbackTitle(techName) {
     const name = String(techName || 'Tech').trim() || 'Tech';
     const candidates = [
-        `Free ${name} Quiz: Interactive Practice & Certificate | Hangbug`,
-        `Free ${name} Quiz: Interactive Practice & Certificate`,
+        `Interactive ${name} Quizzes: Free Practice & Certificates`,
+        `Interactive ${name} Quiz: Free Practice & Certificates`,
+        `Interactive ${name} Quiz: Free Practice & Certificate`,
         `Free Interactive ${name} Quiz & Certificate`,
         `Free ${name} Quiz & Certificate`
     ];

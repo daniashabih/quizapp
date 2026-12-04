@@ -3,10 +3,24 @@ import 'brand_knowledge_base.dart';
 class AppStrings {
   static const String appName = 'Hangbug';
   static const String canonicalBrand = BrandKnowledgeBase.brandName;
+  static const String officialTitle = BrandKnowledgeBase.officialTitle;
+  static const String valueProposition = BrandKnowledgeBase.valueProposition;
   static const String appTagline = 'Learn - Test - Prove';
   static const String brandCategory = BrandKnowledgeBase.category;
   static const String appSubtitle = BrandKnowledgeBase.category;
   static const String brandDescription = BrandKnowledgeBase.brandDescription;
+
+  // Screen Subtitles (Cross-Platform Messaging Parity with Web Page Titles)
+  static const String homeHeroSubtitle =
+      'Free interactive quizzes, hands-on practice & certificates.';
+  static const String exploreSubtitle =
+      'Free Interactive Quizzes & Certificates';
+  static const String gamesSubtitle = 'Free Interactive Coding Practice';
+  static const String certificatesSubtitle =
+      'Free Interactive Quiz Credentials';
+  static const String leaderboardSubtitle =
+      'Free Quiz Rankings & Certificates';
+  static const String questionsSubtitle = 'Free Interactive Quiz Practice';
 
   // Navigation
   static const String home = 'Home';

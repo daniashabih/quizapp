@@ -16,6 +16,7 @@ import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import FaqSection from '../../components/FaqSection';
 import usePageSeo from '../../hooks/usePageSeo';
+import { QUESTIONS_HUB_TITLE } from '../../config/seoPagesConfig';
 import { AEO_TRACKS, AEO_QUESTIONS, PAGE_FAQS } from '../../services/aeoContent';
 
 const TRACK_BADGE_STYLES = {
@@ -34,8 +35,8 @@ export default function QuestionsHub() {
     const searchQuery = searchParams.get('q') || '';
 
     usePageSeo({
-        title: 'Programming Questions & Direct Answers Hub | Hangbug',
-        description: 'Concise direct answers, code examples, and practice guides for HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and coding interview prep on Hangbug.',
+        title: QUESTIONS_HUB_TITLE,
+        description: 'Direct answers, code examples, and free interactive practice quizzes for HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and coding interviews on Hangbug.',
         canonicalPath: '/questions',
         schemaType: 'WebPage',
         breadcrumbs: [

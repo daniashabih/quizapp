@@ -63,9 +63,9 @@ function getExternalReferencesForCategory(category) {
     if (normalized.includes('c#') || normalized.includes('csharp')) return map['C#'] || [];
     return map['Programming Fundamentals'] || [];
 }
-const BLOG_LIST_TITLE = 'Free Coding Tutorials & Programming Guides | Hangbug';
+const BLOG_LIST_TITLE = 'Coding Tutorials & Free Interactive Quiz Practice | Hangbug';
 const BLOG_LIST_DESCRIPTION =
-    'Learn programming step-by-step with practical tutorials, coding guides, and interview prep on HTML, CSS, JavaScript, PHP, Laravel, Flutter, C#, and databases.';
+    'Learn coding step-by-step with practical tutorials, free interactive practice quizzes, and score-based certificates across web, backend, and mobile.';
 
 const VALID_TECH_SLUGS = new Set([
     'html',
@@ -256,9 +256,36 @@ function removeDanglingSeoWords(text) {
         .trim();
 }
 
+const LEGACY_BLOG_SEO_TITLE_UPGRADES = {
+    'html tutorial for beginners: learn html5 | hangbug': 'HTML Tutorial for Beginners: Free Interactive Quiz | Hangbug',
+    "css basics: beginner's guide to website styling | hangbug": 'CSS Basics Guide & Free Interactive Practice | Hangbug',
+    'javascript fundamentals every beginner should know | hangbug': 'JavaScript Fundamentals & Free Interactive Quiz | Hangbug',
+    'php programming: complete beginner’s guide | hangbug': 'PHP Beginner Guide & Free Interactive Quiz | Hangbug',
+    "php programming: complete beginner's guide | hangbug": 'PHP Beginner Guide & Free Interactive Quiz | Hangbug',
+    'laravel basics: understanding mvc architecture | hangbug': 'Laravel MVC Guide & Free Interactive Quiz | Hangbug',
+    'flutter and dart: mobile app development guide | hangbug': 'Flutter & Dart Guide: Free Interactive Quiz | Hangbug',
+    'c# programming for beginners: core basics | hangbug': 'C# Beginner Guide & Free Interactive Practice | Hangbug',
+    'mysql tutorial: relational database basics | hangbug': 'MySQL Tutorial & Free Interactive Quiz Practice | Hangbug',
+    'top programming interview questions for beginners | hangbug': 'Coding Interview Questions & Free Quiz Practice | Hangbug',
+    'how to improve programming skills through practice | hangbug': 'Improve Coding Skills: Free Interactive Practice | Hangbug',
+    'html interview questions and answers guide | hangbug': 'HTML Interview Q&A & Free Interactive Quiz | Hangbug',
+    'javascript programming concepts explained | hangbug': 'JavaScript Concepts & Free Interactive Quiz | Hangbug',
+    'php fundamentals explained: php 8 & pdo guide | hangbug': 'PHP 8 Fundamentals & Free Interactive Quiz | Hangbug',
+    'laravel interview preparation & eloquent guide | hangbug': 'Laravel Interview Prep & Free Interactive Quiz | Hangbug',
+    'mysql practice questions with sql solutions | hangbug': 'MySQL Practice Questions & Free Interactive Quiz | Hangbug',
+    'c# programming fundamentals: oop & linq guide | hangbug': 'C# Fundamentals & Free Interactive Practice | Hangbug',
+    'flutter and dart learning resources guide | hangbug': 'Flutter & Dart Resources: Free Quiz Practice | Hangbug',
+    '50 html interview questions & answers guide | hangbug': '50 HTML Interview Q&A & Free Interactive Quiz | Hangbug',
+    '50 css interview questions & answers guide | hangbug': '50 CSS Interview Q&A & Free Interactive Practice | Hangbug',
+    'javascript mcqs for beginners: 30 questions | hangbug': '30 JavaScript MCQs: Free Interactive Quiz | Hangbug',
+    'php interview questions & modern php 8 guide | hangbug': 'PHP 8 Interview Q&A & Free Interactive Quiz | Hangbug',
+    'laravel interview questions: eloquent & di | hangbug': 'Laravel Interview Q&A & Free Interactive Quiz | Hangbug',
+    'mysql practice questions & sql solutions | hangbug': '25 MySQL Practice Queries & Free Quiz | Hangbug'
+};
+
 function formatSeoTitleWithBrand(rawTitle, brand = SITE_NAME, maxLength = 60) {
     const clean = String(rawTitle || '').replace(/\s+/g, ' ').trim();
-    if (!clean) return `Developer Tutorials & Coding Guides | ${brand}`;
+    if (!clean) return `Coding Tutorials & Free Interactive Quiz Practice | ${brand}`;
     const hasBrand = /\s+[|—\-]\s*hangbug/i.test(clean);
     const withoutBrand = clean.replace(/\s*[|—\-]\s*hangbug.*$/i, '').trim() || clean;
     const completeTitle = removeDanglingSeoWords(withoutBrand);
@@ -275,25 +302,43 @@ function formatSeoTitleWithBrand(rawTitle, brand = SITE_NAME, maxLength = 60) {
 
 function formatGameSeoTitle(rawTitle = '', category = '') {
     const title = String(rawTitle || '').trim();
-    if (!title) return 'Play Free Interactive Coding & Typing Games | Hangbug';
+    if (!title) return 'Interactive Coding & Typing Games: Free Practice | Hangbug';
     const isTyping = String(category || '').toLowerCase().includes('typing');
-    const longSuffix = isTyping
-        ? ' — Developer Typing Challenge | Hangbug'
-        : ' — Interactive Coding Game | Hangbug';
-    if (`${title}${longSuffix}`.length <= 60) {
-        return `${title}${longSuffix}`;
-    }
-    const shortSuffix = isTyping ? ' — Typing Game | Hangbug' : ' — Coding Game | Hangbug';
-    if (`${title}${shortSuffix}`.length <= 60) {
-        return `${title}${shortSuffix}`;
-    }
+    const hasFree = /\bfree\b/i.test(title);
+    const candidates = isTyping
+        ? (hasFree
+            ? [
+                `${title}: Interactive Typing Practice | Hangbug`,
+                `${title}: Interactive Practice | Hangbug`
+            ]
+            : [
+                `${title}: Free Interactive Typing Practice | Hangbug`,
+                `${title}: Free Interactive Typing Practice`,
+                `${title}: Free Typing Practice | Hangbug`
+            ])
+        : (hasFree
+            ? [
+                `${title}: Interactive Coding Practice | Hangbug`,
+                `${title}: Interactive Practice | Hangbug`
+            ]
+            : [
+                `${title}: Free Interactive Coding Practice | Hangbug`,
+                `${title}: Free Interactive Practice | Hangbug`,
+                `${title}: Free Interactive Coding Practice`,
+                `${title}: Free Interactive Practice`
+            ]);
+    const matched = candidates.find(c => c.length <= 60);
+    if (matched) return matched;
     return formatSeoTitleWithBrand(title);
 }
 
 function buildArticleSeoTitle(article) {
     const rawTitle = String(article?.title || 'Article').trim();
     const seoTitle = typeof article?.seoTitle === 'string' ? article.seoTitle.trim() : '';
-    if (seoTitle) return formatSeoTitleWithBrand(seoTitle);
+    if (seoTitle) {
+        const upgraded = LEGACY_BLOG_SEO_TITLE_UPGRADES[seoTitle.toLowerCase()];
+        return formatSeoTitleWithBrand(upgraded || seoTitle);
+    }
     return formatSeoTitleWithBrand(rawTitle);
 }
 

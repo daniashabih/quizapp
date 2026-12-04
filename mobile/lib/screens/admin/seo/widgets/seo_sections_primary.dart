@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../core/utils/date_formatter.dart';
 import '../../../../models/seo_dashboard_model.dart';
@@ -741,12 +742,16 @@ class SeoAuditTab extends StatefulWidget {
   final SeoDashboardPayload data;
   final bool isAuditing;
   final VoidCallback onRunAudit;
+  final SeoFixEmptyCategoriesCallback? onFixEmptyCategories;
+  final bool isFixingCategories;
 
   const SeoAuditTab({
     super.key,
     required this.data,
     required this.isAuditing,
     required this.onRunAudit,
+    this.onFixEmptyCategories,
+    this.isFixingCategories = false,
   });
 
   @override
@@ -932,7 +937,12 @@ class _SeoAuditTabState extends State<SeoAuditTab> {
                       ),
                     ),
                     TextButton(
-                      onPressed: () => showSeoIssueDetailSheet(context, issue),
+                      onPressed: () => showSeoIssueDetailSheet(
+                        context,
+                        issue,
+                        onFixEmptyCategories: widget.onFixEmptyCategories,
+                        isFixingCategories: widget.isFixingCategories,
+                      ),
                       child: const Text('View Details'),
                     ),
                   ],
@@ -962,6 +972,109 @@ class _SeoAuditTabState extends State<SeoAuditTab> {
                     color: SeoColors.primaryBrand(context),
                   ),
                 ),
+                if (issue.id == 'empty_tech_categories_opportunity') ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      if (widget.onFixEmptyCategories != null) ...[
+                        FilledButton.icon(
+                          onPressed: widget.isFixingCategories
+                              ? null
+                              : () => widget.onFixEmptyCategories!(
+                                    mode: 'both',
+                                    includeLowCoverage: true,
+                                    onlyNonStarter: true,
+                                  ),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: SeoColors.primaryDarkGreen,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 6),
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            textStyle: const TextStyle(
+                                fontSize: 11, fontWeight: FontWeight.w700),
+                          ),
+                          icon: widget.isFixingCategories
+                              ? const SizedBox(
+                                  width: 12,
+                                  height: 12,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Icon(Icons.auto_fix_high_rounded,
+                                  size: 14),
+                          label: Text(widget.isFixingCategories
+                              ? 'Applying Fix...'
+                              : 'Auto-Fix & Re-Audit'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: widget.isFixingCategories
+                              ? null
+                              : () => widget.onFixEmptyCategories!(
+                                    mode: 'disable',
+                                    onlyNonStarter: true,
+                                  ),
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 6),
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            textStyle: const TextStyle(
+                                fontSize: 11, fontWeight: FontWeight.w600),
+                          ),
+                          icon: const Icon(Icons.visibility_off_outlined,
+                              size: 13),
+                          label: const Text('Disable Unused'),
+                        ),
+                      ],
+                      OutlinedButton.icon(
+                        onPressed: () => context.push('/admin/questions'),
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 6),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          textStyle: const TextStyle(
+                              fontSize: 11, fontWeight: FontWeight.w600),
+                        ),
+                        icon: const Icon(Icons.quiz_outlined, size: 13),
+                        label: const Text('Questions Bank'),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => context.push('/admin/categories'),
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 6),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          textStyle: const TextStyle(
+                              fontSize: 11, fontWeight: FontWeight.w600),
+                        ),
+                        icon: const Icon(Icons.category_outlined, size: 13),
+                        label: const Text('Manage Categories'),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () =>
+                            context.push('/admin/ai-generator?count=15'),
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 6),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          textStyle: const TextStyle(
+                              fontSize: 11, fontWeight: FontWeight.w600),
+                        ),
+                        icon: const Icon(Icons.auto_awesome_rounded, size: 13),
+                        label: const Text('AI Generator'),
+                      ),
+                    ],
+                  ),
+                ],
                 if (issue.affectedUrls.isNotEmpty)
                   SeoAffectedChipsWrap(
                     label: 'Affected URLs:',
@@ -969,7 +1082,12 @@ class _SeoAuditTabState extends State<SeoAuditTab> {
                         .map((u) => u.displayLabel)
                         .toList(),
                     maxVisible: 4,
-                    onMoreTap: () => showSeoIssueDetailSheet(context, issue),
+                    onMoreTap: () => showSeoIssueDetailSheet(
+                      context,
+                      issue,
+                      onFixEmptyCategories: widget.onFixEmptyCategories,
+                      isFixingCategories: widget.isFixingCategories,
+                    ),
                   ),
               ],
             ),
@@ -1257,8 +1375,15 @@ class _KvRow extends StatelessWidget {
 /// 6. CONTENT ANALYSIS TAB
 class SeoContentTab extends StatelessWidget {
   final SeoDashboardPayload data;
+  final SeoFixEmptyCategoriesCallback? onFixEmptyCategories;
+  final bool isFixingCategories;
 
-  const SeoContentTab({super.key, required this.data});
+  const SeoContentTab({
+    super.key,
+    required this.data,
+    this.onFixEmptyCategories,
+    this.isFixingCategories = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -1271,6 +1396,29 @@ class SeoContentTab extends StatelessWidget {
         .toList();
     final missingMeta = (content['missingMetaDescriptions'] as List? ?? []);
     final dupTitles = (content['duplicateOrMissingTitles'] as List? ?? []);
+    final techCoverage = (content['technologyCoverage'] as List? ?? [])
+        .whereType<Map<String, dynamic>>()
+        .where((c) => c['isEnabled'] != false)
+        .toList();
+    final populatedTracks = techCoverage
+        .where((c) => (int.tryParse(c['questionCount']?.toString() ?? '0') ?? 0) > 0)
+        .toList();
+    final emptyTracks = techCoverage
+        .where((c) => (int.tryParse(c['questionCount']?.toString() ?? '0') ?? 0) == 0)
+        .toList();
+    final lowCoverageTracks = techCoverage.where((c) {
+      final count = int.tryParse(c['questionCount']?.toString() ?? '0') ?? 0;
+      return count > 0 && count < 15;
+    }).toList();
+    final seedableGaps = techCoverage.where((c) {
+      final count = int.tryParse(c['questionCount']?.toString() ?? '0') ?? 0;
+      return c['hasStarterPack'] == true && count < 15;
+    }).toList();
+    final unusedOrDuplicates = techCoverage.where((c) {
+      final count = int.tryParse(c['questionCount']?.toString() ?? '0') ?? 0;
+      return (count == 0 && c['hasStarterPack'] != true) ||
+          c['isDuplicateAlias'] == true;
+    }).toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1434,6 +1582,291 @@ class SeoContentTab extends StatelessWidget {
             ],
           ),
         ),
+        if (techCoverage.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: SeoColors.cardBg(context),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: SeoColors.border(context)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Technology Track Quiz Coverage (${populatedTracks.length} Populated · ${emptyTracks.length} Empty${lowCoverageTracks.isNotEmpty ? ' · ${lowCoverageTracks.length} Low (<15)' : ''})',
+                  style: AppTextStyles.labelBold.copyWith(
+                    fontSize: 13.5,
+                    color: SeoColors.textPrimary(context),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Enabled MongoDB categories and live quiz counts. Populate starter packs, generate with AI, or disable unused/duplicate categories.',
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    color: SeoColors.textMuted(context),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    if (onFixEmptyCategories != null && seedableGaps.isNotEmpty)
+                      FilledButton.icon(
+                        onPressed: isFixingCategories
+                            ? null
+                            : () => onFixEmptyCategories!(
+                                  mode: 'seed',
+                                  includeLowCoverage: true,
+                                ),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: SeoColors.primaryDarkGreen,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 6),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          textStyle: const TextStyle(
+                              fontSize: 11, fontWeight: FontWeight.w700),
+                        ),
+                        icon: isFixingCategories
+                            ? const SizedBox(
+                                width: 12,
+                                height: 12,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Icon(Icons.auto_awesome_rounded, size: 13),
+                        label: Text('Seed ${seedableGaps.length} High-Demand Packs'),
+                      ),
+                    if (onFixEmptyCategories != null &&
+                        unusedOrDuplicates.isNotEmpty)
+                      OutlinedButton.icon(
+                        onPressed: isFixingCategories
+                            ? null
+                            : () => onFixEmptyCategories!(
+                                  mode: 'disable',
+                                  onlyNonStarter: true,
+                                ),
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 6),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          textStyle: const TextStyle(
+                              fontSize: 11, fontWeight: FontWeight.w600),
+                        ),
+                        icon: const Icon(Icons.visibility_off_outlined, size: 13),
+                        label: Text('Disable ${unusedOrDuplicates.length} Unused'),
+                      ),
+                    OutlinedButton.icon(
+                      onPressed: () => context.push('/admin/questions'),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 6),
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        textStyle: const TextStyle(
+                            fontSize: 11, fontWeight: FontWeight.w600),
+                      ),
+                      icon: const Icon(Icons.quiz_outlined, size: 13),
+                      label: const Text('Questions Bank'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => context.push('/admin/categories'),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 6),
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        textStyle: const TextStyle(
+                            fontSize: 11, fontWeight: FontWeight.w600),
+                      ),
+                      icon: const Icon(Icons.category_outlined, size: 13),
+                      label: const Text('Manage Categories'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () =>
+                          context.push('/admin/ai-generator?count=15'),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 6),
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        textStyle: const TextStyle(
+                            fontSize: 11, fontWeight: FontWeight.w600),
+                      ),
+                      icon: const Icon(Icons.bolt_rounded, size: 13),
+                      label: const Text('AI Generator'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: techCoverage.map((cat) {
+                    final name = cat['name']?.toString() ?? '';
+                    final id = cat['id']?.toString() ?? '';
+                    final count =
+                        int.tryParse(cat['questionCount']?.toString() ?? '0') ??
+                            0;
+                    final isEmpty = count == 0;
+                    final isLow = count > 0 && count < 15;
+                    final isAlias = cat['isDuplicateAlias'] == true;
+                    final coveredBy = cat['coveredByAlias']?.toString() ?? '';
+                    final hasPack =
+                        cat['hasStarterPack'] == true && (isEmpty || isLow);
+                    final packName =
+                        cat['starterPackName']?.toString() ?? name;
+                    final packCount = int.tryParse(
+                            cat['starterPackCount']?.toString() ?? '25') ??
+                        25;
+
+                    return Container(
+                      width: 158,
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: isEmpty || isAlias
+                            ? SeoColors.badgeAmberBg(context)
+                            : isLow
+                                ? SeoColors.scaffoldBg(context)
+                                : SeoColors.mintSurface(context),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: isEmpty || isAlias
+                              ? SeoColors.badgeAmberBorder(context)
+                              : SeoColors.border(context),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.labelBold.copyWith(
+                              fontSize: 12,
+                              color: SeoColors.textPrimary(context),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            isAlias
+                                ? 'Alias of $coveredBy'
+                                : '$count Qs${isLow ? ' (Low)' : ''}',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: isEmpty || isAlias
+                                  ? SeoColors.badgeAmberText(context)
+                                  : isLow
+                                      ? SeoColors.textMuted(context)
+                                      : SeoColors.primaryBrand(context),
+                            ),
+                          ),
+                          if (hasPack || isEmpty || isLow || isAlias) ...[
+                            const SizedBox(height: 6),
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 4,
+                              children: [
+                                if (hasPack && onFixEmptyCategories != null)
+                                  InkWell(
+                                    onTap: isFixingCategories
+                                        ? null
+                                        : () => onFixEmptyCategories!(
+                                              mode: 'seed',
+                                              categories: [packName],
+                                              onlyEmpty: false,
+                                            ),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 3),
+                                      decoration: BoxDecoration(
+                                        color: SeoColors.primaryDarkGreen,
+                                        borderRadius: BorderRadius.circular(6),
+                                      ),
+                                      child: Text(
+                                        '+$packCount Pack',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                if ((isEmpty || isLow) && !isAlias)
+                                  InkWell(
+                                    onTap: () => context.push(
+                                      '/admin/ai-generator?topic=${Uri.encodeComponent(name)}&count=15',
+                                    ),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 3),
+                                      decoration: BoxDecoration(
+                                        color: SeoColors.cardBg(context),
+                                        borderRadius: BorderRadius.circular(6),
+                                        border: Border.all(
+                                            color: SeoColors.border(context)),
+                                      ),
+                                      child: Text(
+                                        'Fill via AI',
+                                        style: TextStyle(
+                                          color: SeoColors.primaryBrand(context),
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                if ((isEmpty || isAlias) &&
+                                    id.isNotEmpty &&
+                                    onFixEmptyCategories != null)
+                                  InkWell(
+                                    onTap: isFixingCategories
+                                        ? null
+                                        : () => onFixEmptyCategories!(
+                                              mode: 'disable',
+                                              categoryIds: [id],
+                                            ),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 3),
+                                      decoration: BoxDecoration(
+                                        color: Colors.amber
+                                            .withValues(alpha: 0.22),
+                                        borderRadius: BorderRadius.circular(6),
+                                      ),
+                                      child: Text(
+                                        'Disable',
+                                        style: TextStyle(
+                                          color: Colors.amber.shade900,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ],
+                        ],
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
+          ),
+        ],
       ],
     );
   }

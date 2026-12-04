@@ -3,6 +3,7 @@ import 'package:hangbug/widgets/tech_logo_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../core/utils/date_formatter.dart';
 import '../../providers/auth_provider.dart';
@@ -388,7 +389,7 @@ class HomeScreen extends ConsumerWidget {
                                           ),
                                           const SizedBox(height: 2),
                                           Text(
-                                            'Choose a technology track to test your mastery.',
+                                            AppStrings.homeHeroSubtitle,
                                             style: AppTextStyles.bodySmall
                                                 .copyWith(
                                                   color: context

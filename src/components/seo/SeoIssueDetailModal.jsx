@@ -11,7 +11,9 @@ import {
     ExternalLink,
     ShieldAlert,
     Sparkles,
-    BookOpen
+    BookOpen,
+    EyeOff,
+    RefreshCw
 } from 'lucide-react';
 import { getStatusBadgeClasses, formatSeoTimestamp, formatAffectedUrlLabel } from './seoUtils';
 
@@ -24,7 +26,13 @@ import { getStatusBadgeClasses, formatSeoTimestamp, formatAffectedUrlLabel } fro
  * 5. What should be done?
  * 6. How can it be fixed?
  */
-export default function SeoIssueDetailModal({ issue, siteUrl = 'https://www.hangbug.com', onClose }) {
+export default function SeoIssueDetailModal({
+    issue,
+    siteUrl = 'https://www.hangbug.com',
+    onClose,
+    onFixEmptyCategories,
+    isFixingCategories = false
+}) {
     if (!issue) return null;
 
     const modal = (
@@ -176,9 +184,30 @@ export default function SeoIssueDetailModal({ issue, siteUrl = 'https://www.hang
                 {/* Footer */}
                 <div className="px-6 py-3.5 border-t border-[#E4EAE6] dark:border-[#2A3832] bg-[#F7F8F6] dark:bg-[#141D19] flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#75817C] dark:text-[#8FA69C]">
                     <span>Source: {issue.source || 'Hangbug SEO Crawler'} · Checked {formatSeoTimestamp(issue.checkedAt)}</span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                         {issue.id === 'empty_tech_categories_opportunity' && (
                             <>
+                                {onFixEmptyCategories && (
+                                    <>
+                                        <button
+                                            type="button"
+                                            disabled={isFixingCategories}
+                                            onClick={() => onFixEmptyCategories({ mode: 'both', includeLowCoverage: true, onlyNonStarter: true })}
+                                            className="px-3 py-1.5 rounded-lg bg-[#193D35] hover:bg-[#2F806B] text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
+                                        >
+                                            {isFixingCategories ? <RefreshCw size={12} className="animate-spin" /> : <Sparkles size={12} />}
+                                            <span>{isFixingCategories ? 'Fixing...' : 'Auto-Fix & Re-Audit'}</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            disabled={isFixingCategories}
+                                            onClick={() => onFixEmptyCategories({ mode: 'disable', onlyNonStarter: true })}
+                                            className="px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
+                                        >
+                                            <EyeOff size={12} /> Disable Unused
+                                        </button>
+                                    </>
+                                )}
                                 <Link
                                     to="/admin?tab=questions"
                                     onClick={onClose}

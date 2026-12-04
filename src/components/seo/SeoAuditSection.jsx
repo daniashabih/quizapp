@@ -11,7 +11,9 @@ import {
     CheckCircle2,
     ShieldCheck,
     Sparkles,
-    BookOpen
+    BookOpen,
+    Wrench,
+    EyeOff
 } from 'lucide-react';
 import { formatSeoTimestamp, getStatusBadgeClasses, formatAffectedUrlLabel } from './seoUtils';
 
@@ -23,7 +25,14 @@ const BUCKETS = [
     { id: 'passed', label: 'Passed Checks', icon: CheckCircle2 }
 ];
 
-export default function SeoAuditSection({ data, isAuditing, onRunAudit, onInspectIssue }) {
+export default function SeoAuditSection({
+    data,
+    isAuditing,
+    onRunAudit,
+    onInspectIssue,
+    onFixEmptyCategories,
+    isFixingCategories = false
+}) {
     const [activeBucket, setActiveBucket] = useState('all');
     const [severityFilter, setSeverityFilter] = useState('all');
     const [typeFilter, setTypeFilter] = useState('all');
@@ -203,17 +212,44 @@ export default function SeoAuditSection({ data, isAuditing, onRunAudit, onInspec
                                     </div>
                                     {issue.id === 'empty_tech_categories_opportunity' && (
                                         <div className="flex flex-wrap items-center gap-2 pt-1">
-                                            <Link
-                                                to="/admin?tab=ai&count=15"
-                                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#193D35] hover:bg-[#2F806B] text-white text-[11px] font-semibold transition-colors"
-                                            >
-                                                <Sparkles size={11} /> Open AI Generator
-                                            </Link>
+                                            {onFixEmptyCategories && (
+                                                <>
+                                                    <button
+                                                        type="button"
+                                                        disabled={isFixingCategories}
+                                                        onClick={() => onFixEmptyCategories({ mode: 'both', includeLowCoverage: true, onlyNonStarter: true })}
+                                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#193D35] hover:bg-[#2F806B] text-white text-[11px] font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                                                    >
+                                                        {isFixingCategories ? <RefreshCw size={11} className="animate-spin" /> : <Sparkles size={11} />}
+                                                        <span>{isFixingCategories ? 'Applying Fix...' : 'Auto-Fix & Re-Audit'}</span>
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        disabled={isFixingCategories}
+                                                        onClick={() => onFixEmptyCategories({ mode: 'disable', onlyNonStarter: true })}
+                                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-[11px] font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                                                    >
+                                                        <EyeOff size={11} /> Disable Unused/Duplicate
+                                                    </button>
+                                                </>
+                                            )}
                                             <Link
                                                 to="/admin?tab=questions"
                                                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#141D19] border border-[#E4EAE6] dark:border-[#2A3832] hover:border-[#2F806B] text-[#193D35] dark:text-emerald-300 text-[11px] font-semibold transition-colors"
                                             >
                                                 <BookOpen size={11} /> Questions Bank
+                                            </Link>
+                                            <Link
+                                                to="/admin?tab=categories"
+                                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#141D19] border border-[#E4EAE6] dark:border-[#2A3832] hover:border-[#2F806B] text-[#193D35] dark:text-emerald-300 text-[11px] font-semibold transition-colors"
+                                            >
+                                                <Wrench size={11} /> Manage Categories
+                                            </Link>
+                                            <Link
+                                                to="/admin?tab=ai&count=15"
+                                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#141D19] border border-[#E4EAE6] dark:border-[#2A3832] hover:border-[#2F806B] text-[#193D35] dark:text-emerald-300 text-[11px] font-semibold transition-colors"
+                                            >
+                                                <Sparkles size={11} /> AI Generator
                                             </Link>
                                         </div>
                                     )}

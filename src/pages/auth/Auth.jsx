@@ -95,8 +95,8 @@ export default function Auth({ initialMode = 'login' }) {
 
     usePageSeo({
         title: isSignUp
-            ? 'Sign Up Free: Coding Quizzes & Certificates | Hangbug'
-            : 'Sign In to Your Developer Account — Hangbug Quizzes',
+            ? 'Sign Up Free: Interactive Quizzes & Certificates | Hangbug'
+            : 'Sign In: Free Interactive Quizzes & Certificates | Hangbug',
         description: isSignUp
             ? 'Create your HangBug account to test your programming skills and earn verified certificates.'
             : 'Sign in to HangBug to practice web development quizzes, track your progress, and view certificates.',

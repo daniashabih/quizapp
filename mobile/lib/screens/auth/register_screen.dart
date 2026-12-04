@@ -97,7 +97,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Join ${AppConfig.appName} to practice technology assessments, sync progress across web and Android, and unlock score-based certificates at 80%+.',
+                      'Join ${AppConfig.appName} for free interactive quizzes, cross-platform practice, and score-based certificates at 80%+.',
                       style: AppTextStyles.bodyMedium.copyWith(
                         color: context.textSecondaryColor,
                         fontSize: 13,

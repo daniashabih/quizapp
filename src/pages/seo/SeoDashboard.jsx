@@ -43,6 +43,7 @@ export default function SeoDashboard() {
     const [loading, setLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
     const [auditing, setAuditing] = useState(false);
+    const [fixingEmptyCategories, setFixingEmptyCategories] = useState(false);
     const [error, setError] = useState('');
     const [selectedIssue, setSelectedIssue] = useState(null);
 
@@ -104,6 +105,30 @@ export default function SeoDashboard() {
         }
     };
 
+    const handleFixEmptyCategories = async (options = {}) => {
+        if (fixingEmptyCategories) return;
+        setFixingEmptyCategories(true);
+        try {
+            const res = await seoService.fixEmptyCategories({
+                domain,
+                ...options
+            });
+            if (res?.success) {
+                toast.success(res.message || 'Updated technology categories and refreshed SEO audit.');
+                await fetchDashboard({ silent: true });
+                if (selectedIssue?.id === 'empty_tech_categories_opportunity') {
+                    const updatedIssues = res?.audit?.issues || [];
+                    const remainingIssue = updatedIssues.find(i => i.id === 'empty_tech_categories_opportunity') || null;
+                    setSelectedIssue(remainingIssue);
+                }
+            }
+        } catch (err) {
+            toast.error(err?.response?.data?.message || 'Could not apply technology coverage fix.');
+        } finally {
+            setFixingEmptyCategories(false);
+        }
+    };
+
     const handleChangeDateRange = (nextRange) => {
         setDateRange(nextRange);
         if (nextRange !== 'custom') {
@@ -160,6 +185,8 @@ export default function SeoDashboard() {
                         isAuditing={auditing}
                         onRunAudit={handleRunAudit}
                         onInspectIssue={setSelectedIssue}
+                        onFixEmptyCategories={handleFixEmptyCategories}
+                        isFixingCategories={fixingEmptyCategories}
                     />
                 );
             case 'indexing':
@@ -175,6 +202,8 @@ export default function SeoDashboard() {
                     <SeoContentSection
                         data={dashboardData}
                         onNavigate={handleSelectSection}
+                        onFixEmptyCategories={handleFixEmptyCategories}
+                        isFixingCategories={fixingEmptyCategories}
                     />
                 );
             case 'technical':
@@ -217,6 +246,8 @@ export default function SeoDashboard() {
                         data={dashboardData}
                         domain={domain}
                         onDataUpdated={() => fetchDashboard({ silent: true })}
+                        onFixEmptyCategories={handleFixEmptyCategories}
+                        isFixingCategories={fixingEmptyCategories}
                     />
                 );
             case 'settings':
@@ -308,6 +339,8 @@ export default function SeoDashboard() {
                 issue={selectedIssue}
                 siteUrl={dashboardData?.project?.siteUrl || 'https://www.hangbug.com'}
                 onClose={() => setSelectedIssue(null)}
+                onFixEmptyCategories={handleFixEmptyCategories}
+                isFixingCategories={fixingEmptyCategories}
             />
         </div>
     );

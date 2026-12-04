@@ -52,7 +52,7 @@
     {
       "slug": "what-is-html",
       "question": "What is HTML?",
-      "seoTitle": "What Is HTML? Definition, Examples & Guide | Hangbug",
+      "seoTitle": "What Is HTML? Examples & Free Interactive Quiz | Hangbug",
       "seoDescription": "HTML (HyperText Markup Language) is the standard markup language used to structure webpages with headings, links, forms, and semantic elements.",
       "track": "HTML",
       "trackId": "html",
@@ -128,7 +128,7 @@
     {
       "slug": "what-are-html-semantic-elements",
       "question": "What are HTML semantic elements?",
-      "seoTitle": "What Are HTML Semantic Elements? Examples | Hangbug",
+      "seoTitle": "HTML Semantic Elements: Guide & Free Quiz | Hangbug",
       "seoDescription": "HTML semantic elements like header, nav, main, article, section, and footer describe content roles clearly for browsers, SEO, and accessibility.",
       "track": "HTML",
       "trackId": "html",
@@ -246,7 +246,7 @@
     {
       "slug": "difference-between-div-and-span",
       "question": "What is the difference between div and span?",
-      "seoTitle": "Div vs Span in HTML: Key Differences & Examples | Hangbug",
+      "seoTitle": "Div vs Span in HTML: Guide & Free Practice | Hangbug",
       "seoDescription": "Learn the difference between div and span in HTML: div is a block-level container for layout sections, while span is an inline container for styling text.",
       "track": "HTML",
       "trackId": "html",
@@ -353,7 +353,7 @@
     {
       "slug": "what-is-css",
       "question": "What is CSS?",
-      "seoTitle": "What Is CSS? How Cascading Style Sheets Work | Hangbug",
+      "seoTitle": "What Is CSS? Guide & Free Interactive Practice | Hangbug",
       "seoDescription": "CSS (Cascading Style Sheets) is the stylesheet language that controls layout, colors, typography, spacing, and responsive design for HTML documents.",
       "track": "CSS",
       "trackId": "css",
@@ -428,7 +428,7 @@
     {
       "slug": "what-is-flexbox",
       "question": "What is Flexbox?",
-      "seoTitle": "What Is CSS Flexbox? Complete Guide & Examples | Hangbug",
+      "seoTitle": "What Is CSS Flexbox? Examples & Free Practice | Hangbug",
       "seoDescription": "CSS Flexbox is a one-dimensional layout module for aligning, distributing, and wrapping items flexibly along a horizontal row or vertical column.",
       "track": "CSS",
       "trackId": "css",
@@ -503,7 +503,7 @@
     {
       "slug": "what-is-css-grid",
       "question": "What is CSS Grid?",
-      "seoTitle": "What Is CSS Grid? 2D Layout Guide & Examples | Hangbug",
+      "seoTitle": "What Is CSS Grid? 2D Layout & Free Practice | Hangbug",
       "seoDescription": "CSS Grid is a two-dimensional layout system that controls both rows and columns simultaneously to build responsive dashboards, galleries, and page layouts.",
       "track": "CSS",
       "trackId": "css",
@@ -600,7 +600,7 @@
     {
       "slug": "what-is-javascript",
       "question": "What is JavaScript?",
-      "seoTitle": "What Is JavaScript? Complete Beginner Guide | Hangbug",
+      "seoTitle": "What Is JavaScript? Guide & Free Quiz Practice | Hangbug",
       "seoDescription": "JavaScript is a high-level, dynamically typed programming language that powers interactive websites in browsers and server-side apps via Node.js.",
       "track": "JavaScript",
       "trackId": "javascript",
@@ -675,7 +675,7 @@
     {
       "slug": "difference-between-let-const-and-var",
       "question": "What is the difference between let, const and var?",
-      "seoTitle": "let vs const vs var in JavaScript Explained | Hangbug",
+      "seoTitle": "let vs const vs var in JS: Guide & Free Quiz | Hangbug",
       "seoDescription": "Compare let, const, and var in JavaScript across scope, hoisting, reassignment, and redeclaration—plus best practices for modern ES6+ code.",
       "track": "JavaScript",
       "trackId": "javascript",
@@ -789,7 +789,7 @@
     {
       "slug": "what-are-javascript-closures",
       "question": "What are JavaScript closures?",
-      "seoTitle": "What Are JavaScript Closures? Clear Examples | Hangbug",
+      "seoTitle": "JavaScript Closures: Examples & Free Quiz | Hangbug",
       "seoDescription": "A JavaScript closure is formed when an inner function remembers and accesses variables from its outer lexical scope even after the outer function finishes.",
       "track": "JavaScript",
       "trackId": "javascript",
@@ -863,7 +863,7 @@
     {
       "slug": "what-is-php",
       "question": "What is PHP?",
-      "seoTitle": "What Is PHP? Server-Side Scripting Explained | Hangbug",
+      "seoTitle": "What Is PHP? Guide & Free Interactive Quiz | Hangbug",
       "seoDescription": "PHP is an open-source, server-side scripting language widely used to build dynamic websites, REST APIs, and database-driven apps like Laravel and WordPress.",
       "track": "PHP & Laravel",
       "trackId": "php-laravel",
@@ -937,7 +937,7 @@
     {
       "slug": "what-is-laravel",
       "question": "What is Laravel?",
-      "seoTitle": "What Is Laravel? PHP MVC Framework Explained | Hangbug",
+      "seoTitle": "What Is Laravel? Guide & Free Interactive Quiz | Hangbug",
       "seoDescription": "Laravel is a modern open-source PHP web framework built on MVC architecture with expressive routing, Eloquent ORM, Blade templates, and Artisan CLI.",
       "track": "PHP & Laravel",
       "trackId": "php-laravel",
@@ -1011,7 +1011,7 @@
     {
       "slug": "what-is-mvc-architecture",
       "question": "What is MVC architecture?",
-      "seoTitle": "What Is MVC Architecture? Model-View-Controller | Hangbug",
+      "seoTitle": "What Is MVC Architecture? Guide & Free Quiz | Hangbug",
       "seoDescription": "MVC (Model-View-Controller) is a software design pattern separating application data (Model), user interface (View), and request logic (Controller).",
       "track": "PHP & Laravel",
       "trackId": "php-laravel",
@@ -1109,7 +1109,7 @@
     {
       "slug": "what-is-mysql",
       "question": "What is MySQL?",
-      "seoTitle": "What Is MySQL? Relational Database Guide | Hangbug",
+      "seoTitle": "What Is MySQL? Guide & Free Interactive Quiz | Hangbug",
       "seoDescription": "MySQL is an open-source relational database management system (RDBMS) that stores structured data in tables and queries it with SQL.",
       "track": "MySQL",
       "trackId": "mysql",
@@ -1183,7 +1183,7 @@
     {
       "slug": "what-is-a-primary-key",
       "question": "What is a primary key?",
-      "seoTitle": "What Is a Primary Key in SQL & MySQL? | Hangbug",
+      "seoTitle": "What Is a Primary Key? SQL Guide & Free Quiz | Hangbug",
       "seoDescription": "A primary key is a column or set of columns in a relational database table that uniquely identifies every row and cannot contain NULL or duplicate values.",
       "track": "MySQL",
       "trackId": "mysql",
@@ -1279,7 +1279,7 @@
     {
       "slug": "difference-between-sql-join-types",
       "question": "What is the difference between JOIN types?",
-      "seoTitle": "SQL JOIN Types Explained: INNER, LEFT, RIGHT | Hangbug",
+      "seoTitle": "SQL JOIN Types Explained: Guide & Free Quiz | Hangbug",
       "seoDescription": "Compare INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN, and CROSS JOIN in SQL and MySQL with a clear comparison table and query examples.",
       "track": "MySQL",
       "trackId": "mysql",
@@ -1381,7 +1381,7 @@
     {
       "slug": "what-is-csharp",
       "question": "What is C#?",
-      "seoTitle": "What Is C#? .NET Programming Guide & Examples | Hangbug",
+      "seoTitle": "What Is C#? .NET Guide & Free Coding Practice | Hangbug",
       "seoDescription": "C# (C-Sharp) is a strongly typed, object-oriented language built by Microsoft for .NET web APIs, desktop apps, cloud services, and Unity games.",
       "track": "C#",
       "trackId": "csharp",
@@ -1455,7 +1455,7 @@
     {
       "slug": "what-are-arrays-in-csharp",
       "question": "What are arrays in C#?",
-      "seoTitle": "What Are Arrays in C#? Syntax & Examples | Hangbug",
+      "seoTitle": "Arrays in C#: Syntax & Free Coding Practice | Hangbug",
       "seoDescription": "An array in C# is a fixed-size, zero-indexed reference type that stores multiple elements of the same data type in contiguous memory.",
       "track": "C#",
       "trackId": "csharp",
@@ -1529,7 +1529,7 @@
     {
       "slug": "single-dimensional-vs-multidimensional-arrays-csharp",
       "question": "What is the difference between single-dimensional and multidimensional arrays?",
-      "seoTitle": "Single vs Multidimensional Arrays in C# | Hangbug",
+      "seoTitle": "1D vs Multidimensional C# Arrays: Free Practice | Hangbug",
       "seoDescription": "Compare single-dimensional (int[]) and multidimensional (int[,]) arrays in C#—covering syntax, indexing, GetLength(), memory layout, and use cases.",
       "track": "C#",
       "trackId": "csharp",
@@ -1631,7 +1631,7 @@
     {
       "slug": "where-can-i-practice-programming-quizzes-online",
       "question": "Where can I practice programming quizzes online?",
-      "seoTitle": "Where to Practice Programming Quizzes Online | Hangbug",
+      "seoTitle": "Practice Free Interactive Quizzes & Earn Certificates",
       "seoDescription": "Practice free online programming quizzes with instant explanations, coding games, progress saving, and score-based certificates on Hangbug.",
       "track": "Coding Practice",
       "trackId": "coding-practice",
@@ -1701,7 +1701,7 @@
     {
       "slug": "how-can-i-test-my-javascript-knowledge",
       "question": "How can I test my JavaScript knowledge?",
-      "seoTitle": "How to Test Your JavaScript Knowledge Online | Hangbug",
+      "seoTitle": "Test JavaScript Free: Interactive Quiz & Certificate",
       "seoDescription": "Test your JavaScript skills effectively with ES6+ quizzes, code output prediction, bug-spotting exercises, and real mini-projects on Hangbug.",
       "track": "JavaScript",
       "trackId": "javascript",
@@ -1769,7 +1769,7 @@
     {
       "slug": "where-can-i-practice-html-questions",
       "question": "Where can I practice HTML questions?",
-      "seoTitle": "Where to Practice HTML Questions Online | Hangbug",
+      "seoTitle": "Practice HTML Free: Interactive Quiz & Certificate",
       "seoDescription": "Practice HTML5 semantic markup, forms, accessibility, and document structure questions online with instant feedback and coding games on Hangbug.",
       "track": "HTML",
       "trackId": "html",
@@ -1837,7 +1837,7 @@
     {
       "slug": "how-can-beginners-improve-coding-skills",
       "question": "How can beginners improve coding skills?",
-      "seoTitle": "How Beginners Can Improve Coding Skills Fast | Hangbug",
+      "seoTitle": "Improve Coding Skills: Free Interactive Quizzes & Practice",
       "seoDescription": "Practical, proven ways beginners can improve coding skills: daily deliberate practice, active recall quizzes, debugging drills, and building small projects.",
       "track": "Coding Practice",
       "trackId": "coding-practice",
@@ -1900,7 +1900,7 @@
     {
       "slug": "best-ways-to-prepare-for-programming-interviews",
       "question": "What are the best ways to prepare for programming interviews?",
-      "seoTitle": "Best Ways to Prepare for Coding Interviews | Hangbug",
+      "seoTitle": "Coding Interview Prep: Free Interactive Quizzes & Practice",
       "seoDescription": "Prepare effectively for programming interviews by mastering language fundamentals, SQL queries, debugging under time pressure, and structured mock practice.",
       "track": "Coding Practice",
       "trackId": "coding-practice",

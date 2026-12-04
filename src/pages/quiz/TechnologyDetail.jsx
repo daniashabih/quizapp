@@ -206,11 +206,17 @@ export default function TechnologyDetail() {
     const hasPublishedQuizzes = matchingCategories.length > 0;
     const noAvailableQuizzes = hasLoadedCategories && !categoryLoadError && !hasPublishedQuizzes;
 
+    const noQuizTitle = seoConfig
+        ? (`${seoConfig.name}: Free Interactive Coding Games & Guides`.length <= 60
+            ? `${seoConfig.name}: Free Interactive Coding Games & Guides`
+            : `${seoConfig.name}: Free Interactive Practice`)
+        : '';
+
     usePageSeo({
         title: !seoConfig
-            ? 'Free Interactive Tech Quiz Practice & Certificates | Hangbug'
+            ? 'Free Interactive Coding Quizzes & Certificates | Hangbug'
             : noAvailableQuizzes
-                ? `${seoConfig.name} Coding Games & Guides | Hangbug`
+                ? noQuizTitle
                 : categoryLoadError
                     ? `${seoConfig.name} Quiz Availability | Hangbug`
                     : seoConfig.title,

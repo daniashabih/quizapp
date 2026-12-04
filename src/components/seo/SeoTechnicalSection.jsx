@@ -323,7 +323,25 @@ export default function SeoTechnicalSection({ data, domain, onDataUpdated }) {
             icon: FileText,
             status: tech.robotsTxt?.status || 'Not checked',
             explanation: tech.robotsTxt?.explanation,
-            urls: [{ url: '/robots.txt', detail: tech.robotsTxt?.valid ? 'Valid crawl directives' : 'Review directives' }]
+            urls: [
+                {
+                    url: '/robots.txt',
+                    detail: tech.robotsTxt?.valid
+                        ? 'Valid crawl directives & Sitemap'
+                        : (tech.robotsTxt?.blocksRoot
+                            ? 'Blocks User-agent: * or Googlebot'
+                            : 'Review directives')
+                },
+                ...(Array.isArray(tech.robotsTxt?.allowedAiSearchBots) && tech.robotsTxt.allowedAiSearchBots.length > 0
+                    ? [{ url: 'AI Search Discovery', detail: `Allowed: ${tech.robotsTxt.allowedAiSearchBots.join(', ')}` }]
+                    : []),
+                ...(Array.isArray(tech.robotsTxt?.blockedAiSearchBots) && tech.robotsTxt.blockedAiSearchBots.length > 0
+                    ? [{ url: 'Blocked AI Search', detail: tech.robotsTxt.blockedAiSearchBots.join(', ') }]
+                    : []),
+                ...(Array.isArray(tech.robotsTxt?.restrictedTrainingBots) && tech.robotsTxt.restrictedTrainingBots.length > 0
+                    ? [{ url: 'Model-Training Bots', detail: `Restricted: ${tech.robotsTxt.restrictedTrainingBots.join(', ')}` }]
+                    : [])
+            ]
         },
         {
             key: 'mobileUsability',
@@ -776,9 +794,9 @@ export default function SeoTechnicalSection({ data, domain, onDataUpdated }) {
                             {Array.isArray(card.urls) && card.urls.length > 0 ? (
                                 <div className="mt-3 pt-3 border-t border-[#E4EAE6] dark:border-[#2A3832] space-y-1.5 max-h-36 overflow-y-auto">
                                     {card.urls.slice(0, 6).map((u, idx) => (
-                                        <div key={`${u.url}-${idx}`} className="flex items-center justify-between gap-2 text-[11px]">
+                                        <div key={`${u.url}-${idx}`} className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px]">
                                             <span className="font-mono text-[#17221F] dark:text-[#F3F6F4] truncate">{u.url}</span>
-                                            <span className="text-[#75817C] dark:text-[#8FA69C] shrink-0">{u.detail}</span>
+                                            <span className="text-[#75817C] dark:text-[#8FA69C] text-right break-words">{u.detail}</span>
                                         </div>
                                     ))}
                                 </div>
