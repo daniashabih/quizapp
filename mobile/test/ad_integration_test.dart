@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart'
-    show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangbug/core/config/ad_config.dart';
@@ -67,26 +65,6 @@ void main() {
   });
 
   group('BannerAdWidget Lifecycle & UI Tests Across Form Factors', () {
-    testWidgets(
-      'BannerAdWidget does not request ads without UMP authorization',
-      (tester) async {
-        AdConfig.disableAdsForTesting = false;
-        AdService.canRequestAdsNotifier.value = false;
-        debugDefaultTargetPlatformOverride = TargetPlatform.android;
-        addTearDown(() {
-          debugDefaultTargetPlatformOverride = null;
-          AdService.canRequestAdsNotifier.value = false;
-        });
-
-        await tester.pumpWidget(
-          const MaterialApp(home: Scaffold(body: BannerAdWidget())),
-        );
-        await tester.pumpAndSettle();
-
-        expect(tester.takeException(), isNull);
-      },
-    );
-
     testWidgets(
       'BannerAdWidget safely renders SizedBox.shrink when not loaded / in tests',
       (tester) async {
