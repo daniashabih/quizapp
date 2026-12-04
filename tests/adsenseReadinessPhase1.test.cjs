@@ -148,9 +148,10 @@ test('8. Empty category filtering verification: Technologies and Landing filter 
     assert.ok(categoryControllerCode.includes('hasQuestionsOnly'), 'categoryController must support filtering categories by active questions');
 });
 
-test('9. AdSense publisher ID verification: meta tag, script tag, ads.txt, and app-ads.txt use ca-pub-2412757543318629', () => {
+test('9. AdSense publisher ID verification: publisher metadata, route-gated script, ads.txt, and app-ads.txt use ca-pub-2412757543318629', () => {
     const srcIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
     const distIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'dist', 'index.html'), 'utf8');
+    const adsenseConsent = fs.readFileSync(path.join(ROOT_DIR, 'src', 'services', 'adsenseConsent.js'), 'utf8');
     const publicAdsTxt = fs.readFileSync(path.join(ROOT_DIR, 'public', 'ads.txt'), 'utf8');
     const distAdsTxt = fs.readFileSync(path.join(ROOT_DIR, 'dist', 'ads.txt'), 'utf8');
     const publicAppAdsTxt = fs.readFileSync(path.join(ROOT_DIR, 'public', 'app-ads.txt'), 'utf8');
@@ -158,14 +159,21 @@ test('9. AdSense publisher ID verification: meta tag, script tag, ads.txt, and a
 
     const expectedMeta = '<meta name="google-adsense-account" content="ca-pub-2412757543318629">';
     const expectedScript = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2412757543318629';
+    const expectedFundingChoices = 'https://fundingchoicesmessages.google.com/i/pub-2412757543318629?ers=1';
     const expectedAdsTxt = 'google.com, pub-2412757543318629, DIRECT, f08c47fec0942fa0';
 
     assert.ok(srcIndexHtml.includes(expectedMeta), 'index.html must contain the AdSense meta tag for ca-pub-2412757543318629');
-    assert.ok(srcIndexHtml.includes(expectedScript), 'index.html must load adsbygoogle.js with client=ca-pub-2412757543318629');
+    assert.ok(!srcIndexHtml.includes(expectedScript), 'index.html must not load AdSense globally');
+    assert.ok(srcIndexHtml.includes(expectedFundingChoices), 'index.html must load the official Google Funding Choices CMP');
     assert.ok(!srcIndexHtml.includes('6869652365081842'), 'index.html must not contain old publisher ID');
+    assert.ok(adsenseConsent.includes(expectedScript), 'route-gated service must use the existing AdSense publisher ID');
+    assert.ok(adsenseConsent.includes("tcData.purpose?.consents?.[1] === true"), 'AdSense must require TCF Purpose 1 consent when GDPR applies');
+    assert.ok(adsenseConsent.includes('if (storageConsentGranted && !signal?.aborted)'), 'AdSense must fail closed if consent is missing or the route has changed');
+    assert.ok(adsenseConsent.includes("pathname === '/blog'") && adsenseConsent.includes("pathname === '/questions'"), 'only editorial content routes may initialize AdSense');
 
     assert.ok(distIndexHtml.includes(expectedMeta), 'dist/index.html must contain the AdSense meta tag for ca-pub-2412757543318629');
-    assert.ok(distIndexHtml.includes(expectedScript), 'dist/index.html must load adsbygoogle.js with client=ca-pub-2412757543318629');
+    assert.ok(!distIndexHtml.includes(expectedScript), 'dist/index.html must not load AdSense globally');
+    assert.ok(distIndexHtml.includes(expectedFundingChoices), 'dist/index.html must load the official Google Funding Choices CMP');
 
     assert.ok(publicAdsTxt.includes(expectedAdsTxt), 'public/ads.txt must authorize pub-2412757543318629');
     assert.strictEqual(publicAdsTxt.trim(), expectedAdsTxt, 'public/ads.txt must contain only the single official publisher declaration');
@@ -181,6 +189,37 @@ test('9. AdSense publisher ID verification: meta tag, script tag, ads.txt, and a
     const adsContentType = adsTxtHeader.headers.find(h => h.key === 'Content-Type');
     assert.ok(adsContentType && adsContentType.value.includes('text/plain'), '/ads.txt header must specify text/plain');
 
-    const spaRewrite = vercelConfig.rewrites.find(r => r.destination === '/index.html');
-    assert.ok(spaRewrite.source.includes('ads\\.txt'), 'SPA rewrite must exclude ads.txt from being rewritten to /index.html');
+    const spaRewrite = vercelConfig.rewrites.find(r => r.destination === '/api/index.js?__hangbug_route=/$1');
+    assert.ok(spaRewrite, 'public SPA routes must be rewritten through the API renderer');
+    assert.ok(spaRewrite.source.includes('ads\\.txt'), 'SPA route rewrite must exclude ads.txt from being rewritten');
+});
+
+test('10. Restricted routes do not initialize AdSense and broken footer article links are removed', async () => {
+    const appCode = fs.readFileSync(path.join(ROOT_DIR, 'src', 'App.jsx'), 'utf8');
+    const routeGateCode = fs.readFileSync(path.join(ROOT_DIR, 'src', 'components', 'AdSenseRouteGate.jsx'), 'utf8');
+    const footerCode = fs.readFileSync(path.join(ROOT_DIR, 'src', 'components', 'Footer.jsx'), 'utf8');
+    const spaShell = fs.readFileSync(path.join(ROOT_DIR, 'api', '_generated', 'spa-shell.html'), 'utf8');
+    const { isAllowedContentPath } = await import('../src/services/adsenseConsent.js');
+    const prohibitedLinks = [
+        '/blog/html-interview-questions-and-answers',
+        '/blog/javascript-programming-concepts',
+        '/blog/php-fundamentals-explained',
+        '/blog/laravel-interview-preparation',
+        '/blog/mysql-practice-questions-guide',
+        '/blog/csharp-programming-fundamentals',
+        '/blog/flutter-dart-learning-resources'
+    ];
+
+    assert.ok(appCode.includes('<AdSenseRouteGate />'), 'App must mount the route gate');
+    assert.ok(routeGateCode.includes('window.location.assign'), 'leaving an ad-enabled route must force a fresh document without AdSense');
+    assert.ok(!spaShell.includes('adsbygoogle.js'), 'API fallback shell must not load AdSense globally');
+    for (const pathname of ['/blog', '/blog/html-tutorial-for-beginners', '/questions', '/questions/what-is-html']) {
+        assert.ok(isAllowedContentPath(pathname), `${pathname} should be an eligible public content route`);
+    }
+    for (const pathname of ['/login', '/dashboard', '/admin', '/quiz/start', '/privacy-policy', '/blog/article/section']) {
+        assert.ok(!isAllowedContentPath(pathname), `${pathname} must not be an eligible ad route`);
+    }
+    for (const href of prohibitedLinks) {
+        assert.ok(!footerCode.includes(href), `footer must not link to missing article ${href}`);
+    }
 });

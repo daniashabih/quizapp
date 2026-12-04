@@ -49,14 +49,7 @@ const TUTORIAL_LINKS = [
     { to: '/blog/javascript-fundamentals-beginners-guide', label: 'JavaScript Fundamentals' },
     { to: '/blog/php-programming-beginners-guide', label: 'PHP Programming Guide' },
     { to: '/blog/laravel-basics-mvc-architecture', label: 'Laravel MVC Architecture' },
-    { to: '/blog/flutter-dart-mobile-app-development', label: 'Flutter & Dart Mobile Guide' },
-    { to: '/blog/html-interview-questions-and-answers', label: 'HTML Interview Q&A' },
-    { to: '/blog/javascript-programming-concepts', label: 'JavaScript Concepts' },
-    { to: '/blog/php-fundamentals-explained', label: 'PHP Fundamentals Explained' },
-    { to: '/blog/laravel-interview-preparation', label: 'Laravel Interview Prep' },
-    { to: '/blog/mysql-practice-questions-guide', label: 'MySQL Practice Questions' },
-    { to: '/blog/csharp-programming-fundamentals', label: 'C# Fundamentals Guide' },
-    { to: '/blog/flutter-dart-learning-resources', label: 'Flutter & Dart Resources' }
+    { to: '/blog/flutter-dart-mobile-app-development', label: 'Flutter & Dart Mobile Guide' }
 ];
 
 function FooterLinks({ links }) {

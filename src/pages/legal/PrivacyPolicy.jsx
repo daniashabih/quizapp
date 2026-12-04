@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
     ShieldCheck,
@@ -23,8 +23,10 @@ import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import usePageSeo from '../../hooks/usePageSeo';
 import { BRAND_KNOWLEDGE, LAST_UPDATED_DISPLAY, OFFICIAL_BRAND_DESCRIPTION } from '../../config/brandEntity';
+import { showGooglePrivacyChoices } from '../../services/adsenseConsent';
 
 export default function PrivacyPolicy() {
+    const [privacyChoicesError, setPrivacyChoicesError] = useState('');
     const lastUpdated = LAST_UPDATED_DISPLAY;
     const supportEmail = BRAND_KNOWLEDGE.contact.supportEmail;
 
@@ -363,6 +365,9 @@ export default function PrivacyPolicy() {
                             The Hangbug website loads Google AdSense and the Android app uses Google Mobile Ads (AdMob). Google and other advertising partners may use cookies, mobile advertising identifiers, and similar technologies to serve and measure ads.
                         </p>
                         <p className="text-[var(--foreground-muted)]">
+                            Where applicable, the website uses Google Privacy &amp; Messaging, Google LLC's IAB Europe-listed TCF CMP (CMP ID 300), to display and store consent choices. AdSense loads only on public blog and Q&amp;A content pages after the TCF API confirms that device storage is permitted; if consent cannot be verified, the ad script is not loaded. Google uses the full TCF choice to determine whether ads may be personalized. Message availability and vendor settings depend on the publisher-side configuration in Google AdSense.
+                        </p>
+                        <p className="text-[var(--foreground-muted)]">
                             Depending on your location, device and account settings, and the controls available for a particular ad, ads may be personalized using information such as browser or device details, approximate location, and interactions with ads, or may be non-personalized and based on context such as the page or app content. Hangbug does not provide an in-product control for choosing between personalized and non-personalized ads.
                         </p>
                         <p className="text-[var(--foreground-muted)]">
@@ -421,9 +426,27 @@ export default function PrivacyPolicy() {
                                     • <strong>Android:</strong> Review your device's Privacy or Ads settings to manage or reset the advertising ID and ad personalization options.
                                 </li>
                             </ul>
+                            <button
+                                type="button"
+                                onClick={async () => {
+                                    setPrivacyChoicesError('');
+                                    try {
+                                        await showGooglePrivacyChoices();
+                                    } catch (error) {
+                                        console.error('[Privacy] Unable to open Google privacy choices.', error);
+                                        setPrivacyChoicesError('Google privacy choices are unavailable right now.');
+                                    }
+                                }}
+                                className="inline-flex items-center gap-2 rounded-lg border border-[var(--card-border)] px-3 py-2 text-sm font-semibold text-[#193D35] hover:bg-[var(--muted-bg)] focus:outline-none focus:ring-2 focus:ring-[#193D35]"
+                            >
+                                Review Google privacy choices
+                            </button>
+                            {privacyChoicesError && (
+                                <p className="text-xs text-red-700" role="status">{privacyChoicesError}</p>
+                            )}
                         </div>
                         <p className="text-xs text-[var(--foreground-muted)]">
-                            Turning off ad personalization does not necessarily remove ads; you may still see contextual or non-personalized advertisements. In your web browser, you can block or delete cookies and site data through its privacy settings. Blocking essential storage may affect sign-in or preferences. Hangbug does not currently offer a separate cookie-preference panel.
+                            Turning off ad personalization does not necessarily remove ads; you may still see contextual or non-personalized advertisements. In your web browser, you can block or delete cookies and site data through its privacy settings. Blocking essential storage may affect sign-in or preferences.
                         </p>
                     </section>
 
@@ -457,7 +480,7 @@ export default function PrivacyPolicy() {
                             </div>
                         </div>
                         <p className="text-xs text-[var(--foreground-muted)]">
-                            Manage, block, or delete website cookies and local site data through your browser's privacy settings. Manage ad personalization through Google Ads Settings and, on Android, your device's Ads or Privacy settings. Disabling essential site storage may impair features such as signing in. There is no separate Hangbug cookie-consent or preference dashboard at this time.
+                            Manage, block, or delete website cookies and local site data through your browser's privacy settings. Manage ad personalization through Google Ads Settings and, on Android, your device's Ads or Privacy settings. Disabling essential site storage may impair features such as signing in. The Google privacy-choices control above is available where Google's consent message is configured.
                         </p>
                     </section>
 
