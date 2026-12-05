@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangbug/core/constants/app_strings.dart';
 import 'package:hangbug/core/constants/brand_knowledge_base.dart';
@@ -47,10 +48,12 @@ void main() {
     expect(find.text(BrandKnowledgeBase.officialTitle), findsOneWidget);
 
     await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: LearningFooter(categories: []),
+      const ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: LearningFooter(categories: []),
+            ),
           ),
         ),
       ),
