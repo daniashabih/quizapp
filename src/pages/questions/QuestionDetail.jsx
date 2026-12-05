@@ -144,7 +144,7 @@ export default function QuestionDetail() {
                     </Link>
                 </nav>
 
-                <article className="space-y-8">
+                <article className="space-y-8" data-adsense-content="published">
                     {/* Header + Concise Direct Answer Box (Featured Snippet & Voice Search Target) */}
                     <header className="space-y-5">
                         <div className="flex flex-wrap items-center gap-2 text-xs font-bold">

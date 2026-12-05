@@ -17,13 +17,34 @@ export default function AdSenseRouteGate() {
         if (!isEligiblePath) return undefined;
 
         const controller = new AbortController();
-        initializeAdSenseForContentPage(controller.signal).catch(error => {
-            if (error.name !== 'AbortError' && !controller.signal.aborted) {
-                console.error('[AdSense] Ads were not initialized because consent could not be verified.', error);
+        const contentRoot = document.getElementById('root') || document.body;
+        const initializeIfPublished = () => {
+            if (
+                controller.signal.aborted ||
+                !document.querySelector('[data-adsense-content="published"]')
+            ) {
+                return false;
+            }
+
+            initializeAdSenseForContentPage(controller.signal).catch(error => {
+                if (error.name !== 'AbortError' && !controller.signal.aborted) {
+                    console.error('[AdSense] Ads were not initialized because consent could not be verified.', error);
+                }
+            });
+            return true;
+        };
+
+        const observer = new MutationObserver(() => {
+            if (initializeIfPublished()) {
+                observer.disconnect();
             }
         });
+        if (!initializeIfPublished()) {
+            observer.observe(contentRoot, { childList: true, subtree: true });
+        }
 
         return () => {
+            observer.disconnect();
             controller.abort();
         };
     }, [location.hash, location.pathname, location.search]);

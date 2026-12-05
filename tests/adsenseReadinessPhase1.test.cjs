@@ -169,7 +169,7 @@ test('9. AdSense publisher ID verification: publisher metadata, route-gated scri
     assert.ok(adsenseConsent.includes(expectedScript), 'route-gated service must use the existing AdSense publisher ID');
     assert.ok(adsenseConsent.includes("tcData.purpose?.consents?.[1] === true"), 'AdSense must require TCF Purpose 1 consent when GDPR applies');
     assert.ok(adsenseConsent.includes('if (storageConsentGranted && !signal?.aborted)'), 'AdSense must fail closed if consent is missing or the route has changed');
-    assert.ok(adsenseConsent.includes("pathname === '/blog'") && adsenseConsent.includes("pathname === '/questions'"), 'only editorial content routes may initialize AdSense');
+    assert.ok(adsenseConsent.includes("/^\\/(blog|questions)\\/[^/]+$/"), 'only editorial content detail routes may initialize AdSense');
 
     assert.ok(distIndexHtml.includes(expectedMeta), 'dist/index.html must contain the AdSense meta tag for ca-pub-2412757543318629');
     assert.ok(!distIndexHtml.includes(expectedScript), 'dist/index.html must not load AdSense globally');
@@ -198,6 +198,8 @@ test('10. Restricted routes do not initialize AdSense and broken footer article 
     const appCode = fs.readFileSync(path.join(ROOT_DIR, 'src', 'App.jsx'), 'utf8');
     const routeGateCode = fs.readFileSync(path.join(ROOT_DIR, 'src', 'components', 'AdSenseRouteGate.jsx'), 'utf8');
     const footerCode = fs.readFileSync(path.join(ROOT_DIR, 'src', 'components', 'Footer.jsx'), 'utf8');
+    const blogDetailCode = fs.readFileSync(path.join(ROOT_DIR, 'src', 'pages', 'blog', 'BlogDetail.jsx'), 'utf8');
+    const questionDetailCode = fs.readFileSync(path.join(ROOT_DIR, 'src', 'pages', 'questions', 'QuestionDetail.jsx'), 'utf8');
     const spaShell = fs.readFileSync(path.join(ROOT_DIR, 'api', '_generated', 'spa-shell.html'), 'utf8');
     const { isAllowedContentPath } = await import('../src/services/adsenseConsent.js');
     const prohibitedLinks = [
@@ -213,12 +215,15 @@ test('10. Restricted routes do not initialize AdSense and broken footer article 
     assert.ok(appCode.includes('<AdSenseRouteGate />'), 'App must mount the route gate');
     assert.ok(routeGateCode.includes('window.location.assign'), 'leaving an ad-enabled route must force a fresh document without AdSense');
     assert.ok(!spaShell.includes('adsbygoogle.js'), 'API fallback shell must not load AdSense globally');
-    for (const pathname of ['/blog', '/blog/html-tutorial-for-beginners', '/questions', '/questions/what-is-html']) {
+    for (const pathname of ['/blog/html-tutorial-for-beginners', '/questions/what-is-html']) {
         assert.ok(isAllowedContentPath(pathname), `${pathname} should be an eligible public content route`);
     }
-    for (const pathname of ['/login', '/dashboard', '/admin', '/quiz/start', '/privacy-policy', '/blog/article/section']) {
+    for (const pathname of ['/blog', '/questions', '/login', '/dashboard', '/admin', '/quiz/start', '/privacy-policy', '/blog/article/section']) {
         assert.ok(!isAllowedContentPath(pathname), `${pathname} must not be an eligible ad route`);
     }
+    assert.ok(routeGateCode.includes('[data-adsense-content="published"]'), 'route gate must wait for an actual published article');
+    assert.ok(blogDetailCode.includes('data-adsense-content="published"'), 'blog pages must mark actual articles as published');
+    assert.ok(questionDetailCode.includes('data-adsense-content="published"'), 'Q&A pages must mark actual answers as published');
     for (const href of prohibitedLinks) {
         assert.ok(!footerCode.includes(href), `footer must not link to missing article ${href}`);
     }

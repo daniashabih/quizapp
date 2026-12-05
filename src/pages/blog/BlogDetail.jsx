@@ -707,7 +707,7 @@ export default function BlogDetail() {
                 )}
 
                 {/* Main Article Body */}
-                <article className="prose prose-slate dark:prose-invert max-w-none">
+                <article className="prose prose-slate dark:prose-invert max-w-none" data-adsense-content="published">
                     <MarkdownRenderer content={activeArticle.content} />
                 </article>
 

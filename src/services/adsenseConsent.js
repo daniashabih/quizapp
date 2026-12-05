@@ -5,8 +5,6 @@ const FUNDING_CHOICES_SCRIPT_URL = `https://fundingchoicesmessages.google.com/i/
 const ADSENSE_SCRIPT_URL = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2412757543318629';
 
 const isAllowedContentPath = (pathname = '') =>
-    pathname === '/blog' ||
-    pathname === '/questions' ||
     /^\/(blog|questions)\/[^/]+$/.test(pathname);
 
 let fundingChoicesPromise;
