@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, Building2, Code2, Mail, Sparkles } from 'lucide-react';
+import { BookOpen, Building2, ChevronDown, Code2, Sparkles } from 'lucide-react';
 import axios from 'axios';
+import blogService from '../services/blogService';
 import BrandLogo from './BrandLogo';
 import { useAuth } from '../context/AuthContext';
 import { getTechnologySeoBySlug } from '../config/seoPagesConfig';
@@ -43,41 +44,96 @@ const TECHNOLOGY_LINKS = [
     { slug: 'programming-fundamentals', label: 'Fundamentals & OOP' }
 ];
 
-const TUTORIAL_LINKS = [
-    { to: '/blog/html-tutorial-for-beginners', label: 'HTML Tutorial for Beginners' },
-    { to: '/blog/css-basics-beginners-guide', label: "CSS Basics Beginner's Guide" },
-    { to: '/blog/javascript-fundamentals-beginners-guide', label: 'JavaScript Fundamentals' },
-    { to: '/blog/php-programming-beginners-guide', label: 'PHP Programming Guide' },
-    { to: '/blog/laravel-basics-mvc-architecture', label: 'Laravel MVC Architecture' },
-    { to: '/blog/flutter-dart-mobile-app-development', label: 'Flutter & Dart Mobile Guide' }
+const FEATURED_TECHNOLOGY_SLUGS = [
+    'html',
+    'css',
+    'javascript',
+    'react',
+    'python',
+    'php',
+    'laravel',
+    'mysql',
+    'mongodb',
+    'dart',
+    'agile-devops'
 ];
 
-function FooterLinks({ links }) {
+let publishedTutorialsPromise;
+
+function getPublishedTutorials() {
+    if (!publishedTutorialsPromise) {
+        publishedTutorialsPromise = blogService.getPublishedArticles({ page: 1, limit: 4 })
+            .then(response => {
+                if (!response?.success || !Array.isArray(response.articles)) {
+                    throw new Error('The published tutorial response was invalid.');
+                }
+                return response.articles
+                    .filter(article => article?.slug && article?.title)
+                    .slice(0, 4);
+            })
+            .catch(error => {
+                publishedTutorialsPromise = null;
+                throw error;
+            });
+    }
+
+    return publishedTutorialsPromise;
+}
+
+function FooterLink({ to, children, emphasized = false }) {
     return (
-        <ul className="space-y-1.5 sm:space-y-2">
-            {links.map(({ to, label }) => (
-                <li key={to}>
-                    <Link
-                        to={to}
-                        className="inline-flex min-h-10 sm:min-h-11 items-center text-sm text-[#52615A] transition-colors duration-150 hover:text-[#193D35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] focus-visible:ring-offset-2 dark:text-[#B5C2BC] dark:hover:text-emerald-300 dark:focus-visible:ring-emerald-300 dark:focus-visible:ring-offset-[#121916]"
-                    >
-                        {label}
-                    </Link>
-                </li>
-            ))}
-        </ul>
+        <Link
+            to={to}
+            className={`inline-flex min-h-7 items-center py-0.5 text-[13px] leading-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300 dark:focus-visible:ring-offset-[#121916] ${
+                emphasized
+                    ? 'font-medium text-[#193D35] hover:text-[#42665B] dark:text-emerald-300 dark:hover:text-emerald-200'
+                    : 'text-[#52615A] hover:text-[#193D35] dark:text-[#B5C2BC] dark:hover:text-emerald-300'
+            }`}
+        >
+            {children}
+        </Link>
     );
 }
 
 function FooterColumn({ icon: Icon, title, children }) {
+    const [expandedLayout, setExpandedLayout] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
+
+    useEffect(() => {
+        const media = window.matchMedia('(min-width: 768px)');
+        const updateLayout = () => {
+            setExpandedLayout(media.matches);
+            setIsOpen(media.matches);
+        };
+        updateLayout();
+        media.addEventListener('change', updateLayout);
+        return () => media.removeEventListener('change', updateLayout);
+    }, []);
+
+    const expanded = expandedLayout || isOpen;
     return (
-        <section aria-label={title} className="min-w-0">
-            <h2 className="mb-3 sm:mb-4 flex items-center gap-2 text-sm font-semibold text-[#202B26] dark:text-[#F3F6F4]">
-                <Icon size={16} aria-hidden="true" className="text-[#193D35] dark:text-emerald-300 shrink-0" />
-                {title}
-            </h2>
-            {children}
-        </section>
+        <details open={expanded} className="group min-w-0">
+            <summary
+                aria-label={`Toggle ${title} links`}
+                aria-expanded={expanded}
+                onClick={event => {
+                    event.preventDefault();
+                    if (!expandedLayout) setIsOpen(open => !open);
+                }}
+                className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-2 text-[#202B26] marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-[#F3F6F4] dark:focus-visible:ring-emerald-300 md:cursor-default [&::-webkit-details-marker]:hidden"
+            >
+                <span className="flex items-center gap-2 text-sm font-semibold">
+                    <Icon size={15} aria-hidden="true" className="shrink-0 text-[#193D35] dark:text-emerald-300" />
+                    {title}
+                </span>
+                <ChevronDown
+                    size={15}
+                    aria-hidden="true"
+                    className={`shrink-0 text-[#52615A] transition-transform dark:text-[#B5C2BC] md:hidden ${expanded ? 'rotate-180' : ''}`}
+                />
+            </summary>
+            <div className="mt-1.5">{children}</div>
+        </details>
     );
 }
 
@@ -85,22 +141,32 @@ export default function Footer() {
     const year = new Date().getFullYear();
     const { user } = useAuth();
     const [categories, setCategories] = useState([]);
+    const [publishedTutorials, setPublishedTutorials] = useState([]);
 
     useEffect(() => {
         let isMounted = true;
         axios.get('/categories')
-            .then(res => {
+            .then(response => {
                 if (!isMounted) return;
-                const list = Array.isArray(res.data)
-                    ? res.data
-                    : Array.isArray(res.data?.categories)
-                        ? res.data.categories
+                const list = Array.isArray(response.data)
+                    ? response.data
+                    : Array.isArray(response.data?.categories)
+                        ? response.data.categories
                         : [];
                 setCategories(list);
             })
             .catch(error => {
                 console.error('[Footer Category Fetch Error]:', error);
             });
+
+        getPublishedTutorials()
+            .then(articles => {
+                if (isMounted) setPublishedTutorials(articles);
+            })
+            .catch(error => {
+                console.error('[Footer Tutorial Fetch Error]:', error);
+            });
+
         return () => {
             isMounted = false;
         };
@@ -110,128 +176,105 @@ export default function Footer() {
         .map(link => {
             const seoConfig = getTechnologySeoBySlug(link.slug);
             return seoConfig && hasPublishedCategory(categories, seoConfig.categoryMatcher || [seoConfig.name])
-                ? { to: seoConfig.path, label: link.label }
+                ? { ...link, to: seoConfig.path }
                 : null;
         })
         .filter(Boolean);
 
+    const featuredTechnologyLinks = FEATURED_TECHNOLOGY_SLUGS
+        .map(slug => availableTechnologyLinks.find(link => link.slug === slug))
+        .filter(Boolean);
+
+    const companyLinks = [
+        { to: '/about', label: 'About Hangbug' },
+        { to: '/editorial-guidelines', label: 'Editorial Guidelines' },
+        { to: '/contact', label: 'Contact Support' },
+        { to: '/privacy-policy', label: 'Privacy Policy' },
+        { to: '/terms', label: 'Terms of Service' },
+        { to: '/delete-account', label: 'Delete Account' }
+    ];
+
     return (
         <footer className="mt-auto w-full shrink-0 border-t border-[#E5E9E6] bg-white text-[#202B26] dark:border-[#2A3832] dark:bg-[#121916]">
-            <div className="mx-auto max-w-7xl px-4 pb-7 pt-10 sm:px-8 sm:pt-14 lg:px-10">
-                <div className="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-12">
+            <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+                <div className="grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-2 md:gap-y-5 xl:grid-cols-4 xl:gap-x-8">
                     <section aria-label="About Hangbug" className="min-w-0">
-                        <Link to="/" className="inline-flex rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] focus-visible:ring-offset-4 dark:focus-visible:ring-emerald-300" aria-label="Hangbug Home">
-                            <BrandLogo size="md" loading="lazy" />
+                        <Link
+                            to="/"
+                            className="inline-flex rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300"
+                            aria-label="Hangbug Home"
+                        >
+                            <BrandLogo size="sm" loading="lazy" />
                         </Link>
-                        <p className="mt-4 max-w-md text-sm leading-6 text-[#52615A] dark:text-[#B5C2BC]">
-                            {OFFICIAL_BRAND_DESCRIPTION}
+                        <p className="mt-2 max-w-xs text-[13px] leading-5 text-[#52615A] dark:text-[#B5C2BC]">
+                            Programming quizzes, coding practice, and developer games for learners.
                         </p>
-                        <p className="mt-4 inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#52615A] dark:text-[#B5C2BC]">
-                            <Sparkles size={14} aria-hidden="true" className="text-[#193D35] dark:text-emerald-300 shrink-0" />
+                        <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#52615A] dark:text-[#B5C2BC]">
+                            <Sparkles size={13} aria-hidden="true" className="shrink-0 text-[#193D35] dark:text-emerald-300" />
                             Learn. Practice. Challenge Yourself.
                         </p>
-                        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                            <li>
-                                <Link to="/certificate/view" rel="nofollow" className="inline-flex min-h-10 items-center text-[#52615A] transition-colors hover:text-[#193D35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-[#B5C2BC] dark:hover:text-emerald-300 dark:focus-visible:ring-emerald-300">
-                                    Verify Certificate
-                                </Link>
-                            </li>
-                            <li>
-                                {user ? (
-                                    <Link to="/dashboard" className="inline-flex min-h-10 items-center text-[#52615A] transition-colors hover:text-[#193D35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-[#B5C2BC] dark:hover:text-emerald-300 dark:focus-visible:ring-emerald-300">
-                                        Developer Dashboard
-                                    </Link>
-                                ) : (
-                                    <Link to="/login" className="inline-flex min-h-10 items-center text-[#52615A] transition-colors hover:text-[#193D35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-[#B5C2BC] dark:hover:text-emerald-300 dark:focus-visible:ring-emerald-300">
-                                        Account Sign In
-                                    </Link>
-                                )}
-                            </li>
-                        </ul>
+                        <nav aria-label="Account and certificate links" className="mt-1.5 flex flex-wrap gap-x-3">
+                            <FooterLink to="/certificate/view">Verify Certificate</FooterLink>
+                            {user
+                                ? <FooterLink to="/dashboard">Developer Dashboard</FooterLink>
+                                : <FooterLink to="/login">Account Sign In</FooterLink>}
+                        </nav>
                     </section>
 
                     <FooterColumn icon={Code2} title="Explore Technologies">
-                        <ul className="grid grid-cols-2 gap-x-3 gap-y-1 md:grid-cols-1 md:gap-x-0 md:space-y-2">
-                            <li className="col-span-2 md:col-span-1">
-                                <Link to="/technologies" className="inline-flex min-h-10 sm:min-h-11 items-center text-sm font-medium text-[#193D35] transition-colors hover:text-[#42665B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-emerald-300 dark:hover:text-emerald-200 dark:focus-visible:ring-emerald-300">
-                                    All Technologies
-                                </Link>
-                            </li>
-                            {availableTechnologyLinks.map(link => (
-                                <li key={link.to}>
-                                    <Link to={link.to} className="inline-flex min-h-10 sm:min-h-11 items-center text-sm text-[#52615A] transition-colors hover:text-[#193D35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-[#B5C2BC] dark:hover:text-emerald-300 dark:focus-visible:ring-emerald-300">
-                                        {link.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
+                        <nav aria-label="Technology links">
+                            <ul className="grid grid-cols-2 gap-x-3 gap-y-0.5">
+                                <li><FooterLink to="/technologies" emphasized>All Technologies</FooterLink></li>
+                                {featuredTechnologyLinks.map(link => (
+                                    <li key={link.to}><FooterLink to={link.to}>{link.label}</FooterLink></li>
+                                ))}
+                            </ul>
+                        </nav>
                     </FooterColumn>
 
                     <FooterColumn icon={BookOpen} title="Learn & Practice">
-                        <ul className="space-y-1.5 sm:space-y-2">
-                            <li>
-                                <Link to="/questions" className="inline-flex min-h-10 sm:min-h-11 items-center text-sm font-medium text-[#193D35] transition-colors hover:text-[#42665B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-emerald-300 dark:hover:text-emerald-200 dark:focus-visible:ring-emerald-300">
-                                    Programming Q&amp;A
-                                </Link>
-                            </li>
-                            <li>
-                                <Link to="/blog" className="inline-flex min-h-10 sm:min-h-11 items-center text-sm font-medium text-[#193D35] transition-colors hover:text-[#42665B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-emerald-300 dark:hover:text-emerald-200 dark:focus-visible:ring-emerald-300">
-                                    All Tutorials
-                                </Link>
-                            </li>
-                            {TUTORIAL_LINKS.map(link => (
-                                <li key={link.to}>
-                                    <Link to={link.to} className="inline-flex min-h-10 sm:min-h-11 items-center text-sm text-[#52615A] transition-colors hover:text-[#193D35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-[#B5C2BC] dark:hover:text-emerald-300 dark:focus-visible:ring-emerald-300">
-                                        {link.label}
-                                    </Link>
-                                </li>
-                            ))}
-                            <li className="pt-1">
-                                <Link to="/games" className="inline-flex min-h-10 sm:min-h-11 items-center text-sm text-[#52615A] transition-colors hover:text-[#193D35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-[#B5C2BC] dark:hover:text-emerald-300 dark:focus-visible:ring-emerald-300">
-                                    Coding Games
-                                </Link>
-                            </li>
-                            <li>
-                                <Link to="/games/code-puzzle" className="inline-flex min-h-10 sm:min-h-11 items-center text-sm text-[#52615A] transition-colors hover:text-[#193D35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-[#B5C2BC] dark:hover:text-emerald-300 dark:focus-visible:ring-emerald-300">
-                                    Developer Challenges
-                                </Link>
-                            </li>
-                            <li>
-                                <Link to="/leaderboard" className="inline-flex min-h-10 sm:min-h-11 items-center text-sm text-[#52615A] transition-colors hover:text-[#193D35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:text-[#B5C2BC] dark:hover:text-emerald-300 dark:focus-visible:ring-emerald-300">
-                                    Global Leaderboard
-                                </Link>
-                            </li>
-                        </ul>
+                        <nav aria-label="Learning and practice links">
+                            <ul className="space-y-0.5">
+                                <li><FooterLink to="/questions" emphasized>Programming Q&amp;A</FooterLink></li>
+                                <li><FooterLink to="/blog" emphasized>All Tutorials</FooterLink></li>
+                                {publishedTutorials.length > 0 && (
+                                    <li className="pt-1">
+                                        <h3 className="text-xs font-semibold text-[#202B26] dark:text-[#F3F6F4]">
+                                            Featured Tutorials
+                                        </h3>
+                                    </li>
+                                )}
+                                {publishedTutorials.map(article => (
+                                    <li key={article.slug}>
+                                        <FooterLink to={`/blog/${article.slug}`}>{article.title}</FooterLink>
+                                    </li>
+                                ))}
+                                <li className="pt-1"><FooterLink to="/games">Coding Games</FooterLink></li>
+                                <li><FooterLink to="/games/code-puzzle">Developer Challenges</FooterLink></li>
+                                <li><FooterLink to="/leaderboard">Global Leaderboard</FooterLink></li>
+                            </ul>
+                        </nav>
                     </FooterColumn>
 
                     <FooterColumn icon={Building2} title="Company & Support">
-                        <FooterLinks
-                            links={[
-                                { to: '/about', label: 'About Hangbug' },
-                                { to: '/editorial-guidelines', label: 'Editorial Guidelines' },
-                                { to: '/contact', label: 'Contact Support' },
-                                { to: '/privacy-policy', label: 'Privacy Policy' },
-                                { to: '/terms', label: 'Terms of Service' },
-                                { to: '/delete-account', label: 'Delete Account' }
-                            ]}
-                        />
+                        <nav aria-label="Company and support links">
+                            <ul className="space-y-0.5">
+                                {companyLinks.map(link => (
+                                    <li key={link.to}><FooterLink to={link.to}>{link.label}</FooterLink></li>
+                                ))}
+                            </ul>
+                        </nav>
                     </FooterColumn>
                 </div>
 
-                <div className="mt-8 sm:mt-10 border-t border-[#E5E9E6] pt-5 dark:border-[#2A3832]">
-                    <div className="grid grid-cols-1 items-center gap-3.5 text-xs sm:text-sm text-[#52615A] md:grid-cols-3 dark:text-[#B5C2BC]">
-                        <p className="text-center md:text-left">© {year} Hangbug. All rights reserved.</p>
-                        <p className="text-center">Built for developers and lifelong learners.</p>
-                        <div className="flex justify-center md:justify-end">
-                            <a
-                                href="mailto:support@hangbug.com"
-                                aria-label="Email Hangbug Support"
-                                className="inline-flex min-h-11 w-full xs:w-auto items-center justify-center gap-2 rounded-xl border border-[#DCE4DF] bg-[#F7F8F6] px-4 py-2 text-xs sm:text-sm font-semibold text-[#193D35] transition-colors hover:border-[#193D35] hover:bg-[#EAF5F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193D35] dark:border-[#2A3832] dark:bg-[#18221E] dark:text-emerald-300 dark:hover:border-emerald-400 dark:hover:bg-[#1F352E] dark:focus-visible:ring-emerald-300"
-                            >
-                                <Mail size={16} aria-hidden="true" className="shrink-0" />
-                                <span className="truncate">support@hangbug.com</span>
-                            </a>
-                        </div>
+                <div className="mt-4 border-t border-[#E5E9E6] pt-3 dark:border-[#2A3832]">
+                    <div className="flex flex-col gap-1.5 text-xs text-[#52615A] dark:text-[#B5C2BC] sm:flex-row sm:items-center sm:justify-between">
+                        <p>© {year} Hangbug. All rights reserved.</p>
+                        <nav aria-label="Footer legal and support links" className="flex flex-wrap gap-x-4 gap-y-1">
+                            <FooterLink to="/privacy-policy">Privacy Policy</FooterLink>
+                            <FooterLink to="/terms">Terms of Service</FooterLink>
+                            <FooterLink to="/contact">Contact Support</FooterLink>
+                        </nav>
                     </div>
                 </div>
             </div>

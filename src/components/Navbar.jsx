@@ -110,28 +110,28 @@ const Navbar = () => {
                 >
                     Skip to main content
                 </a>
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 h-16 flex items-center justify-between gap-2">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 h-16 flex items-center gap-3 xl:gap-4">
                     {/* Brand Logo */}
                     <Link to="/" className="flex items-center group shrink-0">
                         <BrandLogo variant="compact" size="md" loading="eager" fetchPriority="high" />
                     </Link>
 
                     {/* Desktop Links */}
-                    <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[var(--muted-bg)]/80 p-1 rounded-xl border border-[var(--card-border)] min-w-0">
+                    <nav aria-label="Main navigation" className="hidden xl:flex min-w-0 flex-1 items-center justify-center gap-1 bg-[var(--muted-bg)]/80 p-1 rounded-xl border border-[var(--card-border)]">
                         {navLinks.map((link) => {
-                            const Icon = link.icon;
                             const active = isActive(link.path);
                             return (
                                 <Link
                                     key={link.path}
                                     to={link.path}
-                                    className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-all ${
+                                    className={`flex shrink-0 items-center justify-center gap-1.5 px-2.5 2xl:px-3 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-semibold whitespace-nowrap transition-all ${
+                                        link.name === 'Admin Panel' ? 'min-w-[7rem]' : ''
+                                    } ${
                                         active
                                             ? 'bg-[var(--card-bg)] text-[#193D35] dark:text-emerald-300 shadow-2xs border border-[var(--card-border)]'
                                             : 'text-[var(--foreground-secondary)] hover:text-[var(--foreground)]'
                                     }`}
                                 >
-                                    <Icon size={14} className={`hidden xl:block shrink-0 ${active ? 'text-[#193D35] dark:text-emerald-400' : ''}`} />
                                     {link.name}
                                 </Link>
                             );
@@ -139,19 +139,19 @@ const Navbar = () => {
                     </nav>
 
                     {/* Desktop Actions */}
-                    <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
+                    <div className="hidden xl:flex shrink-0 items-center gap-2 xl:gap-3">
                         <ThemeToggle />
 
                         {user ? (
-                            <div className="flex items-center gap-2">
+                            <div className="flex shrink-0 items-center gap-2">
                                 <Link
                                     to="/dashboard/profile"
-                                    className="flex items-center gap-2 px-2.5 xl:px-3 py-1.5 rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] dark:hover:border-emerald-400 transition-all text-xs font-semibold"
+                                    className="flex shrink-0 items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] dark:hover:border-emerald-400 transition-all text-xs font-semibold"
                                 >
                                     <div className="w-6 h-6 rounded-lg bg-[#193D35] flex items-center justify-center text-white text-[11px] font-bold shrink-0">
                                         {user.name?.charAt(0).toUpperCase() || 'U'}
                                     </div>
-                                    <span className="max-w-[84px] xl:max-w-[110px] truncate">{user.name}</span>
+                                    <span className="max-w-[8rem] truncate">{user.name}</span>
                                 </Link>
                                 <button
                                     onClick={logout}
@@ -163,7 +163,7 @@ const Navbar = () => {
                                 </button>
                             </div>
                         ) : (
-                            <div className="flex items-center gap-2">
+                            <div className="flex shrink-0 items-center gap-2">
                                 <Link
                                     to="/login"
                                     className="px-3 xl:px-3.5 py-2 rounded-xl text-xs font-semibold text-[var(--foreground-secondary)] hover:text-[var(--foreground)] whitespace-nowrap transition-colors"
@@ -178,7 +178,7 @@ const Navbar = () => {
                     </div>
 
                     {/* Mobile & Tablet Controls */}
-                    <div className="flex items-center gap-2 lg:hidden">
+                    <div className="ml-auto flex shrink-0 items-center gap-2 xl:hidden">
                         <ThemeToggle />
                         <button
                             type="button"
@@ -195,7 +195,7 @@ const Navbar = () => {
 
             {/* Mobile & Tablet Slide-Out Drawer */}
             {drawerMounted && (
-                <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Site navigation">
+                <div className="fixed inset-0 z-[60] xl:hidden" role="dialog" aria-modal="true" aria-label="Site navigation">
                     <div
                         className={`fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-300 ease-out ${
                             drawerVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
