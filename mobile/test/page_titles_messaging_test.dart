@@ -57,6 +57,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text(BrandKnowledgeBase.valueProposition), findsOneWidget);
+    expect(find.text('Learn. Practice. Challenge Yourself.'), findsOneWidget);
+    expect(
+      find.text(
+        'Programming quizzes, coding practice, and developer games for learners.',
+      ),
+      findsOneWidget,
+    );
   });
 }
