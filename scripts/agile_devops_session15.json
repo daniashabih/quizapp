@@ -1,0 +1,669 @@
+{
+  "category": "Agile & DevOps",
+  "session": 15,
+  "title": "Session 15: Continuous Deployment and Monitoring",
+  "shortTitle": "Continuous Deployment and Monitoring",
+  "totalQuestions": 60,
+  "questions": [
+    {
+      "questionText": "In Continuous Deployment, source code is:",
+      "options": [
+        "Deployed manually in bulk",
+        "Never deployed",
+        "Deployed once a year",
+        "Deployed into production as soon as it is ready"
+      ],
+      "correctAnswer": "Deployed into production as soon as it is ready",
+      "explanation": "The correct answer is D) Deployed into production as soon as it is ready. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "In Continuous Deployment, automated testing is performed on code in:",
+      "options": [
+        "No environment",
+        "Only dev laptops",
+        "A production-similar environment before merging into the mainline",
+        "The customer's site"
+      ],
+      "correctAnswer": "A production-similar environment before merging into the mainline",
+      "explanation": "The correct answer is C) A production-similar environment before merging into the mainline. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "After deployment, developers recheck:",
+      "options": [
+        "Budgets",
+        "Emails",
+        "Logs to see if key metrics are affected",
+        "Contracts"
+      ],
+      "correctAnswer": "Logs to see if key metrics are affected",
+      "explanation": "The correct answer is C) Logs to see if key metrics are affected. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Before Continuous Deployment, developers perform:",
+      "options": [
+        "Nothing",
+        "Continuous Integration and Continuous Delivery",
+        "Only manual testing",
+        "Only planning"
+      ],
+      "correctAnswer": "Continuous Integration and Continuous Delivery",
+      "explanation": "The correct answer is B) Continuous Integration and Continuous Delivery. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "In Continuous Deployment, each change goes through the pipeline and is:",
+      "options": [
+        "Deleted",
+        "Held for manual approval",
+        "Archived",
+        "Automatically put into production"
+      ],
+      "correctAnswer": "Automatically put into production",
+      "explanation": "The correct answer is D) Automatically put into production. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "In Continuous Delivery, developers are able to deploy frequently but:",
+      "options": [
+        "Cannot deploy",
+        "Might choose to skip it",
+        "Deploy automatically",
+        "Must always deploy"
+      ],
+      "correctAnswer": "Might choose to skip it",
+      "explanation": "The correct answer is B) Might choose to skip it. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Continuous Delivery is:",
+      "options": [
+        "Unrelated",
+        "The first step before Continuous Deployment",
+        "Same as monitoring",
+        "The last step"
+      ],
+      "correctAnswer": "The first step before Continuous Deployment",
+      "explanation": "The correct answer is B) The first step before Continuous Deployment. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Not every organization performs Continuous Deployment, but they perform Continuous Delivery because:",
+      "options": [
+        "It is cheaper",
+        "It is mandatory",
+        "It brings confidence that changes are ready when \"go\" is pressed",
+        "It needs no testing"
+      ],
+      "correctAnswer": "It brings confidence that changes are ready when \"go\" is pressed",
+      "explanation": "The correct answer is C) It brings confidence that changes are ready when \"go\" is pressed. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "If a quality error is found during automated deployment:",
+      "options": [
+        "The release continues",
+        "The deployment is aborted and the feature rolled back",
+        "The error is ignored",
+        "The team quits"
+      ],
+      "correctAnswer": "The deployment is aborted and the feature rolled back",
+      "explanation": "The correct answer is B) The deployment is aborted and the feature rolled back. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "A benefit of Continuous Deployment is:",
+      "options": [
+        "Higher cost",
+        "Longer lead time",
+        "Reduced lead time and quick return on investment",
+        "Less feedback"
+      ],
+      "correctAnswer": "Reduced lead time and quick return on investment",
+      "explanation": "The correct answer is C) Reduced lead time and quick return on investment. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "ARA helps orchestrate:",
+      "options": [
+        "Only code writing",
+        "Infrastructure and database updates, server configuration, rollback and packaging",
+        "Only testing",
+        "Only marketing"
+      ],
+      "correctAnswer": "Infrastructure and database updates, server configuration, rollback and packaging",
+      "explanation": "The correct answer is B) Infrastructure and database updates, server configuration, rollback and packaging. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "An ARA core activity that creates a collection of deployable files is:",
+      "options": [
+        "Mapping",
+        "Compliance",
+        "Packaging",
+        "Promotion"
+      ],
+      "correctAnswer": "Packaging",
+      "explanation": "The correct answer is C) Packaging. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "ARA activity that helps in delivery of tested builds to the next environment:",
+      "options": [
+        "Packaging",
+        "Dependency mapping",
+        "Compliance",
+        "Promotion"
+      ],
+      "correctAnswer": "Promotion",
+      "explanation": "The correct answer is D) Promotion. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "ARA activity that documents audit trails:",
+      "options": [
+        "Promotion",
+        "Packaging",
+        "Compliance",
+        "Deployment"
+      ],
+      "correctAnswer": "Compliance",
+      "explanation": "The correct answer is C) Compliance. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "ARA tools provide Role-Based Access Control, abbreviated as:",
+      "options": [
+        "RPAC",
+        "ABAC",
+        "RACI",
+        "RBAC"
+      ],
+      "correctAnswer": "RBAC",
+      "explanation": "The correct answer is D) RBAC. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "ARA tools support authentication so that:",
+      "options": [
+        "No approvals",
+        "Only authorized personnel can approve changes",
+        "Anyone can approve",
+        "Only customers approve"
+      ],
+      "correctAnswer": "Only authorized personnel can approve changes",
+      "explanation": "The correct answer is B) Only authorized personnel can approve changes. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "ARA tools also provide:",
+      "options": [
+        "Encryption and security features",
+        "Only logs",
+        "No security",
+        "Only UI"
+      ],
+      "correctAnswer": "Encryption and security features",
+      "explanation": "The correct answer is A) Encryption and security features. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "A typical CD pipeline stage that creates binaries and performs unit testing is:",
+      "options": [
+        "Deployment automation",
+        "Monitoring",
+        "Build automation and continuous integration",
+        "Test automation"
+      ],
+      "correctAnswer": "Build automation and continuous integration",
+      "explanation": "The correct answer is C) Build automation and continuous integration. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "In the Test Automation stage, developers check functionality, security, performance and:",
+      "options": [
+        "Hiring",
+        "Budget",
+        "Colour",
+        "Compliance"
+      ],
+      "correctAnswer": "Compliance",
+      "explanation": "The correct answer is D) Compliance. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "In Deployment Automation, the new version is first tested in:",
+      "options": [
+        "A paper model",
+        "The customer's mailbox",
+        "A subset of the production environment",
+        "The developer's PC"
+      ],
+      "correctAnswer": "A subset of the production environment",
+      "explanation": "The correct answer is C) A subset of the production environment. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Automated platform provisioning simplifies:",
+      "options": [
+        "Paper workflow",
+        "Manual setup",
+        "Code reviews",
+        "Horizontal scalability"
+      ],
+      "correctAnswer": "Horizontal scalability",
+      "explanation": "The correct answer is D) Horizontal scalability. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Cloud orchestration is:",
+      "options": [
+        "A programming language",
+        "A manual process",
+        "A self-service interface to manage and coordinate applications",
+        "A database"
+      ],
+      "correctAnswer": "A self-service interface to manage and coordinate applications",
+      "explanation": "The correct answer is C) A self-service interface to manage and coordinate applications. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "The term \"orchestration\" is derived from:",
+      "options": [
+        "A song",
+        "A band",
+        "A conductor who keeps instruments in tune",
+        "A concert hall"
+      ],
+      "correctAnswer": "A conductor who keeps instruments in tune",
+      "explanation": "The correct answer is C) A conductor who keeps instruments in tune. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Cloud orchestration arranges and coordinates automated tasks following:",
+      "options": [
+        "No workflow",
+        "A manual list",
+        "A consolidated workflow",
+        "Random steps"
+      ],
+      "correctAnswer": "A consolidated workflow",
+      "explanation": "The correct answer is C) A consolidated workflow. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Cloud orchestration results in:",
+      "options": [
+        "More manual steps",
+        "Higher cost",
+        "Slower delivery",
+        "Reduced overall IT costs and reduced delivery time"
+      ],
+      "correctAnswer": "Reduced overall IT costs and reduced delivery time",
+      "explanation": "The correct answer is D) Reduced overall IT costs and reduced delivery time. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Cloud orchestration is delivered by:",
+      "options": [
+        "A Cloud Management Platform (CMP)",
+        "A debugger",
+        "A compiler",
+        "An IDE"
+      ],
+      "correctAnswer": "A Cloud Management Platform (CMP)",
+      "explanation": "The correct answer is A) A Cloud Management Platform (CMP). (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "CMP stands for:",
+      "options": [
+        "Cloud Management Platform",
+        "Central Management Process",
+        "Cloud Migration Plan",
+        "Cloud Monitoring Protocol"
+      ],
+      "correctAnswer": "Cloud Management Platform",
+      "explanation": "The correct answer is A) Cloud Management Platform. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "DevOps orchestration refers to:",
+      "options": [
+        "Meetings",
+        "Paper charts",
+        "Automated tools and services that teams use to coordinate and achieve faster results",
+        "Manual handovers"
+      ],
+      "correctAnswer": "Automated tools and services that teams use to coordinate and achieve faster results",
+      "explanation": "The correct answer is C) Automated tools and services that teams use to coordinate and achieve faster results. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "DevOps teams need cloud infrastructure connected to access multiple:",
+      "options": [
+        "Paper files",
+        "Phones",
+        "Virtual Machines (VMs)",
+        "Printers"
+      ],
+      "correctAnswer": "Virtual Machines (VMs)",
+      "explanation": "The correct answer is C) Virtual Machines (VMs). (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Continuous monitoring is the process by which:",
+      "options": [
+        "Developers write code",
+        "Testers write tests",
+        "Customers pay",
+        "The Ops team checks the operation of the application and ensures the test environment is stable"
+      ],
+      "correctAnswer": "The Ops team checks the operation of the application and ensures the test environment is stable",
+      "explanation": "The correct answer is D) The Ops team checks the operation of the application and ensures the test environment is stable. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "APM is used to implement:",
+      "options": [
+        "Hiring",
+        "Continuous Monitoring of applications in production",
+        "Waterfall",
+        "Planning"
+      ],
+      "correctAnswer": "Continuous Monitoring of applications in production",
+      "explanation": "The correct answer is B) Continuous Monitoring of applications in production. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "APM monitors, analyzes and manages:",
+      "options": [
+        "Only on-premise",
+        "Cloud, on-premise and hybrid applications and IT infrastructure",
+        "Only cloud",
+        "Only mobile"
+      ],
+      "correctAnswer": "Cloud, on-premise and hybrid applications and IT infrastructure",
+      "explanation": "The correct answer is B) Cloud, on-premise and hybrid applications and IT infrastructure. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "APM helps to quickly identify:",
+      "options": [
+        "Only design issues",
+        "Only costs",
+        "The root cause of issues and prevent outages",
+        "Only hiring needs"
+      ],
+      "correctAnswer": "The root cause of issues and prevent outages",
+      "explanation": "The correct answer is C) The root cause of issues and prevent outages. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "A good practice is to start using APM solutions:",
+      "options": [
+        "Right from the development cycle",
+        "Only after retirement",
+        "Never",
+        "Only after production"
+      ],
+      "correctAnswer": "Right from the development cycle",
+      "explanation": "The correct answer is A) Right from the development cycle. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Which APM feature measures performance of each web request and transaction?",
+      "options": [
+        "Performance of each Web request and transaction",
+        "Application log data",
+        "Server monitoring",
+        "RUM"
+      ],
+      "correctAnswer": "Performance of each Web request and transaction",
+      "explanation": "The correct answer is A) Performance of each Web request and transaction. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Which APM feature lets developers get down to the code level to understand slow performance and errors?",
+      "options": [
+        "Server monitoring",
+        "Code-level performance profiling",
+        "Application log data",
+        "RUM"
+      ],
+      "correctAnswer": "Code-level performance profiling",
+      "explanation": "The correct answer is B) Code-level performance profiling. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Which APM feature identifies problems related to server CPU and memory?",
+      "options": [
+        "Traces",
+        "RUM",
+        "Application errors",
+        "Basic server monitoring and metrics"
+      ],
+      "correctAnswer": "Basic server monitoring and metrics",
+      "explanation": "The correct answer is D) Basic server monitoring and metrics. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Which APM feature monitors browser load and render time for web pages?",
+      "options": [
+        "Log data",
+        "Custom metrics",
+        "Real User Monitoring (RUM)",
+        "Application errors"
+      ],
+      "correctAnswer": "Real User Monitoring (RUM)",
+      "explanation": "The correct answer is C) Real User Monitoring (RUM). (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "RUM stands for:",
+      "options": [
+        "Rapid User Management",
+        "Remote Usage Metrics",
+        "Real Utility Monitor",
+        "Real User Monitoring"
+      ],
+      "correctAnswer": "Real User Monitoring",
+      "explanation": "The correct answer is D) Real User Monitoring. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "APM tools can track errors:",
+      "options": [
+        "Before customers tell them",
+        "Never",
+        "After customers complain",
+        "Only after release"
+      ],
+      "correctAnswer": "Before customers tell them",
+      "explanation": "The correct answer is A) Before customers tell them. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Which is NOT an aspect of DevOps APM?",
+      "options": [
+        "Continuous security",
+        "Continuous delivery",
+        "Continuous documentation",
+        "Continuous availability"
+      ],
+      "correctAnswer": "Continuous documentation",
+      "explanation": "The correct answer is C) Continuous documentation. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "\"Continuous availability\" ensures that applications:",
+      "options": [
+        "Are sometimes available",
+        "Are updated yearly",
+        "Are always available and never face downtime",
+        "Have no users"
+      ],
+      "correctAnswer": "Are always available and never face downtime",
+      "explanation": "The correct answer is C) Are always available and never face downtime. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "\"Continuous security\" ensures:",
+      "options": [
+        "Only firewall",
+        "Only passwords",
+        "End-to-end code scanning and runtime event monitoring",
+        "No security"
+      ],
+      "correctAnswer": "End-to-end code scanning and runtime event monitoring",
+      "explanation": "The correct answer is C) End-to-end code scanning and runtime event monitoring. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "\"Continuous insights\" signify:",
+      "options": [
+        "Dynamic changes made to the application with changing customer needs",
+        "Static design",
+        "No change",
+        "Fixed features"
+      ],
+      "correctAnswer": "Dynamic changes made to the application with changing customer needs",
+      "explanation": "The correct answer is A) Dynamic changes made to the application with changing customer needs. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "In Traditional vs. Continuous Monitoring, continuous monitoring is required:",
+      "options": [
+        "Never",
+        "Only at the end",
+        "At each step of the software development life cycle",
+        "Only at start"
+      ],
+      "correctAnswer": "At each step of the software development life cycle",
+      "explanation": "The correct answer is C) At each step of the software development life cycle. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Monitoring development milestones helps to find out:",
+      "options": [
+        "Whether teams are following the process and the DevOps strategy is working",
+        "Customer names",
+        "Colours",
+        "Salaries"
+      ],
+      "correctAnswer": "Whether teams are following the process and the DevOps strategy is working",
+      "explanation": "The correct answer is A) Whether teams are following the process and the DevOps strategy is working. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Known vulnerabilities are listed in the:",
+      "options": [
+        "Network Version Directory",
+        "National Vulnerability Database (NVD)",
+        "National Virtual Domain",
+        "National Version Database"
+      ],
+      "correctAnswer": "National Vulnerability Database (NVD)",
+      "explanation": "The correct answer is B) National Vulnerability Database (NVD). (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Deployment monitoring involves configuring build servers to:",
+      "options": [
+        "Delete builds",
+        "Hide errors",
+        "Notify the team when something goes wrong",
+        "Skip deployments"
+      ],
+      "correctAnswer": "Notify the team when something goes wrong",
+      "explanation": "The correct answer is C) Notify the team when something goes wrong. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Server health monitoring ensures:",
+      "options": [
+        "Only logs",
+        "Uptime and performance of the server",
+        "Only emails",
+        "Only costs"
+      ],
+      "correctAnswer": "Uptime and performance of the server",
+      "explanation": "The correct answer is B) Uptime and performance of the server. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Activity monitoring tracks:",
+      "options": [
+        "Employee attendance",
+        "Budget",
+        "User activity with the application",
+        "Contracts"
+      ],
+      "correctAnswer": "User activity with the application",
+      "explanation": "The correct answer is C) User activity with the application. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "TTD stands for:",
+      "options": [
+        "Time To Design",
+        "Time To Deploy",
+        "Time To Debug",
+        "Time To Detect"
+      ],
+      "correctAnswer": "Time To Detect",
+      "explanation": "The correct answer is D) Time To Detect. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "TTM stands for:",
+      "options": [
+        "Time To Market",
+        "Time To Measure",
+        "Time To Mitigate",
+        "Time To Monitor"
+      ],
+      "correctAnswer": "Time To Mitigate",
+      "explanation": "The correct answer is C) Time To Mitigate. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "The time taken to find the root cause and ensure the issue does not reappear is:",
+      "options": [
+        "TTL",
+        "TTR",
+        "TTM",
+        "TTD"
+      ],
+      "correctAnswer": "TTR",
+      "explanation": "The correct answer is B) TTR. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "\"Validated learning\" means:",
+      "options": [
+        "Testing in labs",
+        "Tracking usage and differences between versions to assess the impact of change",
+        "Learning from books",
+        "Learning without data"
+      ],
+      "correctAnswer": "Tracking usage and differences between versions to assess the impact of change",
+      "explanation": "The correct answer is B) Tracking usage and differences between versions to assess the impact of change. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "\"Telemetry\" is:",
+      "options": [
+        "A language",
+        "A test",
+        "A deployment tool",
+        "The process of collecting monitoring data"
+      ],
+      "correctAnswer": "The process of collecting monitoring data",
+      "explanation": "The correct answer is D) The process of collecting monitoring data. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Telemetry can use agents installed in deployment environments or:",
+      "options": [
+        "Paper forms",
+        "Manual counts",
+        "Phone calls",
+        "An SDK based on markers inserted into source code"
+      ],
+      "correctAnswer": "An SDK based on markers inserted into source code",
+      "explanation": "The correct answer is D) An SDK based on markers inserted into source code. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Synthetic monitoring provides:",
+      "options": [
+        "Random data",
+        "No data",
+        "Real user data only",
+        "Repeatable measurements over time"
+      ],
+      "correctAnswer": "Repeatable measurements over time",
+      "explanation": "The correct answer is D) Repeatable measurements over time. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Which of these is a continuous monitoring tool mentioned?",
+      "options": [
+        "Word",
+        "Paint",
+        "New Relic",
+        "Excel"
+      ],
+      "correctAnswer": "New Relic",
+      "explanation": "The correct answer is C) New Relic. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Which is also mentioned as a continuous monitoring/alerting tool?",
+      "options": [
+        "Calculator",
+        "PagerDuty",
+        "Notepad",
+        "Photoshop"
+      ],
+      "correctAnswer": "PagerDuty",
+      "explanation": "The correct answer is B) PagerDuty. (Continuous Deployment and Monitoring)"
+    },
+    {
+      "questionText": "Continuous monitoring with a Continuous Deployment release pipeline lets developers:",
+      "options": [
+        "Avoid deployments",
+        "Detect differences in application performance after releases",
+        "Remove users",
+        "Hide errors"
+      ],
+      "correctAnswer": "Detect differences in application performance after releases",
+      "explanation": "The correct answer is B) Detect differences in application performance after releases. (Continuous Deployment and Monitoring)"
+    }
+  ]
+}

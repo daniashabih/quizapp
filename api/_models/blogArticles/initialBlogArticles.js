@@ -20,7 +20,7 @@ const INITIAL_BLOG_ARTICLES = [
         authorAvatar: 'HB',
         coverGradient: 'gradient-amber',
         coverImage: '/branding/hangbug-logo-full.png',
-        seoTitle: 'HTML Tutorial for Beginners: Learn HTML5 | Hangbug',
+        seoTitle: 'HTML Tutorial for Beginners: Free Interactive Quiz | Hangbug',
         seoDescription: 'Master modern HTML5 step by step. Learn semantic elements, document structure, accessible web forms, and SEO markup with practical examples and practice quizzes.',
         seoKeywords: ['HTML tutorial for beginners', 'learn HTML step by step', 'HTML5 basics', 'semantic HTML guide', 'web development for beginners'],
         canonicalUrl: 'https://www.hangbug.com/blog/html-tutorial-for-beginners',
@@ -178,7 +178,7 @@ Reading syntax is only the first step. To reinforce your knowledge:
         authorAvatar: 'HB',
         coverGradient: 'gradient-blue',
         coverImage: '/branding/hangbug-logo-full.png',
-        seoTitle: "CSS Basics: Beginner's Guide to Website Styling | Hangbug",
+        seoTitle: 'CSS Basics Guide & Free Interactive Practice | Hangbug',
         seoDescription: "Learn CSS styling from scratch. Understand selector specificity, the CSS box model, Flexbox layouts, Grid systems, and responsive design with working code examples.",
         seoKeywords: ['CSS basics', 'learn CSS for beginners', 'CSS box model', 'CSS flexbox tutorial', 'CSS grid guide', 'responsive web design'],
         canonicalUrl: 'https://www.hangbug.com/blog/css-basics-beginners-guide',
@@ -323,7 +323,7 @@ Custom properties allow you to declare reusable values once and apply them every
         authorAvatar: 'HB',
         coverGradient: 'gradient-emerald',
         coverImage: '/branding/hangbug-logo-full.png',
-        seoTitle: 'JavaScript Fundamentals Every Beginner Should Know | Hangbug',
+        seoTitle: 'JavaScript Fundamentals & Free Interactive Quiz | Hangbug',
         seoDescription: 'Learn essential JavaScript concepts for beginners. Master variables, closures, arrow functions, higher-order array methods, and Promises with code examples.',
         seoKeywords: ['JavaScript fundamentals', 'learn JavaScript beginner', 'ES6 syntax tutorial', 'JavaScript variables and functions', 'JavaScript promises tutorial'],
         canonicalUrl: 'https://www.hangbug.com/blog/javascript-fundamentals-beginners-guide',
@@ -462,7 +462,7 @@ A closure is the combination of a function bundled together with references to i
         authorAvatar: 'HB',
         coverGradient: 'gradient-purple',
         coverImage: '/branding/hangbug-logo-full.png',
-        seoTitle: 'PHP Programming: Complete Beginner’s Guide | Hangbug',
+        seoTitle: 'PHP Beginner Guide & Free Interactive Quiz | Hangbug',
         seoDescription: 'Learn modern PHP 8 programming from scratch. Covers syntax, arrays, superglobals, object-oriented PHP, and secure database querying using PDO prepared statements.',
         seoKeywords: ['PHP programming guide', 'learn PHP for beginners', 'PHP 8 tutorial', 'PHP OOP basics', 'secure PDO queries tutorial'],
         canonicalUrl: 'https://www.hangbug.com/blog/php-programming-beginners-guide',
@@ -607,7 +607,7 @@ Setting \`PDO::ATTR_EMULATE_PREPARES => false\` ensures that parameter values an
         authorAvatar: 'HB',
         coverGradient: 'gradient-rose',
         coverImage: '/branding/hangbug-logo-full.png',
-        seoTitle: 'Laravel Basics: Understanding MVC Architecture | Hangbug',
+        seoTitle: 'Laravel MVC Guide & Free Interactive Quiz | Hangbug',
         seoDescription: 'Master Laravel MVC architecture. Learn how Models, Views, Controllers, Routes, and Eloquent ORM work together in modern PHP web application development.',
         seoKeywords: ['Laravel basics', 'Laravel MVC architecture', 'Eloquent ORM tutorial', 'Laravel routing guide', 'learn Laravel framework'],
         canonicalUrl: 'https://www.hangbug.com/blog/laravel-basics-mvc-architecture',
@@ -744,7 +744,7 @@ Middleware provides a convenient mechanism for inspecting and filtering HTTP req
         authorAvatar: 'HB',
         coverGradient: 'gradient-cyan',
         coverImage: '/branding/hangbug-logo-full.png',
-        seoTitle: 'Flutter and Dart: Mobile App Development Guide | Hangbug',
+        seoTitle: 'Flutter & Dart Guide: Free Interactive Quiz | Hangbug',
         seoDescription: 'Get started with Flutter and Dart for cross-platform mobile development. Learn StatelessWidget, StatefulWidget, widget trees, and sound null safety.',
         seoKeywords: ['Flutter and Dart tutorial', 'learn Flutter mobile development', 'Dart programming basics', 'StatelessWidget vs StatefulWidget', 'cross-platform app guide'],
         canonicalUrl: 'https://www.hangbug.com/blog/flutter-dart-mobile-app-development',
@@ -915,7 +915,7 @@ Yes, using the official \`http\` package, Flutter can execute GET, POST, and PUT
         authorAvatar: 'HB',
         coverGradient: 'gradient-indigo',
         coverImage: '/branding/hangbug-logo-full.png',
-        seoTitle: 'C# Programming for Beginners: Core Basics | Hangbug',
+        seoTitle: 'C# Beginner Guide & Free Interactive Practice | Hangbug',
         seoDescription: 'Learn C# and .NET from the ground up. Master data types, conditional branching, for/foreach loops, and arrays with clear code snippets.',
         seoKeywords: ['C# programming for beginners', 'learn C# variables and loops', 'C# arrays tutorial', '.NET basics guide', 'C# coding challenges'],
         canonicalUrl: 'https://www.hangbug.com/blog/csharp-programming-beginners-guide',
@@ -1037,7 +1037,7 @@ var passingScores = quizScores.Where(s => s >= 80).ToList();
         authorAvatar: 'HB',
         coverGradient: 'gradient-teal',
         coverImage: '/branding/hangbug-logo-full.png',
-        seoTitle: 'MySQL Tutorial: Relational Database Basics | Hangbug',
+        seoTitle: 'MySQL Tutorial & Free Interactive Quiz Practice | Hangbug',
         seoDescription: 'Master MySQL and relational database queries. Learn SELECT, INSERT, UPDATE, table schemas, JOINs, and aggregate functions with live examples.',
         seoKeywords: ['MySQL tutorial for beginners', 'learn SQL database fundamentals', 'SQL joins explained', 'relational database tutorial', 'SQL queries guide'],
         canonicalUrl: 'https://www.hangbug.com/blog/mysql-database-tutorial-beginners',
@@ -1173,7 +1173,7 @@ Indexes allow the database engine to locate rows quickly without scanning every 
         authorAvatar: 'HB',
         coverGradient: 'gradient-amber',
         coverImage: '/branding/hangbug-logo-full.png',
-        seoTitle: 'Top Programming Interview Questions for Beginners | Hangbug',
+        seoTitle: 'Coding Interview Questions & Free Quiz Practice | Hangbug',
         seoDescription: 'Ace your first technical interview. Master key questions on algorithms, time complexity (Big-O), OOP principles, recursion, and debugging.',
         seoKeywords: ['programming interview questions for beginners', 'junior developer interview prep', 'coding interview basics', 'OOP interview questions', 'data structures interview'],
         canonicalUrl: 'https://www.hangbug.com/blog/programming-interview-questions-beginners',
@@ -1279,7 +1279,7 @@ Talk out loud. Interviewers want to observe your thought process. State your ass
         authorAvatar: 'HB',
         coverGradient: 'gradient-emerald',
         coverImage: '/branding/hangbug-logo-full.png',
-        seoTitle: 'How to Improve Programming Skills Through Practice | Hangbug',
+        seoTitle: 'Improve Coding Skills: Free Interactive Practice | Hangbug',
         seoDescription: 'Escape tutorial hell and accelerate your coding progress. Learn deliberate practice, active recall quizzes, interactive games, and developer typing speed.',
         seoKeywords: ['how to improve programming skills', 'coding practice tips', 'deliberate practice programming', 'escape tutorial hell', 'developer typing practice'],
         canonicalUrl: 'https://www.hangbug.com/blog/improve-programming-skills-coding-practice',
@@ -1347,4 +1347,13 @@ Consistency beats cramming. Practicing **30 to 60 minutes daily** with active qu
     }
 ];
 
-module.exports = { INITIAL_BLOG_ARTICLES };
+const rawGeoGuides = require('../../_data/geoEducationalGuides.json');
+const GEO_EDUCATIONAL_GUIDES = rawGeoGuides.map((guide) => ({
+    ...guide,
+    publishedAt: new Date(guide.publishedAt),
+    updatedAt: new Date(guide.updatedAt)
+}));
+
+INITIAL_BLOG_ARTICLES.push(...GEO_EDUCATIONAL_GUIDES);
+
+module.exports = { INITIAL_BLOG_ARTICLES, GEO_EDUCATIONAL_GUIDES };

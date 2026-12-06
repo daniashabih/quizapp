@@ -1,16 +1,126 @@
-# Hangbug Robots Policy
-# https://www.hangbug.com
+# HANGBUG Robots & AI Crawler Policy
+# Website: https://www.hangbug.com/
+# Category: Programming Education and Coding Practice Platform
+# Policy: Search and AI discovery crawlers are welcomed on public educational pages.
+# Bulk model-training crawlers are restricted, and private quizzes, user dashboards,
+# authentication flows, and backend APIs are strictly disallowed for all crawlers.
 
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
 Allow: /favicon.ico
 Allow: /favicon-32x32.png
 Allow: /favicon-48x48.png
 Allow: /favicon.png
 Allow: /apple-touch-icon.png
 Allow: /branding/
+# Disallow private user dashboards, admin pages, active quiz sessions, authentication endpoints and APIs
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /reset-password/
+Disallow: /quiz/start
+Disallow: /quiz/result
 
-# Disallow private user dashboards, admin pages, authentication endpoints and APIs
+# =============================================================================
+# Search & AI Discovery Crawlers (Allowed on public content; private routes blocked)
+# =============================================================================
+
+# OpenAI ChatGPT Search discovery (distinct from GPTBot training)
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /reset-password/
+Disallow: /quiz/start
+Disallow: /quiz/result
+
+# OpenAI user-initiated live retrieval
+User-agent: ChatGPT-User
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /reset-password/
+Disallow: /quiz/start
+Disallow: /quiz/result
+
+# Perplexity AI search discovery
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /reset-password/
+Disallow: /quiz/start
+Disallow: /quiz/result
+
+# Microsoft Bing & Microsoft Copilot search discovery
+User-agent: Bingbot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /reset-password/
+Disallow: /quiz/start
+Disallow: /quiz/result
+
+# Anthropic search discovery
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/
@@ -26,12 +136,44 @@ Disallow: /quiz/start
 Disallow: /quiz/result
 
 User-agent: Googlebot-Image
+Allow: /
 Allow: /favicon.ico
 Allow: /favicon-32x32.png
 Allow: /favicon-48x48.png
 Allow: /favicon.png
 Allow: /apple-touch-icon.png
 Allow: /branding/
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /reset-password/
+Disallow: /quiz/start
+Disallow: /quiz/result
+
+# =============================================================================
+# AI Model-Training Crawlers (Restricted to protect proprietary question banks
+# and original curriculum; does NOT block Google Search / AI Overviews or
+# ChatGPT Search / Perplexity / Copilot discovery crawlers above)
+# =============================================================================
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
 
 # Canonical Sitemap
 Sitemap: https://www.hangbug.com/sitemap.xml

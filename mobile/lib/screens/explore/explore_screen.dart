@@ -3,12 +3,15 @@ import 'package:hangbug/widgets/tech_logo_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_text_styles.dart';
+import '../../data/technology_guides.dart';
 import '../../models/category_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/core_providers.dart';
 import '../../providers/dashboard_provider.dart';
 import '../../providers/quiz_provider.dart';
+import '../../services/analytics_service.dart';
 import '../../services/notification_service.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_text_field.dart';
@@ -19,6 +22,8 @@ import '../../widgets/banner_ad_widget.dart';
 import '../../widgets/animated_theme_toggle.dart';
 import '../../widgets/hangbug_dialog.dart';
 import '../../widgets/learning_footer.dart';
+import '../../widgets/technology_guide_sheet.dart';
+import '../../widgets/faq_section_widget.dart';
 
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({super.key});
@@ -30,6 +35,37 @@ class ExploreScreen extends ConsumerStatefulWidget {
 class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   final _searchController = TextEditingController();
   String _searchQuery = '';
+  String _selectedDomain = 'all';
+
+  static const _domainFilters = <Map<String, String>>[
+    {'id': 'all', 'label': 'All'},
+    {'id': 'frontend', 'label': 'Frontend & Web'},
+    {'id': 'backend', 'label': 'Backend & APIs'},
+    {'id': 'databases', 'label': 'Databases'},
+    {'id': 'mobile', 'label': 'Mobile'},
+    {'id': 'cloud', 'label': 'Cloud & Data'},
+  ];
+
+  String _classifyDomain(CategoryModel cat) {
+    final text = cat.name.toLowerCase();
+    if (RegExp(r'html|css|react|material|angular|vue|next|tailwind|bootstrap|seo|javascript|typescript')
+            .hasMatch(text) &&
+        !RegExp(r'node|express|php|laravel').hasMatch(text)) {
+      return 'frontend';
+    }
+    if (RegExp(r'sql|mysql|mongo|postgres|database').hasMatch(text) &&
+        !RegExp(r'php|laravel').hasMatch(text)) {
+      return 'databases';
+    }
+    if (RegExp(r'flutter|dart|android|ios|mobile').hasMatch(text)) {
+      return 'mobile';
+    }
+    if (RegExp(r'azure|aws|docker|devops|agile|git|excel|power bi|powerbi|analytics')
+        .hasMatch(text)) {
+      return 'cloud';
+    }
+    return 'backend';
+  }
 
   @override
   void dispose() {
@@ -39,6 +75,11 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
 
   void _showSessionSelector(CategoryModel category) {
     if (category.questionCount <= 0) return;
+    AnalyticsService.trackTechnologyView(
+      technologyName: category.name,
+      questionCount: category.questionCount,
+      source: 'mobile_explore_selector',
+    );
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -517,12 +558,27 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       backgroundColor: context.scaffoldBgColor,
       appBar: AppBar(
         titleSpacing: 16,
-        title: Text(
-          'Explore Technologies',
-          style: AppTextStyles.displaySmall.copyWith(
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
-          ),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Explore Technologies',
+              style: AppTextStyles.displaySmall.copyWith(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+            Text(
+              AppStrings.exploreSubtitle,
+              style: AppTextStyles.bodySmall.copyWith(
+                fontSize: 11,
+                color: context.textSecondaryColor,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
         ),
         actions: [
           const AnimatedThemeToggleButton(
@@ -566,9 +622,25 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
               ),
               data: (categories) {
                 final q = _searchQuery.toLowerCase().trim();
-                final filtered = categories
+                final activeCategories = categories
                     .where((c) => c.isEnabled != false)
                     .where((c) => c.questionCount > 0)
+                    .toList();
+                final availableDomains = _domainFilters
+                    .where(
+                      (d) =>
+                          d['id'] == 'all' ||
+                          activeCategories.any(
+                            (c) => _classifyDomain(c) == d['id'],
+                          ),
+                    )
+                    .toList();
+                final filtered = activeCategories
+                    .where(
+                      (c) =>
+                          _selectedDomain == 'all' ||
+                          _classifyDomain(c) == _selectedDomain,
+                    )
                     .where((c) {
                       if (q.isEmpty) return true;
                       final name = c.name.toLowerCase();
@@ -594,6 +666,20 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                           q == 'windows azure' ||
                           q == 'azure';
                       if (isAzureQuery && name == 'azure') return true;
+                      final isAgileDevOpsQuery =
+                          q == 'agile and devops' ||
+                          q == 'agile & devops' ||
+                          q == 'agile devops' ||
+                          q == 'agile' ||
+                          q == 'devops' ||
+                          q == 'scrum' ||
+                          q == 'ci/cd' ||
+                          q == 'cicd';
+                      if (isAgileDevOpsQuery &&
+                          (name == 'agile & devops' ||
+                              name == 'agile and devops')) {
+                        return true;
+                      }
                       return name.contains(q);
                     })
                     .toList();
@@ -640,6 +726,49 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                         ),
                       ),
 
+                      // Domain Filter Chips (only domains with genuinely active categories)
+                      if (availableDomains.length > 2)
+                        SizedBox(
+                          height: 40,
+                          child: ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            itemCount: availableDomains.length,
+                            separatorBuilder: (_, _) => const SizedBox(width: 8),
+                            itemBuilder: (context, idx) {
+                              final domain = availableDomains[idx];
+                              final id = domain['id']!;
+                              final label = domain['label']!;
+                              final isSelected = _selectedDomain == id;
+                              return FilterChip(
+                                label: Text(
+                                  label,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: isSelected
+                                        ? Colors.white
+                                        : context.textPrimaryColor,
+                                  ),
+                                ),
+                                selected: isSelected,
+                                showCheckmark: false,
+                                selectedColor: AppColors.primary,
+                                backgroundColor: context.cardBgColor,
+                                side: BorderSide(
+                                  color: isSelected
+                                      ? AppColors.primary
+                                      : context.borderColor,
+                                ),
+                                onSelected: (_) =>
+                                    setState(() => _selectedDomain = id),
+                              );
+                            },
+                          ),
+                        ),
+                      if (availableDomains.length > 2)
+                        const SizedBox(height: 8),
+
                       // Saved In-Progress Quizzes Section
                       if (inProgressAsync != null)
                         inProgressAsync.when(
@@ -678,7 +807,18 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                                     const SizedBox(height: 10),
                                 itemBuilder: (context, index) {
                                   if (index == filtered.length) {
-                                    return LearningFooter(categories: categories);
+                                    return Column(
+                                      children: [
+                                        const SizedBox(height: 8),
+                                        const FaqSectionWidget(
+                                          pageKey: 'technologies',
+                                          title: 'Quiz Sessions — Quick FAQs',
+                                          subtitle:
+                                              'Answers on how technology sessions, saved attempts, and score-based certificates work.',
+                                        ),
+                                        LearningFooter(categories: categories),
+                                      ],
+                                    );
                                   }
                                   final cat = filtered[index];
                                   return _buildTechCard(cat);
@@ -699,6 +839,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
 
   Widget _buildTechCard(CategoryModel cat) {
     final isDark = context.isDark;
+    final techGuide = TechnologyGuidesRegistry.findForCategory(cat.name);
     return Container(
       decoration: BoxDecoration(
         color: context.cardBgColor,
@@ -754,6 +895,17 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                     ],
                   ),
                 ),
+                if (techGuide != null) ...[
+                  IconButton(
+                    icon: Icon(
+                      Icons.menu_book_outlined,
+                      size: 19,
+                      color: context.brandAccentColor,
+                    ),
+                    tooltip: '${cat.name} Study Guide',
+                    onPressed: () => TechnologyGuideSheet.show(context, techGuide),
+                  ),
+                ],
                 // Reference Mockup 2 Right Pill Badge
                 Container(
                   padding: const EdgeInsets.symmetric(

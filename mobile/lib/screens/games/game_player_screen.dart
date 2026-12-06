@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../models/game_model.dart';
 import '../../../providers/game_provider.dart';
+import '../../../services/analytics_service.dart';
 import '../../../services/notification_service.dart';
 
 // Engines
@@ -57,6 +58,11 @@ class _GamePlayerScreenState extends ConsumerState<GamePlayerScreen> {
     final defaultTech = (widget.slug.startsWith('csharp-') || widget.slug.endsWith('-csharp')) ? 'csharp' : 'all';
     _selectedTechnology = widget.initialTechnology ?? defaultTech;
     _selectedDifficulty = widget.initialDifficulty ?? 'All Levels';
+    AnalyticsService.trackGameStart(
+      slug: widget.slug,
+      name: widget.slug,
+      technology: _selectedTechnology,
+    );
     _loadSettings();
   }
 

@@ -19,7 +19,7 @@ const SESSION_ATTRIBUTION_KEY = 'hangbug_session_attribution_v1';
 /**
  * Sensitive parameter key patterns that must NEVER be sent to Google Analytics 4
  */
-const SENSITIVE_KEY_REGEX = /^(password|pass|passwd|pwd|confirm_password|email|user_email|mail|token|access_token|refresh_token|id_token|reset_token|auth_token|credential|secret|api_key|apikey|authorization|cookie|ssn|phone|phone_number|credit_card)$/i;
+const SENSITIVE_KEY_REGEX = /^(password|pass|passwd|pwd|confirm_password|email|user_email|mail|token|access_token|refresh_token|id_token|reset_token|auth_token|credential|secret|api_key|apikey|authorization|cookie|ssn|phone|phone_number|credit_card|learner_name|user_name|full_name|username|first_name|last_name|answer_text|selected_answer|correct_answer|question_text)$/i;
 
 /**
  * Patterns for redacting accidental email addresses or JWT tokens in parameter values
@@ -75,6 +75,24 @@ export const GA4_CONVERSION_EVENTS = [
         markAsKeyEventInGA4: true,
         description: 'Completed an interactive coding puzzle or developer typing challenge.',
         parameters: ['game_slug', 'game_name', 'score', 'duration_seconds', 'wpm', 'accuracy']
+    },
+    {
+        eventName: 'technology_view',
+        label: 'Technology Track Viewed',
+        tier: 'micro',
+        category: 'Technology Discovery',
+        markAsKeyEventInGA4: true,
+        description: 'Viewed a technology track page or explored the published technology quiz catalog.',
+        parameters: ['technology_name', 'technology_slug', 'page_path', 'source', 'question_count', 'session_count']
+    },
+    {
+        eventName: 'certificate_view',
+        label: 'Certificate Viewed',
+        tier: 'macro',
+        category: 'Certification',
+        markAsKeyEventInGA4: true,
+        description: 'Viewed or verified an earned Hangbug completion certificate without sending learner PII.',
+        parameters: ['certificate_category', 'percentage', 'verification_status']
     },
     {
         eventName: 'technology_page_visit',
@@ -594,6 +612,32 @@ export function trackUserEngagement({
 }
 
 /**
+ * Track Technology View (GA4 SXO event: `technology_view`)
+ */
+export function trackTechnologyView({
+    technology = 'All Technologies',
+    slug = '',
+    pagePath = '/technologies',
+    source = 'technology_catalog',
+    questionCount = 0,
+    sessionCount
+} = {}) {
+    const payload = {
+        technology_name: String(technology || 'All Technologies'),
+        page_path: String(pagePath || '/technologies'),
+        source: String(source || 'technology_catalog'),
+        question_count: Number(questionCount) || 0
+    };
+    if (slug) {
+        payload.technology_slug = String(slug);
+    }
+    if (sessionCount !== undefined) {
+        payload.session_count = Number(sessionCount) || 0;
+    }
+    trackEvent('technology_view', payload);
+}
+
+/**
  * Track Technology Page Visits & Track Selections
  */
 export function trackTechnologyPageVisit({
@@ -648,14 +692,18 @@ export function trackLogin(method = 'email') {
 }
 
 /**
- * Track Quiz Starts
+ * Track Quiz Starts (including resumed attempts)
  */
-export function trackQuizStart({ category, session, totalQuestions } = {}) {
-    trackEvent('quiz_start', {
+export function trackQuizStart({ category, session, totalQuestions, isResumed = false } = {}) {
+    const payload = {
         quiz_category: String(category || 'General'),
         quiz_session: session !== undefined ? String(session) : '1',
         total_questions: Number(totalQuestions) || 0
-    });
+    };
+    if (isResumed) {
+        payload.is_resumed = true;
+    }
+    trackEvent('quiz_start', payload);
 }
 
 /**
@@ -670,6 +718,17 @@ export function trackQuizCompletion({ category, session, score, totalQuestions, 
         percentage: Number(percentage) || 0,
         passed: Boolean(passed),
         duration_seconds: Number(timeTaken) || 0
+    });
+}
+
+/**
+ * Track Certificate Views (GA4 SXO event: `certificate_view`, strictly PII-free)
+ */
+export function trackCertificateView({ category, percentage, verificationStatus = 'verified' } = {}) {
+    trackEvent('certificate_view', {
+        certificate_category: String(category || 'General'),
+        percentage: Number(percentage) || 0,
+        verification_status: String(verificationStatus || 'verified')
     });
 }
 

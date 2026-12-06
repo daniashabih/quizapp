@@ -1,6 +1,7 @@
 class CategoryModel {
   final String id;
   final String name;
+  final String? slug;
   final int questionCount;
   final List<int> sessions;
   final bool isEnabled;
@@ -8,6 +9,7 @@ class CategoryModel {
   const CategoryModel({
     required this.id,
     required this.name,
+    this.slug,
     this.questionCount = 0,
     this.sessions = const [],
     this.isEnabled = true,
@@ -34,6 +36,7 @@ class CategoryModel {
     return CategoryModel(
       id: json['id']?.toString() ?? json['_id']?.toString() ?? '',
       name: json['name']?.toString() ?? 'General',
+      slug: json['slug']?.toString(),
       questionCount: json['questionCount'] is int
           ? json['questionCount'] as int
           : (int.tryParse(json['questionCount']?.toString() ?? '0') ?? 0),
@@ -46,6 +49,7 @@ class CategoryModel {
     return {
       'id': id,
       'name': name,
+      if (slug != null) 'slug': slug,
       'questionCount': questionCount,
       'sessions': sessions,
       'isEnabled': isEnabled,

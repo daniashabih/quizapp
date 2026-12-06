@@ -1,0 +1,669 @@
+{
+  "category": "Agile & DevOps",
+  "session": 7,
+  "title": "Session 7: Agile Software Development - II",
+  "shortTitle": "Agile Software Development - II",
+  "totalQuestions": 60,
+  "questions": [
+    {
+      "questionText": "The key difference between Agile phases and waterfall phases is that Agile phases incorporate:",
+      "options": [
+        "Collaboration, iteration and an incremental approach",
+        "Single big release",
+        "Strict sign-offs",
+        "Heavy documentation"
+      ],
+      "correctAnswer": "Collaboration, iteration and an incremental approach",
+      "explanation": "The correct answer is A) Collaboration, iteration and an incremental approach. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "In Agile, new features identified during the life cycle are planned across:",
+      "options": [
+        "Sprints",
+        "Waterfalls",
+        "Spirals",
+        "Gates"
+      ],
+      "correctAnswer": "Sprints",
+      "explanation": "The correct answer is A) Sprints. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "A sprint is:",
+      "options": [
+        "A document",
+        "A meeting only",
+        "A testing tool",
+        "The most basic unit of development, a fixed period of time in which a task is completed and ready for review"
+      ],
+      "correctAnswer": "The most basic unit of development, a fixed period of time in which a task is completed and ready for review",
+      "explanation": "The correct answer is D) The most basic unit of development, a fixed period of time in which a task is completed and ready for review. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "The duration of each sprint depends on:",
+      "options": [
+        "The manager's mood",
+        "The OS",
+        "The budget only",
+        "The feature to be developed"
+      ],
+      "correctAnswer": "The feature to be developed",
+      "explanation": "The correct answer is D) The feature to be developed. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "The Requirements Analysis phase may consist of which three sub-stages?",
+      "options": [
+        "Design, Build, Deploy",
+        "Vision, Roadmap, Backlog",
+        "Planning, Coding, Testing",
+        "Conception, Initiation and Analysis"
+      ],
+      "correctAnswer": "Conception, Initiation and Analysis",
+      "explanation": "The correct answer is D) Conception, Initiation and Analysis. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "The Conception phase is sometimes called:",
+      "options": [
+        "Iteration 0",
+        "Iteration -1",
+        "Iteration 2",
+        "Iteration 1"
+      ],
+      "correctAnswer": "Iteration -1",
+      "explanation": "The correct answer is B) Iteration -1. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "The Initiation phase is sometimes called:",
+      "options": [
+        "Iteration 5",
+        "Iteration 0",
+        "Iteration 1",
+        "Iteration -1"
+      ],
+      "correctAnswer": "Iteration 0",
+      "explanation": "The correct answer is B) Iteration 0. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "The Conception phase helps to:",
+      "options": [
+        "Test code",
+        "Deploy software",
+        "Write release notes",
+        "Define the problem or business opportunity and identify a feasible strategy"
+      ],
+      "correctAnswer": "Define the problem or business opportunity and identify a feasible strategy",
+      "explanation": "The correct answer is D) Define the problem or business opportunity and identify a feasible strategy. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "The Initiation phase takes place during roughly the first:",
+      "options": [
+        "One year",
+        "One quarter",
+        "One day",
+        "One week"
+      ],
+      "correctAnswer": "One week",
+      "explanation": "The correct answer is D) One week. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "In the Initiation phase, the project is initiated through:",
+      "options": [
+        "Coding",
+        "Deployment",
+        "Retrospective",
+        "A feasibility study and working with stakeholders to determine initial requirements"
+      ],
+      "correctAnswer": "A feasibility study and working with stakeholders to determine initial requirements",
+      "explanation": "The correct answer is D) A feasibility study and working with stakeholders to determine initial requirements. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Which phase involves creating design strategies to model the system?",
+      "options": [
+        "Testing",
+        "Analysis",
+        "Deployment",
+        "Design"
+      ],
+      "correctAnswer": "Design",
+      "explanation": "The correct answer is D) Design. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Which is the final stage of Agile development?",
+      "options": [
+        "Design",
+        "Testing",
+        "Conception",
+        "Deployment"
+      ],
+      "correctAnswer": "Deployment",
+      "explanation": "The correct answer is D) Deployment. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "In traditional approaches, stakeholder sign-off is needed:",
+      "options": [
+        "Never",
+        "Only at start",
+        "Only at the end",
+        "After completion of each phase"
+      ],
+      "correctAnswer": "After completion of each phase",
+      "explanation": "The correct answer is D) After completion of each phase. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "In Agile, to push development to the next phase, what is needed?",
+      "options": [
+        "Manager's approval only",
+        "Approval from stakeholders for each requirement",
+        "No approval",
+        "Sign-off of all requirements"
+      ],
+      "correctAnswer": "Approval from stakeholders for each requirement",
+      "explanation": "The correct answer is B) Approval from stakeholders for each requirement. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "In software engineering, an artifact is:",
+      "options": [
+        "Only a user",
+        "Any form of portrayal denoting an intermediate or end product of the development process",
+        "Only hardware",
+        "Only code"
+      ],
+      "correctAnswer": "Any form of portrayal denoting an intermediate or end product of the development process",
+      "explanation": "The correct answer is B) Any form of portrayal denoting an intermediate or end product of the development process. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Which is an example of an artifact?",
+      "options": [
+        "A meeting room",
+        "Requirements specification",
+        "A holiday",
+        "A coffee machine"
+      ],
+      "correctAnswer": "Requirements specification",
+      "explanation": "The correct answer is B) Requirements specification. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Which Agile artifact is a short overview statement showing how a product supports the organization's strategies?",
+      "options": [
+        "Product vision statement",
+        "Release plan",
+        "Increment",
+        "Product backlog"
+      ],
+      "correctAnswer": "Product vision statement",
+      "explanation": "The correct answer is A) Product vision statement. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "The Product backlog comprises:",
+      "options": [
+        "Only bugs",
+        "Only completed tasks",
+        "A prioritized list of tasks for the project",
+        "A list of users"
+      ],
+      "correctAnswer": "A prioritized list of tasks for the project",
+      "explanation": "The correct answer is C) A prioritized list of tasks for the project. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "The Product roadmap comprises:",
+      "options": [
+        "Meeting notes",
+        "Test results",
+        "Current sprint tasks",
+        "Product requirements with approximate time frames"
+      ],
+      "correctAnswer": "Product requirements with approximate time frames",
+      "explanation": "The correct answer is D) Product requirements with approximate time frames. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "The Release plan comprises:",
+      "options": [
+        "Bugs",
+        "Defects",
+        "Daily tasks",
+        "An evolving timetable describing features to be delivered in upcoming releases"
+      ],
+      "correctAnswer": "An evolving timetable describing features to be delivered in upcoming releases",
+      "explanation": "The correct answer is D) An evolving timetable describing features to be delivered in upcoming releases. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "The Sprint backlog comprises:",
+      "options": [
+        "Release notes",
+        "Completed tasks",
+        "Tasks to be completed within the current sprint",
+        "All project tasks"
+      ],
+      "correctAnswer": "Tasks to be completed within the current sprint",
+      "explanation": "The correct answer is C) Tasks to be completed within the current sprint. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Tasks in the sprint backlog must be ranked by:",
+      "options": [
+        "Desired order of implementation (urgency and dependencies)",
+        "Cost",
+        "Alphabetical order",
+        "Developer age"
+      ],
+      "correctAnswer": "Desired order of implementation (urgency and dependencies)",
+      "explanation": "The correct answer is A) Desired order of implementation (urgency and dependencies). (Agile Software Development - II)"
+    },
+    {
+      "questionText": "An Increment indicates:",
+      "options": [
+        "The backlog",
+        "Budget",
+        "Product functionality at the end of each sprint",
+        "Start of the sprint"
+      ],
+      "correctAnswer": "Product functionality at the end of each sprint",
+      "explanation": "The correct answer is C) Product functionality at the end of each sprint. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Which is an advantage of Agile?",
+      "options": [
+        "Needs heavy documentation",
+        "Promotes teamwork and cross training",
+        "Handles complex dependencies well",
+        "Requires an overall rigid plan"
+      ],
+      "correctAnswer": "Promotes teamwork and cross training",
+      "explanation": "The correct answer is B) Promotes teamwork and cross training. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Which is a disadvantage of Agile?",
+      "options": [
+        "Minimum rules",
+        "Very realistic in approach",
+        "Not suitable for handling complex dependencies",
+        "Easy to manage"
+      ],
+      "correctAnswer": "Not suitable for handling complex dependencies",
+      "explanation": "The correct answer is C) Not suitable for handling complex dependencies. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Which statement about Agile is an advantage?",
+      "options": [
+        "Needs large resource",
+        "Delivers partial working solutions early in the cycle",
+        "Requires no customer",
+        "Needs lots of documents"
+      ],
+      "correctAnswer": "Delivers partial working solutions early in the cycle",
+      "explanation": "The correct answer is B) Delivers partial working solutions early in the cycle. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "A disadvantage of Agile is that it:",
+      "options": [
+        "Needs minimal skills",
+        "Has too many rules",
+        "Requires skilled manpower",
+        "Is too slow"
+      ],
+      "correctAnswer": "Requires skilled manpower",
+      "explanation": "The correct answer is C) Requires skilled manpower. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Minimum documentation in Agile can lead to:",
+      "options": [
+        "Lower speed",
+        "Better auditing",
+        "Better planning",
+        "Difficulty in knowledge transfer to new team members"
+      ],
+      "correctAnswer": "Difficulty in knowledge transfer to new team members",
+      "explanation": "The correct answer is D) Difficulty in knowledge transfer to new team members. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Agile is heavily dependent on:",
+      "options": [
+        "Contracts",
+        "Customer interaction",
+        "Tools",
+        "Documentation"
+      ],
+      "correctAnswer": "Customer interaction",
+      "explanation": "The correct answer is B) Customer interaction. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Agile requires a strong:",
+      "options": [
+        "Contract",
+        "Change management system",
+        "Hardware",
+        "Procurement"
+      ],
+      "correctAnswer": "Change management system",
+      "explanation": "The correct answer is B) Change management system. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Velocity is measured by:",
+      "options": [
+        "The quantity of work the team members together accomplish in one iteration",
+        "Lines of code",
+        "Team size",
+        "Cost"
+      ],
+      "correctAnswer": "The quantity of work the team members together accomplish in one iteration",
+      "explanation": "The correct answer is A) The quantity of work the team members together accomplish in one iteration. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Velocity is used to measure:",
+      "options": [
+        "Customer satisfaction",
+        "Server speed",
+        "The time taken for a team to deliver upcoming outcomes based on past performance",
+        "Defects"
+      ],
+      "correctAnswer": "The time taken for a team to deliver upcoming outcomes based on past performance",
+      "explanation": "The correct answer is C) The time taken for a team to deliver upcoming outcomes based on past performance. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "In the first iteration, the team's velocity is:",
+      "options": [
+        "Known exactly",
+        "Zero by definition forever",
+        "Unknown, so an approximate assumption is made",
+        "Always 100"
+      ],
+      "correctAnswer": "Unknown, so an approximate assumption is made",
+      "explanation": "The correct answer is C) Unknown, so an approximate assumption is made. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Story points are used in which framework for estimating work?",
+      "options": [
+        "RUP",
+        "XP",
+        "Scrum",
+        "Waterfall"
+      ],
+      "correctAnswer": "Scrum",
+      "explanation": "The correct answer is C) Scrum. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Which units are used in XP for estimating work?",
+      "options": [
+        "Function points",
+        "Story points",
+        "Hours",
+        "Craft units"
+      ],
+      "correctAnswer": "Craft units",
+      "explanation": "The correct answer is D) Craft units. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "If team size changes, the velocity must be:",
+      "options": [
+        "Recalculated",
+        "Doubled",
+        "Kept same",
+        "Ignored"
+      ],
+      "correctAnswer": "Recalculated",
+      "explanation": "The correct answer is A) Recalculated. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "A team completes 20 stories in a sprint with 3 story points each. Its velocity is:",
+      "options": [
+        "17",
+        "23",
+        "60",
+        "6"
+      ],
+      "correctAnswer": "60",
+      "explanation": "The correct answer is C) 60. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "A backlog has 400 story points and the team averages 40 points per sprint. Sprints required:",
+      "options": [
+        "4",
+        "8",
+        "40",
+        "10"
+      ],
+      "correctAnswer": "10",
+      "explanation": "The correct answer is D) 10. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Velocity data is depicted in:",
+      "options": [
+        "ER diagrams",
+        "Org charts",
+        "Gantt charts",
+        "Burndown and burnup charts"
+      ],
+      "correctAnswer": "Burndown and burnup charts",
+      "explanation": "The correct answer is D) Burndown and burnup charts. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Big visible charts are charts:",
+      "options": [
+        "Placed near Agile team workspaces to convey progress",
+        "Only for managers",
+        "Hidden",
+        "Only digital"
+      ],
+      "correctAnswer": "Placed near Agile team workspaces to convey progress",
+      "explanation": "The correct answer is A) Placed near Agile team workspaces to convey progress. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Big visible charts implement which Agile values?",
+      "options": [
+        "Competition",
+        "Transparency and communication",
+        "Contracts",
+        "Secrecy"
+      ],
+      "correctAnswer": "Transparency and communication",
+      "explanation": "The correct answer is B) Transparency and communication. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "A burndown chart tracks:",
+      "options": [
+        "Work done",
+        "Work remaining on the project",
+        "Costs",
+        "Defects"
+      ],
+      "correctAnswer": "Work remaining on the project",
+      "explanation": "The correct answer is B) Work remaining on the project. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "In a burndown chart, the vertical axis measures:",
+      "options": [
+        "Iterations",
+        "Defects",
+        "Work remaining",
+        "Cost"
+      ],
+      "correctAnswer": "Work remaining",
+      "explanation": "The correct answer is C) Work remaining. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "In a burndown chart, the horizontal axis marks:",
+      "options": [
+        "Work remaining",
+        "Iterations",
+        "Time of day",
+        "Team members"
+      ],
+      "correctAnswer": "Iterations",
+      "explanation": "The correct answer is B) Iterations. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Sprint burndowns are often tracked using:",
+      "options": [
+        "Story points",
+        "Defects",
+        "Effort remaining",
+        "Velocity"
+      ],
+      "correctAnswer": "Effort remaining",
+      "explanation": "The correct answer is C) Effort remaining. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Release burndowns are often tracked using:",
+      "options": [
+        "Story points",
+        "Effort remaining",
+        "Hours",
+        "Bugs"
+      ],
+      "correctAnswer": "Story points",
+      "explanation": "The correct answer is A) Story points. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "A burnup chart tracks:",
+      "options": [
+        "Defects",
+        "Work remaining only",
+        "Costs",
+        "The amount of work done"
+      ],
+      "correctAnswer": "The amount of work done",
+      "explanation": "The correct answer is D) The amount of work done. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "A burnup chart can show what that a burndown chart finds difficult to show?",
+      "options": [
+        "Team size",
+        "Changing goal or scope of the project",
+        "Defects",
+        "Cost"
+      ],
+      "correctAnswer": "Changing goal or scope of the project",
+      "explanation": "The correct answer is B) Changing goal or scope of the project. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "In a burnup chart, the bottom line represents:",
+      "options": [
+        "Cost",
+        "Total scope",
+        "Time",
+        "Work done"
+      ],
+      "correctAnswer": "Work done",
+      "explanation": "The correct answer is D) Work done. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "In a burnup chart, the top line represents:",
+      "options": [
+        "Work done",
+        "Total scope",
+        "Cost",
+        "Defects"
+      ],
+      "correctAnswer": "Total scope",
+      "explanation": "The correct answer is B) Total scope. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Scope creep in a burnup chart is seen when:",
+      "options": [
+        "Team grows",
+        "Defects rise",
+        "The total scope line keeps increasing",
+        "The work done line falls"
+      ],
+      "correctAnswer": "The total scope line keeps increasing",
+      "explanation": "The correct answer is C) The total scope line keeps increasing. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Process improvement charts are used to:",
+      "options": [
+        "Track budget",
+        "Measure specific issues the team would like to improve",
+        "Track bugs",
+        "Track attendance"
+      ],
+      "correctAnswer": "Measure specific issues the team would like to improve",
+      "explanation": "The correct answer is B) Measure specific issues the team would like to improve. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Process improvement charts stay:",
+      "options": [
+        "Forever",
+        "Only as long as they are necessary",
+        "Only in meetings",
+        "Hidden"
+      ],
+      "correctAnswer": "Only as long as they are necessary",
+      "explanation": "The correct answer is B) Only as long as they are necessary. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Which is an example of a big visible chart apart from burndown?",
+      "options": [
+        "Iteration and release planning boards",
+        "Test script",
+        "Source code",
+        "Contract"
+      ],
+      "correctAnswer": "Iteration and release planning boards",
+      "explanation": "The correct answer is A) Iteration and release planning boards. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "An informative workspace is:",
+      "options": [
+        "A contract",
+        "A meeting",
+        "A practice with feedback mechanisms built into the workspace",
+        "A software tool"
+      ],
+      "correctAnswer": "A practice with feedback mechanisms built into the workspace",
+      "explanation": "The correct answer is C) A practice with feedback mechanisms built into the workspace. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "An important feature of an informative workspace is that it:",
+      "options": [
+        "Is only virtual",
+        "Advertises information into the room",
+        "Requires interruptions",
+        "Hides information"
+      ],
+      "correctAnswer": "Advertises information into the room",
+      "explanation": "The correct answer is B) Advertises information into the room. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Why are hand-drawn charts a solution in informative workspaces?",
+      "options": [
+        "They look better",
+        "They're mandatory",
+        "They need no update",
+        "Projectors/plasma screens everywhere are difficult and expensive"
+      ],
+      "correctAnswer": "Projectors/plasma screens everywhere are difficult and expensive",
+      "explanation": "The correct answer is D) Projectors/plasma screens everywhere are difficult and expensive. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "A task board has at minimum these columns:",
+      "options": [
+        "To-do, in-progress, done",
+        "Plan, Do, Check",
+        "Open, Closed, Hold",
+        "Backlog, Review, Release"
+      ],
+      "correctAnswer": "To-do, in-progress, done",
+      "explanation": "The correct answer is A) To-do, in-progress, done. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "A task board mostly displays:",
+      "options": [
+        "The work to be performed during the current iteration",
+        "Marketing tasks",
+        "The entire product history",
+        "Only completed tasks"
+      ],
+      "correctAnswer": "The work to be performed during the current iteration",
+      "explanation": "The correct answer is A) The work to be performed during the current iteration. (Agile Software Development - II)"
+    },
+    {
+      "questionText": "Ideally, a task board consists of:",
+      "options": [
+        "Only emails",
+        "Only software",
+        "Only spreadsheets",
+        "Note cards or sticky notes affixed to a wall"
+      ],
+      "correctAnswer": "Note cards or sticky notes affixed to a wall",
+      "explanation": "The correct answer is D) Note cards or sticky notes affixed to a wall. (Agile Software Development - II)"
+    }
+  ]
+}

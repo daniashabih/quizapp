@@ -1,0 +1,1073 @@
+{
+  "typescript": {
+    "slug": "typescript",
+    "name": "TypeScript",
+    "category": "Frontend & Full-Stack Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "TypeScript is a statically typed superset of JavaScript developed by Microsoft that compiles to standard JavaScript while catching type mismatches, nullability bugs, and API contract errors before runtime.",
+    "whatItIs": "TypeScript adds structural static typing, interfaces, generics, discriminated unions, and advanced compiler type inference on top of ECMAScript.",
+    "whatItIsUsedFor": [
+      "Scaling large React, Next.js, Angular, Vue, and Node.js applications with reliable refactoring",
+      "Enforcing compile-time contracts for REST/GraphQL payloads, props, and state machines",
+      "Eliminating undefined-property runtime crashes with strictNullChecks",
+      "Improving IDE autocompletion and self-documenting codebases across engineering teams"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "unknown vs. any",
+        "definition": "any disables type checking completely; unknown accepts any value safely but forces explicit type narrowing before use.",
+        "example": "function parse(input: unknown): string { return typeof input === 'string' ? input : ''; }"
+      },
+      {
+        "concept": "Discriminated Unions",
+        "definition": "Union types sharing a literal tag property enable exhaustive compile-time narrowing in switch statements.",
+        "example": "type State = { status: 'loading' } | { status: 'ready'; score: number };"
+      },
+      {
+        "concept": "Generics & Constraints",
+        "definition": "Parameterized types (<T extends ...>) preserve type safety across reusable functions and data structures.",
+        "example": "function first<T>(items: readonly T[]): T | undefined { return items[0]; }"
+      },
+      {
+        "concept": "Utility Types & satisfies",
+        "definition": "Built-in helpers (Pick, Omit, Partial, Record, Readonly) transform types cleanly, while satisfies validates a value without widening its inferred literal type.",
+        "example": "type UserPreview = Pick<User, 'id' | 'name'>;"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between type and interface in TypeScript?",
+        "answer": "Both describe object shapes, but interfaces support declaration merging and extends hierarchies, while type aliases can represent unions, intersections, tuples, primitives, and mapped types."
+      },
+      {
+        "question": "Why should you prefer unknown over any in TypeScript?",
+        "answer": "any opts out of the type checker and lets invalid property accesses compile silently. unknown requires narrowing via typeof, instanceof, or type predicates before performing operations."
+      },
+      {
+        "question": "Does TypeScript perform type checking at runtime?",
+        "answer": "No. TypeScript types are erased during compilation to JavaScript. External API payloads or user inputs still require runtime validation."
+      }
+    ],
+    "learningObjectives": [
+      "Model domain data with strict interfaces, literal unions, readonly fields, and type narrowing",
+      "Build reusable generic functions and utility-type transformations without resorting to any",
+      "Use discriminated unions and never exhaustiveness checks for safe state handling",
+      "Configure strict compiler options for production frontend and Node.js applications"
+    ],
+    "relatedTechnologies": [
+      { "slug": "javascript", "name": "JavaScript", "reason": "TypeScript compiles directly to standard JavaScript." },
+      { "slug": "react", "name": "React.js", "reason": "Strongly types component props, hooks, and event handlers." },
+      { "slug": "nextjs", "name": "Next.js", "reason": "Provides first-class TypeScript support for App Router routes and Server Actions." }
+    ],
+    "quizInfo": "Hangbug's TypeScript practice covers type narrowing, generics, utility types, discriminated unions, and compiler behavior through interactive practice and coding challenges.",
+    "references": [
+      { "title": "TypeScript Official Handbook", "url": "https://www.typescriptlang.org/docs/handbook/intro.html", "publisher": "Microsoft TypeScript Team" }
+    ]
+  },
+  "nextjs": {
+    "slug": "nextjs",
+    "name": "Next.js",
+    "category": "Full-Stack Web Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Next.js is a production React framework providing file-system routing, React Server Components, server-side rendering (SSR), static site generation (SSG), and built-in performance optimizations.",
+    "whatItIs": "Next.js is a full-stack web framework built on React that supports hybrid static and dynamic rendering through its App Router architecture.",
+    "whatItIsUsedFor": [
+      "Building SEO-friendly marketing sites, content platforms, and full-stack web applications",
+      "Streaming server-rendered UI with React Server Components and Suspense boundaries",
+      "Creating backend Route Handlers and Server Actions alongside React UI",
+      "Optimizing Core Web Vitals with automatic image, font, and script handling"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "App Router & Nested Layouts",
+        "definition": "Directory segments map to URLs with shared layout.tsx shells, loading.tsx fallbacks, and error.tsx boundaries.",
+        "example": "app/blog/[slug]/page.tsx"
+      },
+      {
+        "concept": "Server vs. Client Components",
+        "definition": "App Router components render on the server by default; interactive hooks and browser APIs opt in with 'use client'.",
+        "example": "'use client'; import { useState } from 'react';"
+      },
+      {
+        "concept": "Caching & Revalidation",
+        "definition": "Controls static vs. dynamic data freshness via revalidatePath, revalidateTag, and cache directives.",
+        "example": "revalidateTag('blog-posts');"
+      },
+      {
+        "concept": "Metadata & Sitemap APIs",
+        "definition": "Generates dynamic <title>, meta descriptions, Open Graph tags, and XML sitemaps per route.",
+        "example": "export async function generateMetadata({ params }) { ... }"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "When should a component use the 'use client' directive in Next.js?",
+        "answer": "Add 'use client' only when a component uses React state/effect hooks (useState, useEffect), browser-only APIs (window, localStorage), or interactive DOM event handlers. Keep data-fetching shells as Server Components to reduce client JavaScript."
+      },
+      {
+        "question": "What is the difference between SSR and SSG in Next.js?",
+        "answer": "Static Site Generation (SSG) pre-renders HTML at build time for fast CDN delivery, whereas Server-Side Rendering (SSR) renders HTML per request for personalized or real-time data."
+      },
+      {
+        "question": "How do Next.js Server Actions differ from Route Handlers?",
+        "answer": "Server Actions are async server functions invoked directly from React forms or client components for mutations, while Route Handlers (route.ts) expose explicit HTTP endpoints (GET, POST, webhooks) for external clients."
+      }
+    ],
+    "learningObjectives": [
+      "Architect App Router layouts, dynamic routes, loading states, and error boundaries",
+      "Split Server Components and Client Components cleanly to minimize browser bundle size",
+      "Manage caching, revalidation, and dynamic SEO metadata accurately",
+      "Deploy production-ready hybrid SSR/SSG applications"
+    ],
+    "relatedTechnologies": [
+      { "slug": "react", "name": "React.js", "reason": "Next.js builds directly on React components and hooks." },
+      { "slug": "typescript", "name": "TypeScript", "reason": "Types params, searchParams, Metadata, and Server Actions." },
+      { "slug": "tailwindcss", "name": "Tailwind CSS", "reason": "Common styling partner for Next.js projects." }
+    ],
+    "quizInfo": "Hangbug's Next.js guide and practice materials test App Router fundamentals, Server vs. Client boundaries, caching, and SEO metadata patterns.",
+    "references": [
+      { "title": "Next.js Official Documentation", "url": "https://nextjs.org/docs", "publisher": "Vercel" }
+    ]
+  },
+  "docker": {
+    "slug": "docker",
+    "name": "Docker",
+    "category": "DevOps & Infrastructure",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Docker packages applications and their runtime dependencies into portable, isolated containers that run consistently across local laptops, CI pipelines, and cloud production clusters.",
+    "whatItIs": "Docker is an open-source containerization platform that builds immutable layered filesystem images from Dockerfiles and runs isolated Linux/Windows container processes.",
+    "whatItIsUsedFor": [
+      "Eliminating 'works on my machine' drift across development, staging, and production",
+      "Running multi-service local stacks (app, database, cache) via Docker Compose",
+      "Building minimal, hardened production images using multi-stage builds",
+      "Integrating reproducible test and build environments inside CI/CD pipelines"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Images vs. Containers",
+        "definition": "An image is a read-only layered template; a container is a live, writable runtime instance created from an image.",
+        "example": "docker build -t app:1.0 . && docker run -p 3000:3000 app:1.0"
+      },
+      {
+        "concept": "Multi-Stage Builds",
+        "definition": "Compiles assets in a builder stage and copies only runtime artifacts into a slim final image, shrinking image size and attack surface.",
+        "example": "FROM node:22-alpine AS builder ... FROM node:22-alpine AS runner"
+      },
+      {
+        "concept": "Volumes & Persistence",
+        "definition": "Named volumes persist database state outside ephemeral container filesystems across restarts.",
+        "example": "docker volume create pgdata"
+      },
+      {
+        "concept": "CMD vs. ENTRYPOINT",
+        "definition": "ENTRYPOINT sets the main container executable; CMD provides default arguments that can be overridden at docker run.",
+        "example": "ENTRYPOINT [\"node\"] / CMD [\"api/index.js\"]"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between a Docker image and a Docker container?",
+        "answer": "A Docker image is an immutable blueprint containing application files, libraries, and metadata. A container is a running process instantiated from that image with its own isolated filesystem layer and network namespace."
+      },
+      {
+        "question": "Why should you copy package.json and run npm ci before copying source code in a Dockerfile?",
+        "answer": "Docker caches image layers sequentially. Installing dependencies before copying frequently changing source files lets Docker reuse the cached dependency layer on subsequent builds."
+      },
+      {
+        "question": "Why is running containers as a non-root USER recommended?",
+        "answer": "Running as a non-root user follows the principle of least privilege and limits the blast radius if an application vulnerability allows container escape or filesystem tampering."
+      }
+    ],
+    "learningObjectives": [
+      "Author cache-efficient, multi-stage Dockerfiles with .dockerignore and non-root users",
+      "Manage container networking, port publishing, environment variables, and persistent volumes",
+      "Orchestrate multi-container services with Docker Compose and healthchecks",
+      "Inspect container logs, processes, and resource usage during troubleshooting"
+    ],
+    "relatedTechnologies": [
+      { "slug": "git", "name": "Git", "reason": "Versions Dockerfiles and Compose manifests alongside application source code." },
+      { "slug": "github", "name": "GitHub", "reason": "Builds and pushes Docker images automatically in GitHub Actions workflows." },
+      { "slug": "mysql", "name": "MySQL", "reason": "Frequently run inside Docker containers with persistent volumes for local development." }
+    ],
+    "quizInfo": "Hangbug's Docker learning materials cover Dockerfile layering, Compose networking, volumes, multi-stage builds, and container security best practices.",
+    "references": [
+      { "title": "Docker Official Documentation", "url": "https://docs.docker.com/", "publisher": "Docker Inc." }
+    ]
+  },
+  "tailwindcss": {
+    "slug": "tailwindcss",
+    "name": "Tailwind CSS",
+    "category": "Frontend Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Tailwind CSS is a utility-first CSS framework that composes responsive, consistent user interfaces directly in markup using constrained design tokens and compile-time CSS generation.",
+    "whatItIs": "Tailwind CSS is a build-time CSS generator that scans project templates and emits only the minimal utility classes actually referenced, keeping production stylesheets small.",
+    "whatItIsUsedFor": [
+      "Rapidly styling responsive React, Next.js, Laravel Blade, and Vue interfaces",
+      "Enforcing consistent spacing, typography, and color scales across teams",
+      "Implementing dark mode and interactive states (hover, focus-visible, group-hover) cleanly",
+      "Eliminating dead CSS through static content scanning"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Mobile-First Breakpoints",
+        "definition": "Unprefixed utilities apply to all viewports; sm:, md:, lg:, and xl: apply at min-width thresholds upward.",
+        "example": "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+      },
+      {
+        "concept": "Static Class Detection",
+        "definition": "Tailwind scans source files as plain text, so complete class names must appear statically rather than via dynamic string concatenation.",
+        "example": "Use a lookup map { red: 'text-red-600' } instead of `text-${color}-600`."
+      },
+      {
+        "concept": "State & Variant Modifiers",
+        "definition": "Prefix utilities with hover:, focus-visible:, dark:, group-hover:, or peer-invalid: to style interactive states.",
+        "example": "dark:bg-[#121916] focus-visible:ring-2"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "Why do dynamically interpolated Tailwind class names fail in production builds?",
+        "answer": "Tailwind extracts class names statically without executing JavaScript. Concatenated strings like `bg-${color}-500` are never seen as full class tokens and are omitted from the generated CSS bundle."
+      },
+      {
+        "question": "When should you avoid overusing @apply in Tailwind CSS?",
+        "answer": "Overusing @apply recreates traditional tightly coupled CSS stylesheets and bloats bundle size. Prefer extracting reusable React/Blade/Vue UI components instead."
+      }
+    ],
+    "learningObjectives": [
+      "Build responsive mobile-first layouts using Tailwind Flexbox, Grid, and spacing utilities",
+      "Style dark mode and accessible focus states consistently",
+      "Avoid dynamic-class purging pitfalls and optimize bundle size"
+    ],
+    "relatedTechnologies": [
+      { "slug": "css", "name": "CSS", "reason": "Tailwind utilities map directly to underlying CSS properties." },
+      { "slug": "react", "name": "React.js", "reason": "Reusable React components pair naturally with utility-first styling." },
+      { "slug": "html", "name": "HTML", "reason": "Utilities style semantic HTML landmarks and accessible controls." }
+    ],
+    "quizInfo": "Hangbug's Tailwind CSS track covers mobile-first breakpoints, dark mode, state variants, arbitrary values, and static class purging.",
+    "references": [
+      { "title": "Tailwind CSS Official Documentation", "url": "https://tailwindcss.com/docs", "publisher": "Tailwind Labs" }
+    ]
+  },
+  "git": {
+    "slug": "git",
+    "name": "Git",
+    "category": "Developer Tools & Version Control",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Git is the standard distributed version control system used by software teams to track code history, branch safely, review changes, and recover from mistakes.",
+    "whatItIs": "Git is a content-addressable distributed version control system storing repository history as a directed acyclic graph (DAG) of immutable commit snapshots.",
+    "whatItIsUsedFor": [
+      "Tracking source code revisions and collaborating across parallel feature branches",
+      "Isolating regressions with git bisect and recovering lost commits with git reflog",
+      "Integrating pull requests, code reviews, and release tags across teams",
+      "Maintaining reproducible deployment history in CI/CD pipelines"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Three Trees (Working, Index, HEAD)",
+        "definition": "Edits move from the Working Directory to the Staging Area (Index) via git add, then into repository history (HEAD) via git commit.",
+        "example": "git status && git diff --staged"
+      },
+      {
+        "concept": "Merge vs. Rebase",
+        "definition": "git merge preserves branching history with a merge commit; git rebase replays local commits onto a new base for a linear history (never rebase shared public branches).",
+        "example": "git rebase main"
+      },
+      {
+        "concept": "git revert vs. git reset",
+        "definition": "git revert creates a safe new inverse commit suitable for shared branches; git reset rewrites branch pointers locally.",
+        "example": "git revert <commit-sha>"
+      },
+      {
+        "concept": "git reflog & git bisect",
+        "definition": "reflog tracks local HEAD movements to rescue lost commits; bisect binary-searches commits in O(log N) to find regressions.",
+        "example": "git bisect start HEAD v1.0.0"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "When should you use git revert instead of git reset?",
+        "answer": "Always use git revert to undo commits that have already been pushed to a shared branch, because revert appends a new commit without rewriting shared history. Use git reset only for local, unpushed commits."
+      },
+      {
+        "question": "Why is git push --force-with-lease safer than git push --force?",
+        "answer": "--force-with-lease refuses to overwrite the remote branch if someone else pushed new commits since your last fetch, preventing accidental loss of a teammate's work."
+      },
+      {
+        "question": "What is the difference between git fetch and git pull?",
+        "answer": "git fetch downloads remote commits and updates remote-tracking branches without altering your working branch. git pull runs git fetch followed immediately by git merge (or git rebase)."
+      }
+    ],
+    "learningObjectives": [
+      "Navigate staging, branching, diffing, stashing, and conflict resolution confidently",
+      "Choose cleanly between merge, rebase, cherry-pick, revert, and reset",
+      "Recover lost local commits with git reflog and diagnose bugs with git bisect"
+    ],
+    "relatedTechnologies": [
+      { "slug": "github", "name": "GitHub", "reason": "Hosts Git repositories with pull requests, branch rulesets, and CI/CD." },
+      { "slug": "docker", "name": "Docker", "reason": "Works alongside Git tags and commits to produce reproducible container builds." }
+    ],
+    "quizInfo": "Hangbug's Git study guide and challenges cover branching, merging vs. rebasing, reflog recovery, bisect debugging, and safe remote collaboration.",
+    "references": [
+      { "title": "Pro Git Book (Official Reference)", "url": "https://git-scm.com/book/en/v2", "publisher": "Git Community" }
+    ]
+  },
+  "github": {
+    "slug": "github",
+    "name": "GitHub",
+    "category": "Collaboration & CI/CD",
+    "lastUpdated": "2026-12-02",
+    "introduction": "GitHub is a cloud platform built around Git for collaborative code hosting, pull request reviews, issue tracking, security scanning, and automated CI/CD workflows via GitHub Actions.",
+    "whatItIs": "GitHub combines hosted Git repositories with Pull Requests, Branch Protection Rulesets, CODEOWNERS, Dependabot, and GitHub Actions automation.",
+    "whatItIsUsedFor": [
+      "Reviewing code changes through Pull Requests, inline suggestions, and required status checks",
+      "Automating tests, linting, builds, and deployments with GitHub Actions",
+      "Protecting production branches with rulesets, signed commits, and secret scanning",
+      "Managing open-source and enterprise releases, issues, and documentation"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Pull Requests & CODEOWNERS",
+        "definition": "Structured code review workflows that automatically assign domain owners and run CI checks before merging.",
+        "example": "/api/ @backend-team"
+      },
+      {
+        "concept": "GitHub Actions & Least Privilege",
+        "definition": "Event-driven YAML workflows hardened with minimal GITHUB_TOKEN permissions and SHA-pinned third-party actions.",
+        "example": "permissions: { contents: read }"
+      },
+      {
+        "concept": "Branch Protection Rulesets",
+        "definition": "Enforces passing CI checks, required approvals, and blocks force pushes to main.",
+        "example": "Require status checks to pass before merging."
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "Why should third-party GitHub Actions be pinned to a full commit SHA?",
+        "answer": "Mutable version tags (like @v4) can be repointed if an upstream repository is compromised. Pinning a full 40-character commit SHA ensures immutable, verifiable workflow execution."
+      },
+      {
+        "question": "What is the purpose of a CODEOWNERS file on GitHub?",
+        "answer": "A CODEOWNERS file maps repository paths to teams or individuals who are automatically requested as reviewers whenever a Pull Request modifies matching files."
+      }
+    ],
+    "learningObjectives": [
+      "Conduct effective Pull Request workflows with Draft PRs, linked issues, and CODEOWNERS",
+      "Write secure GitHub Actions CI/CD pipelines with minimal token permissions",
+      "Configure branch protection rulesets, Dependabot alerts, and secret scanning"
+    ],
+    "relatedTechnologies": [
+      { "slug": "git", "name": "Git", "reason": "Git is the underlying version control engine hosted on GitHub." },
+      { "slug": "docker", "name": "Docker", "reason": "Containers are routinely built and tested inside GitHub Actions." }
+    ],
+    "quizInfo": "Hangbug's GitHub practice resources cover Pull Requests, branch rulesets, CODEOWNERS, and secure GitHub Actions CI/CD engineering.",
+    "references": [
+      { "title": "GitHub Official Documentation", "url": "https://docs.github.com/", "publisher": "GitHub" }
+    ]
+  },
+  "angular": {
+    "slug": "angular",
+    "name": "Angular",
+    "category": "Frontend Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Angular is a TypeScript-based web application framework maintained by Google for building structured, enterprise-scale single-page and server-rendered web applications.",
+    "whatItIs": "Angular is a batteries-included frontend framework featuring standalone components, reactive Signals, dependency injection, typed reactive forms, RxJS integration, and built-in routing.",
+    "whatItIsUsedFor": [
+      "Building large enterprise web portals with opinionated architecture and TypeScript strictness",
+      "Managing complex reactive data streams using Angular Signals and RxJS observables",
+      "Sharing services cleanly via hierarchical dependency injection",
+      "Optimizing initial load times with lazy-loaded routes and @defer viewport blocks"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Standalone Components & Built-In Control Flow",
+        "definition": "Modern Angular components declare their own imports without NgModules and use @if/@for/@switch template blocks.",
+        "example": "@for (item of items(); track item.id) { <li>{{ item.name }}</li> }"
+      },
+      {
+        "concept": "Angular Signals",
+        "definition": "Fine-grained reactive primitives (signal, computed, effect) that notify Angular precisely which views need updating.",
+        "example": "const count = signal(0); const doubled = computed(() => count() * 2);"
+      },
+      {
+        "concept": "Dependency Injection & inject()",
+        "definition": "Provides singleton or scoped services cleanly into components, guards, and interceptors.",
+        "example": "private http = inject(HttpClient);"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "Why is track required in Angular's @for control flow block?",
+        "answer": "Providing a unique track expression lets Angular identify items across array updates so it reuses existing DOM elements rather than destroying and recreating the entire list."
+      },
+      {
+        "question": "When should you use switchMap instead of mergeMap for search typeahead requests in Angular?",
+        "answer": "switchMap cancels any previous in-flight HTTP request when a newer search keystroke arrives, preventing out-of-order stale responses from overwriting current results."
+      }
+    ],
+    "learningObjectives": [
+      "Build standalone Angular components using Signals, @for/@if control flow, and typed forms",
+      "Inject services and handle HTTP streams safely using RxJS operators like switchMap",
+      "Optimize rendering with OnPush change detection and lazy route loading"
+    ],
+    "relatedTechnologies": [
+      { "slug": "typescript", "name": "TypeScript", "reason": "Angular is written in and requires TypeScript." },
+      { "slug": "react", "name": "React.js", "reason": "Provides a contrasting library-first frontend architecture." }
+    ],
+    "quizInfo": "Hangbug's Angular practice materials cover standalone components, Signals, dependency injection, RxJS operators, and change detection.",
+    "references": [
+      { "title": "Angular Official Documentation", "url": "https://angular.dev/", "publisher": "Google Angular Team" }
+    ]
+  },
+  "vue": {
+    "slug": "vue",
+    "name": "Vue.js",
+    "category": "Frontend Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Vue.js is a progressive JavaScript framework for building reactive web user interfaces with Single-File Components (SFCs) and the Composition API.",
+    "whatItIs": "Vue 3 is a declarative frontend framework combining HTML-based templates, Proxy-based fine-grained reactivity (ref, reactive, computed), and modular Composition API ergonomics.",
+    "whatItIsUsedFor": [
+      "Progressively enhancing existing pages or building full SPAs with Vue Router and Pinia",
+      "Organizing HTML, reactive script logic, and scoped CSS together in Single-File Components",
+      "Sharing reactive logic across components cleanly using composables"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Composition API (<script setup>)",
+        "definition": "Declares reactive refs, computed properties, and lifecycle hooks concisely with minimal boilerplate.",
+        "example": "const count = ref(0); const double = computed(() => count.value * 2);"
+      },
+      {
+        "concept": "ref vs. reactive",
+        "definition": "ref wraps any primitive or object in a .value container that stays reactive when reassigned; reactive creates a Proxy directly around objects.",
+        "example": "const { items } = storeToRefs(quizStore);"
+      },
+      {
+        "concept": "v-if vs. v-show",
+        "definition": "v-if conditionally mounts/unmounts elements in the DOM; v-show keeps elements mounted and toggles CSS display.",
+        "example": "<div v-show=\"isOpen\">Panel</div>"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between v-if and v-show in Vue.js?",
+        "answer": "v-if adds or removes the element from the DOM completely (higher toggle cost, lower initial render cost when false). v-show always renders the element and toggles display: none (better for frequent toggling)."
+      },
+      {
+        "question": "Why does destructuring a Pinia store or reactive object break reactivity in Vue 3?",
+        "answer": "Destructuring extracts plain property values rather than reactive getters. Use storeToRefs() for Pinia stores or toRefs() for reactive objects to preserve reactive bindings."
+      }
+    ],
+    "learningObjectives": [
+      "Author Vue 3 Single-File Components with script setup, props, emits, and slots",
+      "Manage reactive state cleanly with ref, computed, watch, and Pinia stores",
+      "Avoid common reactivity pitfalls when destructuring objects and rendering keyed v-for lists"
+    ],
+    "relatedTechnologies": [
+      { "slug": "javascript", "name": "JavaScript", "reason": "Vue 3 builds directly on ES6+ JavaScript and Proxies." },
+      { "slug": "typescript", "name": "TypeScript", "reason": "Provides full compile-time typing for Vue props, emits, and Pinia stores." }
+    ],
+    "quizInfo": "Hangbug's Vue.js resources test Composition API reactivity, SFC directives, Pinia state management, and Vue Router guards.",
+    "references": [
+      { "title": "Vue.js Official Guide", "url": "https://vuejs.org/guide/introduction.html", "publisher": "Vue.js Team" }
+    ]
+  },
+  "django": {
+    "slug": "django",
+    "name": "Django",
+    "category": "Backend Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Django is a high-level Python web framework designed for clean, pragmatic development with built-in ORM, migrations, authentication, admin console, and security protections.",
+    "whatItIs": "Django follows the Model-View-Template (MVT) architecture and ships with built-in protections against SQL injection, CSRF, XSS, and clickjacking.",
+    "whatItIsUsedFor": [
+      "Building secure relational web applications and REST APIs with Django REST Framework",
+      "Managing database schemas via declarative Python models and migrations",
+      "Accelerating internal content management using the built-in Django Admin"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "MVT Architecture",
+        "definition": "Models define database tables, Views handle HTTP request logic, and Templates render HTML safely with auto-escaping.",
+        "example": "path('technologies/<slug:slug>/', views.tech_detail)"
+      },
+      {
+        "concept": "select_related vs. prefetch_related",
+        "definition": "select_related performs SQL JOINs for ForeignKey/OneToOne relations; prefetch_related runs a separate batch query for ManyToMany/reverse relations to prevent N+1 queries.",
+        "example": "QuizResult.objects.select_related('user').all()"
+      },
+      {
+        "concept": "Atomic Updates with F() Expressions",
+        "definition": "Executes arithmetic directly in SQL to prevent race conditions under concurrent requests.",
+        "example": "BlogPost.objects.filter(pk=pk).update(views=F('views') + 1)"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "When should you use select_related versus prefetch_related in Django?",
+        "answer": "Use select_related for single-valued relationships (ForeignKey, OneToOneField) so Django joins tables in one SQL query. Use prefetch_related for multi-valued relationships (ManyToManyField or reverse ForeignKey) to execute one extra batched query instead of N queries."
+      },
+      {
+        "question": "Why are F() expressions important for incrementing counters in Django?",
+        "answer": "Reading a field in Python, adding 1, and saving creates a read-modify-write race condition. F() delegates the increment directly to the database atomically."
+      }
+    ],
+    "learningObjectives": [
+      "Design Django models, migrations, URL routing, and MVT views securely",
+      "Eliminate N+1 ORM queries using select_related and prefetch_related",
+      "Protect web endpoints with CSRF middleware, permissions, and atomic transactions"
+    ],
+    "relatedTechnologies": [
+      { "slug": "python", "name": "Python", "reason": "Django is built on Python 3." },
+      { "slug": "sql", "name": "SQL", "reason": "Understanding SQL helps optimize Django ORM QuerySets." }
+    ],
+    "quizInfo": "Hangbug's Django practice resources cover MVT architecture, ORM query optimization, F/Q expressions, CSRF security, and DRF fundamentals.",
+    "references": [
+      { "title": "Django Official Documentation", "url": "https://docs.djangoproject.com/en/stable/", "publisher": "Django Software Foundation" }
+    ]
+  },
+  "bootstrap": {
+    "slug": "bootstrap",
+    "name": "Bootstrap",
+    "category": "Frontend Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Bootstrap is a popular open-source frontend toolkit offering a responsive 12-column Flexbox grid, pre-built accessible UI components, and CSS custom property theming.",
+    "whatItIs": "Bootstrap 5 is a dependency-free (no jQuery) CSS and JavaScript UI framework built on Sass variables, logical spacing utilities, and responsive breakpoints.",
+    "whatItIsUsedFor": [
+      "Prototyping and shipping responsive web layouts quickly with the 12-column grid",
+      "Building accessible modals, navbars, offcanvas menus, and form validation controls",
+      "Customizing brand themes via Sass maps and --bs-* CSS variables"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "12-Column Responsive Grid",
+        "definition": "Rows contain columns spanning 1–12 units across xs, sm, md, lg, xl, and xxl breakpoints with g-* gutter spacing.",
+        "example": "<div class=\"row g-4\"><div class=\"col-12 col-md-6\"></div></div>"
+      },
+      {
+        "concept": "Logical RTL Utilities (ms / me)",
+        "definition": "Bootstrap 5 replaced ml/mr with logical margin-start (ms-*) and margin-end (me-*) utilities for automatic RTL support.",
+        "example": "class=\"ms-auto me-2\""
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "Does Bootstrap 5 require jQuery?",
+        "answer": "No. Bootstrap 5 dropped jQuery completely in favor of vanilla JavaScript plugins and data-bs-* HTML attributes."
+      },
+      {
+        "question": "Why did Bootstrap 5 replace ml-* and mr-* with ms-* and me-*?",
+        "answer": "ms (margin-start) and me (margin-end) use logical start/end directions instead of physical left/right so layouts mirror automatically in right-to-left (RTL) languages."
+      }
+    ],
+    "learningObjectives": [
+      "Construct responsive multi-column grids across Bootstrap 5 breakpoints",
+      "Use accessible Bootstrap components and data-bs-* attributes properly",
+      "Customize Bootstrap themes cleanly with CSS custom properties and Sass"
+    ],
+    "relatedTechnologies": [
+      { "slug": "css", "name": "CSS", "reason": "Bootstrap 5 builds directly on Flexbox and CSS custom properties." },
+      { "slug": "html", "name": "HTML", "reason": "Bootstrap components require semantic HTML markup and ARIA attributes." }
+    ],
+    "quizInfo": "Hangbug's Bootstrap study resources cover the 12-column Flexbox grid, logical utilities, forms, modals, and Sass customization.",
+    "references": [
+      { "title": "Bootstrap 5 Official Documentation", "url": "https://getbootstrap.com/docs/5.3/getting-started/introduction/", "publisher": "Bootstrap Team" }
+    ]
+  },
+  "wordpress": {
+    "slug": "wordpress",
+    "name": "WordPress",
+    "category": "CMS & PHP Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "WordPress is the world's most widely used open-source Content Management System (CMS), built on PHP and MySQL with an extensible plugin, hook, and block-theme architecture.",
+    "whatItIs": "WordPress combines a PHP/MySQL publishing core, the Gutenberg block editor, a template hierarchy, REST API endpoints, and an event-driven Actions/Filters hook system.",
+    "whatItIsUsedFor": [
+      "Publishing content-driven websites, blogs, documentation portals, and WooCommerce stores",
+      "Extending functionality safely using child themes, Custom Post Types, and plugins",
+      "Exposing structured content via the WordPress REST API for headless frontends"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Actions vs. Filters",
+        "definition": "Action hooks execute custom callbacks at lifecycle events; Filter hooks receive, transform, and MUST return modified values.",
+        "example": "add_filter('the_title', fn($title) => esc_html($title));"
+      },
+      {
+        "concept": "Security (Nonces, Capabilities, Escaping, $wpdb->prepare)",
+        "definition": "Verify CSRF nonces and current_user_can(), escape output late (esc_html, esc_url), and parameterize custom SQL with $wpdb->prepare().",
+        "example": "$wpdb->prepare('SELECT * FROM wp_posts WHERE ID = %d', $id)"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between a WordPress Action hook and a Filter hook?",
+        "answer": "An Action lets you run custom code at a specific point during WordPress execution without returning a value. A Filter passes data through your callback so you can modify and return it."
+      },
+      {
+        "question": "Why should theme customizations be made in a Child Theme?",
+        "answer": "Editing a parent theme directly causes your changes to be overwritten during theme updates. A Child Theme inherits parent functionality while isolating custom templates and styles safely."
+      }
+    ],
+    "learningObjectives": [
+      "Navigate the WordPress template hierarchy and enqueue assets properly",
+      "Distinguish Action hooks from Filter hooks and register Custom Post Types cleanly",
+      "Prevent CSRF, XSS, and SQL injection using nonces, capability checks, escaping, and $wpdb->prepare()"
+    ],
+    "relatedTechnologies": [
+      { "slug": "php", "name": "PHP", "reason": "WordPress core, themes, and plugins are written in PHP." },
+      { "slug": "mysql", "name": "MySQL", "reason": "WordPress stores posts, options, and users in MySQL tables." }
+    ],
+    "quizInfo": "Hangbug's WordPress resources cover hooks, template hierarchy, child themes, block.json, and core WordPress security practices.",
+    "references": [
+      { "title": "WordPress Developer Resources", "url": "https://developer.wordpress.org/", "publisher": "WordPress.org" }
+    ]
+  },
+  "csharp": {
+    "slug": "csharp",
+    "name": "C#",
+    "category": "Backend & .NET Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "C# is a modern, strongly typed, object-oriented programming language developed by Microsoft for the .NET platform, powering enterprise APIs, cloud services, desktop apps, and Unity games.",
+    "whatItIs": "C# is a type-safe, garbage-collected, compiled language running on the Common Language Runtime (CLR) with native support for OOP, generics, LINQ, pattern matching, and async/await Tasks.",
+    "whatItIsUsedFor": [
+      "Building high-performance web APIs and microservices with ASP.NET Core",
+      "Developing cross-platform apps with .NET MAUI and Windows desktop applications",
+      "Creating 2D and 3D games in the Unity engine",
+      "Querying and transforming in-memory collections and databases declaratively with LINQ and Entity Framework Core"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Value Types vs. Reference Types",
+        "definition": "Value types (int, double, bool, struct) store data directly; reference types (class, string, array) store references to managed heap objects.",
+        "example": "public record QuizScore(string Track, int Percent);"
+      },
+      {
+        "concept": "LINQ (Language Integrated Query)",
+        "definition": "Composable declarative operators (Where, Select, OrderBy, GroupBy) with deferred execution over IEnumerable<T>.",
+        "example": "var passed = scores.Where(s => s >= 80).OrderByDescending(s => s).ToList();"
+      },
+      {
+        "concept": "OOP, Interfaces & Polymorphism",
+        "definition": "Classes enforce encapsulation with properties and access modifiers, implement interfaces, and override virtual methods.",
+        "example": "public interface IScorable { int CalculatePercentage(); }"
+      },
+      {
+        "concept": "async / await & Task",
+        "definition": "Non-blocking asynchronous programming model built on Task and Task<T> without blocking thread-pool threads.",
+        "example": "public async Task<string> FetchAsync(HttpClient http) => await http.GetStringAsync(url);"
+      },
+      {
+        "concept": "Exception Handling & IDisposable",
+        "definition": "Structured try/catch/finally blocks with exception filters (when) and deterministic resource cleanup via using declarations.",
+        "example": "using var stream = File.OpenRead(path);"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between a struct and a class in C#?",
+        "answer": "A struct is a value type copied by value (ideal for small immutable data like coordinates), whereas a class is a reference type allocated on the managed heap and supports inheritance."
+      },
+      {
+        "question": "What is deferred execution in C# LINQ?",
+        "answer": "Most LINQ operators such as Where() and Select() build a query definition without immediately enumerating the collection. Execution happens only when iterated (foreach) or materialized (ToList(), Count(), First())."
+      },
+      {
+        "question": "What is the difference between IEnumerable<T> and IQueryable<T> in C#?",
+        "answer": "IEnumerable<T> executes delegates in memory against .NET objects. IQueryable<T> builds expression trees that providers like Entity Framework Core translate into SQL executed on the database server."
+      },
+      {
+        "question": "Why should you use throw; instead of throw ex; inside a C# catch block?",
+        "answer": "Using bare throw; preserves the original exception stack trace for debugging, whereas throw ex; resets the stack trace to the current catch block line."
+      }
+    ],
+    "learningObjectives": [
+      "Distinguish C# value types, reference types, nullable reference types, and record types",
+      "Apply encapsulation, interfaces, inheritance, polymorphism, and generic collections cleanly",
+      "Write expressive LINQ queries and understand deferred vs. immediate execution",
+      "Implement resilient async/await workflows, structured exception handling, and IDisposable cleanup"
+    ],
+    "relatedTechnologies": [
+      { "slug": "sql-server", "name": "SQL Server", "reason": "Common enterprise relational database paired with C# and ASP.NET Core." },
+      { "slug": "programming-fundamentals", "name": "Programming Fundamentals", "reason": "Reinforces OOP design patterns and data structures applied in C#." },
+      { "slug": "azure", "name": "Azure", "reason": "Microsoft's cloud platform for hosting .NET applications and APIs." }
+    ],
+    "quizInfo": "Hangbug's C# track combines multi-session MCQ quizzes with dedicated interactive C# coding games (C# OOP Challenge, Collections, LINQ, Exception Handling, and Complete The Code), with score-based certificates available where currently supported (80% default threshold).",
+    "references": [
+      { "title": "C# Official Documentation", "url": "https://learn.microsoft.com/en-us/dotnet/csharp/", "publisher": "Microsoft Learn" },
+      { "title": "LINQ in C# Reference", "url": "https://learn.microsoft.com/en-us/dotnet/csharp/linq/", "publisher": "Microsoft Learn" }
+    ]
+  },
+  "nodejs": {
+    "slug": "nodejs",
+    "name": "Node.js & Express.js",
+    "category": "Backend Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Node.js is an open-source JavaScript runtime built on Chrome's V8 engine for building fast, non-blocking backend APIs, while Express.js is its minimal, flexible web framework.",
+    "whatItIs": "Node.js executes JavaScript outside the browser using an event-driven, non-blocking I/O architecture (libuv), paired with Express.js for HTTP routing and middleware.",
+    "whatItIsUsedFor": [
+      "Building RESTful APIs, serverless functions, and full-stack MERN backends",
+      "Handling concurrent I/O workloads such as database calls, streams, and WebSockets",
+      "Sharing JavaScript/TypeScript code and validation logic across frontend and backend"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Event Loop & Non-Blocking I/O",
+        "definition": "Delegates file, DNS, and network I/O asynchronously so the single JavaScript thread remains responsive to incoming requests.",
+        "example": "const data = await fs.promises.readFile('config.json', 'utf8');"
+      },
+      {
+        "concept": "Express Middleware Pipeline",
+        "definition": "Functions with (req, res, next) signatures that parse bodies, enforce auth/rate limits, log requests, and handle errors centrally.",
+        "example": "app.use('/api/admin', authenticate, requireAdmin, adminRoutes);"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "Why should CPU-intensive synchronous work be avoided on the Node.js main thread?",
+        "answer": "Because Node.js runs JavaScript on a single event-loop thread, heavy synchronous loops block all other incoming HTTP requests. Offload CPU-bound jobs to Worker Threads or background queues."
+      },
+      {
+        "question": "How does error-handling middleware differ from normal middleware in Express.js?",
+        "answer": "Express recognizes error-handling middleware specifically by its four-argument signature: (err, req, res, next)."
+      }
+    ],
+    "learningObjectives": [
+      "Understand Node.js event loop phases, streams, modules, and async error handling",
+      "Architect secure Express.js APIs with middleware, validation, JWT auth, and rate limiting",
+      "Connect Node.js services reliably to MongoDB and relational databases"
+    ],
+    "relatedTechnologies": [
+      { "slug": "javascript", "name": "JavaScript", "reason": "Core language executed by Node.js." },
+      { "slug": "mongodb", "name": "MongoDB", "reason": "Frequently paired with Node.js and Express in MERN backends." }
+    ],
+    "quizInfo": "Hangbug's Node.js & Express.js quiz sessions assess event-loop behavior, routing, middleware, REST security, and database integration with instant explanations.",
+    "references": [
+      { "title": "Node.js Official Documentation", "url": "https://nodejs.org/docs/latest/api/", "publisher": "OpenJS Foundation" },
+      { "title": "Express.js Official Guide", "url": "https://expressjs.com/en/guide/routing.html", "publisher": "OpenJS Foundation" }
+    ]
+  },
+  "sql-server": {
+    "slug": "sql-server",
+    "name": "SQL Server",
+    "category": "Database Engineering",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Microsoft SQL Server is an enterprise relational database management system using Transact-SQL (T-SQL) for transactional workloads, stored procedures, and business intelligence.",
+    "whatItIs": "SQL Server is Microsoft's enterprise RDBMS supporting T-SQL procedural extensions, clustered/non-clustered indexing, ACID transactions, and high-availability clustering.",
+    "whatItIsUsedFor": [
+      "Powering enterprise .NET/C# applications and transactional financial or SaaS databases",
+      "Encapsulating business logic with T-SQL stored procedures, views, and user-defined functions",
+      "Feeding enterprise reporting pipelines in Power BI and Excel"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Clustered vs. Non-Clustered Indexes",
+        "definition": "A table can have one clustered index defining physical row order and multiple non-clustered indexes storing key pointers.",
+        "example": "CREATE NONCLUSTERED INDEX IX_Orders_Date ON Orders(OrderDate);"
+      },
+      {
+        "concept": "T-SQL Stored Procedures & Transactions",
+        "definition": "Precompiled SQL routines combined with BEGIN TRAN / COMMIT / ROLLBACK and TRY...CATCH error handling.",
+        "example": "BEGIN TRY BEGIN TRAN; ... COMMIT; END TRY BEGIN CATCH ROLLBACK; THROW; END CATCH"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "How many clustered indexes can a SQL Server table have?",
+        "answer": "A table can have at most one clustered index because a clustered index determines the physical storage order of the table's data rows."
+      },
+      {
+        "question": "What is the difference between DELETE and TRUNCATE in SQL Server?",
+        "answer": "DELETE removes rows selectively with a WHERE clause, logs each row deletion, and fires triggers. TRUNCATE removes all rows by deallocating data pages, resets identity counters, and cannot use a WHERE filter."
+      }
+    ],
+    "learningObjectives": [
+      "Write T-SQL queries using JOINs, CTEs, window functions, and aggregations",
+      "Build stored procedures, views, constraints, and safe transactional error handling",
+      "Optimize SQL Server queries with clustered, non-clustered, and covering indexes"
+    ],
+    "relatedTechnologies": [
+      { "slug": "sql", "name": "SQL", "reason": "Core ANSI SQL foundation shared with T-SQL." },
+      { "slug": "csharp", "name": "C#", "reason": "Primary Microsoft .NET language connecting to SQL Server." }
+    ],
+    "quizInfo": "Hangbug's SQL Server track provides extensive multi-session T-SQL assessments with instant technical explanations and score-based certificates where enabled.",
+    "references": [
+      { "title": "Microsoft SQL Server Documentation", "url": "https://learn.microsoft.com/en-us/sql/sql-server/", "publisher": "Microsoft Learn" }
+    ]
+  },
+  "azure": {
+    "slug": "azure",
+    "name": "Azure",
+    "category": "Cloud Computing",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Microsoft Azure is a global cloud computing platform offering IaaS, PaaS, and SaaS services for compute, storage, networking, identity, databases, and DevOps.",
+    "whatItIs": "Microsoft Azure provides managed cloud infrastructure organized through subscriptions, Resource Groups, Entra ID RBAC, and globally distributed regions.",
+    "whatItIsUsedFor": [
+      "Hosting scalable web apps, APIs, containers, and serverless Functions",
+      "Managing cloud identity and access control via Microsoft Entra ID and Key Vault",
+      "Storing relational, NoSQL, and Blob datasets with geo-redundant availability"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "IaaS vs. PaaS vs. SaaS",
+        "definition": "Shared-responsibility cloud service models trading infrastructure control (VMs) for managed operational simplicity (App Service, Azure SQL).",
+        "example": "Azure App Service (PaaS) manages OS patching automatically."
+      },
+      {
+        "concept": "Resource Groups & RBAC",
+        "definition": "Logical lifecycle containers combined with least-privilege Role-Based Access Control in Microsoft Entra ID.",
+        "example": "Assign Reader role scoped to a single Resource Group."
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the purpose of an Azure Resource Group?",
+        "answer": "A Resource Group is a logical container that holds related Azure resources sharing the same lifecycle, access permissions, tags, and deployment scope."
+      },
+      {
+        "question": "How do Azure Availability Zones improve resilience?",
+        "answer": "Availability Zones are physically separate datacenters within an Azure region with independent power, cooling, and networking, protecting workloads from single-datacenter failures."
+      }
+    ],
+    "learningObjectives": [
+      "Distinguish IaaS, PaaS, SaaS, Availability Zones, and Azure Resource Groups",
+      "Configure Azure compute, Blob Storage tiers, Virtual Networks, and Azure SQL securely",
+      "Apply Entra ID RBAC, Key Vault secrets management, and cloud cost governance"
+    ],
+    "relatedTechnologies": [
+      { "slug": "csharp", "name": "C#", "reason": "First-class .NET language supported across Azure App Service and Functions." },
+      { "slug": "docker", "name": "Docker", "reason": "Containers deploy directly to Azure Container Apps and AKS." }
+    ],
+    "quizInfo": "Hangbug's Azure quiz track tests core cloud concepts, services, security, RBAC, and architecture with immediate answer verification.",
+    "references": [
+      { "title": "Microsoft Azure Documentation", "url": "https://learn.microsoft.com/en-us/azure/", "publisher": "Microsoft Learn" }
+    ]
+  },
+  "agile-devops": {
+    "slug": "agile-devops",
+    "name": "Agile & DevOps",
+    "category": "Software Engineering & Delivery",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Agile and DevOps unite iterative customer-focused software planning (Scrum, Kanban) with automated testing, CI/CD delivery, infrastructure-as-code, and production observability.",
+    "whatItIs": "Agile is an iterative software development mindset emphasizing working software and feedback loops, while DevOps aligns development and operations through automation and continuous delivery.",
+    "whatItIsUsedFor": [
+      "Planning and delivering incremental product value in short Scrum Sprints or Kanban flows",
+      "Automating build, test, security scanning, and zero-downtime deployment pipelines",
+      "Improving software reliability via monitoring, logging, and blameless postmortems"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "CI/CD Pipelines",
+        "definition": "Continuous Integration runs automated builds/tests on every commit; Continuous Delivery/Deployment safely automates release rollouts.",
+        "example": "Lint -> Unit Tests -> Build -> Preview -> Production Rollout"
+      },
+      {
+        "concept": "Scrum Events & Artifacts",
+        "definition": "Sprint Planning, Daily Scrum, Sprint Review, and Retrospective centered around the Product Backlog, Sprint Backlog, and Increment.",
+        "example": "Retrospectives focus on continuous team process improvement."
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between Continuous Delivery and Continuous Deployment?",
+        "answer": "Continuous Delivery ensures every passing change is always ready to deploy to production with a manual release approval step. Continuous Deployment releases every change that passes automated checks to production automatically."
+      },
+      {
+        "question": "What is the purpose of a Sprint Retrospective in Scrum?",
+        "answer": "A Sprint Retrospective lets the Scrum team inspect how the previous Sprint went regarding people, processes, and tools, and identify concrete improvements for the next Sprint."
+      }
+    ],
+    "learningObjectives": [
+      "Apply Agile Manifesto values, Scrum roles/events, and Kanban flow metrics",
+      "Design automated CI/CD pipelines with test gates and safe rollback strategies",
+      "Use infrastructure-as-code and observability to strengthen system reliability"
+    ],
+    "relatedTechnologies": [
+      { "slug": "git", "name": "Git", "reason": "Foundational version control enabling branch workflows and CI triggers." },
+      { "slug": "docker", "name": "Docker", "reason": "Provides consistent immutable artifacts across CI/CD stages." }
+    ],
+    "quizInfo": "Hangbug's Agile & DevOps sessions evaluate Scrum ceremonies, Kanban, CI/CD, and engineering operations with immediate explanations.",
+    "references": [
+      { "title": "The Scrum Guide", "url": "https://scrumguides.org/scrum-guide.html", "publisher": "Ken Schwaber & Jeff Sutherland" }
+    ]
+  },
+  "seo": {
+    "slug": "seo",
+    "name": "SEO",
+    "category": "Web & Search Engineering",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Search Engine Optimization (SEO) and Generative Engine Optimization (GEO) ensure websites are technically crawlable, semantically clear, fast, and authoritative for both traditional search engines and AI-powered discovery systems.",
+    "whatItIs": "SEO is the engineering and editorial discipline of structuring HTML, metadata, crawl policies, structured data, internal links, and original content so search and AI systems can accurately index and reference a site.",
+    "whatItIsUsedFor": [
+      "Making web pages discoverable and indexable via robots.txt, XML sitemaps, and canonical URLs",
+      "Expressing clear entity and content relationships with Schema.org JSON-LD",
+      "Optimizing Core Web Vitals (LCP, INP, CLS) and semantic HTML accessibility"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Canonical URLs & Status Codes",
+        "definition": "rel=\"canonical\" consolidates duplicate URLs while 301 redirects and true 404 status codes prevent index bloat and soft-404 errors.",
+        "example": "<link rel=\"canonical\" href=\"https://www.hangbug.com/technologies/html\" />"
+      },
+      {
+        "concept": "Structured Data (JSON-LD)",
+        "definition": "Machine-readable Schema.org markup (Organization, WebSite, Article, FAQPage, BreadcrumbList) clarifying brand and page entities.",
+        "example": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",...}</script>"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between robots.txt Disallow and a meta robots noindex directive?",
+        "answer": "robots.txt Disallow prevents crawlers from fetching a URL, which also prevents them from seeing a noindex tag on that page. To remove a page from search indexes cleanly, allow crawling and serve a noindex meta tag or X-Robots-Tag header."
+      },
+      {
+        "question": "How does Generative Engine Optimization (GEO) relate to Technical SEO?",
+        "answer": "GEO builds on strong Technical SEO (crawlability, canonical HTML, structured data) by emphasizing consistent brand entity signals, factual definitions, structured tables, Q&A clarity, reliable references, and explicit AI crawler policies."
+      }
+    ],
+    "learningObjectives": [
+      "Audit crawlability, robots.txt policies, XML sitemaps, canonicals, and HTTP status codes",
+      "Implement valid Schema.org JSON-LD without fabricated fields",
+      "Write clear, citation-worthy semantic HTML structured for both users and AI search systems"
+    ],
+    "relatedTechnologies": [
+      { "slug": "html", "name": "HTML", "reason": "Semantic HTML5 tags and headings form the foundation of on-page SEO." },
+      { "slug": "nextjs", "name": "Next.js", "reason": "Provides SSR/SSG rendering patterns widely used for technical SEO." }
+    ],
+    "quizInfo": "Hangbug's SEO track features multi-session quizzes covering technical SEO, on-page structure, sitemaps, canonicals, structured data, and search analytics.",
+    "references": [
+      { "title": "Google Search Central Documentation", "url": "https://developers.google.com/search/docs", "publisher": "Google" },
+      { "title": "Schema.org Vocabulary", "url": "https://schema.org/", "publisher": "Schema.org" }
+    ]
+  },
+  "material-ui": {
+    "slug": "material-ui",
+    "name": "Material UI",
+    "category": "Frontend Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Material UI (MUI) is a comprehensive React component library implementing Google's Material Design system with accessible primitives, responsive Grid layouts, and theme customization.",
+    "whatItIs": "Material UI provides production-ready React components styled via Emotion and customizable through createTheme, ThemeProvider, and the sx prop.",
+    "whatItIsUsedFor": [
+      "Building accessible enterprise React dashboards and data-heavy forms quickly",
+      "Customizing typography, color palettes, and dark mode via ThemeProvider",
+      "Creating responsive layouts with Grid, Stack, Box, and breakpoint tokens"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "ThemeProvider & createTheme",
+        "definition": "Centralizes palette colors, spacing units, typography variants, and component style overrides across a React tree.",
+        "example": "const theme = createTheme({ palette: { mode: 'dark' } });"
+      },
+      {
+        "concept": "The sx Prop",
+        "definition": "A theme-aware shorthand styling prop supporting responsive breakpoint objects and pseudo-selectors.",
+        "example": "<Box sx={{ p: { xs: 2, md: 4 }, bgcolor: 'background.paper' }} />"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "When should you use MUI's sx prop versus styled()?",
+        "answer": "Use the sx prop for one-off layout tweaks and theme-aware spacing; use styled() or theme component overrides when building reusable styled components rendered many times across an app."
+      }
+    ],
+    "learningObjectives": [
+      "Compose responsive React interfaces using MUI Box, Stack, Grid, and accessible dialog/form controls",
+      "Customize light and dark themes cleanly with createTheme and ThemeProvider"
+    ],
+    "relatedTechnologies": [
+      { "slug": "react", "name": "React.js", "reason": "Material UI is built specifically for React applications." },
+      { "slug": "css", "name": "CSS", "reason": "Underlying CSS Flexbox and Grid concepts power MUI layouts." }
+    ],
+    "quizInfo": "Hangbug's Material UI track covers MUI components, responsive layout primitives, theming, and sx styling with instant feedback.",
+    "references": [
+      { "title": "MUI Official Documentation", "url": "https://mui.com/material-ui/getting-started/", "publisher": "MUI" }
+    ]
+  },
+  "excel": {
+    "slug": "excel",
+    "name": "Excel",
+    "category": "Data & Productivity",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Microsoft Excel is a foundational spreadsheet and data analysis tool used worldwide for financial modeling, formula automation, lookups, PivotTables, and business reporting.",
+    "whatItIs": "Excel combines structured worksheets, formula calculation engines (XLOOKUP, INDEX/MATCH, SUMIFS), PivotTables, and Power Query for data preparation and reporting.",
+    "whatItIsUsedFor": [
+      "Analyzing operational and financial datasets using lookup and aggregation formulas",
+      "Summarizing multi-dimensional tables interactively with PivotTables and charts",
+      "Cleaning and validating business datasets with conditional formatting and data validation"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Absolute vs. Relative Cell References",
+        "definition": "Relative references (A1) shift when copied; absolute references ($A$1) lock rows and/or columns.",
+        "example": "=B2*$E$1"
+      },
+      {
+        "concept": "XLOOKUP & INDEX/MATCH",
+        "definition": "Flexible modern lookup formulas supporting leftward lookups, exact-match defaults, and built-in not-found fallbacks.",
+        "example": "=XLOOKUP(A2, D:D, E:E, \"Not Found\")"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "Why is XLOOKUP preferred over VLOOKUP in modern Excel?",
+        "answer": "XLOOKUP defaults to exact match, can look up values in any direction (left or right), does not break when columns are inserted, and provides a native if_not_found parameter."
+      }
+    ],
+    "learningObjectives": [
+      "Write accurate logical, lookup, and conditional aggregation formulas",
+      "Build interactive PivotTables and clean data validation workflows"
+    ],
+    "relatedTechnologies": [
+      { "slug": "power-bi", "name": "Power BI", "reason": "Extends Excel data modeling and Power Query into interactive BI dashboards." },
+      { "slug": "sql", "name": "SQL", "reason": "Complements Excel for querying large relational databases directly." }
+    ],
+    "quizInfo": "Hangbug's Excel track tests formulas, cell references, lookups, PivotTables, and data analysis fundamentals.",
+    "references": [
+      { "title": "Microsoft Excel Help & Learning", "url": "https://support.microsoft.com/en-us/excel", "publisher": "Microsoft" }
+    ]
+  },
+  "power-bi": {
+    "slug": "power-bi",
+    "name": "Power BI",
+    "category": "Business Intelligence & Data",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Microsoft Power BI is a business intelligence platform for connecting data sources, transforming datasets with Power Query, designing star-schema models, and authoring DAX measures.",
+    "whatItIs": "Power BI combines Power Query (M) ETL transformations, the VertiPaq in-memory columnar model, Data Analysis Expressions (DAX), and interactive visual dashboards.",
+    "whatItIsUsedFor": [
+      "Transforming and merging operational datasets cleanly inside Power Query Editor",
+      "Designing star-schema data models with clear one-to-many dimension-to-fact relationships",
+      "Calculating KPIs, year-over-year growth, and filtered aggregations with DAX measures"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Star Schema Modeling",
+        "definition": "Separates numeric Fact tables from descriptive Dimension tables linked by single-direction one-to-many filters.",
+        "example": "DimDate (1) -> (*) FactSales"
+      },
+      {
+        "concept": "DAX Measures vs. Calculated Columns",
+        "definition": "Measures evaluate dynamically in filter context at query time without inflating model size; calculated columns compute row-by-row at refresh time and consume RAM.",
+        "example": "Passing Rate = DIVIDE([Passed Quizzes], [Total Quizzes])"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "When should you create a DAX Measure instead of a Calculated Column in Power BI?",
+        "answer": "Use a DAX Measure for aggregations, ratios, and KPIs that must respond dynamically to report slicers and filters. Use a Calculated Column only when you need a static row-level attribute for slicers, axes, or grouping."
+      }
+    ],
+    "learningObjectives": [
+      "Clean and reshape datasets reproducibly using Power Query",
+      "Model star schemas with proper cardinality and filter propagation",
+      "Write accurate DAX measures using CALCULATE, DIVIDE, and time-intelligence functions"
+    ],
+    "relatedTechnologies": [
+      { "slug": "excel", "name": "Excel", "reason": "Shares Power Query and DAX modeling fundamentals with Power BI." },
+      { "slug": "sql-server", "name": "SQL Server", "reason": "Common enterprise relational data source feeding Power BI reports." }
+    ],
+    "quizInfo": "Hangbug's Power BI quiz track evaluates Power Query ETL, star-schema modeling, relationships, and DAX calculations with instant feedback.",
+    "references": [
+      { "title": "Microsoft Power BI Documentation", "url": "https://learn.microsoft.com/en-us/power-bi/", "publisher": "Microsoft Learn" }
+    ]
+  }
+}
+

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { useNavigate, useLocation, useSearchParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import {
     Code2, ArrowRight, Search, Sparkles, BookOpen,
@@ -11,15 +11,49 @@ import { toast } from '../../services/notificationService';
 import { dialog } from '../../services/dialogService';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import FaqSection from '../../components/FaqSection';
 import usePageSeo from '../../hooks/usePageSeo';
+import { PAGE_FAQS } from '../../services/aeoContent';
 import {
     SEO_PAGES_CONFIG,
     TECHNOLOGY_SEO_SLUGS,
     getTechnologySeoBySlug
 } from '../../config/seoPagesConfig';
+import { hasPublishedCategory } from '../../utils/categoryAvailability';
 import { useAuth } from '../../context/AuthContext';
 import attemptService from '../../services/attemptService';
 import TechLogo from '../../components/TechLogo';
+import { trackTechnologyView } from '../../utils/analytics';
+
+const DOMAIN_FILTERS = [
+    { id: 'all', label: 'All Tracks' },
+    { id: 'frontend', label: 'Frontend & Web' },
+    { id: 'backend', label: 'Backend & APIs' },
+    { id: 'databases', label: 'Databases' },
+    { id: 'mobile', label: 'Mobile' },
+    { id: 'cloud', label: 'Cloud & DevOps' },
+    { id: 'analytics', label: 'Data & Analytics' }
+];
+
+function classifyTechnologyDomain(cat) {
+    const text = `${cat?.name || ''} ${cat?.slug || ''}`.toLowerCase();
+    if (/html|css|react|material|angular|vue|next|tailwind|bootstrap|seo|javascript|typescript/.test(text) && !/node|express|php|laravel/.test(text)) {
+        return 'frontend';
+    }
+    if (/sql|mysql|mongo|postgres|database/.test(text) && !/php|laravel/.test(text)) {
+        return 'databases';
+    }
+    if (/flutter|dart|android|ios|mobile/.test(text)) {
+        return 'mobile';
+    }
+    if (/azure|aws|docker|devops|agile|git|cloud/.test(text)) {
+        return 'cloud';
+    }
+    if (/excel|power bi|powerbi|analytics|data/.test(text)) {
+        return 'analytics';
+    }
+    return 'backend';
+}
 
 function formatTimeAgo(date) {
     if (!date) return 'Recently';
@@ -60,7 +94,7 @@ export default function Technologies() {
 
     usePageSeo({
         title: isDashboard
-            ? 'Dashboard Practice Quizzes & Tech Tracks | Hangbug'
+            ? 'Dashboard: Free Interactive Quizzes & Practice | Hangbug'
             : SEO_PAGES_CONFIG.technologies.title,
         description: isDashboard ? 'Practice your saved and available technology quiz tracks on Hangbug.' : technologyDescription,
         canonicalPath: isDashboard ? undefined : '/technologies',
@@ -79,7 +113,16 @@ export default function Technologies() {
     });
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [searchQuery, setSearchQuery] = useState('');
+    const [searchParams] = useSearchParams();
+    const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
+    const [selectedDomain, setSelectedDomain] = useState('all');
+
+    useEffect(() => {
+        const qParam = searchParams.get('q');
+        if (qParam !== null) {
+            setSearchQuery(qParam);
+        }
+    }, [searchParams]);
 
     const { user } = useAuth();
     const [savedAttempts, setSavedAttempts] = useState([]);
@@ -177,8 +220,41 @@ export default function Technologies() {
         fetchCategories();
     }, [fetchCategories]);
 
+    // Close session modal on Escape key for keyboard accessibility
+    useEffect(() => {
+        if (!selectedCatForSession) return;
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') setSelectedCatForSession(null);
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [selectedCatForSession]);
+
+    // Track public technology hub view once categories load
+    useEffect(() => {
+        if (!loading && !isDashboard && categories.length > 0) {
+            const populatedCount = categories.filter(c => c && c.isEnabled !== false && Number(c.questionCount || 0) > 0).length;
+            trackTechnologyView({
+                technology: 'All Technologies',
+                slug: 'all',
+                pagePath: '/technologies',
+                source: 'technology_catalog',
+                questionCount: populatedCount
+            });
+        }
+    }, [loading, isDashboard, categories.length]);
+
     const handleCategoryClick = async (cat) => {
         if (Number(cat?.questionCount || 0) <= 0) return;
+        const seoTrack = getTechnologySeoBySlug(cat.slug || cat.name);
+        trackTechnologyView({
+            technology: cat.name,
+            slug: seoTrack?.slug || cat.slug || '',
+            pagePath: seoTrack?.path || '/technologies',
+            source: 'session_selector',
+            questionCount: Number(cat.questionCount || 0),
+            sessionCount: Array.isArray(cat.sessions) ? cat.sessions.length : undefined
+        });
         setSelectedCatForSession(cat);
         setChosenSession(1);
         setCustomSessionNo('');
@@ -239,8 +315,13 @@ export default function Technologies() {
     };
 
     const safeCategories = Array.isArray(categories) ? categories : [];
-    const filtered = safeCategories
-        .filter(c => c && c.isEnabled !== false && Number(c.questionCount || 0) > 0)
+    const activeCategories = safeCategories
+        .filter(c => c && c.isEnabled !== false && Number(c.questionCount || 0) > 0);
+    const availableDomains = DOMAIN_FILTERS.filter(
+        d => d.id === 'all' || activeCategories.some(c => classifyTechnologyDomain(c) === d.id)
+    );
+    const filtered = activeCategories
+        .filter(c => selectedDomain === 'all' || classifyTechnologyDomain(c) === selectedDomain)
         .filter(c => {
             const q = searchQuery.toLowerCase().trim();
             if (!q) return true;
@@ -256,6 +337,8 @@ export default function Technologies() {
             if (isMongoDbQuery && (name === 'mongodb' || slug === 'mongodb')) return true;
             const isAzureQuery = q === 'microsoft azure' || q === 'ms azure' || q === 'windows azure' || q === 'azure';
             if (isAzureQuery && (name === 'azure' || slug === 'azure')) return true;
+            const isAgileDevOpsQuery = q === 'agile and devops' || q === 'agile & devops' || q === 'agile devops' || q === 'agile' || q === 'devops' || q === 'scrum' || q === 'ci/cd' || q === 'cicd';
+            if (isAgileDevOpsQuery && (name === 'agile & devops' || name === 'agile and devops' || slug === 'agile-devops')) return true;
             return name.includes(q) || slug.includes(q);
         });
 
@@ -371,16 +454,76 @@ export default function Technologies() {
                 </div>
             )}
 
-            <div className="relative max-w-md mx-auto mb-6">
-                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--foreground-muted)]" />
-                <input type="text" placeholder="Search technologies..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl py-2.5 pl-10 pr-4 text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--foreground-muted)] focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-all" />
+            {/* Search & Domain Filters */}
+            <div className="max-w-3xl mx-auto mb-7 space-y-3">
+                <div className="relative max-w-md mx-auto">
+                    <Search size={16} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--foreground-muted)] pointer-events-none" />
+                    <input
+                        type="search"
+                        aria-label="Search technology quizzes"
+                        placeholder="Search technologies (e.g. HTML, React, SQL Server, Dart)..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="w-full min-h-[44px] bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl py-2.5 pl-10 pr-10 text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--foreground-muted)] focus:outline-none focus:ring-2 focus:ring-[#193D35]/30 focus:border-[#193D35] dark:focus:border-emerald-400 transition-all"
+                    />
+                    {searchQuery && (
+                        <button
+                            type="button"
+                            onClick={() => setSearchQuery('')}
+                            aria-label="Clear technology search"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[var(--foreground-muted)] hover:text-[var(--foreground)] cursor-pointer"
+                        >
+                            <X size={15} />
+                        </button>
+                    )}
+                </div>
+
+                <div role="group" aria-label="Filter technologies by domain" className="flex flex-nowrap overflow-x-auto sm:flex-wrap items-center justify-start sm:justify-center gap-2 min-h-[44px] pb-1">
+                    {(loading ? DOMAIN_FILTERS : availableDomains).map(domain => {
+                        const isActive = selectedDomain === domain.id;
+                        return (
+                            <button
+                                key={domain.id}
+                                type="button"
+                                aria-pressed={isActive}
+                                disabled={loading}
+                                onClick={() => setSelectedDomain(domain.id)}
+                                className={`shrink-0 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                                    isActive
+                                        ? 'bg-[#193D35] text-[#FCFAF4] border-[#193D35] shadow-xs'
+                                        : 'bg-[var(--card-bg)] text-[var(--foreground-muted)] border-[var(--card-border)] hover:border-[#193D35] dark:hover:border-emerald-400 hover:text-[var(--foreground)]'
+                                }`}
+                            >
+                                {domain.label}
+                            </button>
+                        );
+                    })}
+                </div>
+
+                <p className="text-center text-xs text-[var(--foreground-muted)] min-h-[18px]" role="status" aria-live="polite">
+                    {loading
+                        ? 'Loading active technology quiz tracks...'
+                        : activeCategories.length > 0
+                            ? <>Showing <strong className="text-[var(--foreground)]">{filtered.length}</strong> of {activeCategories.length} active technology quiz {activeCategories.length === 1 ? 'track' : 'tracks'}</>
+                            : null}
+                </p>
             </div>
 
             {loading ? (
-                <div className="flex flex-col items-center justify-center py-20">
-                    <Loader2 size={40} className="animate-spin text-[#193D35] dark:text-emerald-400 mx-auto mb-4" />
-                    <p className="text-sm font-medium text-[var(--foreground-muted)] animate-pulse text-center">Loading technologies...</p>
+                <div aria-busy="true" aria-label="Loading technology tracks" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    {Array.from({ length: 8 }).map((_, idx) => (
+                        <div
+                            key={idx}
+                            className="h-[236px] rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] p-5 animate-pulse flex flex-col justify-between"
+                        >
+                            <div className="space-y-3">
+                                <div className="w-11 h-11 rounded-xl bg-[var(--muted-bg)]" />
+                                <div className="h-5 w-2/3 rounded bg-[var(--muted-bg)]" />
+                                <div className="h-3 w-full rounded bg-[var(--muted-bg)]" />
+                            </div>
+                            <div className="h-10 w-full rounded-xl bg-[var(--muted-bg)]" />
+                        </div>
+                    ))}
                 </div>
             ) : error && safeCategories.length === 0 ? (
                 <div className="max-w-md mx-auto text-center py-14 card p-8 rounded-3xl space-y-4">
@@ -398,9 +541,24 @@ export default function Technologies() {
                     </button>
                 </div>
             ) : filtered.length === 0 ? (
-                <div className="text-center py-20">
-                    <Code2 size={36} className="text-[var(--foreground-muted)] mx-auto mb-4" />
-                    <p className="text-sm text-[var(--foreground-muted)]">No technologies found.</p>
+                <div className="text-center py-16 space-y-3">
+                    <Code2 size={36} className="text-[var(--foreground-muted)] mx-auto" aria-hidden="true" />
+                    <p className="text-sm font-semibold text-[var(--foreground)]">No matching technology quiz tracks found.</p>
+                    <p className="text-xs text-[var(--foreground-muted)] max-w-md mx-auto">
+                        Only categories with published questions are listed here. Try another keyword or reset your filters.
+                    </p>
+                    <div className="flex items-center justify-center gap-2 pt-1">
+                        <button
+                            type="button"
+                            onClick={() => { setSearchQuery(''); setSelectedDomain('all'); }}
+                            className="btn-primary text-xs py-2 px-4 rounded-xl min-h-[40px] cursor-pointer"
+                        >
+                            Reset Filters
+                        </button>
+                        <Link to="/games" className="btn-secondary text-xs py-2 px-4 rounded-xl min-h-[40px]">
+                            Explore Coding Games
+                        </Link>
+                    </div>
                 </div>
             ) : (
                 <section aria-label="Technology Quiz Tracks">
@@ -408,38 +566,66 @@ export default function Technologies() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                         {filtered.map((cat) => {
                             const hasMultipleSessions = Array.isArray(cat.sessions) && cat.sessions.length > 1;
+                            const seoTrack = getTechnologySeoBySlug(cat.slug || cat.name);
+                            const practicePreview = seoTrack?.h3s?.[0]
+                                || 'Session-wise practice covering core concepts and real code scenarios.';
                             return (
-                                <button key={cat.id || cat.name}
-                                    onClick={() => handleCategoryClick(cat)}
-                                    className="group bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 text-left hover:border-black hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between">
+                                <article
+                                    key={cat.id || cat.name}
+                                    className="group bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 text-left hover:border-[#193D35] dark:hover:border-emerald-400 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between gap-3"
+                                >
                                     <div>
-                                        <div className="mb-3">
+                                        <div className="mb-3 flex items-start justify-between gap-2">
                                             <TechLogo
                                                 name={cat.name}
                                                 className="group-hover:scale-105 transition-transform duration-500"
                                             />
+                                            {seoTrack?.categoryLabel && (
+                                                <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--muted-bg)] text-[var(--foreground-muted)] border border-[var(--card-border)] truncate max-w-[130px]">
+                                                    {seoTrack.categoryLabel}
+                                                </span>
+                                            )}
                                         </div>
-                                        <h3 className="text-lg font-display font-bold text-[var(--foreground)] mb-1 group-hover:text-black transition-colors">{cat.name}</h3>
-                                        <p className="text-xs text-[var(--foreground-muted)] mb-3">Session-wise practice covering core to advanced concepts.</p>
+                                        <h3 className="text-lg font-display font-bold text-[var(--foreground)] mb-1 group-hover:text-[#193D35] dark:group-hover:text-emerald-400 transition-colors">
+                                            {cat.name}
+                                        </h3>
+                                        <p className="text-xs text-[var(--foreground-muted)] leading-relaxed line-clamp-2">
+                                            {practicePreview}
+                                        </p>
                                     </div>
-                                    
-                                    <div>
+                                    <div className="space-y-3">
                                         <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2.5 border-t border-[var(--card-border)]">
                                             <div className="flex items-center gap-1.5 text-xs text-[var(--foreground-muted)]">
-                                                <BookOpen size={13} className="shrink-0" /> {cat.questionCount !== undefined ? `${cat.questionCount} Questions` : 'Questions Bank'}
+                                                <BookOpen size={13} aria-hidden="true" /> {cat.questionCount !== undefined ? `${cat.questionCount} Questions` : 'Question Bank'}
                                             </div>
                                             <div className="flex items-center gap-1.5 text-xs text-[var(--foreground-muted)]">
-                                                <Layers size={13} className="shrink-0" /> 
+                                                <Layers size={13} aria-hidden="true" />
                                                 {hasMultipleSessions
                                                     ? (cat.sessions.length > 5 ? `${cat.sessions.length} Sessions` : `Sessions: ${cat.sessions.join(', ')}`)
                                                     : (Array.isArray(cat.sessions) && cat.sessions.length === 1 ? `Session ${cat.sessions[0]}` : 'Multi-Session')}
                                             </div>
                                         </div>
-                                        <div className="flex items-center gap-1 pt-2.5 text-xs font-semibold text-black group-hover:gap-2 transition-all">
-                                            Select Session & Start <ArrowRight size={13} />
+                                        <div className="flex items-center gap-2">
+                                            <button
+                                                type="button"
+                                                onClick={() => handleCategoryClick(cat)}
+                                                className="btn-primary flex-1 min-h-[42px] justify-center py-2 px-3 text-xs font-bold rounded-xl cursor-pointer"
+                                            >
+                                                <span>Start Quiz</span>
+                                                <ArrowRight size={13} aria-hidden="true" />
+                                            </button>
+                                            {seoTrack && (
+                                                <Link
+                                                    to={seoTrack.path}
+                                                    className="inline-flex min-h-[42px] items-center justify-center px-3 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--muted-bg)]/60 hover:border-[#193D35] dark:hover:border-emerald-400 text-[11px] font-bold text-[var(--foreground)] transition-colors shrink-0"
+                                                    title={`View ${cat.name} guide and coding games`}
+                                                >
+                                                    Guide
+                                                </Link>
+                                            )}
                                         </div>
                                     </div>
-                                </button>
+                                </article>
                             );
                         })}
                     </div>
@@ -460,6 +646,9 @@ export default function Technologies() {
                     {TECHNOLOGY_SEO_SLUGS.map(slug => {
                         const cfg = SEO_PAGES_CONFIG[slug];
                         if (!cfg) return null;
+                        if (safeCategories.length > 0 && !hasPublishedCategory(safeCategories, cfg.categoryMatcher || [cfg.name])) {
+                            return null;
+                        }
                         return { name: cfg.name, slug: cfg.slug };
                     }).filter(Boolean).map(t => (
                         <Link
@@ -474,11 +663,27 @@ export default function Technologies() {
                 </div>
             </section>
 
+            {/* Quiz Information Frequently Asked Questions */}
+            {!isDashboard && (
+                <div className="mt-10">
+                    <FaqSection
+                        id="technologies-quiz-faq"
+                        title="Programming Quiz Sessions — Frequently Asked Questions"
+                        subtitle="Answers about how Hangbug structures technology quizzes, tracks live categories, saves attempts, and awards completion certificates."
+                        faqs={PAGE_FAQS.technologies}
+                        footerLink={{ label: 'Explore Programming Q&A Hub', to: '/questions' }}
+                    />
+                </div>
+            )}
+
             {/* ═══════════════════════════════════════════════════════════
                  SESSION SELECTION & ADD SESSION NO MODAL
                ═══════════════════════════════════════════════════════════ */}
             {selectedCatForSession && typeof document !== 'undefined' && createPortal(
-                <div 
+                <div
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="session-modal-title"
                     className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in"
                     onClick={(e) => { if (e.target === e.currentTarget) setSelectedCatForSession(null); }}
                 >
@@ -498,14 +703,16 @@ export default function Technologies() {
                                             </span>
                                         )}
                                     </div>
-                                    <h2 className="text-xl font-display font-extrabold text-[var(--foreground)] mt-1">
+                                    <h2 id="session-modal-title" className="text-xl font-display font-extrabold text-[var(--foreground)] mt-1">
                                         {selectedCatForSession.name}
                                     </h2>
                                 </div>
                             </div>
                             <button
+                                type="button"
+                                aria-label="Close session selector"
                                 onClick={() => setSelectedCatForSession(null)}
-                                className="p-2 rounded-xl text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:bg-[var(--muted-bg)] transition-all cursor-pointer"
+                                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:bg-[var(--muted-bg)] transition-all cursor-pointer"
                             >
                                 <X size={18} />
                             </button>

@@ -48,6 +48,40 @@ class SeoService {
     return data['message']?.toString() ?? 'SEO audit completed.';
   }
 
+  Future<String> fixEmptyCategories({
+    String domain = 'www.hangbug.com',
+    String mode = 'both',
+    List<String>? categories,
+    List<String>? categoryIds,
+    bool onlyEmpty = true,
+    bool includeLowCoverage = false,
+    bool onlyNonStarter = true,
+    bool reaudit = true,
+  }) async {
+    final payload = <String, dynamic>{
+      'domain': domain,
+      'mode': mode,
+      'onlyEmpty': onlyEmpty,
+      'includeLowCoverage': includeLowCoverage,
+      'onlyNonStarter': onlyNonStarter,
+      'reaudit': reaudit,
+    };
+    if (categories != null && categories.isNotEmpty) {
+      payload['categories'] = categories;
+    }
+    if (categoryIds != null && categoryIds.isNotEmpty) {
+      payload['categoryIds'] = categoryIds;
+    }
+    final response = await apiClient.post(
+      ApiEndpoints.adminSeoFixEmptyCategories,
+      data: payload,
+      options: Options(receiveTimeout: const Duration(seconds: 60)),
+    );
+    final data = response.data as Map<String, dynamic>;
+    return data['message']?.toString() ??
+        'Updated technology categories and refreshed SEO audit.';
+  }
+
   Future<String> refreshAiVisibility({
     String domain = 'www.hangbug.com',
   }) async {

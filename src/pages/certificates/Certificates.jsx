@@ -9,7 +9,8 @@ import usePageSeo from '../../hooks/usePageSeo';
 export default function Certificates() {
     usePageSeo({
         title: 'My Verified Programming Certificates — Hangbug',
-        noindex: true
+        noindex: true,
+        disableStructuredData: true
     });
     const [searchQuery, setSearchQuery] = useState('');
     const [earnedCerts, setEarnedCerts] = useState([]);

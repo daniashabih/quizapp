@@ -1,0 +1,669 @@
+{
+  "category": "Agile & DevOps",
+  "session": 16,
+  "title": "Session 16: DevOps Tools",
+  "shortTitle": "DevOps Tools",
+  "totalQuestions": 60,
+  "questions": [
+    {
+      "questionText": "DevOps requires which two teams to work in collaboration?",
+      "options": [
+        "Dev and Sales",
+        "Ops and HR",
+        "QA and Finance",
+        "Dev and Ops"
+      ],
+      "correctAnswer": "Dev and Ops",
+      "explanation": "The correct answer is D) Dev and Ops. (DevOps Tools)"
+    },
+    {
+      "questionText": "Automation in DevOps is:",
+      "options": [
+        "A replacement for collaboration",
+        "A strategy used to achieve DevOps goals, not DevOps itself",
+        "Not needed",
+        "The same as DevOps"
+      ],
+      "correctAnswer": "A strategy used to achieve DevOps goals, not DevOps itself",
+      "explanation": "The correct answer is B) A strategy used to achieve DevOps goals, not DevOps itself. (DevOps Tools)"
+    },
+    {
+      "questionText": "Which of the following is NOT a listed phase of the DevOps life cycle?",
+      "options": [
+        "Plan",
+        "Operate",
+        "Retire",
+        "Build"
+      ],
+      "correctAnswer": "Retire",
+      "explanation": "The correct answer is C) Retire. (DevOps Tools)"
+    },
+    {
+      "questionText": "The DevOps life cycle phases are Plan, Build, Continuous Integration, Deploy, Operate and:",
+      "options": [
+        "Continuous feedback",
+        "Sell",
+        "Archive",
+        "Retire"
+      ],
+      "correctAnswer": "Continuous feedback",
+      "explanation": "The correct answer is A) Continuous feedback. (DevOps Tools)"
+    },
+    {
+      "questionText": "Tools used in the Plan phase should provide:",
+      "options": [
+        "Only compilers",
+        "Sprint planning features and support sharing and commenting",
+        "Only monitoring",
+        "Only deployment"
+      ],
+      "correctAnswer": "Sprint planning features and support sharing and commenting",
+      "explanation": "The correct answer is B) Sprint planning features and support sharing and commenting. (DevOps Tools)"
+    },
+    {
+      "questionText": "Which is a common tool used in the Plan phase?",
+      "options": [
+        "Puppet",
+        "Nagios",
+        "Confluence",
+        "Jenkins"
+      ],
+      "correctAnswer": "Confluence",
+      "explanation": "The correct answer is C) Confluence. (DevOps Tools)"
+    },
+    {
+      "questionText": "Which tools are used in the Build phase for provisioning?",
+      "options": [
+        "Excel and Word",
+        "Skype",
+        "Puppet and Chef",
+        "Photoshop"
+      ],
+      "correctAnswer": "Puppet and Chef",
+      "explanation": "The correct answer is C) Puppet and Chef. (DevOps Tools)"
+    },
+    {
+      "questionText": "Which tool helps provision individual development environments?",
+      "options": [
+        "Docker",
+        "Pendo",
+        "Nagios",
+        "Splunk"
+      ],
+      "correctAnswer": "Docker",
+      "explanation": "The correct answer is A) Docker. (DevOps Tools)"
+    },
+    {
+      "questionText": "Infrastructure as code means developers:",
+      "options": [
+        "Use the same software development tools and processes to manage infrastructure as for source code",
+        "Write only hardware drivers",
+        "Avoid version control",
+        "Configure servers manually"
+      ],
+      "correctAnswer": "Use the same software development tools and processes to manage infrastructure as for source code",
+      "explanation": "The correct answer is A) Use the same software development tools and processes to manage infrastructure as for source code. (DevOps Tools)"
+    },
+    {
+      "questionText": "With infrastructure as code, provisioning code is stored in:",
+      "options": [
+        "Emails",
+        "Paper files",
+        "Spreadsheets",
+        "Version control"
+      ],
+      "correctAnswer": "Version control",
+      "explanation": "The correct answer is D) Version control. (DevOps Tools)"
+    },
+    {
+      "questionText": "Infrastructure as code reduces the need for:",
+      "options": [
+        "Developers",
+        "Tests",
+        "Run books and internal documentation",
+        "Servers"
+      ],
+      "correctAnswer": "Run books and internal documentation",
+      "explanation": "The correct answer is C) Run books and internal documentation. (DevOps Tools)"
+    },
+    {
+      "questionText": "Pull requests are:",
+      "options": [
+        "Changes pushed to a development branch for review",
+        "Customer complaints",
+        "Server requests",
+        "Deployment commands"
+      ],
+      "correctAnswer": "Changes pushed to a development branch for review",
+      "explanation": "The correct answer is A) Changes pushed to a development branch for review. (DevOps Tools)"
+    },
+    {
+      "questionText": "Which tools are popular in the Continuous Integration phase?",
+      "options": [
+        "GetFeedback and Survey",
+        "Bamboo and Jenkins",
+        "Pendo and Hootsuite",
+        "Splunk and Nagios"
+      ],
+      "correctAnswer": "Bamboo and Jenkins",
+      "explanation": "The correct answer is B) Bamboo and Jenkins. (DevOps Tools)"
+    },
+    {
+      "questionText": "CI tools should automatically apply tests to development branches and allow push to master when:",
+      "options": [
+        "Never",
+        "Always",
+        "At random",
+        "Branch builds are successful"
+      ],
+      "correctAnswer": "Branch builds are successful",
+      "explanation": "The correct answer is D) Branch builds are successful. (DevOps Tools)"
+    },
+    {
+      "questionText": "Automated testing helps the operations team to:",
+      "options": [
+        "Hire testers",
+        "Ignore builds",
+        "Have a clear view of build changes and testing output",
+        "Skip handover"
+      ],
+      "correctAnswer": "Have a clear view of build changes and testing output",
+      "explanation": "The correct answer is C) Have a clear view of build changes and testing output. (DevOps Tools)"
+    },
+    {
+      "questionText": "Which tool is mentioned for automated testing in the DevOps cycle?",
+      "options": [
+        "Chef",
+        "Nagios",
+        "Splunk",
+        "Capture for JIRA"
+      ],
+      "correctAnswer": "Capture for JIRA",
+      "explanation": "The correct answer is D) Capture for JIRA. (DevOps Tools)"
+    },
+    {
+      "questionText": "In the Deploy phase, tools should have:",
+      "options": [
+        "Only emails",
+        "Only logs",
+        "A release dashboard to review changes, test results and deployment information",
+        "No dashboard"
+      ],
+      "correctAnswer": "A release dashboard to review changes, test results and deployment information",
+      "explanation": "The correct answer is C) A release dashboard to review changes, test results and deployment information. (DevOps Tools)"
+    },
+    {
+      "questionText": "Developers automate deploys to the ______ environment first.",
+      "options": [
+        "Production",
+        "Highest",
+        "Customer",
+        "Lowest-level"
+      ],
+      "correctAnswer": "Lowest-level",
+      "explanation": "The correct answer is D) Lowest-level. (DevOps Tools)"
+    },
+    {
+      "questionText": "Which tools are used for automated deployment, along with HipChat to control deployments from chat rooms?",
+      "options": [
+        "Pendo and Survey",
+        "Splunk and Nagios",
+        "Puppet and Chef",
+        "Excel and Word"
+      ],
+      "correctAnswer": "Puppet and Chef",
+      "explanation": "The correct answer is C) Puppet and Chef. (DevOps Tools)"
+    },
+    {
+      "questionText": "In the Operate phase, developers monitor:",
+      "options": [
+        "HR records",
+        "Customer billing",
+        "Sales",
+        "Application and server performance"
+      ],
+      "correctAnswer": "Application and server performance",
+      "explanation": "The correct answer is D) Application and server performance. (DevOps Tools)"
+    },
+    {
+      "questionText": "Which tools are popular in the Operate phase?",
+      "options": [
+        "SurveyMonkey",
+        "Chef and Puppet",
+        "Confluence and Rally",
+        "New Relic, Splunk and Nagios"
+      ],
+      "correctAnswer": "New Relic, Splunk and Nagios",
+      "explanation": "The correct answer is D) New Relic, Splunk and Nagios. (DevOps Tools)"
+    },
+    {
+      "questionText": "Which tool is used for incident, change and problem tracking?",
+      "options": [
+        "Chef",
+        "Docker",
+        "JIRA Service Desk",
+        "Puppet"
+      ],
+      "correctAnswer": "JIRA Service Desk",
+      "explanation": "The correct answer is C) JIRA Service Desk. (DevOps Tools)"
+    },
+    {
+      "questionText": "A deployment pipeline:",
+      "options": [
+        "Deploys manually",
+        "Skips testing",
+        "Breaks up the build into stages so issues can be tracked and fixed early",
+        "Combines all steps"
+      ],
+      "correctAnswer": "Breaks up the build into stages so issues can be tracked and fixed early",
+      "explanation": "The correct answer is C) Breaks up the build into stages so issues can be tracked and fixed early. (DevOps Tools)"
+    },
+    {
+      "questionText": "A deployment pipeline provides:",
+      "options": [
+        "Only logs",
+        "No visibility",
+        "Only dashboards",
+        "Clear visibility into production changes and a thorough audit trail"
+      ],
+      "correctAnswer": "Clear visibility into production changes and a thorough audit trail",
+      "explanation": "The correct answer is D) Clear visibility into production changes and a thorough audit trail. (DevOps Tools)"
+    },
+    {
+      "questionText": "Which tool is an open source version control system that keeps versions of source code, webpages and documents?",
+      "options": [
+        "Chef",
+        "Apache Subversion (SVN)",
+        "Jenkins",
+        "Puppet"
+      ],
+      "correctAnswer": "Apache Subversion (SVN)",
+      "explanation": "The correct answer is B) Apache Subversion (SVN). (DevOps Tools)"
+    },
+    {
+      "questionText": "SVN stands for:",
+      "options": [
+        "Source Version Number",
+        "Software Version Notes",
+        "Standard Version Network",
+        "Subversion"
+      ],
+      "correctAnswer": "Subversion",
+      "explanation": "The correct answer is D) Subversion. (DevOps Tools)"
+    },
+    {
+      "questionText": "When two people change the same file simultaneously in Subversion:",
+      "options": [
+        "The system crashes",
+        "The first change is lost",
+        "They receive a message and collaborate before committing",
+        "The change is auto-merged blindly"
+      ],
+      "correctAnswer": "They receive a message and collaborate before committing",
+      "explanation": "The correct answer is C) They receive a message and collaborate before committing. (DevOps Tools)"
+    },
+    {
+      "questionText": "Apache Ant is a ______-based tool for automating software build processes.",
+      "options": [
+        "Ruby",
+        "C#",
+        "Python",
+        "Java"
+      ],
+      "correctAnswer": "Java",
+      "explanation": "The correct answer is D) Java. (DevOps Tools)"
+    },
+    {
+      "questionText": "In Apache Ant, build files are scripted in:",
+      "options": [
+        "XML",
+        "JSON",
+        "YAML",
+        "HTML"
+      ],
+      "correctAnswer": "XML",
+      "explanation": "The correct answer is A) XML. (DevOps Tools)"
+    },
+    {
+      "questionText": "Apache Ant can be used to build:",
+      "options": [
+        "Only C",
+        "Only Python",
+        "Only Java",
+        "Java and non-Java applications such as C/C++"
+      ],
+      "correctAnswer": "Java and non-Java applications such as C/C++",
+      "explanation": "The correct answer is D) Java and non-Java applications such as C/C++. (DevOps Tools)"
+    },
+    {
+      "questionText": "Jenkins is:",
+      "options": [
+        "Open source automation software written in Java",
+        "A database",
+        "A language",
+        "A closed-source tool"
+      ],
+      "correctAnswer": "Open source automation software written in Java",
+      "explanation": "The correct answer is A) Open source automation software written in Java. (DevOps Tools)"
+    },
+    {
+      "questionText": "Jenkins automates tasks such as:",
+      "options": [
+        "CI, continuous testing, continuous deployment and technical aspects of continuous delivery",
+        "Only monitoring",
+        "Only planning",
+        "Only coding"
+      ],
+      "correctAnswer": "CI, continuous testing, continuous deployment and technical aspects of continuous delivery",
+      "explanation": "The correct answer is A) CI, continuous testing, continuous deployment and technical aspects of continuous delivery. (DevOps Tools)"
+    },
+    {
+      "questionText": "Jenkins supports version control tools such as:",
+      "options": [
+        "Only SVN",
+        "None",
+        "Subversion, Git, CVS, Mercurial, Perforce",
+        "Only Git"
+      ],
+      "correctAnswer": "Subversion, Git, CVS, Mercurial, Perforce",
+      "explanation": "The correct answer is C) Subversion, Git, CVS, Mercurial, Perforce. (DevOps Tools)"
+    },
+    {
+      "questionText": "A Jenkinsfile is:",
+      "options": [
+        "A plugin",
+        "A text file where users define a Jenkins Pipeline",
+        "A binary",
+        "A log"
+      ],
+      "correctAnswer": "A text file where users define a Jenkins Pipeline",
+      "explanation": "The correct answer is B) A text file where users define a Jenkins Pipeline. (DevOps Tools)"
+    },
+    {
+      "questionText": "The Jenkinsfile should be:",
+      "options": [
+        "Defined only in the UI",
+        "Deleted after use",
+        "Checked into source control",
+        "Kept private only"
+      ],
+      "correctAnswer": "Checked into source control",
+      "explanation": "The correct answer is C) Checked into source control. (DevOps Tools)"
+    },
+    {
+      "questionText": "Jenkinsfile helps to:",
+      "options": [
+        "Stop builds",
+        "Delete branches",
+        "Automatically create pipelines for all branches and pull requests",
+        "Reduce testing"
+      ],
+      "correctAnswer": "Automatically create pipelines for all branches and pull requests",
+      "explanation": "The correct answer is C) Automatically create pipelines for all branches and pull requests. (DevOps Tools)"
+    },
+    {
+      "questionText": "To create a Jenkins job, click:",
+      "options": [
+        "New Item",
+        "Update",
+        "Exit",
+        "Delete Item"
+      ],
+      "correctAnswer": "New Item",
+      "explanation": "The correct answer is A) New Item. (DevOps Tools)"
+    },
+    {
+      "questionText": "In the Jenkins job example, the project type selected is:",
+      "options": [
+        "Folder",
+        "Freestyle project",
+        "Pipeline",
+        "Maven project"
+      ],
+      "correctAnswer": "Freestyle project",
+      "explanation": "The correct answer is B) Freestyle project. (DevOps Tools)"
+    },
+    {
+      "questionText": "In Jenkins, the \"Poll SCM\" option is selected under:",
+      "options": [
+        "Source code management",
+        "Post-build actions",
+        "Build Triggers",
+        "Repository browser"
+      ],
+      "correctAnswer": "Build Triggers",
+      "explanation": "The correct answer is C) Build Triggers. (DevOps Tools)"
+    },
+    {
+      "questionText": "Plugins can be downloaded from:",
+      "options": [
+        "The Jenkins plugins website",
+        "Email",
+        "Any random site",
+        "A DVD"
+      ],
+      "correctAnswer": "The Jenkins plugins website",
+      "explanation": "The correct answer is A) The Jenkins plugins website. (DevOps Tools)"
+    },
+    {
+      "questionText": "Puppet is:",
+      "options": [
+        "A language",
+        "A closed-source database",
+        "A compiler",
+        "An open-source automation tool running on Unix and Windows"
+      ],
+      "correctAnswer": "An open-source automation tool running on Unix and Windows",
+      "explanation": "The correct answer is D) An open-source automation tool running on Unix and Windows. (DevOps Tools)"
+    },
+    {
+      "questionText": "Puppet information is stored in files named:",
+      "options": [
+        "Puppet scripts",
+        "Puppet recipes",
+        "Puppet cookbooks",
+        "Puppet manifests"
+      ],
+      "correctAnswer": "Puppet manifests",
+      "explanation": "The correct answer is D) Puppet manifests. (DevOps Tools)"
+    },
+    {
+      "questionText": "In Puppet, system information is identified via the ______ utility.",
+      "options": [
+        "Knife",
+        "Hiera",
+        "Facter",
+        "Foodcritic"
+      ],
+      "correctAnswer": "Facter",
+      "explanation": "The correct answer is C) Facter. (DevOps Tools)"
+    },
+    {
+      "questionText": "Puppet manifests are compiled into a:",
+      "options": [
+        "Cookbook",
+        "Binary",
+        "Recipe",
+        "System-specific catalog"
+      ],
+      "correctAnswer": "System-specific catalog",
+      "explanation": "The correct answer is D) System-specific catalog. (DevOps Tools)"
+    },
+    {
+      "questionText": "Puppet in a client-server environment has the server acting as the:",
+      "options": [
+        "Puppet node",
+        "Puppet chef",
+        "Puppet client",
+        "Puppet master"
+      ],
+      "correctAnswer": "Puppet master",
+      "explanation": "The correct answer is D) Puppet master. (DevOps Tools)"
+    },
+    {
+      "questionText": "The Puppet agent first collects:",
+      "options": [
+        "Recipes",
+        "Cookbooks",
+        "Facts such as hardware, OS and package versions",
+        "Reports"
+      ],
+      "correctAnswer": "Facts such as hardware, OS and package versions",
+      "explanation": "The correct answer is C) Facts such as hardware, OS and package versions. (DevOps Tools)"
+    },
+    {
+      "questionText": "In the Puppet workflow, the master creates a custom configuration called:",
+      "options": [
+        "Catalog",
+        "Manifest",
+        "Recipe",
+        "Fact"
+      ],
+      "correctAnswer": "Catalog",
+      "explanation": "The correct answer is A) Catalog. (DevOps Tools)"
+    },
+    {
+      "questionText": "Puppet Enterprise can automatically detect and correct:",
+      "options": [
+        "Network speed",
+        "Configuration drift",
+        "Hardware failures",
+        "Billing errors"
+      ],
+      "correctAnswer": "Configuration drift",
+      "explanation": "The correct answer is B) Configuration drift. (DevOps Tools)"
+    },
+    {
+      "questionText": "Puppet has four use cases: infrastructure, configuration management, failover and:",
+      "options": [
+        "Billing",
+        "Hiring",
+        "Testing",
+        "Deploys"
+      ],
+      "correctAnswer": "Deploys",
+      "explanation": "The correct answer is D) Deploys. (DevOps Tools)"
+    },
+    {
+      "questionText": "Puppet allows developers to use standardized modules from the:",
+      "options": [
+        "Puppet Store",
+        "Puppet Market",
+        "Puppet Forge",
+        "Puppet Hub"
+      ],
+      "correctAnswer": "Puppet Forge",
+      "explanation": "The correct answer is C) Puppet Forge. (DevOps Tools)"
+    },
+    {
+      "questionText": "Chef is a:",
+      "options": [
+        "Monitoring tool",
+        "Version control tool",
+        "Chat tool",
+        "Configuration management tool"
+      ],
+      "correctAnswer": "Configuration management tool",
+      "explanation": "The correct answer is D) Configuration management tool. (DevOps Tools)"
+    },
+    {
+      "questionText": "Chef converts infrastructure into code that is:",
+      "options": [
+        "Binary",
+        "Flexible, versionable, human-readable and testable",
+        "Hidden",
+        "Manual"
+      ],
+      "correctAnswer": "Flexible, versionable, human-readable and testable",
+      "explanation": "The correct answer is B) Flexible, versionable, human-readable and testable. (DevOps Tools)"
+    },
+    {
+      "questionText": "In Chef, machine setup is described in a:",
+      "options": [
+        "Fact",
+        "Recipe",
+        "Manifest",
+        "Catalog"
+      ],
+      "correctAnswer": "Recipe",
+      "explanation": "The correct answer is B) Recipe. (DevOps Tools)"
+    },
+    {
+      "questionText": "A cookbook in Chef is:",
+      "options": [
+        "A collection of recipes",
+        "A server",
+        "A single file",
+        "A node"
+      ],
+      "correctAnswer": "A collection of recipes",
+      "explanation": "The correct answer is A) A collection of recipes. (DevOps Tools)"
+    },
+    {
+      "questionText": "Cookbooks are stored on the:",
+      "options": [
+        "Chef node",
+        "Chef server",
+        "Chef client only",
+        "Chef workstation only"
+      ],
+      "correctAnswer": "Chef server",
+      "explanation": "The correct answer is B) Chef server. (DevOps Tools)"
+    },
+    {
+      "questionText": "Which Chef component interacts with nodes on the Chef server?",
+      "options": [
+        "Chef-client",
+        "Recipe",
+        "Knife",
+        "Cookbook"
+      ],
+      "correctAnswer": "Knife",
+      "explanation": "The correct answer is C) Knife. (DevOps Tools)"
+    },
+    {
+      "questionText": "Which tool is used to test cookbooks?",
+      "options": [
+        "Facter",
+        "Puppet Forge",
+        "Test Kitchen",
+        "Knife"
+      ],
+      "correctAnswer": "Test Kitchen",
+      "explanation": "The correct answer is C) Test Kitchen. (DevOps Tools)"
+    },
+    {
+      "questionText": "Chef-client is installed on:",
+      "options": [
+        "Nodes",
+        "Nobody",
+        "Only the Chef server",
+        "Only workstations"
+      ],
+      "correctAnswer": "Nodes",
+      "explanation": "The correct answer is A) Nodes. (DevOps Tools)"
+    },
+    {
+      "questionText": "Chef Automate is:",
+      "options": [
+        "A compiler",
+        "A continuous automation platform for speedy deployment and transparent code base",
+        "A source control tool",
+        "A language"
+      ],
+      "correctAnswer": "A continuous automation platform for speedy deployment and transparent code base",
+      "explanation": "The correct answer is B) A continuous automation platform for speedy deployment and transparent code base. (DevOps Tools)"
+    },
+    {
+      "questionText": "Chef Automate can be used to publish new cookbooks to:",
+      "options": [
+        "Puppet Forge",
+        "Jenkins",
+        "Chef Supermarket",
+        "SVN"
+      ],
+      "correctAnswer": "Chef Supermarket",
+      "explanation": "The correct answer is C) Chef Supermarket. (DevOps Tools)"
+    }
+  ]
+}

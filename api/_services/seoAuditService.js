@@ -7,6 +7,7 @@ const Question = require('../_models/questionModel');
 const GameModel = require('../_models/gameModel');
 const { INITIAL_BLOG_ARTICLES } = require('../_models/blogArticles/initialBlogArticles');
 const { getHighDemandPackName, getHighDemandPack } = require('../_models/techQuestions');
+const { resolveCategoryQuestionStats } = require('../_utils/categoryMatching');
 const { isMongoUriConfigured, buildArticleSeoTitle, formatGameSeoTitle } = require('../_utils/blogSeoRenderer');
 const {
     DEFAULT_DOMAIN,
@@ -373,16 +374,37 @@ function resolveCategoryQuestionCount(categoryName, qMap) {
 
 function enrichCategoriesWithQuestionCounts(categories = [], questionStats = []) {
     const qMap = buildNormalizedQuestionCountMap(questionStats);
+    const resolvedStats = resolveCategoryQuestionStats(categories, questionStats);
+    const statsByKey = new Map(
+        resolvedStats.map(s => [String(s.id || Category.normalize(s.name)), s])
+    );
+
     return (categories || []).map(c => {
         const packName = getHighDemandPackName(c.name);
         const packQuestions = packName ? getHighDemandPack(packName) : [];
+        const resolved = statsByKey.get(String(c.id || Category.normalize(c.name)));
+        const questionCount = resolveCategoryQuestionCount(c.name, qMap);
+        const directQuestionCount = resolved ? resolved.directQuestionCount : questionCount;
+        const coveredByAlias = resolved ? resolved.coveredByAlias : null;
+        const isCombinedTrack = String(c.name || '').includes(',');
+        const isDuplicateAlias = directQuestionCount === 0 && Boolean(coveredByAlias);
+        const recommendedAction = questionCount === 0
+            ? (packName ? 'seed' : (isCombinedTrack ? 'disable' : 'generate'))
+            : (isDuplicateAlias ? 'disable' : (questionCount < 15 && packName ? 'seed' : 'keep'));
+
         return {
             id: c.id,
             name: c.name,
             isEnabled: c.isEnabled !== false,
-            questionCount: resolveCategoryQuestionCount(c.name, qMap),
+            directQuestionCount,
+            questionCount,
+            coveredByAlias,
             hasStarterPack: Boolean(packName),
-            starterPackCount: packQuestions.length
+            starterPackName: packName,
+            starterPackCount: packQuestions.length,
+            isCombinedTrack,
+            isDuplicateAlias,
+            recommendedAction
         };
     });
 }
@@ -534,30 +556,132 @@ function parseSitemapXmlUrls(xmlText = '') {
     return Array.from(new Set(locs));
 }
 
+const AI_SEARCH_DISCOVERY_BOTS = [
+    'OAI-SearchBot',
+    'ChatGPT-User',
+    'PerplexityBot',
+    'Bingbot',
+    'Claude-SearchBot'
+];
+
+const AI_TRAINING_BOTS = [
+    'GPTBot',
+    'Google-Extended',
+    'CCBot',
+    'ClaudeBot'
+];
+
+function parseRobotsTxtGroups(robotsText = '') {
+    const lines = String(robotsText || '').split(/\r?\n/);
+    const groups = [];
+    const sitemaps = [];
+    let current = null;
+
+    for (const rawLine of lines) {
+        const line = rawLine.replace(/#.*$/, '').trim();
+        if (!line) {
+            continue;
+        }
+
+        const colonIdx = line.indexOf(':');
+        if (colonIdx === -1) continue;
+
+        const field = line.slice(0, colonIdx).trim().toLowerCase();
+        const value = line.slice(colonIdx + 1).trim();
+
+        if (field === 'sitemap') {
+            if (value) sitemaps.push(value);
+            continue;
+        }
+
+        if (field === 'user-agent') {
+            if (!value) continue;
+            if (!current || current.allow.length > 0 || current.disallow.length > 0) {
+                current = { agents: [], allow: [], disallow: [] };
+                groups.push(current);
+            }
+            current.agents.push(value);
+            continue;
+        }
+
+        if (!current) continue;
+
+        if (field === 'allow') {
+            if (value) current.allow.push(value);
+        } else if (field === 'disallow') {
+            current.disallow.push(value);
+        }
+    }
+
+    return { groups, sitemaps };
+}
+
+function getEffectiveRobotsRules(groups = [], agentName = '*') {
+    const target = String(agentName || '*').toLowerCase();
+    const exactGroups = groups.filter(g => g.agents.some(a => a.toLowerCase() === target));
+    const matched = exactGroups.length > 0
+        ? exactGroups
+        : groups.filter(g => g.agents.some(a => a === '*'));
+    return {
+        hasExplicitGroup: exactGroups.length > 0,
+        allow: matched.flatMap(g => g.allow),
+        disallow: matched.flatMap(g => g.disallow)
+    };
+}
+
+function isRootDisallowedForRules(rules) {
+    if (!rules) return false;
+    const hasRootDisallow = rules.disallow.some(d => d === '/');
+    if (!hasRootDisallow) return false;
+    // Per RFC 9309, when Allow: / and Disallow: / have equal prefix specificity, Allow: / wins.
+    // Note: Allow: /$ only permits the exact homepage and still blocks all other site paths.
+    const hasRootAllow = rules.allow.some(a => a === '/');
+    return !hasRootAllow;
+}
+
 function analyzeRobotsTxt(robotsText = '') {
     const text = String(robotsText || '');
-    const hasUserAgent = /User-agent:\s*\*/i.test(text);
-    const hasSitemapDirective = /Sitemap:\s*https:\/\/www\.hangbug\.com\/sitemap\.xml/i.test(text);
-    const blocksRoot = /^Disallow:\s*\/\s*$/m.test(text);
-    const disallowsAdmin = /Disallow:\s*\/admin/i.test(text) && /Disallow:\s*\/dashboard/i.test(text);
-    const disallowsApi = /Disallow:\s*\/api\//i.test(text);
+    const { groups, sitemaps } = parseRobotsTxtGroups(text);
 
-    // Check AI crawler rules
-    const aiBots = ['GPTBot', 'OAI-SearchBot', 'Google-Extended', 'ClaudeBot', 'PerplexityBot'];
-    const blockedAiBots = aiBots.filter(bot => {
-        const regex = new RegExp(`User-agent:\\s*${bot}[\\s\\S]*?Disallow:\\s*\\/\\s*$`, 'im');
-        return regex.test(text);
-    });
+    const wildcardRules = getEffectiveRobotsRules(groups, '*');
+    const googlebotRules = getEffectiveRobotsRules(groups, 'Googlebot');
+
+    const hasUserAgent = groups.some(g => g.agents.includes('*'));
+    const hasSitemapDirective = sitemaps.some(s => /^https:\/\/www\.hangbug\.com\/sitemap\.xml$/i.test(s));
+    const blocksWildcardRoot = isRootDisallowedForRules(wildcardRules);
+    const blocksGooglebotRoot = isRootDisallowedForRules(googlebotRules);
+    const blocksRoot = blocksWildcardRoot || blocksGooglebotRoot;
+
+    const disallowsAdmin =
+        wildcardRules.disallow.some(d => /^\/admin\/?$/i.test(d)) &&
+        wildcardRules.disallow.some(d => /^\/dashboard\/?$/i.test(d));
+    const disallowsApi = wildcardRules.disallow.some(d => /^\/api\/?$/i.test(d));
+
+    // Evaluate Search & AI Discovery crawlers separately from bulk AI model-training crawlers
+    const blockedAiSearchBots = AI_SEARCH_DISCOVERY_BOTS.filter(bot =>
+        isRootDisallowedForRules(getEffectiveRobotsRules(groups, bot))
+    );
+    const allowedAiSearchBots = AI_SEARCH_DISCOVERY_BOTS.filter(bot => !blockedAiSearchBots.includes(bot));
+
+    const restrictedTrainingBots = AI_TRAINING_BOTS.filter(bot =>
+        isRootDisallowedForRules(getEffectiveRobotsRules(groups, bot))
+    );
+    const blockedAiBots = [...blockedAiSearchBots, ...restrictedTrainingBots];
 
     return {
         present: text.length > 0,
         hasUserAgent,
         hasSitemapDirective,
         blocksRoot,
+        blocksWildcardRoot,
+        blocksGooglebotRoot,
         disallowsAdmin,
         disallowsApi,
+        allowedAiSearchBots,
+        blockedAiSearchBots,
+        restrictedTrainingBots,
         blockedAiBots,
-        valid: text.length > 0 && hasUserAgent && hasSitemapDirective && !blocksRoot && disallowsAdmin,
+        valid: text.length > 0 && hasUserAgent && hasSitemapDirective && !blocksRoot && disallowsAdmin && disallowsApi,
         rawSnippet: text.slice(0, 1200)
     };
 }
@@ -1326,6 +1450,18 @@ async function runFullSeoAudit({ domain = DEFAULT_DOMAIN, config = null, gscData
     }
 
     if (!robotsAnalysis.valid) {
+        const missingParts = [];
+        if (!robotsAnalysis.hasUserAgent) missingParts.push('User-agent: *');
+        if (!robotsAnalysis.hasSitemapDirective) missingParts.push('Sitemap: https://www.hangbug.com/sitemap.xml');
+        if (!robotsAnalysis.disallowsAdmin) missingParts.push('Disallow rules for /admin/ and /dashboard/');
+        if (!robotsAnalysis.disallowsApi) missingParts.push('Disallow: /api/');
+
+        const robotsIssueDetail = robotsAnalysis.blocksRoot
+            ? (robotsAnalysis.blocksGooglebotRoot && !robotsAnalysis.blocksWildcardRoot
+                ? 'robots.txt is blocking Googlebot from crawling public pages with Disallow: /.'
+                : 'robots.txt is blocking the entire site under User-agent: * with Disallow: /.')
+            : `robots.txt is missing required directives: ${missingParts.join(', ') || 'Sitemap or private route disallow rules'}.`;
+
         issues.push(buildIssue({
             id: 'robots_txt_issue',
             title: 'Robots.txt Configuration Issue Detected',
@@ -1333,14 +1469,17 @@ async function runFullSeoAudit({ domain = DEFAULT_DOMAIN, config = null, gscData
             severity: 'Critical',
             status: 'Critical',
             type: 'technical',
-            whatIsIssue: robotsAnalysis.blocksRoot ? 'robots.txt is blocking the entire site with Disallow: /.' : 'robots.txt is missing required Sitemap or private route disallow rules.',
+            whatIsIssue: robotsIssueDetail,
             whyItMatters: 'An incorrect robots.txt can block Google from crawling Hangbug or allow private admin URLs to be crawled.',
-            affectedUrls: [{ url: '/robots.txt', detail: 'Check User-agent, Allow, Disallow, and Sitemap lines' }],
+            affectedUrls: [{ url: '/robots.txt', detail: 'Check User-agent: *, Allow, Disallow, and Sitemap directives' }],
             recommendedAction: 'Update buildRobotsTxt() in api/_controllers/seoController.js and re-run sitemap generation.',
-            howToFix: '1. Ensure User-agent: * has Allow: /.\n2. Disallow /api/, /admin/, /dashboard/, /login.\n3. Include Sitemap: https://www.hangbug.com/sitemap.xml.',
+            howToFix: '1. Ensure User-agent: * has Allow: / and does not disallow /.\n2. Disallow /api/, /admin/, /dashboard/, /login.\n3. Include Sitemap: https://www.hangbug.com/sitemap.xml.',
             source: sourceLabel
         }));
     } else {
+        const trainingSummary = robotsAnalysis.restrictedTrainingBots.length > 0
+            ? `, restricts bulk model-training crawlers (${robotsAnalysis.restrictedTrainingBots.join(', ')})`
+            : '';
         issues.push(buildIssue({
             id: 'robots_txt_passed',
             title: 'Robots.txt Properly Protects Private Areas & Links Sitemap',
@@ -1348,9 +1487,9 @@ async function runFullSeoAudit({ domain = DEFAULT_DOMAIN, config = null, gscData
             severity: 'Info',
             status: 'Good',
             type: 'technical',
-            whatIsIssue: 'robots.txt allows public crawling, disallows /api/, /admin/, and /dashboard/, and points to sitemap.xml.',
-            whyItMatters: 'Guides search bots directly to public learning pages while keeping admin/auth pages out of crawl queues.',
-            affectedUrls: [{ url: '/robots.txt', detail: 'Valid directives & Sitemap reference' }],
+            whatIsIssue: `robots.txt allows public search & AI discovery crawling, disallows /api/, /admin/, and /dashboard/${trainingSummary}, and points to sitemap.xml.`,
+            whyItMatters: 'Guides search and AI discovery bots directly to public learning pages while keeping admin/auth pages out of crawl queues.',
+            affectedUrls: [{ url: '/robots.txt', detail: 'Valid crawl directives, AI policy & Sitemap reference' }],
             recommendedAction: 'No change needed.',
             howToFix: 'No action required.',
             source: sourceLabel
@@ -1732,8 +1871,10 @@ async function runFullSeoAudit({ domain = DEFAULT_DOMAIN, config = null, gscData
             status: robotsAnalysis.valid ? 'Good' : 'Critical',
             ...robotsAnalysis,
             explanation: robotsAnalysis.valid
-                ? 'robots.txt allows public crawling, protects private dashboards/APIs, and points to sitemap.xml.'
-                : 'robots.txt requires review to ensure proper User-agent, Disallow, and Sitemap directives.'
+                ? (robotsAnalysis.restrictedTrainingBots.length > 0
+                    ? `robots.txt allows public search & AI discovery crawling, protects private dashboards/APIs, intentionally restricts bulk model-training bots (${robotsAnalysis.restrictedTrainingBots.join(', ')}), and points to sitemap.xml.`
+                    : 'robots.txt allows public crawling, protects private dashboards/APIs, and points to sitemap.xml.')
+                : 'robots.txt requires review to ensure proper User-agent: *, Disallow, and Sitemap directives.'
         },
         mobileUsability: {
             status: mobileViewportFailCount > 0 ? 'Critical' : (mobilePsi ? (mobilePsi.mobileUsability?.viewport?.passed ? 'Good' : 'Needs attention') : 'Good'),
@@ -1873,11 +2014,15 @@ async function runFullSeoAudit({ domain = DEFAULT_DOMAIN, config = null, gscData
         },
         {
             id: 'ai_bots_robots',
-            label: 'AI Crawler Access in robots.txt',
-            status: robotsAnalysis.blockedAiBots.length === 0 && !robotsAnalysis.blocksRoot ? 'Good' : 'Critical',
-            detail: robotsAnalysis.blockedAiBots.length === 0
-                ? 'GPTBot, OAI-SearchBot, Google-Extended, ClaudeBot & PerplexityBot are permitted on public routes.'
-                : `Blocked bots: ${robotsAnalysis.blockedAiBots.join(', ')}`
+            label: 'AI Search Discovery Access in robots.txt',
+            status: robotsAnalysis.blockedAiSearchBots.length === 0 && !robotsAnalysis.blocksRoot ? 'Good' : 'Critical',
+            detail: robotsAnalysis.blocksRoot
+                ? 'robots.txt blocks User-agent: * or Googlebot from crawling public pages.'
+                : robotsAnalysis.blockedAiSearchBots.length === 0
+                    ? (robotsAnalysis.restrictedTrainingBots.length > 0
+                        ? `Search & AI discovery bots (${robotsAnalysis.allowedAiSearchBots.join(', ')}) are permitted on public routes; bulk model-training crawlers (${robotsAnalysis.restrictedTrainingBots.join(', ')}) are intentionally restricted.`
+                        : `Search & AI discovery bots (${robotsAnalysis.allowedAiSearchBots.join(', ')}) are permitted on public routes.`)
+                    : `Blocked AI search discovery bots: ${robotsAnalysis.blockedAiSearchBots.join(', ')}`
         },
         {
             id: 'schema_entity_clarity',
@@ -2309,6 +2454,118 @@ async function inspectTargetUrlLive(config, rawPathOrUrl) {
     return crawlResult;
 }
 
+/**
+ * Reconciles live MongoDB category & question counts into an existing SeoAuditRun payload
+ * so Web & Mobile SEO Dashboards always show fresh coverage and immediately clear
+ * empty_tech_categories_opportunity after admins populate tracks or disable unused/duplicates.
+ */
+async function reconcileLiveTechCoverageIntoAudit(auditRun, liveCategoriesOverride = null) {
+    if (!auditRun || typeof auditRun !== 'object') return auditRun;
+
+    let liveCategories = null;
+    if (Array.isArray(liveCategoriesOverride)) {
+        liveCategories = liveCategoriesOverride;
+    } else if (isMongoUriConfigured(process.env.MONGODB_URI) && prisma) {
+        try {
+            const [cats, qCounts] = await Promise.all([
+                prisma.category.findMany({ orderBy: { name: 'asc' } }).catch(() => []),
+                prisma.question.groupBy({ by: ['category'], _count: { _all: true } }).catch(() => [])
+            ]);
+            if (cats.length > 0) {
+                liveCategories = enrichCategoriesWithQuestionCounts(cats, qCounts);
+            }
+        } catch {
+            liveCategories = null;
+        }
+    }
+
+    if (!Array.isArray(liveCategories) || liveCategories.length === 0) {
+        return auditRun;
+    }
+
+    const enabled = liveCategories.filter(c => c && c.isEnabled !== false);
+    const emptyTechCategories = enabled.filter(c => Number(c.questionCount || 0) === 0);
+    const duplicateAliasCategories = enabled.filter(c => Boolean(c.isDuplicateAlias));
+    const lowCoverageCategories = enabled.filter(
+        c => Number(c.questionCount || 0) > 0 && Number(c.questionCount || 0) < 15
+    );
+    const populatedCategories = enabled.filter(c => Number(c.questionCount || 0) > 0);
+    const seedableGapTracks = enabled.filter(
+        c => Boolean(c.hasStarterPack) && (Number(c.questionCount || 0) === 0 || Number(c.questionCount || 0) < 15)
+    );
+    const unusedOrDuplicateTracks = enabled.filter(
+        c => (Number(c.questionCount || 0) === 0 && !c.hasStarterPack) || Boolean(c.isDuplicateAlias)
+    );
+
+    const actionableEmptyOrDuplicate = [
+        ...emptyTechCategories,
+        ...duplicateAliasCategories.filter(
+            d => !emptyTechCategories.some(e => (e.id || e.name) === (d.id || d.name))
+        )
+    ];
+
+    const baseIssues = hydrateAuditIssues(Array.isArray(auditRun.issues) ? auditRun.issues : []).filter(
+        i => i && i.id !== 'empty_tech_categories_opportunity' && i.id !== 'all_tech_categories_populated'
+    );
+
+    if (actionableEmptyOrDuplicate.length > 0) {
+        const refreshedIssue = buildEmptyTechCategoriesIssue(actionableEmptyOrDuplicate, liveCategories);
+        if (emptyTechCategories.length > 0 && duplicateAliasCategories.length > 0) {
+            refreshedIssue.whatIsIssue =
+                `${emptyTechCategories.length} enabled category record(s) in MongoDB currently have 0 quiz questions, plus ${duplicateAliasCategories.length} duplicate alias record(s) with 0 direct questions.`;
+        } else if (emptyTechCategories.length === 0 && duplicateAliasCategories.length > 0) {
+            refreshedIssue.whatIsIssue =
+                `${duplicateAliasCategories.length} enabled duplicate alias category record(s) in MongoDB currently have 0 direct quiz questions.`;
+        }
+        baseIssues.push(refreshedIssue);
+    } else {
+        baseIssues.push(buildIssue({
+            id: 'all_tech_categories_populated',
+            title: 'All Enabled Technology Tracks Populated with Quiz Questions',
+            bucket: 'passed',
+            severity: 'Info',
+            status: 'Good',
+            type: 'content',
+            whatIsIssue: `All ${enabled.length} enabled technology category record(s) in MongoDB have published quiz questions with zero empty or duplicate alias records.`,
+            whyItMatters: 'Populated quiz tracks maximize learner engagement and ensure every published /technologies/:slug landing page delivers interactive practice.',
+            affectedUrls: [],
+            recommendedAction: 'Continue expanding question depth on tracks under 15 questions via Starter Packs or AI Generator.',
+            howToFix: 'No action required.',
+            source: 'MongoDB Categories & Questions'
+        }));
+    }
+
+    const baseSummary = auditRun.summary && typeof auditRun.summary === 'object' ? auditRun.summary : {};
+    const baseContent = baseSummary.contentReport && typeof baseSummary.contentReport === 'object'
+        ? baseSummary.contentReport
+        : {};
+
+    return {
+        ...auditRun,
+        criticalCount: baseIssues.filter(i => i.bucket === 'critical').length,
+        warningCount: baseIssues.filter(i => i.bucket === 'warning').length,
+        opportunityCount: baseIssues.filter(i => i.bucket === 'opportunity').length,
+        passedCount: baseIssues.filter(i => i.bucket === 'passed').length,
+        issues: baseIssues,
+        summary: {
+            ...baseSummary,
+            contentReport: {
+                ...baseContent,
+                technologyCoverage: liveCategories.slice(0, 60),
+                technologyCoverageSummary: {
+                    totalEnabled: enabled.length,
+                    populatedCount: populatedCategories.length,
+                    emptyCount: emptyTechCategories.length,
+                    lowCoverageCount: lowCoverageCategories.length,
+                    duplicateAliasCount: duplicateAliasCategories.length,
+                    seedableGapCount: seedableGapTracks.length,
+                    unusedOrDuplicateCount: unusedOrDuplicateTracks.length
+                }
+            }
+        }
+    };
+}
+
 module.exports = {
     runFullSeoAudit,
     getLatestAndPreviousAuditRuns,
@@ -2316,10 +2573,12 @@ module.exports = {
     toggleRecommendationState,
     inspectTargetUrlLive,
     extractHtmlSeoSignals,
+    parseRobotsTxtGroups,
     analyzeRobotsTxt,
     parseSitemapXmlUrls,
     enrichCategoriesWithQuestionCounts,
     resolveEmptyTechCategoryTarget,
     buildEmptyTechCategoriesIssue,
-    hydrateAuditIssues
+    hydrateAuditIssues,
+    reconcileLiveTechCoverageIntoAudit
 };

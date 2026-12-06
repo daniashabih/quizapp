@@ -14,6 +14,9 @@ export default defineConfig({
     },
   },
   build: {
+    commonjsOptions: {
+      include: [/node_modules/, /api[\\/]_data[\\/]/],
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {

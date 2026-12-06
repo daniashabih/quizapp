@@ -71,4 +71,30 @@ class AdminRepository {
       count: count,
     );
   }
+
+  Future<QuestionCoverageSummary> getQuestionCoverage() async {
+    return await adminService.getQuestionCoverage();
+  }
+
+  Future<String> seedHighDemandQuestions({
+    List<String>? categories,
+    bool onlyEmpty = true,
+    bool includeLowCoverage = false,
+  }) async {
+    return await adminService.seedHighDemandQuestions(
+      categories: categories,
+      onlyEmpty: onlyEmpty,
+      includeLowCoverage: includeLowCoverage,
+    );
+  }
+
+  Future<String> disableEmptyCategories({
+    List<String>? categoryIds,
+    bool onlyNonStarter = true,
+  }) async {
+    return await adminService.disableEmptyCategories(
+      categoryIds: categoryIds,
+      onlyNonStarter: onlyNonStarter,
+    );
+  }
 }

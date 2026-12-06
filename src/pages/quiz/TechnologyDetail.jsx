@@ -17,12 +17,16 @@ import {
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import BrandLogo from '../../components/BrandLogo';
+import FaqSection from '../../components/FaqSection';
 import usePageSeo from '../../hooks/usePageSeo';
 import { getTechnologySeoBySlug, TECHNOLOGY_SEO_SLUGS, SEO_PAGES_CONFIG, resolveGameTechnologyGuide } from '../../config/seoPagesConfig';
+import { getTechnologyGeoGuide } from '../../config/technologyGeoGuides';
 import { hasPublishedCategory } from '../../utils/categoryAvailability';
+import { getAeoQuestionsByTrack, getTechnologyFaqs } from '../../services/aeoContent';
 import { FALLBACK_GAMES, FALLBACK_TECHNOLOGIES } from '../../services/gameService';
 import TechIcon from '../games/components/TechIcon';
 import NotFound from '../NotFound';
+import { trackTechnologyView } from '../../utils/analytics';
 
 const TOPIC_DETAILS = {
     html: [
@@ -144,6 +148,51 @@ const TOPIC_DETAILS = {
         'Navigate the WordPress Template Hierarchy, build upgrade-safe child themes, enqueue scripts properly, and register Custom Post Types.',
         'Extend WordPress cleanly using Action vs. Filter hooks, return-safe shortcodes, wp_reset_postdata(), Transients, and block.json.',
         'Protect sites against CSRF, XSS, and SQLi using nonces, current_user_can(), late escaping, $wpdb->prepare(), and REST permission_callback.'
+    ],
+    'agile-devops': [
+        'Apply Agile Manifesto values, Scrum ceremonies, Product Backlog refinement, Sprint reviews, and Kanban WIP limits.',
+        'Design automated CI/CD pipelines covering build verification, unit/integration gates, blue-green deployments, and rollbacks.',
+        'Strengthen DevOps delivery using infrastructure-as-code, observability, incident postmortems, and cross-functional collaboration.'
+    ],
+    'sql-server': [
+        'Write accurate Microsoft SQL Server T-SQL queries with JOINs, CTEs, subqueries, window functions, and GROUP BY aggregations.',
+        'Build maintainable database logic using stored procedures, user-defined functions, views, constraints, and triggers.',
+        'Optimize SQL Server performance with clustered/non-clustered indexes, execution plans, ACID transactions, and backup strategies.'
+    ],
+    azure: [
+        'Understand core Microsoft Azure cloud models (IaaS, PaaS, SaaS), regions, availability zones, and Resource Groups.',
+        'Configure Azure App Services, Virtual Machines, Blob Storage tiers, Azure SQL Database, and Virtual Networks securely.',
+        'Implement Azure Entra ID, Role-Based Access Control (RBAC), Key Vault secrets, monitoring, and cloud cost governance.'
+    ],
+    seo: [
+        'Audit technical SEO foundations including robots.txt, XML sitemaps, canonical tags, HTTP status codes, and crawlability.',
+        'Optimize on-page search relevance with semantic HTML5 headings, title tags, meta descriptions, and logical internal linking.',
+        'Improve discoverability using valid Schema.org JSON-LD structured data, Core Web Vitals performance tuning, and search analytics.'
+    ],
+    'material-ui': [
+        'Compose accessible React interfaces using Material UI (MUI) core components, layout primitives, dialogs, and form controls.',
+        'Build responsive multi-column layouts using MUI Grid, Stack, Box, and breakpoint tokens across mobile and desktop viewports.',
+        'Customize visual systems cleanly with ThemeProvider palettes, typography tokens, dark mode variables, and the sx prop.'
+    ],
+    nodejs: [
+        'Master Node.js runtime fundamentals including the event loop, non-blocking async I/O, modules, streams, and environment config.',
+        'Architect clean Express.js REST APIs with modular routers, middleware pipelines, request validation, and centralized error handling.',
+        'Secure and connect Node.js backends to MongoDB and relational databases with JWT authentication, rate limiting, and CORS.'
+    ],
+    excel: [
+        'Write accurate Microsoft Excel formulas using absolute/relative cell references, logical IF/AND/OR checks, and text functions.',
+        'Retrieve and reconcile structured datasets using VLOOKUP, XLOOKUP, INDEX/MATCH, SUMIFS, and COUNTIFS functions.',
+        'Summarize business data quickly with PivotTables, conditional formatting, charts, sorting, and data validation rules.'
+    ],
+    'power-bi': [
+        'Clean, merge, pivot, and transform raw source datasets inside Power Query Editor using reproducible ETL query steps.',
+        'Design clean star-schema data models with fact/dimension tables, cardinality rules, and unambiguous filter propagation.',
+        'Author accurate DAX measures and calculated columns using CALCULATE, time intelligence, and interactive report visuals.'
+    ],
+    csharp: [
+        'Model maintainable .NET applications using C# classes, structs, records, interfaces, inheritance, and polymorphism.',
+        'Transform data cleanly with generic collections (List<T>, Dictionary<K,V>), LINQ queries, lambda expressions, and deferred execution.',
+        'Write resilient C# services using try/catch/finally, custom exceptions, IDisposable patterns, and async/await Task workflows.'
     ]
 };
 
@@ -151,6 +200,7 @@ export default function TechnologyDetail() {
     const { slug } = useParams();
     const navigate = useNavigate();
     const seoConfig = getTechnologySeoBySlug(slug);
+    const geoGuide = seoConfig ? getTechnologyGeoGuide(seoConfig.slug) : null;
 
     const [matchingCategories, setMatchingCategories] = useState([]);
     const [availableCategories, setAvailableCategories] = useState([]);
@@ -161,11 +211,22 @@ export default function TechnologyDetail() {
     const hasPublishedQuizzes = matchingCategories.length > 0;
     const noAvailableQuizzes = hasLoadedCategories && !categoryLoadError && !hasPublishedQuizzes;
 
+    const noQuizTitle = seoConfig
+        ? (`${seoConfig.name}: Free Interactive Coding Games & Guides`.length <= 60
+            ? `${seoConfig.name}: Free Interactive Coding Games & Guides`
+            : `${seoConfig.name}: Free Interactive Practice`)
+        : '';
+
+    const techFaqs = seoConfig ? [
+        ...(Array.isArray(geoGuide?.commonQuestions) ? geoGuide.commonQuestions : []),
+        ...(getTechnologyFaqs(seoConfig.slug, seoConfig.name) || [])
+    ] : null;
+
     usePageSeo({
         title: !seoConfig
-            ? 'Free Interactive Tech Quiz Practice & Certificates | Hangbug'
+            ? SEO_PAGES_CONFIG.technologies.title
             : noAvailableQuizzes
-                ? `${seoConfig.name} Coding Games & Guides | Hangbug`
+                ? noQuizTitle
                 : categoryLoadError
                     ? `${seoConfig.name} Quiz Availability | Hangbug`
                     : seoConfig.title,
@@ -181,6 +242,16 @@ export default function TechnologyDetail() {
         disableStructuredData: !seoConfig,
         ogImageAlt: seoConfig ? seoConfig.imageAlt : 'Hangbug Technology Quiz & Practice Track',
         schemaType: 'WebPage',
+        dateModified: geoGuide?.lastUpdated || undefined,
+        faqs: seoConfig && !noAvailableQuizzes && !categoryLoadError ? techFaqs : null,
+        course: seoConfig && !noAvailableQuizzes && !categoryLoadError ? {
+            name: `${seoConfig.name} Interactive Practice Track`,
+            description: seoConfig.description,
+            url: seoConfig.path,
+            educationalLevel: 'Beginner to Intermediate',
+            about: seoConfig.name,
+            teaches: Array.isArray(seoConfig.h3s) ? seoConfig.h3s : []
+        } : null,
         breadcrumbs: seoConfig ? [
             { name: 'Home', path: '/' },
             { name: 'Technologies', path: '/technologies' },
@@ -238,6 +309,16 @@ export default function TechnologyDetail() {
 
                 if (isMounted) {
                     setSessionsByCategory(sessionMap);
+                    const totalQ = matched.reduce((sum, c) => sum + Number(c.questionCount || 0), 0);
+                    const totalSess = Object.values(sessionMap).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+                    trackTechnologyView({
+                        technology: seoConfig.name,
+                        slug: seoConfig.slug,
+                        pagePath: seoConfig.path,
+                        source: 'technology_detail',
+                        questionCount: totalQ,
+                        sessionCount: totalSess
+                    });
                 }
             } catch (error) {
                 console.error('[Technology Availability Fetch Error]:', error);
@@ -443,6 +524,22 @@ export default function TechnologyDetail() {
                         </Link>
                     </div>
 
+                    {/* Concise Quiz Expectations Strip */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-[var(--muted-bg)]/60 border border-[var(--card-border)] text-xs text-[var(--foreground-muted)]">
+                        <div className="flex items-center gap-2">
+                            <CheckCircle2 size={15} className="text-[#193D35] dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                            <span><strong className="text-[var(--foreground)]">Instant Feedback:</strong> Answers lock with explanations</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Layers size={15} className="text-[#193D35] dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                            <span><strong className="text-[var(--foreground)]">Save &amp; Resume:</strong> Continue across web &amp; Android</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Award size={15} className="text-[#193D35] dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                            <span><strong className="text-[var(--foreground)]">Certificates:</strong> Unlock at 80%+ passing score</span>
+                        </div>
+                    </div>
+
                     {loadingQuizzes ? (
                         <div className="py-8 flex items-center justify-center gap-2 text-xs text-[var(--foreground-muted)]">
                             <Loader2 size={18} className="animate-spin text-[#193D35]" />
@@ -587,6 +684,217 @@ export default function TechnologyDetail() {
                         ))}
                     </div>
                 </section>
+
+                {/* Section 3.2: Comprehensive AI-Readable Technology Study Guide */}
+                {geoGuide && (
+                    <article aria-labelledby="tech-guide-heading" className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-8 space-y-8 shadow-xs">
+                        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--card-border)] pb-5">
+                            <div className="space-y-1.5 max-w-3xl">
+                                <h2 id="tech-guide-heading" className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">
+                                    What is {geoGuide.name}? Complete Learning Overview
+                                </h2>
+                                <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
+                                    {geoGuide.introduction}
+                                </p>
+                            </div>
+                            <span className="text-[11px] font-semibold text-[var(--foreground-muted)] shrink-0">
+                                Updated: <time dateTime={geoGuide.lastUpdated}>December 2, 2026</time>
+                            </span>
+                        </div>
+
+                        {/* Definition & Use Cases */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="p-5 rounded-2xl bg-[var(--muted-bg)]/50 border border-[var(--card-border)] space-y-2">
+                                <h3 className="text-sm sm:text-base font-display font-bold text-[var(--foreground)]">
+                                    Short Definition
+                                </h3>
+                                <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
+                                    {geoGuide.whatItIs}
+                                </p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-[var(--muted-bg)]/50 border border-[var(--card-border)] space-y-2">
+                                <h3 className="text-sm sm:text-base font-display font-bold text-[var(--foreground)]">
+                                    What {geoGuide.name} Is Used For
+                                </h3>
+                                <ul className="space-y-1.5 text-xs text-[var(--foreground-muted)] list-disc pl-4 leading-relaxed">
+                                    {geoGuide.whatItIsUsedFor.map((useCase) => (
+                                        <li key={useCase}>{useCase}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+
+                        {/* Important Concepts Table */}
+                        {Array.isArray(geoGuide.importantConcepts) && geoGuide.importantConcepts.length > 0 && (
+                            <div className="space-y-3">
+                                <h3 className="text-base sm:text-lg font-display font-bold text-[var(--foreground)]">
+                                    Important {geoGuide.name} Concepts Reference
+                                </h3>
+                                <div className="overflow-x-auto rounded-2xl border border-[var(--card-border)]">
+                                    <table className="w-full text-left border-collapse text-xs">
+                                        <thead className="bg-[var(--muted-bg)]/70">
+                                            <tr>
+                                                <th className="px-4 py-2.5 font-bold text-[var(--foreground)] border-b border-[var(--card-border)]">Concept</th>
+                                                <th className="px-4 py-2.5 font-bold text-[var(--foreground)] border-b border-[var(--card-border)]">Clear Explanation</th>
+                                                <th className="px-4 py-2.5 font-bold text-[var(--foreground)] border-b border-[var(--card-border)]">Example / Pattern</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-[var(--card-border)]/70 text-[var(--foreground-muted)]">
+                                            {geoGuide.importantConcepts.map((item) => (
+                                                <tr key={item.concept}>
+                                                    <th scope="row" className="px-4 py-3 font-semibold text-[var(--foreground)] align-top whitespace-nowrap">
+                                                        {item.concept}
+                                                    </th>
+                                                    <td className="px-4 py-3 leading-relaxed align-top">
+                                                        {item.definition}
+                                                    </td>
+                                                    <td className="px-4 py-3 align-top">
+                                                        <code className="text-[11px] font-mono bg-[var(--muted-bg)] px-2 py-0.5 rounded border border-[var(--card-border)] text-[var(--foreground)]">
+                                                            {item.example}
+                                                        </code>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Learning Objectives & Quiz Information */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="space-y-2.5">
+                                <h3 className="text-base font-display font-bold text-[var(--foreground)]">
+                                    Learning Objectives
+                                </h3>
+                                <ul className="space-y-2 text-xs text-[var(--foreground-muted)] leading-relaxed">
+                                    {geoGuide.learningObjectives.map((obj) => (
+                                        <li key={obj} className="flex items-start gap-2">
+                                            <CheckCircle2 size={14} className="text-[#193D35] dark:text-emerald-400 shrink-0 mt-0.5" />
+                                            <span>{obj}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-[var(--muted-bg)]/50 border border-[var(--card-border)] space-y-2.5">
+                                <h3 className="text-base font-display font-bold text-[var(--foreground)]">
+                                    {geoGuide.name} Quiz &amp; Assessment Information
+                                </h3>
+                                <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                                    {geoGuide.quizInfo}
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Common Technical Programming Questions */}
+                        {Array.isArray(geoGuide.commonQuestions) && geoGuide.commonQuestions.length > 0 && (
+                            <div className="space-y-3">
+                                <h3 className="text-base sm:text-lg font-display font-bold text-[var(--foreground)]">
+                                    Common {geoGuide.name} Programming Questions &amp; Answers
+                                </h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    {geoGuide.commonQuestions.map((qa) => (
+                                        <div
+                                            key={qa.question}
+                                            className="p-4 rounded-2xl bg-[var(--muted-bg)]/60 border border-[var(--card-border)] space-y-1.5"
+                                        >
+                                            <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)]">
+                                                {qa.question}
+                                            </h4>
+                                            <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                                                {qa.answer}
+                                            </p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Official Documentation References */}
+                        {Array.isArray(geoGuide.references) && geoGuide.references.length > 0 && (
+                            <div className="pt-4 border-t border-[var(--card-border)] space-y-2">
+                                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--foreground-muted)]">
+                                    Reliable Documentation &amp; Official References
+                                </h3>
+                                <ul className="flex flex-wrap gap-3 text-xs">
+                                    {geoGuide.references.map((ref) => (
+                                        <li key={ref.url}>
+                                            <a
+                                                href={ref.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] hover:border-[#193D35] font-semibold text-[#193D35] dark:text-emerald-400 transition-colors"
+                                            >
+                                                <span>{ref.title}</span>
+                                                <span className="text-[10px] text-[var(--foreground-muted)] font-normal">({ref.publisher})</span>
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                    </article>
+                )}
+
+                {/* Section 3.4: Direct-Answer Q&A Guides for this Technology Track */}
+                {(() => {
+                    const trackQuestions = getAeoQuestionsByTrack(seoConfig.slug);
+                    if (!trackQuestions || trackQuestions.length === 0) return null;
+                    return (
+                        <section className="space-y-4">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <h2 className="text-lg sm:text-xl font-display font-extrabold text-[var(--foreground)]">
+                                        {seoConfig.name} Direct-Answer Study Questions
+                                    </h2>
+                                    <p className="text-xs sm:text-sm text-[var(--foreground-muted)] mt-0.5">
+                                        Review concise definitions, comparison tables, and code snippets before starting a {seoConfig.name} session.
+                                    </p>
+                                </div>
+                                <Link
+                                    to={`/questions?track=${encodeURIComponent(trackQuestions[0].trackId)}`}
+                                    className="text-xs font-bold text-[#193D35] dark:text-emerald-400 hover:underline inline-flex items-center gap-1"
+                                >
+                                    All {seoConfig.name} Q&amp;A Guides <ArrowRight size={13} />
+                                </Link>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                {trackQuestions.slice(0, 3).map((q) => (
+                                    <Link
+                                        key={q.slug}
+                                        to={`/questions/${q.slug}`}
+                                        className="p-5 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] dark:hover:border-emerald-400 transition-all flex flex-col justify-between gap-2.5 group"
+                                    >
+                                        <div className="space-y-1.5">
+                                            <h3 className="text-sm font-display font-bold text-[var(--foreground)] group-hover:text-[#193D35] dark:group-hover:text-emerald-400 leading-snug">
+                                                {q.question}
+                                            </h3>
+                                            <p className="text-xs text-[var(--foreground-muted)] line-clamp-3 leading-relaxed">
+                                                {q.directAnswer}
+                                            </p>
+                                        </div>
+                                        <span className="text-[11px] font-bold text-[#193D35] dark:text-emerald-400">
+                                            Read direct answer →
+                                        </span>
+                                    </Link>
+                                ))}
+                            </div>
+                        </section>
+                    );
+                })()}
+
+                {/* Section 3.5: Unique Track-Specific FAQs */}
+                <FaqSection
+                    id={`tech-faq-${seoConfig.slug}`}
+                    title={`${seoConfig.name} Practice FAQs & Study Path`}
+                    subtitle={`Practical answers tailored specifically to ${seoConfig.name} quiz sessions, hands-on games, and study resources.`}
+                    faqs={getTechnologyFaqs(
+                        seoConfig.slug,
+                        seoConfig.name,
+                        resolveGameTechnologyGuide(seoConfig.slug, seoConfig.name)
+                    )}
+                    footerLink={{ label: 'Browse All Programming Q&A', to: '/questions' }}
+                />
 
                 {/* Section 4: H2 Internal Links & Related Technology Tracks */}
                 <section className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-8 space-y-4">

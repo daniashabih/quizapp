@@ -7,6 +7,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../providers/quiz_provider.dart';
+import '../../services/analytics_service.dart';
 import '../../services/notification_service.dart';
 import '../../widgets/empty_state_widget.dart';
 import '../../widgets/loading_state_widget.dart';
@@ -49,6 +50,11 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             session: widget.session,
             explicitAttemptId: widget.attemptId,
           );
+      AnalyticsService.trackQuizStart(
+        category: widget.category,
+        session: widget.session,
+        isResumed: widget.attemptId != null,
+      );
       if (mounted) {
         setState(() => _isInitializing = false);
       }
@@ -163,9 +169,65 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       },
     ).then((confirmed) {
       if (confirmed && mounted && submittedResult != null) {
+        AnalyticsService.trackQuizComplete(
+          category: submittedResult.category,
+          session: submittedResult.session,
+          score: submittedResult.score,
+          totalQuestions: submittedResult.total,
+          percentage: submittedResult.percentage,
+          passed: submittedResult.isPassed,
+        );
         context.go('/quiz/results', extra: submittedResult);
       }
     });
+  }
+
+  void _showQuizInstructionsSheet() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (sheetCtx) => Container(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+        decoration: BoxDecoration(
+          color: sheetCtx.cardBgColor,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          border: Border(top: BorderSide(color: sheetCtx.borderColor)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: sheetCtx.borderColor,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'How This Quiz Works',
+              style: AppTextStyles.displaySmall.copyWith(fontSize: 18),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              '• Tap an option to immediately lock your answer and view instant feedback and technical explanations.\n'
+              '• Your progress auto-saves so you can pause and resume anytime across Android and hangbug.com.\n'
+              '• Flag tricky questions to revisit them quickly using the Question Navigator.\n'
+              '• Score 70%+ to pass the session and 80%+ to unlock a shareable completion certificate.',
+              style: AppTextStyles.bodySmall.copyWith(
+                color: sheetCtx.textSecondaryColor,
+                height: 1.6,
+                fontSize: 13,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   void _showQuestionNavigator(QuizState state) {
@@ -490,26 +552,40 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                                             ),
                                           ),
                                         ),
-                                        IconButton(
-                                          icon: Icon(
-                                            state.isCurrentFlagged
-                                                ? Icons.bookmark_rounded
-                                                : Icons.bookmark_border_rounded,
-                                            color: state.isCurrentFlagged
-                                                ? AppColors.accent
-                                                : context.textSecondaryColor,
-                                            size: 22,
-                                          ),
-                                          onPressed: () {
-                                            if (currentQuestion != null) {
-                                              ref
-                                                  .read(quizProvider.notifier)
-                                                  .toggleFlag(
-                                                    currentQuestion.id,
-                                                  );
-                                            }
-                                          },
-                                          tooltip: 'Flag for review',
+                                        Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            IconButton(
+                                              icon: Icon(
+                                                Icons.help_outline_rounded,
+                                                color: context.textSecondaryColor,
+                                                size: 20,
+                                              ),
+                                              onPressed: _showQuizInstructionsSheet,
+                                              tooltip: 'Quiz instructions',
+                                            ),
+                                            IconButton(
+                                              icon: Icon(
+                                                state.isCurrentFlagged
+                                                    ? Icons.bookmark_rounded
+                                                    : Icons.bookmark_border_rounded,
+                                                color: state.isCurrentFlagged
+                                                    ? AppColors.accent
+                                                    : context.textSecondaryColor,
+                                                size: 22,
+                                              ),
+                                              onPressed: () {
+                                                if (currentQuestion != null) {
+                                                  ref
+                                                      .read(quizProvider.notifier)
+                                                      .toggleFlag(
+                                                        currentQuestion.id,
+                                                      );
+                                                }
+                                              },
+                                              tooltip: 'Flag for review',
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),

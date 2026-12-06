@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_text_styles.dart';
+import '../../models/admin_models.dart';
 import '../../models/category_model.dart';
 import '../../providers/admin_provider.dart';
 import '../../providers/dashboard_provider.dart';
@@ -18,6 +20,7 @@ class AdminCategoriesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final categoriesAsync = ref.watch(categoriesProvider);
+    final coverageAsync = ref.watch(adminQuestionCoverageProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -26,7 +29,10 @@ class AdminCategoriesScreen extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
             tooltip: 'Refresh',
-            onPressed: () => ref.invalidate(categoriesProvider),
+            onPressed: () {
+              ref.invalidate(categoriesProvider);
+              ref.invalidate(adminQuestionCoverageProvider);
+            },
           ),
         ],
       ),
@@ -54,19 +60,149 @@ class AdminCategoriesScreen extends ConsumerWidget {
             );
           }
 
+          final coverage = coverageAsync.valueOrNull;
+          final hasBanner = coverage != null &&
+              (coverage.emptyCount > 0 ||
+                  coverage.seedableLowCoverageCategories.isNotEmpty ||
+                  coverage.unusedOrDuplicateCount > 0);
+
           return RefreshIndicator(
-            onRefresh: () async => ref.invalidate(categoriesProvider),
+            onRefresh: () async {
+              ref.invalidate(categoriesProvider);
+              ref.invalidate(adminQuestionCoverageProvider);
+            },
             child: ListView.separated(
               padding: const EdgeInsets.all(16),
-              itemCount: categories.length,
+              itemCount: categories.length + (hasBanner ? 1 : 0),
               separatorBuilder: (context, index) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
-                final cat = categories[index];
+                if (hasBanner && index == 0) {
+                  return _buildCoverageHeader(context, ref, coverage);
+                }
+                final cat = categories[hasBanner ? index - 1 : index];
                 return _buildCategoryTile(context, ref, cat);
               },
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildCoverageHeader(
+    BuildContext context,
+    WidgetRef ref,
+    QuestionCoverageSummary coverage,
+  ) {
+    final seedableCount = coverage.seedableTargetCategories.length;
+    final lowCount = coverage.seedableLowCoverageCategories.length;
+    final unusedCount = coverage.unusedOrDuplicateCategories.length;
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: context.brandAccentColor.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: context.brandAccentColor.withValues(alpha: 0.28),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '${coverage.emptyCount} Empty Enabled Track(s)${lowCount > 0 ? ' · $lowCount Low (<15 Qs)' : ''}${unusedCount > 0 ? ' · $unusedCount Unused/Duplicate' : ''}',
+            style: AppTextStyles.labelBold.copyWith(fontSize: 13.5),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Seed verified starter packs for high-demand stacks or disable unused/duplicate empty categories.',
+            style: AppTextStyles.bodySmall.copyWith(
+              color: context.textSecondaryColor,
+              fontSize: 11.5,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (seedableCount > 0)
+                FilledButton.icon(
+                  onPressed: () async {
+                    final msg = await ref
+                        .read(adminControllerProvider.notifier)
+                        .seedHighDemandQuestions(
+                          onlyEmpty: true,
+                          includeLowCoverage: true,
+                        );
+                    if (context.mounted) {
+                      if (msg != null) {
+                        AppNotificationService.success(
+                          title: 'Starter Packs Seeded',
+                          message: msg,
+                        );
+                      } else {
+                        AppNotificationService.error(
+                          title: 'Seed Failed',
+                          message: 'Failed to populate high-demand questions.',
+                        );
+                      }
+                    }
+                  },
+                  icon: const Icon(Icons.auto_awesome_rounded, size: 15),
+                  label: Text('Seed $seedableCount Packs'),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 8),
+                    textStyle: const TextStyle(
+                        fontSize: 12, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              if (unusedCount > 0)
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    final msg = await ref
+                        .read(adminControllerProvider.notifier)
+                        .disableEmptyCategories(onlyNonStarter: true);
+                    if (context.mounted) {
+                      if (msg != null) {
+                        AppNotificationService.success(
+                          title: 'Categories Cleaned Up',
+                          message: msg,
+                        );
+                      } else {
+                        AppNotificationService.error(
+                          title: 'Cleanup Failed',
+                          message: 'Failed to disable unused categories.',
+                        );
+                      }
+                    }
+                  },
+                  icon: const Icon(Icons.visibility_off_outlined, size: 15),
+                  label: Text('Disable $unusedCount Unused'),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 8),
+                    textStyle: const TextStyle(
+                        fontSize: 12, fontWeight: FontWeight.w600),
+                  ),
+                ),
+              OutlinedButton.icon(
+                onPressed: () => context.push('/admin/ai-generator'),
+                icon: const Icon(Icons.bolt_rounded, size: 15),
+                label: const Text('AI Generator'),
+                style: OutlinedButton.styleFrom(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  textStyle: const TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

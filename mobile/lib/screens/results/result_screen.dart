@@ -296,7 +296,7 @@ class ResultScreen extends StatelessWidget {
 
               const SizedBox(height: 22),
 
-              // 3. Certification Callout Banner
+              // 3. Certification Callout Banner or Honest Progress Hint
               if (isCertified)
                 Container(
                   padding: const EdgeInsets.all(16),
@@ -335,7 +335,7 @@ class ResultScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'View and share your official ${AppConfig.appName} verified certificate.',
+                              'View and share your official ${AppConfig.appName} score-based certificate.',
                               style: AppTextStyles.bodySmall.copyWith(
                                 color: context.textSecondaryColor,
                               ),
@@ -345,29 +345,129 @@ class ResultScreen extends StatelessWidget {
                       ),
                     ],
                   ),
+                )
+              else if (isPassed && result.percentage < 80)
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: context.mutedBgColor,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: context.borderColor),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.workspace_premium_outlined,
+                        color: AppColors.accent,
+                        size: 22,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          'Score 80% or higher (${(80 - result.percentage).ceil()}% more) on a retry to unlock a shareable completion certificate.',
+                          style: AppTextStyles.bodySmall.copyWith(
+                            color: context.textSecondaryColor,
+                            height: 1.4,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
 
-              const SizedBox(height: 26),
+              const SizedBox(height: 22),
 
-              // 4. Action Buttons
+              // 4. Recommended Next Learning Steps
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    'Recommended Next Learning Steps',
+                    style: AppTextStyles.displaySmall.copyWith(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+
               if (isCertified) ...[
                 AppButton(
                   text: 'View Certificates',
                   icon: Icons.workspace_premium_rounded,
                   onPressed: () => context.go('/certificates'),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
+              ],
+
+              if (isPassed && result.session > 0) ...[
+                AppButton(
+                  text: 'Continue to Session ${result.session + 1}',
+                  type: isCertified
+                      ? AppButtonType.secondary
+                      : AppButtonType.primary,
+                  icon: Icons.arrow_forward_rounded,
+                  onPressed: () => context.go(
+                    '/quiz/play',
+                    extra: {
+                      'category': result.category,
+                      'session': result.session + 1,
+                    },
+                  ),
+                ),
+                const SizedBox(height: 10),
               ],
 
               AppButton(
-                text: 'Try Another Quiz',
-                type: isCertified
-                    ? AppButtonType.secondary
-                    : AppButtonType.primary,
-                icon: Icons.explore_rounded,
-                onPressed: () => context.go('/explore'),
+                text: 'Retry ${result.session == 0 ? 'All Sessions' : 'Session ${result.session}'}',
+                type: (!isPassed && !isCertified)
+                    ? AppButtonType.primary
+                    : AppButtonType.secondary,
+                icon: Icons.replay_rounded,
+                onPressed: () => context.go(
+                  '/quiz/play',
+                  extra: {
+                    'category': result.category,
+                    'session': result.session,
+                  },
+                ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => context.go('/games'),
+                      icon: const Icon(Icons.sports_esports_rounded, size: 17),
+                      label: const Text('Coding Games'),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 48),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => context.go('/explore'),
+                      icon: const Icon(Icons.explore_rounded, size: 17),
+                      label: const Text('Other Tracks'),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 48),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
 
               AppButton(
                 text: 'Back to Dashboard',

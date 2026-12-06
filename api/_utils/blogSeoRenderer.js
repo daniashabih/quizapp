@@ -30,31 +30,62 @@ const parseMarkdownBlocks = (...args) => getMarkdownParser().parseMarkdownBlocks
 const stripMarkdownToPlainText = (...args) => getMarkdownParser().stripMarkdownToPlainText(...args);
 const countPlainWords = (...args) => getMarkdownParser().countPlainWords(...args);
 
-const BASE_URL = 'https://www.hangbug.com';
-const SITE_HOME_URL = 'https://www.hangbug.com/';
-const SITE_NAME = 'Hangbug';
-const SITE_ALTERNATE_NAME = 'HangBug';
-const OFFICIAL_DESCRIPTION =
-    'Learn programming, practice interactive technology quizzes, play coding games, track your progress, and earn score-based certificates with Hangbug.';
-const DEFAULT_LOGO_URL = 'https://www.hangbug.com/branding/hangbug-logo-full.png';
-const SUPPORT_EMAIL = 'support@hangbug.com';
-const BLOG_LIST_TITLE = 'Free Coding Tutorials & Interactive Quiz Practice | Hangbug';
+const BRAND_KB = require('../../src/config/brandKnowledgeBase.json');
+const { PAGE_FAQS } = require('../_data/aeoFaqData');
+
+const BASE_URL = BRAND_KB.origin;
+const SITE_HOME_URL = BRAND_KB.websiteUrl;
+const SITE_NAME = BRAND_KB.brandName;
+const SITE_ALTERNATE_NAME = BRAND_KB.alternateNames;
+const BRAND_CATEGORY = BRAND_KB.category;
+const OFFICIAL_DESCRIPTION = BRAND_KB.brandDescription;
+const OFFICIAL_META_DESCRIPTION = BRAND_KB.metaDescription;
+const DEFAULT_LOGO_URL = BRAND_KB.officialLogo.full;
+const SUPPORT_EMAIL = BRAND_KB.contact.supportEmail;
+const EDITORIAL_GUIDELINES_URL = BRAND_KB.contact.editorialGuidelinesUrl;
+const ORGANIZATION_KNOWS_ABOUT = BRAND_KB.knowsAbout;
+const VERIFIED_SAME_AS_PROFILES = Array.isArray(BRAND_KB.officialSocialProfiles) ? BRAND_KB.officialSocialProfiles : [];
+
+function getExternalReferencesForCategory(category) {
+    const map = BRAND_KB.externalReferencesByCategory || {};
+    if (!category) return map['Programming Fundamentals'] || [];
+    const normalized = String(category).trim().toLowerCase();
+    for (const [key, refs] of Object.entries(map)) {
+        if (key.toLowerCase() === normalized) return refs;
+    }
+    if (normalized.includes('html')) return map.HTML || [];
+    if (normalized.includes('css')) return map.CSS || [];
+    if (normalized.includes('javascript') || normalized.includes('js')) return map.JavaScript || [];
+    if (normalized.includes('php')) return map.PHP || [];
+    if (normalized.includes('laravel')) return map.Laravel || [];
+    if (normalized.includes('flutter')) return map.Flutter || [];
+    if (normalized.includes('dart')) return map.Dart || [];
+    if (normalized.includes('mysql') || normalized.includes('sql')) return map.MySQL || [];
+    if (normalized.includes('c#') || normalized.includes('csharp')) return map['C#'] || [];
+    return map['Programming Fundamentals'] || [];
+}
+const BLOG_LIST_TITLE = 'Coding Tutorials & Free Interactive Quiz Practice | Hangbug';
 const BLOG_LIST_DESCRIPTION =
-    'Learn programming step-by-step with practical tutorials, coding guides, and interview prep on HTML, CSS, JavaScript, PHP, Laravel, Flutter, C#, and databases.';
+    'Learn coding step-by-step with practical tutorials, free interactive practice quizzes, and score-based certificates across web, backend, and mobile.';
 
 const VALID_TECH_SLUGS = new Set([
     'html',
-    'css',
     'javascript',
     'react',
     'php',
     'laravel',
     'mysql',
     'mongodb',
-    'flutter',
     'dart',
     'python',
-    'programming-fundamentals'
+    'agile-devops',
+    'sql-server',
+    'azure',
+    'seo',
+    'material-ui',
+    'nodejs',
+    'excel',
+    'power-bi'
 ]);
 
 const TECH_ALIAS_MAP = {
@@ -62,9 +93,13 @@ const TECH_ALIAS_MAP = {
     reactjs: 'react',
     js: 'javascript',
     html5: 'html',
-    css3: 'css',
-    fundamentals: 'programming-fundamentals',
-    'programming-logic': 'programming-fundamentals'
+    flutter: 'dart',
+    'agile-&-devops': 'agile-devops',
+    'sql-server': 'sql-server',
+    'material-ui': 'material-ui',
+    'node.js': 'nodejs',
+    'express-js-and-node-js': 'nodejs',
+    'power-bi': 'power-bi'
 };
 
 function loadEnvIfNeeded() {
@@ -222,9 +257,36 @@ function removeDanglingSeoWords(text) {
         .trim();
 }
 
+const LEGACY_BLOG_SEO_TITLE_UPGRADES = {
+    'html tutorial for beginners: learn html5 | hangbug': 'HTML Tutorial for Beginners: Free Interactive Quiz | Hangbug',
+    "css basics: beginner's guide to website styling | hangbug": 'CSS Basics Guide & Free Interactive Practice | Hangbug',
+    'javascript fundamentals every beginner should know | hangbug': 'JavaScript Fundamentals & Free Interactive Quiz | Hangbug',
+    'php programming: complete beginner’s guide | hangbug': 'PHP Beginner Guide & Free Interactive Quiz | Hangbug',
+    "php programming: complete beginner's guide | hangbug": 'PHP Beginner Guide & Free Interactive Quiz | Hangbug',
+    'laravel basics: understanding mvc architecture | hangbug': 'Laravel MVC Guide & Free Interactive Quiz | Hangbug',
+    'flutter and dart: mobile app development guide | hangbug': 'Flutter & Dart Guide: Free Interactive Quiz | Hangbug',
+    'c# programming for beginners: core basics | hangbug': 'C# Beginner Guide & Free Interactive Practice | Hangbug',
+    'mysql tutorial: relational database basics | hangbug': 'MySQL Tutorial & Free Interactive Quiz Practice | Hangbug',
+    'top programming interview questions for beginners | hangbug': 'Coding Interview Questions & Free Quiz Practice | Hangbug',
+    'how to improve programming skills through practice | hangbug': 'Improve Coding Skills: Free Interactive Practice | Hangbug',
+    'html interview questions and answers guide | hangbug': 'HTML Interview Q&A & Free Interactive Quiz | Hangbug',
+    'javascript programming concepts explained | hangbug': 'JavaScript Concepts & Free Interactive Quiz | Hangbug',
+    'php fundamentals explained: php 8 & pdo guide | hangbug': 'PHP 8 Fundamentals & Free Interactive Quiz | Hangbug',
+    'laravel interview preparation & eloquent guide | hangbug': 'Laravel Interview Prep & Free Interactive Quiz | Hangbug',
+    'mysql practice questions with sql solutions | hangbug': 'MySQL Practice Questions & Free Interactive Quiz | Hangbug',
+    'c# programming fundamentals: oop & linq guide | hangbug': 'C# Fundamentals & Free Interactive Practice | Hangbug',
+    'flutter and dart learning resources guide | hangbug': 'Flutter & Dart Resources: Free Quiz Practice | Hangbug',
+    '50 html interview questions & answers guide | hangbug': '50 HTML Interview Q&A & Free Interactive Quiz | Hangbug',
+    '50 css interview questions & answers guide | hangbug': '50 CSS Interview Q&A & Free Interactive Practice | Hangbug',
+    'javascript mcqs for beginners: 30 questions | hangbug': '30 JavaScript MCQs: Free Interactive Quiz | Hangbug',
+    'php interview questions & modern php 8 guide | hangbug': 'PHP 8 Interview Q&A & Free Interactive Quiz | Hangbug',
+    'laravel interview questions: eloquent & di | hangbug': 'Laravel Interview Q&A & Free Interactive Quiz | Hangbug',
+    'mysql practice questions & sql solutions | hangbug': '25 MySQL Practice Queries & Free Quiz | Hangbug'
+};
+
 function formatSeoTitleWithBrand(rawTitle, brand = SITE_NAME, maxLength = 60) {
     const clean = String(rawTitle || '').replace(/\s+/g, ' ').trim();
-    if (!clean) return `Developer Tutorials & Coding Guides | ${brand}`;
+    if (!clean) return `Coding Tutorials & Free Interactive Quiz Practice | ${brand}`;
     const hasBrand = /\s+[|—\-]\s*hangbug/i.test(clean);
     const withoutBrand = clean.replace(/\s*[|—\-]\s*hangbug.*$/i, '').trim() || clean;
     const completeTitle = removeDanglingSeoWords(withoutBrand);
@@ -241,25 +303,43 @@ function formatSeoTitleWithBrand(rawTitle, brand = SITE_NAME, maxLength = 60) {
 
 function formatGameSeoTitle(rawTitle = '', category = '') {
     const title = String(rawTitle || '').trim();
-    if (!title) return 'Play Free Interactive Coding & Typing Games | Hangbug';
+    if (!title) return 'Interactive Coding & Typing Games: Free Practice | Hangbug';
     const isTyping = String(category || '').toLowerCase().includes('typing');
-    const longSuffix = isTyping
-        ? ' — Developer Typing Challenge | Hangbug'
-        : ' — Interactive Coding Game | Hangbug';
-    if (`${title}${longSuffix}`.length <= 60) {
-        return `${title}${longSuffix}`;
-    }
-    const shortSuffix = isTyping ? ' — Typing Game | Hangbug' : ' — Coding Game | Hangbug';
-    if (`${title}${shortSuffix}`.length <= 60) {
-        return `${title}${shortSuffix}`;
-    }
+    const hasFree = /\bfree\b/i.test(title);
+    const candidates = isTyping
+        ? (hasFree
+            ? [
+                `${title}: Interactive Typing Practice | Hangbug`,
+                `${title}: Interactive Practice | Hangbug`
+            ]
+            : [
+                `${title}: Free Interactive Typing Practice | Hangbug`,
+                `${title}: Free Interactive Typing Practice`,
+                `${title}: Free Typing Practice | Hangbug`
+            ])
+        : (hasFree
+            ? [
+                `${title}: Interactive Coding Practice | Hangbug`,
+                `${title}: Interactive Practice | Hangbug`
+            ]
+            : [
+                `${title}: Free Interactive Coding Practice | Hangbug`,
+                `${title}: Free Interactive Practice | Hangbug`,
+                `${title}: Free Interactive Coding Practice`,
+                `${title}: Free Interactive Practice`
+            ]);
+    const matched = candidates.find(c => c.length <= 60);
+    if (matched) return matched;
     return formatSeoTitleWithBrand(title);
 }
 
 function buildArticleSeoTitle(article) {
     const rawTitle = String(article?.title || 'Article').trim();
     const seoTitle = typeof article?.seoTitle === 'string' ? article.seoTitle.trim() : '';
-    if (seoTitle) return formatSeoTitleWithBrand(seoTitle);
+    if (seoTitle) {
+        const upgraded = LEGACY_BLOG_SEO_TITLE_UPGRADES[seoTitle.toLowerCase()];
+        return formatSeoTitleWithBrand(upgraded || seoTitle);
+    }
     return formatSeoTitleWithBrand(rawTitle);
 }
 
@@ -274,9 +354,10 @@ function buildArticleBreadcrumbs(article) {
         { name: 'Blog', path: '/blog' }
     ];
     if (article?.category && String(article.category).trim()) {
+        const catPath = resolveTechQuizPath(article.category, article.relatedQuizCategory);
         crumbs.push({
             name: String(article.category).trim(),
-            path: `/blog?category=${encodeURIComponent(String(article.category).trim())}`
+            path: catPath !== '/technologies' ? catPath : '/blog'
         });
     }
     if (article?.title && article?.slug) {
@@ -315,12 +396,13 @@ function buildArticleSeoMeta(article) {
 }
 
 function buildOrganizationNode() {
-    return {
+    const org = {
         '@type': 'Organization',
         '@id': `${BASE_URL}/#organization`,
         name: SITE_NAME,
         alternateName: SITE_ALTERNATE_NAME,
         url: SITE_HOME_URL,
+        slogan: BRAND_CATEGORY,
         logo: {
             '@type': 'ImageObject',
             '@id': `${BASE_URL}/#logo`,
@@ -328,11 +410,14 @@ function buildOrganizationNode() {
             contentUrl: DEFAULT_LOGO_URL,
             width: 1024,
             height: 1024,
-            caption: 'Hangbug – Technology Learning, Programming Quizzes & Skill Assessment Platform'
+            caption: 'HANGBUG – Programming Education and Coding Practice Platform'
         },
         image: DEFAULT_LOGO_URL,
         description: OFFICIAL_DESCRIPTION,
         email: SUPPORT_EMAIL,
+        areaServed: 'Worldwide',
+        publishingPrinciples: EDITORIAL_GUIDELINES_URL,
+        knowsAbout: ORGANIZATION_KNOWS_ABOUT,
         contactPoint: [
             {
                 '@type': 'ContactPoint',
@@ -343,6 +428,10 @@ function buildOrganizationNode() {
             }
         ]
     };
+    if (VERIFIED_SAME_AS_PROFILES.length > 0) {
+        org.sameAs = VERIFIED_SAME_AS_PROFILES;
+    }
+    return org;
 }
 
 function buildWebSiteNode() {
@@ -354,9 +443,91 @@ function buildWebSiteNode() {
         alternateName: SITE_ALTERNATE_NAME,
         description: OFFICIAL_DESCRIPTION,
         inLanguage: 'en',
+        about: {
+            '@id': `${BASE_URL}/#organization`
+        },
         publisher: {
             '@id': `${BASE_URL}/#organization`
+        },
+        potentialAction: {
+            '@type': 'SearchAction',
+            target: {
+                '@type': 'EntryPoint',
+                urlTemplate: `${BASE_URL}/technologies?q={search_term_string}`
+            },
+            'query-input': 'required name=search_term_string'
         }
+    };
+}
+
+function extractFaqsFromMarkdown(markdown = '') {
+    if (!markdown || typeof markdown !== 'string') return [];
+    const lines = markdown.split(/\r?\n/);
+    const faqs = [];
+    let inFaqSection = false;
+    let currentQ = '';
+    let currentA = [];
+
+    const flush = () => {
+        if (currentQ && currentA.length > 0) {
+            const cleanAnswer = stripMarkdownToPlainText(currentA.join(' ')).trim();
+            if (cleanAnswer.length >= 20) {
+                faqs.push({ question: currentQ.trim(), answer: cleanAnswer });
+            }
+        }
+        currentQ = '';
+        currentA = [];
+    };
+
+    for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (/^##\s+/i.test(line)) {
+            flush();
+            inFaqSection = /faq|frequently asked|common .*questions|interview questions|practice questions/i.test(line);
+            continue;
+        }
+        if (!inFaqSection) continue;
+        const h3Match = line.match(/^###\s+(.+)$/);
+        if (h3Match) {
+            flush();
+            currentQ = stripMarkdownToPlainText(h3Match[1]);
+            continue;
+        }
+        const boldQMatch = line.match(/^\*\*(.+?\?)\*\*\s*(.*)$/);
+        if (boldQMatch) {
+            flush();
+            currentQ = stripMarkdownToPlainText(boldQMatch[1]);
+            if (boldQMatch[2]) currentA.push(boldQMatch[2]);
+            continue;
+        }
+        if (currentQ && line) {
+            currentA.push(line);
+        }
+    }
+    flush();
+    return faqs.slice(0, 8);
+}
+
+function buildFaqPageNode(faqs = [], pageUrl = SITE_HOME_URL) {
+    if (!Array.isArray(faqs) || faqs.length === 0) return null;
+    const valid = faqs
+        .filter(f => f && typeof f.question === 'string' && f.question.trim() && typeof f.answer === 'string' && f.answer.trim())
+        .map(f => ({
+            '@type': 'Question',
+            name: f.question.trim(),
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: f.answer.trim()
+            }
+        }));
+    if (valid.length === 0) return null;
+    return {
+        '@type': 'FAQPage',
+        '@id': `${normalizeCanonicalUrl(pageUrl)}#faq`,
+        url: normalizeCanonicalUrl(pageUrl),
+        inLanguage: 'en',
+        isPartOf: { '@id': `${BASE_URL}/#website` },
+        mainEntity: valid
     };
 }
 
@@ -395,13 +566,18 @@ function buildBlogArticleStructuredData(article) {
         author: {
             '@type': authorIsOrg ? 'Organization' : 'Person',
             name: authorName,
-            url: SITE_HOME_URL
+            url: `${BASE_URL}/editorial-guidelines`
         },
         publisher: {
             '@id': `${BASE_URL}/#organization`
         },
         inLanguage: 'en'
     };
+
+    const externalRefs = getExternalReferencesForCategory(article.category);
+    if (externalRefs.length > 0) {
+        articleNode.citation = externalRefs.map(ref => ref.url);
+    }
 
     if (article.category) {
         articleNode.articleSection = article.category;
@@ -442,15 +618,20 @@ function buildBlogArticleStructuredData(article) {
         dateModified: meta.dateModified
     };
 
+    // Follow current Google structured data eligibility guidelines:
+    // emit eligible Organization, WebSite, BreadcrumbList, WebPage, and Article schemas
+    // without assuming FAQPage rich results on non-government/non-health educational content.
+    const graph = [
+        buildOrganizationNode(),
+        buildWebSiteNode(),
+        breadcrumbNode,
+        webPageNode,
+        articleNode
+    ];
+
     return {
         '@context': 'https://schema.org',
-        '@graph': [
-            buildOrganizationNode(),
-            buildWebSiteNode(),
-            breadcrumbNode,
-            webPageNode,
-            articleNode
-        ]
+        '@graph': graph
     };
 }
 
@@ -555,6 +736,22 @@ function sanitizeInternalBlogHref(rawHref, publishedSlugSet = null) {
         '/technologies/js': '/technologies/javascript',
         '/technologies/html5': '/technologies/html',
         '/technologies/css3': '/technologies/css',
+        '/technologies/ts': '/technologies/typescript',
+        '/technologies/next.js': '/technologies/nextjs',
+        '/technologies/next': '/technologies/nextjs',
+        '/technologies/tailwind': '/technologies/tailwindcss',
+        '/technologies/tailwind-css': '/technologies/tailwindcss',
+        '/technologies/angularjs': '/technologies/angular',
+        '/technologies/vuejs': '/technologies/vue',
+        '/technologies/vue.js': '/technologies/vue',
+        '/technologies/mssql': '/technologies/sql-server',
+        '/technologies/sqlserver': '/technologies/sql-server',
+        '/technologies/express': '/technologies/nodejs',
+        '/technologies/expressjs': '/technologies/nodejs',
+        '/technologies/node': '/technologies/nodejs',
+        '/technologies/node.js': '/technologies/nodejs',
+        '/technologies/c-sharp': '/technologies/csharp',
+        '/technologies/dotnet': '/technologies/csharp',
         '/technologies/fundamentals': '/technologies/programming-fundamentals',
         '/technologies/programming-logic': '/technologies/programming-fundamentals',
         '/games/coding-memory-match': '/games/memory-match',
@@ -658,6 +855,9 @@ function renderStaticNavbarHtml({ activeNav = 'blog' } = {}) {
     const blogLinkClass = activeNav === 'blog'
         ? 'px-3.5 py-1.5 rounded-lg bg-[var(--card-bg)] text-[#193D35] dark:text-emerald-300 border border-[var(--card-border)]'
         : 'px-3.5 py-1.5 rounded-lg text-[var(--foreground-secondary)] hover:text-[var(--foreground)]';
+    const questionsLinkClass = activeNav === 'questions'
+        ? 'px-3.5 py-1.5 rounded-lg bg-[var(--card-bg)] text-[#193D35] dark:text-emerald-300 border border-[var(--card-border)]'
+        : 'px-3.5 py-1.5 rounded-lg text-[var(--foreground-secondary)] hover:text-[var(--foreground)]';
     const techLinkClass = activeNav === 'technologies'
         ? 'px-3.5 py-1.5 rounded-lg bg-[var(--card-bg)] text-[#193D35] dark:text-emerald-300 border border-[var(--card-border)]'
         : 'px-3.5 py-1.5 rounded-lg text-[var(--foreground-secondary)] hover:text-[var(--foreground)]';
@@ -674,13 +874,17 @@ function renderStaticNavbarHtml({ activeNav = 'blog' } = {}) {
       <header class="fixed top-0 left-0 right-0 z-50 bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--card-border)]">
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <a href="/" aria-label="Hangbug Home" class="flex items-center gap-2 font-display font-extrabold text-lg text-[var(--foreground)]">
-            <img src="/branding/hangbug-logo-compact.png" alt="HangBug developer platform logo" width="140" height="48" class="h-8 w-auto object-contain" />
+            <picture>
+              <source srcset="/branding/hangbug-logo-compact.webp" type="image/webp" />
+              <img src="/branding/hangbug-logo-compact.png" alt="HangBug developer platform logo" width="140" height="48" loading="eager" decoding="async" fetchpriority="high" class="h-8 w-auto object-contain" />
+            </picture>
           </a>
           <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-[var(--muted-bg)]/80 p-1 rounded-xl border border-[var(--card-border)] text-xs font-semibold">
             <a href="/" class="${homeLinkClass}">Home</a>
             <a href="/technologies" class="${techLinkClass}">Quizzes</a>
             <a href="/games" class="${gamesLinkClass}">Games</a>
             <a href="/blog" class="${blogLinkClass}">Blog</a>
+            <a href="/questions" class="${questionsLinkClass}">Q&amp;A</a>
             <a href="/leaderboard" class="${leaderboardLinkClass}">Leaderboard</a>
           </nav>
           <span class="flex items-center gap-2 text-xs font-semibold">
@@ -697,17 +901,47 @@ const DEFAULT_PUBLISHED_BLOG_LINKS = [
     { slug: 'javascript-fundamentals-beginners-guide', label: 'JavaScript Fundamentals' },
     { slug: 'php-programming-beginners-guide', label: 'PHP Programming Guide' },
     { slug: 'laravel-basics-mvc-architecture', label: 'Laravel MVC Guide' },
-    { slug: 'flutter-dart-mobile-app-development', label: 'Flutter & Dart Guide' }
+    { slug: 'flutter-dart-mobile-app-development', label: 'Flutter & Dart Guide' },
+    { slug: 'html-interview-questions-and-answers', label: 'HTML Interview Q&A' },
+    { slug: 'javascript-programming-concepts', label: 'JavaScript Concepts' },
+    { slug: 'php-fundamentals-explained', label: 'PHP Fundamentals Explained' },
+    { slug: 'laravel-interview-preparation', label: 'Laravel Interview Prep' },
+    { slug: 'mysql-practice-questions-guide', label: 'MySQL Practice Questions' },
+    { slug: 'csharp-programming-fundamentals', label: 'C# Fundamentals' },
+    { slug: 'flutter-dart-learning-resources', label: 'Flutter & Dart Resources' }
 ];
 
-function renderStaticFooterHtml(publishedArticles = null) {
+const DEFAULT_POPULATED_TECH_LINKS = [
+    { slug: 'html', label: 'HTML Quizzes' },
+    { slug: 'javascript', label: 'JavaScript Quizzes' },
+    { slug: 'react', label: 'React.js Quizzes' },
+    { slug: 'php', label: 'PHP Quizzes' },
+    { slug: 'laravel', label: 'Laravel Quizzes' },
+    { slug: 'mysql', label: 'MySQL Quizzes' },
+    { slug: 'mongodb', label: 'MongoDB Quizzes' },
+    { slug: 'dart', label: 'Dart Quizzes' },
+    { slug: 'python', label: 'Python Quizzes' },
+    { slug: 'agile-devops', label: 'Agile & DevOps Quizzes' },
+    { slug: 'sql-server', label: 'SQL Server Quizzes' },
+    { slug: 'azure', label: 'Azure Cloud Quizzes' },
+    { slug: 'seo', label: 'SEO Quizzes' },
+    { slug: 'material-ui', label: 'Material UI Quizzes' },
+    { slug: 'nodejs', label: 'Node.js & Express Quizzes' },
+    { slug: 'excel', label: 'Excel Quizzes' },
+    { slug: 'power-bi', label: 'Power BI Quizzes' }
+];
+
+function renderStaticFooterHtml(publishedArticles = null, populatedTechLinks = null) {
     const year = new Date().getFullYear();
     const blogLinks = Array.isArray(publishedArticles) && publishedArticles.length > 0
         ? publishedArticles
             .filter(a => a && a.slug && a.isPublished !== false)
-            .slice(0, 10)
+            .slice(0, 14)
             .map(a => ({ slug: a.slug, label: a.title || a.slug }))
         : DEFAULT_PUBLISHED_BLOG_LINKS;
+    const techLinks = Array.isArray(populatedTechLinks) && populatedTechLinks.length > 0
+        ? populatedTechLinks.filter(t => t && t.slug && t.label)
+        : DEFAULT_POPULATED_TECH_LINKS;
     return `
       <footer class="prerender-seo-footer w-full border-t border-[var(--card-border)] bg-[var(--card-bg)] pt-8 pb-6 px-4 sm:px-6 lg:px-8 shrink-0 mt-auto">
         <section class="max-w-7xl mx-auto space-y-6">
@@ -716,6 +950,7 @@ function renderStaticFooterHtml(publishedArticles = null) {
               <p class="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">Technologies</p>
               <ul class="space-y-1.5 text-xs text-[var(--foreground-muted)] font-medium">
                 <li><a href="/technologies" class="hover:text-[var(--foreground)] font-semibold">Browse Available Technology Quizzes</a></li>
+                ${techLinks.map(t => `<li><a href="/technologies/${escapeAttr(t.slug)}" class="hover:text-[var(--foreground)]">${escapeText(t.label)}</a></li>`).join('\n                ')}
               </ul>
             </section>
             <section class="space-y-2.5 lg:col-span-2">
@@ -736,18 +971,13 @@ function renderStaticFooterHtml(publishedArticles = null) {
                 <li><a href="/games/error-free-typing" class="hover:text-[var(--foreground)]">Error-Free Typing</a></li>
                 <li><a href="/games/syntax-typing" class="hover:text-[var(--foreground)]">Syntax Typing</a></li>
                 <li><a href="/games/word-rain" class="hover:text-[var(--foreground)]">Word Rain</a></li>
-                <li><a href="/games/complete-the-code" class="hover:text-[var(--foreground)]">Complete The Code</a></li>
-                <li><a href="/games/csharp-oop-challenge" class="hover:text-[var(--foreground)]">C# OOP Challenge</a></li>
-                <li><a href="/games/csharp-collections-challenge" class="hover:text-[var(--foreground)]">C# Collections</a></li>
-                <li><a href="/games/csharp-linq-challenge" class="hover:text-[var(--foreground)]">C# LINQ Challenge</a></li>
-                <li><a href="/games/csharp-exception-handling" class="hover:text-[var(--foreground)]">C# Exceptions</a></li>
-                <li><a href="/games/csharp-quiz-challenge" class="hover:text-[var(--foreground)]">C# Quiz Challenge</a></li>
               </ul>
             </section>
             <section class="space-y-2.5">
               <p class="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">Tutorials &amp; Guides</p>
               <ul class="space-y-1.5 text-xs text-[var(--foreground-muted)] font-medium">
-                <li><a href="/blog" class="hover:text-[var(--foreground)] font-semibold">All Blog Articles</a></li>
+                <li><a href="/blog" class="hover:text-[var(--foreground)] font-semibold">All Blog Articles &amp; Topic Hubs</a></li>
+                <li><a href="/questions" class="hover:text-[var(--foreground)] font-semibold">Programming Q&amp;A Guides</a></li>
                 ${blogLinks.map(b => `<li><a href="/blog/${escapeAttr(b.slug)}" class="hover:text-[var(--foreground)]">${escapeText(b.label)}</a></li>`).join('\n                ')}
               </ul>
             </section>
@@ -756,28 +986,98 @@ function renderStaticFooterHtml(publishedArticles = null) {
               <ul class="space-y-1.5 text-xs text-[var(--foreground-muted)] font-medium">
                 <li><a href="/leaderboard" class="hover:text-[var(--foreground)]">Global Leaderboard</a></li>
                 <li><a href="/about" class="hover:text-[var(--foreground)]">About Hangbug</a></li>
+                <li><a href="/editorial-guidelines" class="hover:text-[var(--foreground)]">Editorial Guidelines</a></li>
                 <li><a href="/contact" class="hover:text-[var(--foreground)]">Contact Support</a></li>
                 <li><a href="/privacy-policy" class="hover:text-[var(--foreground)]">Privacy Policy</a></li>
                 <li><a href="/terms" class="hover:text-[var(--foreground)]">Terms of Service</a></li>
               </ul>
             </section>
           </section>
-          <section class="pt-6 border-t border-[var(--card-border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--foreground-muted)]">
-            <p>© ${year} Hangbug. All rights reserved.</p>
-            <a href="mailto:support@hangbug.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--card-border)] text-[var(--foreground-muted)]">
-              support@hangbug.com
-            </a>
+          <section class="pt-4 border-t border-[var(--card-border)] space-y-3 text-xs text-[var(--foreground-muted)]">
+            <p>${escapeText(OFFICIAL_DESCRIPTION)}</p>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p>© ${year} Hangbug. All rights reserved.</p>
+              <a href="mailto:support@hangbug.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--card-border)] text-[var(--foreground-muted)]">
+                support@hangbug.com
+              </a>
+            </div>
           </section>
         </section>
       </footer>`;
 }
 
+const RELATED_TECH_BY_BLOG_CATEGORY = {
+    html: [
+        { slug: 'html', label: 'HTML Quizzes' },
+        { slug: 'javascript', label: 'JavaScript Quizzes' },
+        { slug: 'react', label: 'React.js Quizzes' }
+    ],
+    css: [
+        { slug: 'html', label: 'HTML Quizzes' },
+        { slug: 'javascript', label: 'JavaScript Quizzes' },
+        { slug: 'react', label: 'React.js Quizzes' }
+    ],
+    javascript: [
+        { slug: 'javascript', label: 'JavaScript Quizzes' },
+        { slug: 'react', label: 'React.js Quizzes' },
+        { slug: 'python', label: 'Python Quizzes' }
+    ],
+    php: [
+        { slug: 'php', label: 'PHP Quizzes' },
+        { slug: 'laravel', label: 'Laravel Quizzes' },
+        { slug: 'mysql', label: 'MySQL Quizzes' },
+        { slug: 'mongodb', label: 'MongoDB Quizzes' }
+    ],
+    laravel: [
+        { slug: 'laravel', label: 'Laravel Quizzes' },
+        { slug: 'php', label: 'PHP Quizzes' },
+        { slug: 'mysql', label: 'MySQL Quizzes' },
+        { slug: 'mongodb', label: 'MongoDB Quizzes' }
+    ],
+    flutter: [
+        { slug: 'dart', label: 'Dart Quizzes' },
+        { slug: 'react', label: 'React.js Quizzes' },
+        { slug: 'python', label: 'Python Quizzes' }
+    ],
+    dart: [
+        { slug: 'dart', label: 'Dart Quizzes' },
+        { slug: 'python', label: 'Python Quizzes' }
+    ],
+    mysql: [
+        { slug: 'mysql', label: 'MySQL Quizzes' },
+        { slug: 'sql-server', label: 'SQL Server Quizzes' },
+        { slug: 'mongodb', label: 'MongoDB Quizzes' },
+        { slug: 'php', label: 'PHP Quizzes' }
+    ],
+    'c#': [
+        { slug: 'sql-server', label: 'SQL Server Quizzes' },
+        { slug: 'azure', label: 'Azure Cloud Quizzes' },
+        { slug: 'python', label: 'Python Quizzes' }
+    ],
+    python: [
+        { slug: 'python', label: 'Python Quizzes' },
+        { slug: 'mongodb', label: 'MongoDB Quizzes' },
+        { slug: 'javascript', label: 'JavaScript Quizzes' }
+    ]
+};
+
 function renderBlogDetailBodyHtml(article, relatedArticles = [], publishedSlugs = null, publishedArticles = null) {
     const category = article.category || 'Programming';
     const techPath = resolveTechQuizPath(article.category, article.relatedQuizCategory);
     const hasSpecificTech = techPath !== '/technologies';
+    const catKey = String(category || '').trim().toLowerCase();
+    const companionTechs = (RELATED_TECH_BY_BLOG_CATEGORY[catKey] || [
+        { slug: 'javascript', label: 'JavaScript Quizzes' },
+        { slug: 'react', label: 'React.js Quizzes' },
+        { slug: 'python', label: 'Python Quizzes' },
+        { slug: 'mongodb', label: 'MongoDB Quizzes' }
+    ]).filter(t => `/technologies/${t.slug}` !== techPath);
     const publishedIso = toIsoDate(article.publishedAt || article.createdAt);
     const publishedLabel = formatReadableDate(article.publishedAt || article.createdAt);
+    const updatedIso = toIsoDate(article.updatedAt || article.publishedAt || article.createdAt, publishedIso);
+    const updatedLabel = formatReadableDate(article.updatedAt || article.publishedAt || article.createdAt);
+    const showUpdated = Boolean(article.updatedAt) && updatedLabel !== publishedLabel;
+    const externalRefs = getExternalReferencesForCategory(category);
     const takeaways = Array.isArray(article.keyTakeaways) ? article.keyTakeaways.filter(Boolean) : [];
     const publishedSlugSet = publishedSlugs instanceof Set && publishedSlugs.size > 0
         ? publishedSlugs
@@ -826,10 +1126,11 @@ function renderBlogDetailBodyHtml(article, relatedArticles = [], publishedSlugs 
               </div>
               <div>
                 <p class="text-xs font-bold text-[var(--foreground)]">${escapeText(article.authorName || 'Hangbug Editorial Team')}</p>
-                <div class="flex items-center gap-2 text-[11px] text-[var(--foreground-muted)]">
-                  <span>${escapeText(article.authorRole || 'Technical Educators & Full-Stack Developers')}</span>
+                <div class="flex flex-wrap items-center gap-2 text-[11px] text-[var(--foreground-muted)]">
+                  <span>${escapeText(article.authorRole || BRAND_KB.editorialStandards.defaultAuthorRole)}</span>
                   <span aria-hidden="true">•</span>
-                  <time datetime="${escapeAttr(publishedIso)}">${escapeText(publishedLabel)}</time>
+                  <span>Published <time datetime="${escapeAttr(publishedIso)}">${escapeText(publishedLabel)}</time></span>
+                  ${showUpdated ? `<span aria-hidden="true">•</span><span>Updated <time datetime="${escapeAttr(updatedIso)}">${escapeText(updatedLabel)}</time></span>` : ''}
                 </div>
               </div>
             </div>
@@ -848,6 +1149,15 @@ function renderBlogDetailBodyHtml(article, relatedArticles = [], publishedSlugs 
           ${articleHtml}
         </article>
 
+        ${externalRefs.length > 0 ? `
+        <section aria-labelledby="official-references-heading" class="rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] p-6 space-y-3 shadow-sm">
+          <h2 id="official-references-heading" class="text-base font-bold text-[var(--foreground)]">Official Documentation &amp; External References</h2>
+          <p class="text-xs text-[var(--foreground-muted)]">Concepts and syntax examples in this guide are aligned with primary official specifications and documentation:</p>
+          <ul class="space-y-1.5 text-xs">
+            ${externalRefs.map(ref => `<li><a href="${escapeAttr(ref.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#193D35] dark:text-emerald-400 underline">${escapeText(ref.title)}</a> <span class="text-[var(--foreground-muted)]">(${escapeText(ref.publisher)})</span></li>`).join('\n            ')}
+          </ul>
+        </section>` : ''}
+
         <section class="rounded-3xl bg-gradient-to-r from-slate-900 to-slate-800 border border-emerald-500/30 p-6 sm:p-8 text-white space-y-4 shadow-xl">
           <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Hands-On Practice: Test Your Skills</h2>
           <h3 class="text-xl sm:text-2xl font-black text-white">Mastered this concept? Prove it on Hangbug.</h3>
@@ -862,6 +1172,7 @@ function renderBlogDetailBodyHtml(article, relatedArticles = [], publishedSlugs 
             <a href="/games/${escapeAttr(article.relatedGameSlug)}" class="px-5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2">
               <span>Play Related Coding Challenge</span>
             </a>` : ''}
+            ${companionTechs.map(t => `<a href="/technologies/${escapeAttr(t.slug)}" class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-emerald-100 font-semibold text-xs inline-flex items-center gap-1.5">${escapeText(t.label)}</a>`).join('\n            ')}
           </div>
         </section>
 
@@ -870,10 +1181,13 @@ function renderBlogDetailBodyHtml(article, relatedArticles = [], publishedSlugs 
             ${escapeText(article.authorAvatar || 'HB')}
           </div>
           <div class="space-y-1.5 text-center sm:text-left">
-            <p class="text-xs font-bold uppercase tracking-wider text-[var(--foreground-muted)]">About the Author</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[var(--foreground-muted)]">Authorship &amp; Editorial Review</p>
             <h3 class="text-base font-bold text-[var(--foreground)]">${escapeText(article.authorName || 'Hangbug Editorial Team')}</h3>
             <p class="text-xs text-[var(--foreground-muted)] leading-relaxed">
-              ${escapeText(article.authorBio || 'The Hangbug team creates practical programming quizzes, interactive coding games, and actionable developer tutorials to help software engineers thrive.')}
+              ${escapeText(article.authorBio || BRAND_KB.editorialStandards.reviewProcessSummary)}
+            </p>
+            <p class="text-xs text-[var(--foreground-muted)] leading-relaxed">
+              Reviewed against official documentation under our <a href="/editorial-guidelines" class="font-semibold text-[#193D35] dark:text-emerald-400 underline">Editorial Guidelines</a>. Spot a technical inaccuracy? <a href="/contact" class="font-semibold text-[#193D35] dark:text-emerald-400 underline">Report a correction</a>.
             </p>
           </div>
         </section>
@@ -925,10 +1239,48 @@ function renderBlogListBodyHtml({ articles = [], featuredArticle = null, categor
               Learn Programming <span class="text-[#193D35] dark:text-emerald-400">Step by Step</span> <span class="block sm:inline text-xl sm:text-3xl font-bold text-[var(--foreground-muted)]">— Tutorials &amp; Coding Guides</span>
             </h1>
             <p class="text-sm sm:text-base text-[var(--foreground-muted)] leading-relaxed">
-              In-depth programming tutorials, clean code architectures, practical beginner guides, and software engineering interview questions designed to help you write cleaner code and master modern technologies.
+              ${escapeText(OFFICIAL_DESCRIPTION)}
+            </p>
+            <p class="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
+              Explore structured topic-based learning hubs, step-by-step developer tutorials, and official documentation references reviewed under our <a href="/editorial-guidelines" class="font-semibold text-[#193D35] dark:text-emerald-400 underline">Editorial Guidelines</a>.
             </p>
           </div>
         </section>
+
+        ${Array.isArray(BRAND_KB.topicResources) && BRAND_KB.topicResources.length > 0 ? `
+        <section aria-labelledby="topic-hubs-heading" class="space-y-4">
+          <div class="space-y-1">
+            <h2 id="topic-hubs-heading" class="text-lg font-bold text-[var(--foreground)]">Topic-Based Educational Resources</h2>
+            <p class="text-xs sm:text-sm text-[var(--foreground-muted)]">Each topic hub links only to active quizzes, tutorials, and interactive games currently published on Hangbug.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${BRAND_KB.topicResources.map(topic => {
+              const allLinks = Array.isArray(topic.links) ? topic.links : [];
+              const featuredHref = featured ? `/blog/${featured.slug}` : '';
+              const quizLinks = (topic.quizLinks || allLinks.filter(l => l.type === 'quiz'));
+              const guideLinks = (topic.tutorialLinks || allLinks.filter(l => l.type === 'guide')).filter(l => l.to !== featuredHref);
+              const gameLinks = (topic.gameLinks || allLinks.filter(l => l.type === 'game')).slice(0, 2);
+              const availabilityText = topic.availability || topic.availabilityNote || '';
+              const refs = Array.isArray(topic.references) ? topic.references : [];
+              return `
+            <article class="rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] p-4 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <h3 class="text-sm font-bold text-[var(--foreground)]">${escapeText(topic.title)}</h3>
+                <p class="text-xs text-[var(--foreground-muted)] leading-relaxed">${escapeText(topic.summary)}</p>
+                ${availabilityText ? `<p class="text-[11px] font-medium text-[#193D35] dark:text-emerald-400">${escapeText(availabilityText)}</p>` : ''}
+              </div>
+              <div class="pt-2 border-t border-[var(--card-border)] space-y-2">
+                <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                  ${quizLinks.map(l => `<a href="${escapeAttr(l.to)}" class="text-[#193D35] dark:text-emerald-400 underline">${escapeText(l.label)}</a>`).join(' ')}
+                  ${guideLinks.map(l => `<a href="${escapeAttr(l.to)}" class="text-[var(--foreground)] underline">${escapeText(l.label)}</a>`).join(' ')}
+                  ${gameLinks.map(l => `<a href="${escapeAttr(l.to)}" class="text-[var(--foreground-muted)] underline">${escapeText(l.label)}</a>`).join(' ')}
+                </div>
+                ${refs.length > 0 ? `<p class="text-[10px] text-[var(--foreground-muted)]">Docs: ${refs.slice(0, 2).map(r => `<a href="${escapeAttr(r.url)}" target="_blank" rel="noopener noreferrer" class="underline">${escapeText(r.label)}</a>`).join(' · ')}</p>` : ''}
+              </div>
+            </article>`;
+            }).join('\n            ')}
+          </div>
+        </section>` : ''}
 
         ${categories.length > 0 ? `
         <section class="space-y-3">
@@ -993,9 +1345,21 @@ function renderBlogListBodyHtml({ articles = [], featuredArticle = null, categor
           </p>
           <div class="flex flex-wrap gap-2">
             <a href="/technologies" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-emerald-100">Browse Available Quiz Tracks</a>
+            ${DEFAULT_POPULATED_TECH_LINKS.map(t => `<a href="/technologies/${escapeAttr(t.slug)}" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-emerald-100">${escapeText(t.label)}</a>`).join('\n            ')}
             <a href="/games/code-puzzle" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-emerald-100">Code Puzzle</a>
             <a href="/games/find-the-bug" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-emerald-100">Find the Bug</a>
             <a href="/games/sql-challenge" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-emerald-100">SQL Challenge</a>
+            <a href="/questions" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-emerald-100">Programming Q&amp;A</a>
+          </div>
+        </section>
+
+        <section class="rounded-3xl bg-[var(--card-bg)] border border-[var(--card-border)] p-6 sm:p-8 space-y-4">
+          <h2 class="text-xl font-black text-[var(--foreground)]">Learning Resources Frequently Asked Questions</h2>
+          <div class="space-y-3 text-sm text-[var(--foreground-muted)]">
+            ${(PAGE_FAQS.blog || []).map(item => `<div>
+              <h3 class="font-bold text-[var(--foreground)]">${escapeText(item.question)}</h3>
+              <p>${escapeText(item.answer)}</p>
+            </div>`).join('\n            ')}
           </div>
         </section>
       </main>
@@ -1545,6 +1909,7 @@ module.exports = {
     DEFAULT_LOGO_URL,
     BLOG_LIST_TITLE,
     BLOG_LIST_DESCRIPTION,
+    DEFAULT_POPULATED_TECH_LINKS,
     ensureMarkdownParser,
     loadEnvIfNeeded,
     isMongoUriConfigured,
@@ -1566,6 +1931,8 @@ module.exports = {
     buildOrganizationNode,
     buildWebSiteNode,
     buildBreadcrumbListNode,
+    extractFaqsFromMarkdown,
+    buildFaqPageNode,
     buildBlogArticleStructuredData,
     buildBlogIndexStructuredData,
     renderMarkdownToHtml,

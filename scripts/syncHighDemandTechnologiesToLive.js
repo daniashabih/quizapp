@@ -40,6 +40,38 @@ async function syncToLive() {
     const { token } = await loginRes.json();
     console.log('✅ Admin authentication successful.\n');
 
+    const shouldDisableUnused = process.argv.includes('--disable-unused');
+
+    // Try fast server-side SEO auto-fix endpoint when --disable-unused is requested
+    if (shouldDisableUnused) {
+        const fixRes = await fetch(`${BASE_URL}/api/admin/seo/fix-empty-categories`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                mode: 'both',
+                categories: targets,
+                onlyEmpty: false,
+                includeLowCoverage: true,
+                onlyNonStarter: true,
+                reaudit: true
+            })
+        });
+        if (fixRes.ok) {
+            const result = await fixRes.json();
+            console.log(`✅ ${result.message}`);
+            for (const row of (result.seeded?.resultsByCategory || [])) {
+                console.log(`   - ${row.category}: inserted ${row.inserted}, skipped ${row.skipped}`);
+            }
+            for (const cat of (result.disabled?.disabledCategories || [])) {
+                console.log(`   - Disabled "${cat.name}" (${cat.reason})`);
+            }
+            return;
+        }
+    }
+
     // Try fast server-side seed-high-demand endpoint first
     const seedRes = await fetch(`${BASE_URL}/api/admin/questions/seed-high-demand`, {
         method: 'POST',
@@ -47,7 +79,7 @@ async function syncToLive() {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${token}`
         },
-        body: JSON.stringify({ categories: targets, onlyEmpty: false })
+        body: JSON.stringify({ categories: targets, onlyEmpty: false, includeLowCoverage: true })
     });
 
     if (seedRes.ok) {

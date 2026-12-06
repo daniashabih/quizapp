@@ -74,7 +74,8 @@ function resolveCorrectOptionIndex(opts, rawCorrect) {
 const Quiz = () => {
     usePageSeo({
         title: 'Interactive Quiz Session in Progress — Hangbug',
-        noindex: true
+        noindex: true,
+        disableStructuredData: true
     });
     const location = useLocation();
     const navigate = useNavigate();
@@ -133,6 +134,7 @@ const Quiz = () => {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [showConfirmSubmit, setShowConfirmSubmit] = useState(false);
     const [showExitConfirm, setShowExitConfirm] = useState(false);
+    const [showInstructionsTip, setShowInstructionsTip] = useState(true);
     const [startTime, setStartTime] = useState(() => Date.now());
     const quizOptsRef = useRef(quizOpts);
     useEffect(() => {
@@ -498,7 +500,8 @@ const Quiz = () => {
             trackQuizStart({
                 category: selectedCategory,
                 session: isAllSessions ? 'All' : selectedSession,
-                totalQuestions: snapshot.length
+                totalQuestions: snapshot.length,
+                isResumed: true
             });
         }
         const rawAnswers = activeAttempt.answers || {};
@@ -949,12 +952,13 @@ const Quiz = () => {
                 {/* Left: Exit + Track Info */}
                 <div className="min-w-0 flex items-center gap-1 xs:gap-1.5 sm:gap-3 shrink">
                     <button
+                        type="button"
                         onClick={() => setShowExitConfirm(true)}
                         className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl text-[var(--foreground-muted)] hover:text-red-500 hover:bg-red-500/10 transition-all cursor-pointer shrink-0"
                         title="Exit Quiz"
                         aria-label="Exit Quiz"
                     >
-                        <ArrowLeft size={18} />
+                        <ArrowLeft size={18} aria-hidden="true" />
                     </button>
 
                     <div className="h-4 sm:h-5 w-px bg-[var(--card-border)] hidden sm:block shrink-0" />
@@ -986,11 +990,18 @@ const Quiz = () => {
                 <div className="hidden md:flex flex-col items-center gap-1 min-w-[200px] lg:min-w-[260px] shrink-0">
                     <div className="flex items-center justify-between w-full text-[11px] font-bold text-[var(--foreground-muted)]">
                         <span>Question <strong className="text-[var(--foreground)]">{currentIndex + 1}</strong> of {questions.length}</span>
-                        <span className="text-[#193D35]">{progressPercent}%</span>
+                        <span className="text-[#193D35] dark:text-emerald-400">{progressPercent}%</span>
                     </div>
-                    <div className="w-full h-2 bg-[var(--muted-bg)] rounded-full overflow-hidden p-0.5 border border-[var(--card-border)]/50">
+                    <div
+                        role="progressbar"
+                        aria-label="Quiz completion progress"
+                        aria-valuenow={progressPercent}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        className="w-full h-2 bg-[var(--muted-bg)] rounded-full overflow-hidden p-0.5 border border-[var(--card-border)]/50"
+                    >
                         <div
-                            className="h-full bg-gradient-to-r from-[#193D35] to-[#42665B] transition-all duration-300 rounded-full"
+                            className="h-full bg-gradient-to-r from-[#193D35] to-[#42665B] dark:from-emerald-500 dark:to-teal-400 transition-all duration-300 rounded-full"
                             style={{ width: `${progressPercent}%` }}
                         />
                     </div>
@@ -1041,10 +1052,28 @@ const Quiz = () => {
                     {/* Theme Toggle */}
                     <ThemeToggle />
 
+                    {/* Quiz Instructions Toggle */}
+                    <button
+                        type="button"
+                        onClick={() => setShowInstructionsTip(prev => !prev)}
+                        aria-label={showInstructionsTip ? 'Hide quiz instructions' : 'Show quiz instructions'}
+                        aria-pressed={showInstructionsTip}
+                        className={`min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl border transition-all cursor-pointer shrink-0 ${
+                            showInstructionsTip
+                                ? 'bg-[#193D35]/10 text-[#193D35] dark:text-emerald-300 border-[#193D35]/40'
+                                : 'text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:bg-[var(--muted-bg)] border-[var(--card-border)]'
+                        }`}
+                        title="Quiz instructions & rules"
+                    >
+                        <HelpCircle size={15} aria-hidden="true" />
+                    </button>
+
                     {/* Flag / Bookmark Button */}
                     <button
+                        type="button"
                         onClick={() => toggleFlag(currentQ.id)}
-                        aria-label={isCurrentFlagged ? 'Flagged for review' : 'Flag for review'}
+                        aria-label={isCurrentFlagged ? 'Remove review flag from question' : 'Flag question for review'}
+                        aria-pressed={isCurrentFlagged}
                         className={`min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl border transition-all cursor-pointer shrink-0 ${
                             isCurrentFlagged
                                 ? 'bg-[#F3E5C5] text-[#D19A45] border-[#D19A45] shadow-xs'
@@ -1052,12 +1081,15 @@ const Quiz = () => {
                         }`}
                         title={isCurrentFlagged ? 'Flagged for review (Press F)' : 'Flag for review (Press F)'}
                     >
-                        <Flag size={15} className={isCurrentFlagged ? 'fill-[#D19A45]' : ''} />
+                        <Flag size={15} className={isCurrentFlagged ? 'fill-[#D19A45]' : ''} aria-hidden="true" />
                     </button>
 
                     {/* Matrix / Navigator Drawer Toggle */}
                     <button
+                        type="button"
                         onClick={() => setNavigatorOpen(prev => !prev)}
+                        aria-label={navigatorOpen ? 'Hide Question Navigator' : 'Open Question Navigator'}
+                        aria-expanded={navigatorOpen}
                         className={`min-h-10 flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer shrink-0 ${
                             navigatorOpen
                                 ? 'bg-[#193D35] text-white border-[#193D35] shadow-xs'
@@ -1065,7 +1097,7 @@ const Quiz = () => {
                         }`}
                         title={navigatorOpen ? "Hide Question Navigator (Press M)" : "Open Question Navigator (Press M)"}
                     >
-                        <LayoutGrid size={14} />
+                        <LayoutGrid size={14} aria-hidden="true" />
                         <span className="font-mono text-xs">{answeredCount}/{questions.length}</span>
                     </button>
                 </div>
@@ -1091,6 +1123,27 @@ const Quiz = () => {
                         className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 sm:px-6 lg:px-8 py-4 sm:py-6"
                     >
                         <div className="max-w-3xl lg:max-w-4xl mx-auto w-full flex flex-col gap-3.5 sm:gap-4 pb-2">
+                            {/* Concise Dismissible Quiz Instructions Strip */}
+                            {showInstructionsTip && (
+                                <div
+                                    role="region"
+                                    aria-label="Quiz instructions"
+                                    className="w-full p-3 sm:p-3.5 rounded-2xl bg-[#F3E5C5]/50 dark:bg-[#193D35]/30 border border-[#E2D0A6] dark:border-emerald-700/40 flex items-start justify-between gap-3 text-xs text-[var(--foreground-secondary)]"
+                                >
+                                    <p className="leading-relaxed">
+                                        <strong className="text-[var(--foreground)]">How this quiz works:</strong> Select one option to lock your answer and reveal instant feedback &amp; explanation. Progress auto-saves so you can pause and resume anytime. Pass at <strong className="text-[var(--foreground)]">{quizOpts.passingScore}%</strong>; score <strong className="text-[var(--foreground)]">{settings?.certificatePassingScore || 80}%+</strong> to unlock a certificate.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowInstructionsTip(false)}
+                                        aria-label="Dismiss quiz instructions"
+                                        className="p-1 rounded-lg text-[var(--foreground-muted)] hover:text-[var(--foreground)] shrink-0 cursor-pointer"
+                                    >
+                                        <X size={14} aria-hidden="true" />
+                                    </button>
+                                </div>
+                            )}
+
                             {/* Step 1: Question Progress & Metadata Row */}
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[var(--foreground-muted)] flex items-center gap-1.5">
@@ -1376,7 +1429,7 @@ const Quiz = () => {
                         <div>
                             <div className="flex items-center justify-between text-xs font-bold text-[var(--foreground-muted)] mb-2.5 uppercase tracking-wider">
                                 <span>Questions Map</span>
-                                <span className="text-[#193D35] font-mono">{answeredCount} of {questions.length} Answered</span>
+                                <span className="text-[#193D35] dark:text-emerald-400 font-mono">{answeredCount} of {questions.length} Answered</span>
                             </div>
                             <div className="grid grid-cols-4 xs:grid-cols-5 gap-2 sm:gap-2.5">
                                 {questions.map((q, idx) => {
@@ -1422,9 +1475,9 @@ const Quiz = () => {
 
                         {/* Progress Stats Mini Cards */}
                         <div className="grid grid-cols-3 gap-2">
-                            <div className="p-2.5 rounded-xl bg-[#193D35]/5 border border-[#193D35]/15 text-center">
+                            <div className="p-2.5 rounded-xl bg-[#193D35]/5 dark:bg-emerald-950/40 border border-[#193D35]/15 dark:border-emerald-700/30 text-center">
                                 <p className="text-[10px] font-bold text-[var(--foreground-muted)]">Answered</p>
-                                <p className="text-sm font-black text-[#193D35] mt-0.5">{answeredCount}/{questions.length}</p>
+                                <p className="text-sm font-black text-[#193D35] dark:text-emerald-300 mt-0.5">{answeredCount}/{questions.length}</p>
                             </div>
                             <div className="p-2.5 rounded-xl bg-[#D19A45]/10 border border-[#D19A45]/20 text-center">
                                 <p className="text-[10px] font-bold text-[var(--foreground-muted)]">Flagged</p>
@@ -1465,7 +1518,7 @@ const Quiz = () => {
 
             {/* Resume Active Attempt Modal */}
             {pendingResumeAttempt && createPortal(
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
+                <div role="dialog" aria-modal="true" aria-label="Resume In-Progress Quiz" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
                     <div className="card p-5 sm:p-8 rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto space-y-5 shadow-2xl border border-[var(--card-border)]">
                         <div className="w-14 h-14 rounded-2xl bg-[#193D35]/10 text-[#193D35] flex items-center justify-center mx-auto">
                             <PlayCircle size={28} />
@@ -1512,7 +1565,7 @@ const Quiz = () => {
 
             {/* Save & Exit Confirmation Modal */}
             {showSaveConfirmModal && createPortal(
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
+                <div role="dialog" aria-modal="true" aria-label="Save Progress and Exit" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
                     <div className="card p-5 sm:p-6 rounded-3xl max-w-sm w-full max-h-[90dvh] overflow-y-auto space-y-4 shadow-2xl border border-[var(--card-border)]">
                         <div className="w-12 h-12 rounded-2xl bg-[#D19A45]/15 text-[#D19A45] flex items-center justify-center mx-auto">
                             <BookmarkCheck size={24} />
@@ -1547,7 +1600,7 @@ const Quiz = () => {
 
             {/* Confirm Submit Modal */}
             {showConfirmSubmit && createPortal(
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
+                <div role="dialog" aria-modal="true" aria-label="Submit Quiz Session" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
                     <div className="card p-5 sm:p-7 rounded-3xl max-w-sm w-full max-h-[90dvh] overflow-y-auto space-y-4 shadow-2xl border border-[var(--card-border)]">
                         <div className="w-12 h-12 rounded-2xl bg-[#193D35]/10 text-[#193D35] flex items-center justify-center mx-auto">
                             <Send size={22} />
@@ -1587,7 +1640,7 @@ const Quiz = () => {
 
             {/* Exit Confirmation Modal */}
             {showExitConfirm && createPortal(
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
+                <div role="dialog" aria-modal="true" aria-label="Exit Quiz Session" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
                     <div className="card p-5 sm:p-6 rounded-3xl max-w-sm w-full max-h-[90dvh] overflow-y-auto space-y-4 shadow-2xl border border-[var(--card-border)]">
                         <div className="w-12 h-12 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto">
                             <AlertCircle size={24} />

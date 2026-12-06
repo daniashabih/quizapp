@@ -10,6 +10,7 @@ if (fs.existsSync(path.resolve(__dirname, '../.env.local'))) {
 
 const prisma = require('../api/_config/prisma');
 const Question = require('../api/_models/questionModel');
+const { disableEmptyCategoriesCore } = require('../api/_controllers/categoryController');
 const {
     HIGH_DEMAND_TECH_NAMES,
     getHighDemandPackName,
@@ -23,6 +24,8 @@ function parseTargetCategories() {
     const resolved = raw.map(r => getHighDemandPackName(r)).filter(Boolean);
     return resolved.length > 0 ? Array.from(new Set(resolved)) : HIGH_DEMAND_TECH_NAMES;
 }
+
+const shouldDisableUnused = process.argv.includes('--disable-unused');
 
 async function seedHighDemand() {
     if (!process.env.MONGODB_URI) {
@@ -70,7 +73,7 @@ async function seedHighDemand() {
                 existingRows.map(r => Question.normalizeQuestionText(r.questionText))
             );
 
-            let inserted = 0;
+            const rowsToInsert = [];
             let skipped = 0;
             for (const q of pack) {
                 const norm = Question.normalizeQuestionText(q.questionText);
@@ -78,26 +81,37 @@ async function seedHighDemand() {
                     skipped++;
                     continue;
                 }
-                await prisma.question.create({
-                    data: {
-                        category: category.name,
-                        session: q.session || 1,
-                        sessionTitle: q.sessionTitle || '',
-                        topic: q.topic || '',
-                        difficulty: q.difficulty || 'beginner',
-                        questionText: q.questionText,
-                        options: JSON.stringify(q.options),
-                        correctAnswer: q.correctAnswer,
-                        explanation: q.explanation || ''
-                    }
-                });
                 seenNorm.add(norm);
-                inserted++;
+                rowsToInsert.push({
+                    category: category.name,
+                    session: q.session || 1,
+                    sessionTitle: q.sessionTitle || '',
+                    topic: q.topic || '',
+                    difficulty: q.difficulty || 'beginner',
+                    questionText: q.questionText,
+                    options: JSON.stringify(q.options),
+                    correctAnswer: q.correctAnswer,
+                    explanation: q.explanation || ''
+                });
+            }
+
+            let inserted = 0;
+            if (rowsToInsert.length > 0) {
+                const batchRes = await prisma.question.createMany({ data: rowsToInsert });
+                inserted = Number(batchRes?.count ?? rowsToInsert.length);
             }
 
             totalInserted += inserted;
             totalSkipped += skipped;
             console.log(`  ✅ ${category.name.padEnd(16)} -> inserted: ${inserted}, skipped duplicates: ${skipped}`);
+        }
+
+        if (shouldDisableUnused) {
+            const disableRes = await disableEmptyCategoriesCore({ onlyNonStarter: true });
+            console.log(`  🧹 ${disableRes.message}`);
+            for (const item of (disableRes.disabledCategories || [])) {
+                console.log(`     - Disabled "${item.name}" (${item.reason})`);
+            }
         }
 
         console.log('\n================================================================');

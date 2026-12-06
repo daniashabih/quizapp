@@ -13,7 +13,8 @@ import usePageSeo from '../../hooks/usePageSeo';
 export default function Profile() {
     usePageSeo({
         title: 'Developer Profile & Coding Credentials — Hangbug',
-        noindex: true
+        noindex: true,
+        disableStructuredData: true
     });
     const { user, updateUser } = useAuth();
     const [isEditing, setIsEditing] = useState(false);

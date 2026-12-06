@@ -41,14 +41,15 @@ const DEFAULT_PRIORITIZED_URLS = [
     { path: '/technologies/react', label: 'React.js Quiz & Track (/technologies/react)', category: 'Important Technology Pages' },
     { path: '/technologies/python', label: 'Python Quiz & Track (/technologies/python)', category: 'Important Technology Pages' },
     { path: '/technologies/html', label: 'HTML5 Quiz & Track (/technologies/html)', category: 'Important Technology Pages' },
-    { path: '/technologies/css', label: 'CSS3 Quiz & Track (/technologies/css)', category: 'Important Technology Pages' },
     { path: '/technologies/php', label: 'PHP Quiz & Track (/technologies/php)', category: 'Important Technology Pages' },
-    { path: '/technologies/csharp', label: 'C# & .NET Quiz & Track (/technologies/csharp)', category: 'Important Technology Pages' },
+    { path: '/technologies/sql-server', label: 'SQL Server Quiz & Track (/technologies/sql-server)', category: 'Important Technology Pages' },
+    { path: '/technologies/dart', label: 'Dart Quiz & Track (/technologies/dart)', category: 'Important Technology Pages' },
     { path: '/blog', label: '/blog (Published Blog Articles Hub)', category: 'Published Blog Articles' },
+    { path: '/questions', label: '/questions (Programming Q&A Hub)', category: 'Published Blog Articles' },
     { path: '/games', label: '/games (Interactive Coding Games Hub)', category: 'Important Public Game Pages' },
-    { path: '/games/memory-match', label: 'Coding Memory Match (/games/memory-match)', category: 'Important Public Game Pages' },
-    { path: '/games/code-jumble', label: 'Code Jumble (/games/code-jumble)', category: 'Important Public Game Pages' },
-    { path: '/games/bug-hunter', label: 'Bug Hunter (/games/bug-hunter)', category: 'Important Public Game Pages' }
+    { path: '/games/code-puzzle', label: 'Code Puzzle (/games/code-puzzle)', category: 'Important Public Game Pages' },
+    { path: '/games/find-the-bug', label: 'Find The Bug (/games/find-the-bug)', category: 'Important Public Game Pages' },
+    { path: '/games/memory-match', label: 'Coding Memory Match (/games/memory-match)', category: 'Important Public Game Pages' }
 ];
 
 function isValidScore(val) {
@@ -323,7 +324,25 @@ export default function SeoTechnicalSection({ data, domain, onDataUpdated }) {
             icon: FileText,
             status: tech.robotsTxt?.status || 'Not checked',
             explanation: tech.robotsTxt?.explanation,
-            urls: [{ url: '/robots.txt', detail: tech.robotsTxt?.valid ? 'Valid crawl directives' : 'Review directives' }]
+            urls: [
+                {
+                    url: '/robots.txt',
+                    detail: tech.robotsTxt?.valid
+                        ? 'Valid crawl directives & Sitemap'
+                        : (tech.robotsTxt?.blocksRoot
+                            ? 'Blocks User-agent: * or Googlebot'
+                            : 'Review directives')
+                },
+                ...(Array.isArray(tech.robotsTxt?.allowedAiSearchBots) && tech.robotsTxt.allowedAiSearchBots.length > 0
+                    ? [{ url: 'AI Search Discovery', detail: `Allowed: ${tech.robotsTxt.allowedAiSearchBots.join(', ')}` }]
+                    : []),
+                ...(Array.isArray(tech.robotsTxt?.blockedAiSearchBots) && tech.robotsTxt.blockedAiSearchBots.length > 0
+                    ? [{ url: 'Blocked AI Search', detail: tech.robotsTxt.blockedAiSearchBots.join(', ') }]
+                    : []),
+                ...(Array.isArray(tech.robotsTxt?.restrictedTrainingBots) && tech.robotsTxt.restrictedTrainingBots.length > 0
+                    ? [{ url: 'Model-Training Bots', detail: `Restricted: ${tech.robotsTxt.restrictedTrainingBots.join(', ')}` }]
+                    : [])
+            ]
         },
         {
             key: 'mobileUsability',
@@ -776,9 +795,9 @@ export default function SeoTechnicalSection({ data, domain, onDataUpdated }) {
                             {Array.isArray(card.urls) && card.urls.length > 0 ? (
                                 <div className="mt-3 pt-3 border-t border-[#E4EAE6] dark:border-[#2A3832] space-y-1.5 max-h-36 overflow-y-auto">
                                     {card.urls.slice(0, 6).map((u, idx) => (
-                                        <div key={`${u.url}-${idx}`} className="flex items-center justify-between gap-2 text-[11px]">
+                                        <div key={`${u.url}-${idx}`} className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px]">
                                             <span className="font-mono text-[#17221F] dark:text-[#F3F6F4] truncate">{u.url}</span>
-                                            <span className="text-[#75817C] dark:text-[#8FA69C] shrink-0">{u.detail}</span>
+                                            <span className="text-[#75817C] dark:text-[#8FA69C] text-right break-words">{u.detail}</span>
                                         </div>
                                     ))}
                                 </div>

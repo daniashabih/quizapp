@@ -133,7 +133,7 @@ console.log('✓ All integrity checks passed!');
 // Write to api/_models/agileDevopsQuestionsData.js
 const cleanQuestions = questions.map(q => ({
   id: q.id,
-  category: 'Agile and DevOps',
+  category: 'Agile & DevOps',
   session: q.session,
   sessionTitle: q.sessionTitle,
   questionText: q.questionText,
@@ -142,9 +142,64 @@ const cleanQuestions = questions.map(q => ({
   explanation: q.explanation
 }));
 
+const csvEscape = (val) => {
+  const s = String(val ?? '');
+  if (/[",\r\n]/.test(s)) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+};
+
+// Also generate per-session JSON and CSV files matching Azure/MongoDB/ReactJS convention
+for (let s = 1; s <= 16; s++) {
+  const sessionQs = cleanQuestions.filter(q => q.session === s);
+  const shortTitle = sessionTitles[s];
+  const fullTitle = `Session ${s}: ${shortTitle}`;
+  const jsonPayload = {
+    category: 'Agile & DevOps',
+    session: s,
+    title: fullTitle,
+    shortTitle,
+    totalQuestions: sessionQs.length,
+    questions: sessionQs.map(q => ({
+      questionText: q.questionText,
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation
+    }))
+  };
+  fs.writeFileSync(
+    path.join(__dirname, `agile_devops_session${s}.json`),
+    JSON.stringify(jsonPayload, null, 2),
+    'utf-8'
+  );
+
+  const csvRows = [
+    'category,session,session_title,question,option1,option2,option3,option4,correct_answer,explanation',
+    ...sessionQs.map(q => [
+      'Agile & DevOps',
+      s,
+      shortTitle,
+      q.questionText,
+      q.options[0],
+      q.options[1],
+      q.options[2],
+      q.options[3],
+      q.correctAnswer,
+      q.explanation
+    ].map(csvEscape).join(','))
+  ];
+  fs.writeFileSync(
+    path.join(__dirname, `agile_devops_session${s}.csv`),
+    csvRows.join('\n'),
+    'utf-8'
+  );
+}
+console.log('✓ Successfully generated 16 per-session JSON & CSV files');
+
 const fileContent = `/**
  * Comprehensive Question Bank for Agile & DevOps (16 Sessions, 939 Questions)
- * Category: Agile and DevOps
+ * Category: Agile & DevOps
  */
 
 const AGILE_DEVOPS_SESSIONS = ${JSON.stringify(sessionTitles, null, 2)};

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/config/app_config.dart';
 import '../../core/constants/app_colors.dart';
@@ -244,17 +245,202 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'You can also contact support directly at ${AppConfig.supportEmail}.',
+                  'You can also contact support directly at ${AppConfig.supportEmail}. Our team typically responds within 24 to 48 business hours.',
                   style: AppTextStyles.bodySmall.copyWith(
                     color: context.textSecondaryColor,
                     height: 1.5,
                   ),
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  'Topics Our Team Helps With',
+                  style: AppTextStyles.displaySmall.copyWith(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _SupportTopicRow(
+                          title: 'Quiz Accuracy & Feedback',
+                          description:
+                              'Report typos, unclear explanations, or edge cases by sharing the track and session number.',
+                        ),
+                        const Divider(height: 20),
+                        _SupportTopicRow(
+                          title: 'Score-Based Certificates',
+                          description:
+                              'Help with certificate downloads, passing thresholds (80% default), and verification ID lookups.',
+                        ),
+                        const Divider(height: 20),
+                        _SupportTopicRow(
+                          title: 'Account Access & Cross-Platform Sync',
+                          description:
+                              'Assistance with sign-in, password resets, or syncing progress across web and Android.',
+                        ),
+                        const Divider(height: 20),
+                        _SupportTopicRow(
+                          title: 'Privacy & Bug Reports',
+                          description:
+                              'Data requests, account deletion guidance, or reporting app and website issues.',
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'Frequently Asked Questions',
+                  style: AppTextStyles.displaySmall.copyWith(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: Column(
+                    children: [
+                      ExpansionTile(
+                        title: Text(
+                          'How do score-based certificates work?',
+                          style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+                        ),
+                        childrenPadding: EdgeInsets.fromLTRB(16, 0, 16, 14),
+                        children: [
+                          Text(
+                            'When certificates are enabled, completing a quiz session with a score at or above the configured threshold (80% by default) unlocks a downloadable certificate with a unique verification ID.',
+                            style: TextStyle(fontSize: 12.5, height: 1.5),
+                          ),
+                        ],
+                      ),
+                      Divider(height: 1),
+                      ExpansionTile(
+                        title: Text(
+                          'Can I retake quizzes or resume saved progress?',
+                          style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+                        ),
+                        childrenPadding: EdgeInsets.fromLTRB(16, 0, 16, 14),
+                        children: [
+                          Text(
+                            'Yes. Saved attempts sync automatically across web and Android so you can resume anytime, and you can retake completed sessions to improve your accuracy and leaderboard rank.',
+                            style: TextStyle(fontSize: 12.5, height: 1.5),
+                          ),
+                        ],
+                      ),
+                      Divider(height: 1),
+                      ExpansionTile(
+                        title: Text(
+                          'How should I report a question error or bug?',
+                          style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+                        ),
+                        childrenPadding: EdgeInsets.fromLTRB(16, 0, 16, 14),
+                        children: [
+                          Text(
+                            'Include the technology track, session number, and a brief note about the question or bug so our team can verify and resolve it quickly.',
+                            style: TextStyle(fontSize: 12.5, height: 1.5),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'Helpful Resources & Policies',
+                  style: AppTextStyles.displaySmall.copyWith(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    ActionChip(
+                      avatar: const Icon(Icons.explore_outlined, size: 16),
+                      label: const Text('Explore Quizzes'),
+                      onPressed: () {
+                        final router = GoRouter.maybeOf(context);
+                        if (router != null) {
+                          router.go('/explore');
+                        }
+                      },
+                    ),
+                    ActionChip(
+                      avatar: const Icon(Icons.sports_esports_outlined, size: 16),
+                      label: const Text('Coding Games'),
+                      onPressed: () {
+                        final router = GoRouter.maybeOf(context);
+                        if (router != null) {
+                          router.go('/games');
+                        }
+                      },
+                    ),
+                    ActionChip(
+                      avatar: const Icon(Icons.privacy_tip_outlined, size: 16),
+                      label: const Text('Privacy Policy'),
+                      onPressed: () {
+                        final router = GoRouter.maybeOf(context);
+                        if (router != null) {
+                          router.push('/legal/privacy');
+                        }
+                      },
+                    ),
+                    ActionChip(
+                      avatar: const Icon(Icons.description_outlined, size: 16),
+                      label: const Text('Terms of Service'),
+                      onPressed: () {
+                        final router = GoRouter.maybeOf(context);
+                        if (router != null) {
+                          router.push('/legal/terms');
+                        }
+                      },
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+class _SupportTopicRow extends StatelessWidget {
+  final String title;
+  final String description;
+
+  const _SupportTopicRow({
+    required this.title,
+    required this.description,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: AppTextStyles.labelBold.copyWith(fontSize: 13.5),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          description,
+          style: AppTextStyles.bodySmall.copyWith(
+            color: context.textSecondaryColor,
+            height: 1.45,
+          ),
+        ),
+      ],
     );
   }
 }

@@ -7,17 +7,35 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../models/certificate_model.dart';
 import '../../providers/auth_provider.dart';
+import '../../services/analytics_service.dart';
 import '../../services/notification_service.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/certificate_card.dart';
 
-class CertificateViewScreen extends ConsumerWidget {
+class CertificateViewScreen extends ConsumerStatefulWidget {
   final CertificateModel certificate;
 
   const CertificateViewScreen({super.key, required this.certificate});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<CertificateViewScreen> createState() =>
+      _CertificateViewScreenState();
+}
+
+class _CertificateViewScreenState extends ConsumerState<CertificateViewScreen> {
+  @override
+  void initState() {
+    super.initState();
+    AnalyticsService.trackCertificateView(
+      category: widget.certificate.category,
+      percentage: widget.certificate.score.toDouble(),
+    );
+  }
+
+  CertificateModel get certificate => widget.certificate;
+
+  @override
+  Widget build(BuildContext context) {
     final user = ref.watch(authProvider).user;
     final learnerName = certificate.learnerName ?? user?.name ?? 'Learner';
 

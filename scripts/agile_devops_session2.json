@@ -1,0 +1,658 @@
+{
+  "category": "Agile & DevOps",
+  "session": 2,
+  "title": "Session 2: Software Development Life Cycle",
+  "shortTitle": "Software Development Life Cycle",
+  "totalQuestions": 59,
+  "questions": [
+    {
+      "questionText": "SDLC stands for:",
+      "options": [
+        "Software Development Life Cycle",
+        "System Development Logic Cycle",
+        "Software Design Life Cycle",
+        "Software Deployment Life Chain"
+      ],
+      "correctAnswer": "Software Development Life Cycle",
+      "explanation": "The correct answer is A) Software Development Life Cycle. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "SDLC is a process that consists of:",
+      "options": [
+        "Only coding tasks",
+        "A single activity",
+        "Only testing tasks",
+        "A sequence of activities or phases governing the entire life cycle of software development"
+      ],
+      "correctAnswer": "A sequence of activities or phases governing the entire life cycle of software development",
+      "explanation": "The correct answer is D) A sequence of activities or phases governing the entire life cycle of software development. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "SDLC is applied to:",
+      "options": [
+        "Only new software projects",
+        "Only existing software",
+        "Both building new software and enhancing existing software",
+        "Hardware design only"
+      ],
+      "correctAnswer": "Both building new software and enhancing existing software",
+      "explanation": "The correct answer is C) Both building new software and enhancing existing software. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which of the following is a business requirement that SDLC has to meet?",
+      "options": [
+        "High-quality software systems",
+        "Strong management control",
+        "Increased productivity",
+        "All of the above"
+      ],
+      "correctAnswer": "All of the above",
+      "explanation": "The correct answer is D) All of the above. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "The cost vs. benefit ratio of a system is a measure of:",
+      "options": [
+        "Hardware speed",
+        "Project success",
+        "Team size",
+        "Code size"
+      ],
+      "correctAnswer": "Project success",
+      "explanation": "The correct answer is B) Project success. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Strong management control in SDLC requires developers to:",
+      "options": [
+        "Skip regular checks",
+        "Ignore requirement changes",
+        "Accurately estimate the time and resources needed for each project",
+        "Avoid estimating"
+      ],
+      "correctAnswer": "Accurately estimate the time and resources needed for each project",
+      "explanation": "The correct answer is C) Accurately estimate the time and resources needed for each project. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "In the 1940s and 50s, coding shifted from scientific applications to:",
+      "options": [
+        "Web applications",
+        "Games",
+        "Military applications only",
+        "Business applications"
+      ],
+      "correctAnswer": "Business applications",
+      "explanation": "The correct answer is D) Business applications. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which decade saw the need for analysis and design in addition to implementation?",
+      "options": [
+        "1960s",
+        "1950s",
+        "1940s",
+        "1980s"
+      ],
+      "correctAnswer": "1960s",
+      "explanation": "The correct answer is A) 1960s. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Early analysis techniques mentioned in the text include:",
+      "options": [
+        "UML and SysML",
+        "DFD and ERD",
+        "CASE and RAD",
+        "ADS and TAG"
+      ],
+      "correctAnswer": "ADS and TAG",
+      "explanation": "The correct answer is D) ADS and TAG. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "ADS stands for:",
+      "options": [
+        "Advanced Delivery Systems",
+        "Automated Design Standards",
+        "Accurately Defined Systems",
+        "Applied Data Structures"
+      ],
+      "correctAnswer": "Accurately Defined Systems",
+      "explanation": "The correct answer is C) Accurately Defined Systems. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "TAG stands for:",
+      "options": [
+        "Time Automated Grid",
+        "Task Allocation Graph",
+        "Technical Analysis Group",
+        "Test Automation Guide"
+      ],
+      "correctAnswer": "Time Automated Grid",
+      "explanation": "The correct answer is A) Time Automated Grid. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which new principle was incorporated into early analysis techniques?",
+      "options": [
+        "Working backwards from desired output to determine necessary input",
+        "Skipping formal records",
+        "Avoiding graphical representation",
+        "Coding before analysis"
+      ],
+      "correctAnswer": "Working backwards from desired output to determine necessary input",
+      "explanation": "The correct answer is A) Working backwards from desired output to determine necessary input. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "The top-down approach in early SDLC helped eliminate:",
+      "options": [
+        "Design",
+        "Testing",
+        "Maintenance",
+        "Premature coding"
+      ],
+      "correctAnswer": "Premature coding",
+      "explanation": "The correct answer is D) Premature coding. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "The top-down approach focused first on analysis, then design, and finally on:",
+      "options": [
+        "Maintenance",
+        "Coding",
+        "Deployment",
+        "Testing"
+      ],
+      "correctAnswer": "Coding",
+      "explanation": "The correct answer is B) Coding. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Capturing requirements refers to:",
+      "options": [
+        "Identifying and understanding the exact purpose and scope of the project",
+        "Writing code",
+        "Creating test cases",
+        "Installing hardware"
+      ],
+      "correctAnswer": "Identifying and understanding the exact purpose and scope of the project",
+      "explanation": "The correct answer is A) Identifying and understanding the exact purpose and scope of the project. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which is a reason why SDLC has become increasingly important?",
+      "options": [
+        "Increasing need for automation of everyday services",
+        "Software never fails",
+        "Decrease in software use",
+        "Businesses never change"
+      ],
+      "correctAnswer": "Increasing need for automation of everyday services",
+      "explanation": "The correct answer is A) Increasing need for automation of everyday services. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "For sensitive purposes such as updating medical records, software must:",
+      "options": [
+        "Allow occasional errors",
+        "Skip testing",
+        "Be run only once",
+        "Have no errors no matter how often it is run"
+      ],
+      "correctAnswer": "Have no errors no matter how often it is run",
+      "explanation": "The correct answer is D) Have no errors no matter how often it is run. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which is the first phase of a typical SDLC?",
+      "options": [
+        "Planning and Requirement Analysis",
+        "Maintenance",
+        "Testing",
+        "Deployment"
+      ],
+      "correctAnswer": "Planning and Requirement Analysis",
+      "explanation": "The correct answer is A) Planning and Requirement Analysis. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "The SDLC starts with which phase, in which the client's problem is identified?",
+      "options": [
+        "Design",
+        "Testing",
+        "Problem Definition",
+        "Coding"
+      ],
+      "correctAnswer": "Problem Definition",
+      "explanation": "The correct answer is C) Problem Definition. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "The basic goal of requirement analysis is to:",
+      "options": [
+        "Write the code",
+        "Gather requirements and get a clear idea of the client's needs",
+        "Install the system",
+        "Test the system"
+      ],
+      "correctAnswer": "Gather requirements and get a clear idea of the client's needs",
+      "explanation": "The correct answer is B) Gather requirements and get a clear idea of the client's needs. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which technique uses context-free questions to gain a basic understanding of the problem?",
+      "options": [
+        "Questionnaire",
+        "Interviewing",
+        "Record review",
+        "Observation"
+      ],
+      "correctAnswer": "Interviewing",
+      "explanation": "The correct answer is B) Interviewing. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which technique is ideal when a wide spectrum of responses is required from a large group such as factory workers?",
+      "options": [
+        "Prototyping",
+        "Interviewing",
+        "Record reviews",
+        "Questionnaires"
+      ],
+      "correctAnswer": "Questionnaires",
+      "explanation": "The correct answer is D) Questionnaires. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which technique helps the analyst understand data, its movement and usage within an organization by examining existing documents?",
+      "options": [
+        "Observation",
+        "Questionnaires",
+        "Interviewing",
+        "Record reviews"
+      ],
+      "correctAnswer": "Record reviews",
+      "explanation": "The correct answer is D) Record reviews. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which technique helps detect problems that users are unaware of or hesitant to talk about?",
+      "options": [
+        "Record reviews",
+        "Interviewing",
+        "Questionnaires",
+        "Observation"
+      ],
+      "correctAnswer": "Observation",
+      "explanation": "The correct answer is D) Observation. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "After gathering requirements, the team needs to:",
+      "options": [
+        "Ignore them",
+        "Examine, categorize and prioritize them",
+        "Discard them",
+        "Only document them"
+      ],
+      "correctAnswer": "Examine, categorize and prioritize them",
+      "explanation": "The correct answer is B) Examine, categorize and prioritize them. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "\"A system is a collection of interrelated components that work together to achieve some common objective.\" This describes:",
+      "options": [
+        "A module",
+        "A system",
+        "A process",
+        "A product"
+      ],
+      "correctAnswer": "A system",
+      "explanation": "The correct answer is B) A system. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "System analysis is the specification of:",
+      "options": [
+        "Where the system is deployed",
+        "Who will test the system",
+        "What the system is required to do",
+        "How the system will be coded"
+      ],
+      "correctAnswer": "What the system is required to do",
+      "explanation": "The correct answer is C) What the system is required to do. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which is an objective of system analysis?",
+      "options": [
+        "Establishing cost and schedule constraints",
+        "Installing hardware",
+        "Training users only",
+        "Writing test scripts"
+      ],
+      "correctAnswer": "Establishing cost and schedule constraints",
+      "explanation": "The correct answer is A) Establishing cost and schedule constraints. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which step is the first and foremost check in the software engineering practice to temper over-enthusiastic automation?",
+      "options": [
+        "Deployment",
+        "Feasibility study",
+        "Testing",
+        "Coding"
+      ],
+      "correctAnswer": "Feasibility study",
+      "explanation": "The correct answer is B) Feasibility study. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "A feasibility study checks whether the proposed system is possible, affordable and:",
+      "options": [
+        "Complex",
+        "Acceptable",
+        "Portable",
+        "Profitable"
+      ],
+      "correctAnswer": "Acceptable",
+      "explanation": "The correct answer is B) Acceptable. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which of these is NOT one of the aspects checked in a feasibility study?",
+      "options": [
+        "Obsolete",
+        "Affordable",
+        "Possible",
+        "Acceptable"
+      ],
+      "correctAnswer": "Obsolete",
+      "explanation": "The correct answer is A) Obsolete. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Determining the need for change within an organization is called:",
+      "options": [
+        "Legal analysis",
+        "Technical feasibility",
+        "Need analysis",
+        "Cost-benefit analysis"
+      ],
+      "correctAnswer": "Need analysis",
+      "explanation": "The correct answer is C) Need analysis. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Studying the effect of the change on the organization's economics is:",
+      "options": [
+        "Technical feasibility",
+        "Cost-benefit analysis",
+        "Evaluating alternatives",
+        "Need analysis"
+      ],
+      "correctAnswer": "Cost-benefit analysis",
+      "explanation": "The correct answer is B) Cost-benefit analysis. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Evaluating technologies to implement the change within cost and resource limits is:",
+      "options": [
+        "Need analysis",
+        "Legal evaluation",
+        "Cost-benefit analysis",
+        "Technical feasibility"
+      ],
+      "correctAnswer": "Technical feasibility",
+      "explanation": "The correct answer is D) Technical feasibility. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "The document in which requirements are specified is the:",
+      "options": [
+        "Test Plan",
+        "Requirement Specification Document (RSD)",
+        "Design Specification",
+        "User Manual"
+      ],
+      "correctAnswer": "Requirement Specification Document (RSD)",
+      "explanation": "The correct answer is B) Requirement Specification Document (RSD). (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Requirement analysis helps to bridge the communication gap between:",
+      "options": [
+        "Tester and user",
+        "Customer and developer",
+        "Manager and tester",
+        "Developer and tester"
+      ],
+      "correctAnswer": "Customer and developer",
+      "explanation": "The correct answer is B) Customer and developer. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Functional analysis relates to the precise definition of:",
+      "options": [
+        "Functions and sub-functions to be performed by the system",
+        "Test cases",
+        "Hardware components",
+        "User training"
+      ],
+      "correctAnswer": "Functions and sub-functions to be performed by the system",
+      "explanation": "The correct answer is A) Functions and sub-functions to be performed by the system. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "In the car example, \"fuel-efficient engine giving x miles per gallon\" is a:",
+      "options": [
+        "Business rule",
+        "Design constraint",
+        "Performance requirement",
+        "Function"
+      ],
+      "correctAnswer": "Performance requirement",
+      "explanation": "The correct answer is C) Performance requirement. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "In the car example, \"size of the chassis\" is a:",
+      "options": [
+        "Test case",
+        "Function",
+        "Design constraint",
+        "Performance requirement"
+      ],
+      "correctAnswer": "Design constraint",
+      "explanation": "The correct answer is C) Design constraint. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "In the car example, \"power brakes\" is a:",
+      "options": [
+        "Design constraint",
+        "Function",
+        "Performance requirement",
+        "Risk"
+      ],
+      "correctAnswer": "Function",
+      "explanation": "The correct answer is B) Function. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which stage's final goal is to produce a model or prototype of the system?",
+      "options": [
+        "Requirement gathering",
+        "Maintenance",
+        "Design",
+        "Testing"
+      ],
+      "correctAnswer": "Design",
+      "explanation": "The correct answer is C) Design. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Design is best described as:",
+      "options": [
+        "Only a coding activity",
+        "A one-time activity",
+        "Only testing",
+        "An iterative process in which requirements are translated into an outline for constructing software"
+      ],
+      "correctAnswer": "An iterative process in which requirements are translated into an outline for constructing software",
+      "explanation": "The correct answer is D) An iterative process in which requirements are translated into an outline for constructing software. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "The design model comprises data design, architectural design, interface design and:",
+      "options": [
+        "Test design",
+        "Procedural design",
+        "Hardware design",
+        "Network design"
+      ],
+      "correctAnswer": "Procedural design",
+      "explanation": "The correct answer is B) Procedural design. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "ER diagrams and data dictionary act as a source of information for:",
+      "options": [
+        "Interface design",
+        "Architectural design",
+        "Testing",
+        "Data design"
+      ],
+      "correctAnswer": "Data design",
+      "explanation": "The correct answer is D) Data design. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which design defines the relationships among the major structural elements of the program?",
+      "options": [
+        "Component-level design",
+        "Architectural design",
+        "Interface design",
+        "Data design"
+      ],
+      "correctAnswer": "Architectural design",
+      "explanation": "The correct answer is B) Architectural design. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which design describes how software communicates with other systems and with people who use it?",
+      "options": [
+        "Architectural design",
+        "Procedural design",
+        "Interface design",
+        "Data design"
+      ],
+      "correctAnswer": "Interface design",
+      "explanation": "The correct answer is C) Interface design. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Component-level design transforms structural elements of architecture into:",
+      "options": [
+        "User interfaces",
+        "A procedural description of software components",
+        "Test cases",
+        "Data structures"
+      ],
+      "correctAnswer": "A procedural description of software components",
+      "explanation": "The correct answer is B) A procedural description of software components. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "A good design should be modular, which means:",
+      "options": [
+        "It is logically partitioned into elements performing specific functions",
+        "It avoids abstractions",
+        "It has no structure",
+        "It is a single block"
+      ],
+      "correctAnswer": "It is logically partitioned into elements performing specific functions",
+      "explanation": "The correct answer is A) It is logically partitioned into elements performing specific functions. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "It is estimated that more than what percentage of software development problems arise at the building/implementation stage?",
+      "options": [
+        "20%",
+        "80%",
+        "10%",
+        "50%"
+      ],
+      "correctAnswer": "80%",
+      "explanation": "The correct answer is B) 80%. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which of the following is a standard implementation activity?",
+      "options": [
+        "Requirements interviewing",
+        "Creation of an installation plan",
+        "Prototyping",
+        "Feasibility study"
+      ],
+      "correctAnswer": "Creation of an installation plan",
+      "explanation": "The correct answer is B) Creation of an installation plan. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Physical procedures in implementation refer to:",
+      "options": [
+        "Unit tests",
+        "Backup tapes",
+        "Hardware wiring only",
+        "Procedures the organization follows alongside the automated system that complement its functioning"
+      ],
+      "correctAnswer": "Procedures the organization follows alongside the automated system that complement its functioning",
+      "explanation": "The correct answer is D) Procedures the organization follows alongside the automated system that complement its functioning. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "The best way to deal with user reluctance to a new system is to:",
+      "options": [
+        "Remove the old system overnight",
+        "Make users aware and provide training before implementation",
+        "Ignore it",
+        "Hire new users"
+      ],
+      "correctAnswer": "Make users aware and provide training before implementation",
+      "explanation": "The correct answer is B) Make users aware and provide training before implementation. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Unit testing is done by:",
+      "options": [
+        "The manager",
+        "The customer",
+        "Professional testers",
+        "The developer after coding a component"
+      ],
+      "correctAnswer": "The developer after coding a component",
+      "explanation": "The correct answer is D) The developer after coding a component. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which testing checks if all components compile and agree with each other?",
+      "options": [
+        "Acceptance testing",
+        "Functional testing",
+        "Sanity testing",
+        "Unit testing"
+      ],
+      "correctAnswer": "Sanity testing",
+      "explanation": "The correct answer is C) Sanity testing. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Functional testing is performed by:",
+      "options": [
+        "Managers",
+        "End users only",
+        "Professional testers",
+        "Developers"
+      ],
+      "correctAnswer": "Professional testers",
+      "explanation": "The correct answer is C) Professional testers. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Maintenance activities may account for what share of total project costs?",
+      "options": [
+        "5-10%",
+        "20-30%",
+        "60-70%",
+        "90-95%"
+      ],
+      "correctAnswer": "60-70%",
+      "explanation": "The correct answer is C) 60-70%. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "Which is NOT a maintenance activity?",
+      "options": [
+        "Correcting problems",
+        "Enhancing the product",
+        "Adapting to new environments",
+        "Gathering initial requirements"
+      ],
+      "correctAnswer": "Gathering initial requirements",
+      "explanation": "The correct answer is D) Gathering initial requirements. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "In the ABC Insurance case study, testing was proposed to be:",
+      "options": [
+        "Skipped",
+        "Done by marketing",
+        "Done by the customer",
+        "Outsourced to third-party vendors"
+      ],
+      "correctAnswer": "Outsourced to third-party vendors",
+      "explanation": "The correct answer is D) Outsourced to third-party vendors. (Software Development Life Cycle)"
+    },
+    {
+      "questionText": "In the ABC Insurance case, existing customer data was migrated:",
+      "options": [
+        "By the vendors",
+        "Automatically in real time",
+        "Manually as a one-time activity",
+        "Never"
+      ],
+      "correctAnswer": "Manually as a one-time activity",
+      "explanation": "The correct answer is C) Manually as a one-time activity. (Software Development Life Cycle)"
+    }
+  ]
+}

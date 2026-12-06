@@ -6,6 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../core/utils/validators.dart';
 import '../../providers/auth_provider.dart';
+import '../../services/analytics_service.dart';
 import '../../services/notification_service.dart';
 import '../../widgets/animated_theme_toggle.dart';
 import '../../widgets/app_button.dart';
@@ -47,6 +48,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         );
 
     if (success && mounted) {
+      AnalyticsService.trackLogin(method: 'email');
       final auth = ref.read(authProvider);
       final redirect = GoRouterState.of(context).uri.queryParameters['redirect'];
       if (redirect != null && redirect.isNotEmpty) {
@@ -120,7 +122,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Sign in to test your skills and earn certificates.',
+                      'Sign in for free interactive quizzes, coding practice & certificates.',
                       textAlign: TextAlign.center,
                       style: AppTextStyles.bodyMedium.copyWith(
                         color: context.textSecondaryColor,

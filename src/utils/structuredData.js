@@ -13,21 +13,26 @@
  * Strictly avoids fabricated ratings, reviews, prices, or awards.
  */
 
-export const SITE_URL = 'https://www.hangbug.com';
-export const SITE_HOME_URL = 'https://www.hangbug.com/';
-export const SITE_NAME = 'Hangbug';
-export const SITE_ALTERNATE_NAME = 'HangBug';
-export const OFFICIAL_TITLE = 'Free Interactive Coding Quiz Practice & Certificates';
-export const OFFICIAL_DESCRIPTION =
-    'Learn programming, practice interactive technology quizzes, play coding games, track your progress, and earn score-based certificates with Hangbug.';
-export const LOGO_URL = 'https://www.hangbug.com/branding/hangbug-logo-full.png';
-export const ICON_URL = 'https://www.hangbug.com/branding/hangbug-icon.png';
+import { BRAND_KNOWLEDGE } from '../config/brandEntity.js';
+
+export const SITE_URL = BRAND_KNOWLEDGE.origin;
+export const SITE_HOME_URL = BRAND_KNOWLEDGE.websiteUrl;
+export const SITE_NAME = BRAND_KNOWLEDGE.brandName;
+export const SITE_ALTERNATE_NAME = BRAND_KNOWLEDGE.alternateNames;
+export const BRAND_CATEGORY = BRAND_KNOWLEDGE.category;
+export const OFFICIAL_TITLE = BRAND_KNOWLEDGE.officialTitle;
+export const OFFICIAL_DESCRIPTION = BRAND_KNOWLEDGE.brandDescription;
+export const OFFICIAL_META_DESCRIPTION = BRAND_KNOWLEDGE.metaDescription;
+export const LOGO_URL = BRAND_KNOWLEDGE.officialLogo.full;
+export const ICON_URL = BRAND_KNOWLEDGE.officialLogo.icon;
 export const FAVICON_48_URL = 'https://www.hangbug.com/favicon-48x48.png';
-export const SUPPORT_EMAIL = 'support@hangbug.com';
+export const SUPPORT_EMAIL = BRAND_KNOWLEDGE.contact.supportEmail;
+export const EDITORIAL_GUIDELINES_URL = BRAND_KNOWLEDGE.contact.editorialGuidelinesUrl;
 export const ANDROID_PACKAGE_NAME = 'com.hangbug.app';
-export const APP_VERSION = '1.3.1';
+export const APP_VERSION = '1.3.3';
 export const JSONLD_SCRIPT_ID = 'hangbug-jsonld';
-export const VERIFIED_SAME_AS_PROFILES = [];
+export const VERIFIED_SAME_AS_PROFILES = BRAND_KNOWLEDGE.officialSocialProfiles;
+export const ORGANIZATION_KNOWS_ABOUT = BRAND_KNOWLEDGE.knowsAbout;
 
 const FORBIDDEN_FABRICATED_KEYS = new Set([
     'aggregateRating',
@@ -46,10 +51,12 @@ const DEFAULT_BREADCRUMB_LABELS = {
     '/technologies': 'Technologies',
     '/games': 'Games',
     '/blog': 'Blog & Tutorials',
+    '/questions': 'Programming Q&A',
     '/resources': 'Learning Resources',
     '/leaderboard': 'Leaderboard',
     '/leaderboard/full': 'Full Global Leaderboard',
     '/about': 'About Us',
+    '/editorial-guidelines': 'Editorial Guidelines',
     '/contact': 'Contact Support',
     '/privacy-policy': 'Privacy Policy',
     '/terms': 'Terms of Service',
@@ -96,6 +103,7 @@ export function buildOrganizationSchema(options = {}) {
         name: SITE_NAME,
         alternateName: SITE_ALTERNATE_NAME,
         url: SITE_HOME_URL,
+        slogan: BRAND_CATEGORY,
         logo: {
             '@type': 'ImageObject',
             '@id': `${SITE_URL}/#logo`,
@@ -103,11 +111,14 @@ export function buildOrganizationSchema(options = {}) {
             contentUrl: LOGO_URL,
             width: 1024,
             height: 1024,
-            caption: 'Hangbug – Technology Learning, Programming Quizzes & Skill Assessment Platform'
+            caption: 'HANGBUG – Programming Education and Coding Practice Platform'
         },
         image: LOGO_URL,
         description: OFFICIAL_DESCRIPTION,
         email: SUPPORT_EMAIL,
+        areaServed: 'Worldwide',
+        publishingPrinciples: EDITORIAL_GUIDELINES_URL,
+        knowsAbout: ORGANIZATION_KNOWS_ABOUT,
         contactPoint: [
             {
                 '@type': 'ContactPoint',
@@ -138,8 +149,19 @@ export function buildWebSiteSchema() {
         alternateName: SITE_ALTERNATE_NAME,
         description: OFFICIAL_DESCRIPTION,
         inLanguage: 'en',
+        about: {
+            '@id': `${SITE_URL}/#organization`
+        },
         publisher: {
             '@id': `${SITE_URL}/#organization`
+        },
+        potentialAction: {
+            '@type': 'SearchAction',
+            target: {
+                '@type': 'EntryPoint',
+                urlTemplate: `${SITE_URL}/technologies?q={search_term_string}`
+            },
+            'query-input': 'required name=search_term_string'
         }
     };
 }
@@ -299,7 +321,7 @@ export function buildArticleSchema(article = {}) {
             ? {
                   '@type': article.authorType || 'Person',
                   name: article.authorName,
-                  url: article.authorUrl || SITE_HOME_URL
+                  url: article.authorUrl || `${SITE_URL}/editorial-guidelines`
               }
             : {
                   '@id': `${SITE_URL}/#organization`
@@ -321,6 +343,14 @@ export function buildArticleSchema(article = {}) {
     }
     if (article.articleBody) {
         schema.articleBody = article.articleBody;
+    }
+    if (Array.isArray(article.citations) && article.citations.length > 0) {
+        const validCitations = article.citations
+            .map(c => (typeof c === 'string' ? c : c?.url))
+            .filter(u => typeof u === 'string' && u.startsWith('https://'));
+        if (validCitations.length > 0) {
+            schema.citation = validCitations;
+        }
     }
 
     return schema;
@@ -372,7 +402,7 @@ export function buildSoftwareApplicationSchema(options = {}) {
         url: SITE_HOME_URL,
         description: OFFICIAL_DESCRIPTION,
         applicationCategory: 'EducationalApplication',
-        applicationSubCategory: 'Technology Learning & Skill Assessment Platform',
+        applicationSubCategory: BRAND_CATEGORY,
         operatingSystem: 'Web, Android',
         softwareVersion: APP_VERSION,
         identifier: ANDROID_PACKAGE_NAME,
@@ -384,11 +414,11 @@ export function buildSoftwareApplicationSchema(options = {}) {
         inLanguage: 'en',
         image: LOGO_URL,
         featureList: [
-            'Practice technology-related multiple-choice (MCQ) quizzes',
-            'Practice published technology question banks available in the current quiz catalog',
-            'Explore interactive browser-based coding and typing games',
-            'Track quiz performance, accuracy, and saved progress',
-            'Earn score-based certificates and share earned certificates on LinkedIn'
+            'Programming quizzes and technology knowledge testing with instant answer explanations',
+            'Hands-on coding practice across published frontend, backend, database, and mobile tracks',
+            'Interactive coding and developer typing games for debugging, logic, and SQL practice',
+            'Quiz-based skill assessment with saved cross-platform progress and accuracy tracking',
+            'Score-based completion certificates with unique verification IDs where currently supported'
         ],
         author: {
             '@id': `${SITE_URL}/#organization`
@@ -497,6 +527,82 @@ export function buildCredentialSchema({ url = `${SITE_URL}/certificate/view`, cr
 }
 
 /**
+ * Course Schema strictly for qualifying structured educational offerings (multi-session technology learning tracks).
+ */
+export function buildCourseSchema({ url = SITE_HOME_URL, course = {} } = {}) {
+    if (!course || typeof course !== 'object') return null;
+    const name = typeof course.name === 'string' ? course.name.trim() : '';
+    const description = typeof course.description === 'string' ? course.description.trim() : '';
+    if (!name || !description) return null;
+
+    const pageUrl = normalizeCanonicalUrl(course.url || url);
+    const schema = {
+        '@type': 'Course',
+        '@id': `${pageUrl}#course`,
+        name,
+        description,
+        url: pageUrl,
+        inLanguage: 'en',
+        isAccessibleForFree: true,
+        provider: {
+            '@id': `${SITE_URL}/#organization`
+        },
+        offers: {
+            '@type': 'Offer',
+            category: 'Free',
+            price: '0',
+            priceCurrency: 'USD'
+        },
+        hasCourseInstance: {
+            '@type': 'CourseInstance',
+            courseMode: 'online',
+            courseWorkload: course.courseWorkload || 'PT1H'
+        }
+    };
+
+    if (course.educationalLevel) {
+        schema.educationalLevel = course.educationalLevel;
+    }
+    if (Array.isArray(course.teaches) && course.teaches.length > 0) {
+        schema.teaches = course.teaches.filter(Boolean);
+    }
+    if (course.about) {
+        schema.about = course.about;
+    }
+
+    return schema;
+}
+
+/**
+ * FAQPage Schema strictly for pages displaying visible, verified Q&A items.
+ */
+export function buildFaqPageSchema({ url = SITE_HOME_URL, faqs = [] } = {}) {
+    if (!Array.isArray(faqs) || faqs.length === 0) return null;
+    const validFaqs = faqs
+        .filter(item => item && typeof item.question === 'string' && item.question.trim() && typeof item.answer === 'string' && item.answer.trim())
+        .map(item => ({
+            '@type': 'Question',
+            name: item.question.trim(),
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.answer.trim()
+            }
+        }));
+    if (validFaqs.length === 0) return null;
+    const pageUrl = normalizeCanonicalUrl(url);
+    return {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        url: pageUrl,
+        inLanguage: 'en',
+        isPartOf: {
+            '@id': `${SITE_URL}/#website`
+        },
+        mainEntity: validFaqs
+    };
+}
+
+/**
  * Assembles a deduplicated JSON-LD @graph for a page configuration.
  */
 export function buildPageStructuredData({
@@ -509,9 +615,11 @@ export function buildPageStructuredData({
     includeApplicationSchema = false,
     softwareApplication = null,
     article = null,
+    course = null,
     profile = null,
     itemList = null,
     credential = null,
+    faqs = null,
     datePublished,
     dateModified,
     disableStructuredData = false
@@ -575,12 +683,31 @@ export function buildPageStructuredData({
         }
     }
 
+    // Course Schema strictly for qualifying structured educational tracks
+    if (course && typeof course === 'object' && course.name) {
+        const courseNode = buildCourseSchema({ url: pageUrl, course });
+        if (courseNode) {
+            graph.push(courseNode);
+            if (!mainEntityId) {
+                mainEntityId = courseNode['@id'];
+            }
+        }
+    }
+
     // Verified Certificate Credential if present on page
     if (credential && typeof credential === 'object' && credential.name) {
         const credentialNode = buildCredentialSchema({ url: pageUrl, credential });
         if (credentialNode) {
             graph.push(credentialNode);
             mainEntityId = credentialNode['@id'];
+        }
+    }
+
+    // FAQPage Schema only when visible Q&A items are supplied
+    if (Array.isArray(faqs) && faqs.length > 0) {
+        const faqNode = buildFaqPageSchema({ url: pageUrl, faqs });
+        if (faqNode) {
+            graph.push(faqNode);
         }
     }
 
@@ -780,9 +907,36 @@ export function validateStructuredData(jsonLd) {
             }
         }
 
+        if (node['@type'] === 'Course') {
+            if (!node.name || !node.description) {
+                errors.push('Course schema requires name and description.');
+            }
+            if (!node.provider) {
+                errors.push('Course schema requires a provider.');
+            }
+        }
+
         if (node['@type'] === 'ProfilePage') {
             if (!node.mainEntity || node.mainEntity['@type'] !== 'Person' || !node.mainEntity.name) {
                 errors.push('ProfilePage schema requires a Person mainEntity with a name.');
+            }
+        }
+
+        if (node['@type'] === 'FAQPage') {
+            if (!Array.isArray(node.mainEntity) || node.mainEntity.length === 0) {
+                errors.push('FAQPage schema must contain a non-empty mainEntity Question array.');
+            } else {
+                node.mainEntity.forEach((q, idx) => {
+                    if (
+                        q['@type'] !== 'Question' ||
+                        !q.name ||
+                        !q.acceptedAnswer ||
+                        q.acceptedAnswer['@type'] !== 'Answer' ||
+                        !q.acceptedAnswer.text
+                    ) {
+                        errors.push(`Invalid FAQPage Question at index ${idx}.`);
+                    }
+                });
             }
         }
     }

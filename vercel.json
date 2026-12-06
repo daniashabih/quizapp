@@ -6,10 +6,21 @@
   "functions": {
     "api/index.js": {
       "maxDuration": 60,
-      "includeFiles": "{dist/{404.html,**/*.html},node_modules/{.prisma/client/**,@prisma/client/**,pdfjs-dist/{legacy/build/*.mjs,standard_fonts/**},tesseract.js/src/worker-script/**,tesseract.js-core/*lstm.{js,wasm},@tesseract.js-data/eng/4.0.0_best_int/**}}"
+      "includeFiles": "{dist/404.html,dist/**/*.html,node_modules/{.prisma/client/**,@prisma/client/**,pdfjs-dist/{legacy/build/*.mjs,standard_fonts/**},tesseract.js/src/worker-script/**,tesseract.js-core/*lstm.{js,wasm},@tesseract.js-data/eng/4.0.0_best_int/**}}"
     }
   },
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "hangbug.com"
+        }
+      ],
+      "destination": "https://www.hangbug.com/:path*",
+      "permanent": true
+    },
     {
       "source": "/sitemap",
       "destination": "/sitemap.xml",
@@ -88,6 +99,106 @@
     {
       "source": "/technologies/programming-logic",
       "destination": "/technologies/programming-fundamentals",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/agile-and-devops",
+      "destination": "/technologies/agile-devops",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/sqlserver",
+      "destination": "/technologies/sql-server",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/mui",
+      "destination": "/technologies/material-ui",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/materialui",
+      "destination": "/technologies/material-ui",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/node",
+      "destination": "/technologies/nodejs",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/node.js",
+      "destination": "/technologies/nodejs",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/expressjs",
+      "destination": "/technologies/nodejs",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/powerbi",
+      "destination": "/technologies/power-bi",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/ts",
+      "destination": "/technologies/typescript",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/next.js",
+      "destination": "/technologies/nextjs",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/next",
+      "destination": "/technologies/nextjs",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/tailwind",
+      "destination": "/technologies/tailwindcss",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/tailwind-css",
+      "destination": "/technologies/tailwindcss",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/angularjs",
+      "destination": "/technologies/angular",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/vuejs",
+      "destination": "/technologies/vue",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/vue.js",
+      "destination": "/technologies/vue",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/mssql",
+      "destination": "/technologies/sql-server",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/express",
+      "destination": "/technologies/nodejs",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/c-sharp",
+      "destination": "/technologies/csharp",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/dotnet",
+      "destination": "/technologies/csharp",
       "permanent": true
     },
     {
@@ -201,6 +312,15 @@
       ]
     },
     {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/branding/(.*)",
       "headers": [
         {
@@ -209,7 +329,7 @@
         },
         {
           "key": "Cache-Control",
-          "value": "public, max-age=604800"
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
         }
       ]
     },
@@ -299,6 +419,23 @@
       ]
     },
     {
+      "source": "/brand-facts.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
       "source": "/.well-known/assetlinks.json",
       "headers": [
         {
@@ -327,6 +464,184 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/dashboard",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/dashboard/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/quiz/(start|result)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/(login|signup|register|forgot-password|reset-password|delete-account)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/reset-password/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/certificate/view",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/leaderboard/full",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/(certificate/view|delete-account|leaderboard/full|login|register|signup|forgot-password|reset-password|quiz/start|quiz/result)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/(dashboard|admin|reset-password)/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/(dashboard|admin)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -339,7 +654,7 @@
       "destination": "/api/index.js"
     },
     {
-      "source": "/((?!api(?:/|$)|assets/|branding/|favicon|apple-touch-icon|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|ads\\.txt|app-ads\\.txt|manifest\\.json|404\\.html|.*\\..*).*)",
+      "source": "/((?!api(?:/|$)|assets/|branding/|favicon|apple-touch-icon|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|brand-facts\\.json|ads\\.txt|app-ads\\.txt|manifest\\.json|404\\.html|.*\\..*).*)",
       "destination": "/api/index.js?__hangbug_route=/$1"
     }
   ]

@@ -26,6 +26,14 @@ const {
     resolveCoreFallbackMeta,
     renderPublicPageHtml
 } = require('../_utils/publicPageSeoRenderer');
+const {
+    AEO_QUESTIONS,
+    getAeoQuestionBySlug
+} = require('../_data/aeoQuestionsData');
+const {
+    renderCompleteQuestionsHubHtml,
+    renderCompleteQuestionDetailHtml
+} = require('../_utils/aeoSeoRenderer');
 
 const BASE_URL = 'https://www.hangbug.com';
 const ROOT_DIR = path.resolve(__dirname, '../..');
@@ -35,26 +43,36 @@ const CORE_PUBLIC_ROUTES = [
     { loc: '/technologies', changefreq: 'daily', priority: '0.9', lastmod: '2026-11-18T12:28:38.000Z' },
     { loc: '/games', changefreq: 'daily', priority: '0.9', lastmod: '2026-11-17T15:52:06.672Z' },
     { loc: '/leaderboard', changefreq: 'daily', priority: '0.8', lastmod: '2026-11-13T14:09:48.000Z' },
-    { loc: '/about', changefreq: 'monthly', priority: '0.7', lastmod: '2026-11-10T14:11:47.000Z' },
+    { loc: '/about', changefreq: 'monthly', priority: '0.7', lastmod: '2026-12-04T12:00:00.000Z' },
+    { loc: '/editorial-guidelines', changefreq: 'monthly', priority: '0.7', lastmod: '2026-12-04T12:00:00.000Z' },
     { loc: '/contact', changefreq: 'monthly', priority: '0.7', lastmod: '2026-11-26T12:32:16.000Z' },
-    { loc: '/privacy-policy', changefreq: 'monthly', priority: '0.6', lastmod: '2026-11-26T12:32:16.000Z' },
-    { loc: '/terms', changefreq: 'monthly', priority: '0.6', lastmod: '2026-11-26T12:32:16.000Z' },
-    { loc: '/blog', changefreq: 'daily', priority: '0.9', lastmod: '2026-11-18T17:14:26.781Z' }
+    { loc: '/privacy-policy', changefreq: 'monthly', priority: '0.6', lastmod: '2026-12-04T12:00:00.000Z' },
+    { loc: '/terms', changefreq: 'monthly', priority: '0.6', lastmod: '2026-12-04T12:00:00.000Z' },
+    { loc: '/blog', changefreq: 'daily', priority: '0.9', lastmod: '2026-12-04T12:00:00.000Z' },
+    { loc: '/questions', changefreq: 'weekly', priority: '0.9', lastmod: '2026-12-04T12:00:00.000Z' }
 ];
 
 const TECHNOLOGY_GUIDE_CONFIGS = [
     { slug: 'html', matchers: ['html', 'html & css'], defaultPopulated: true, fallbackLastmod: '2026-11-10T13:23:06.010Z' },
-    { slug: 'css', matchers: ['css', 'html & css'], defaultPopulated: true, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
     { slug: 'javascript', matchers: ['javascript', 'php, xml json, laravel, mysql, javascript'], defaultPopulated: true, fallbackLastmod: '2026-11-17T19:00:28.190Z' },
     { slug: 'react', matchers: ['react.js', 'react'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
     { slug: 'php', matchers: ['php', 'php, xml json, laravel, mysql, javascript'], defaultPopulated: true, fallbackLastmod: '2026-11-17T19:00:28.190Z' },
     { slug: 'laravel', matchers: ['laravel', 'php, xml json, laravel, mysql, javascript'], defaultPopulated: true, fallbackLastmod: '2026-11-17T19:00:28.190Z' },
     { slug: 'mysql', matchers: ['mysql', 'php, xml json, laravel, mysql, javascript'], defaultPopulated: true, fallbackLastmod: '2026-11-17T19:00:28.190Z' },
     { slug: 'mongodb', matchers: ['mongodb', 'mongo db'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
-    { slug: 'flutter', matchers: ['flutter'], defaultPopulated: true, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
     { slug: 'dart', matchers: ['dart'], defaultPopulated: true, fallbackLastmod: '2026-11-11T12:35:09.075Z' },
     { slug: 'python', matchers: ['python'], defaultPopulated: true, fallbackLastmod: '2026-08-18T11:28:57.074Z' },
-    { slug: 'programming-fundamentals', matchers: ['programming fundamentals', 'programming logic', 'oop', 'dsa'], defaultPopulated: true, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
+    { slug: 'agile-devops', matchers: ['agile & devops', 'agile and devops'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'sql-server', matchers: ['sql server'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'azure', matchers: ['azure', 'microsoft azure'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'seo', matchers: ['seo'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'material-ui', matchers: ['material ui', 'materialui', 'mui'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'nodejs', matchers: ['express js and node js', 'express js & node js', 'node.js', 'nodejs', 'express.js'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'excel', matchers: ['excel', 'microsoft excel'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'power-bi', matchers: ['power bi', 'powerbi'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
+    { slug: 'css', matchers: ['css', 'html & css'], defaultPopulated: false, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
+    { slug: 'flutter', matchers: ['flutter'], defaultPopulated: false, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
+    { slug: 'programming-fundamentals', matchers: ['programming fundamentals', 'programming logic', 'oop', 'dsa'], defaultPopulated: false, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
     { slug: 'typescript', matchers: ['typescript', 'ts'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
     { slug: 'nextjs', matchers: ['next.js', 'nextjs', 'next js'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
     { slug: 'docker', matchers: ['docker'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
@@ -66,7 +84,8 @@ const TECHNOLOGY_GUIDE_CONFIGS = [
     { slug: 'vue', matchers: ['vue', 'vue.js', 'vuejs', 'vue js'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
     { slug: 'django', matchers: ['django'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
     { slug: 'bootstrap', matchers: ['bootstrap'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
-    { slug: 'wordpress', matchers: ['wordpress', 'word press'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' }
+    { slug: 'wordpress', matchers: ['wordpress', 'word press'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'csharp', matchers: ['c#', 'csharp', 'c sharp'], defaultPopulated: false, fallbackLastmod: '2026-12-04T12:00:00.000Z' }
 ];
 
 const PUBLIC_ROUTES = [
@@ -142,7 +161,14 @@ const BLOG_SLUGS = [
     'javascript-fundamentals-beginners-guide',
     'php-programming-beginners-guide',
     'laravel-basics-mvc-architecture',
-    'flutter-dart-mobile-app-development'
+    'flutter-dart-mobile-app-development',
+    'html-interview-questions-and-answers',
+    'javascript-programming-concepts',
+    'php-fundamentals-explained',
+    'laravel-interview-preparation',
+    'mysql-practice-questions-guide',
+    'csharp-programming-fundamentals',
+    'flutter-dart-learning-resources'
 ];
 
 const DEFAULT_BLOG_LASTMODS = {
@@ -151,7 +177,14 @@ const DEFAULT_BLOG_LASTMODS = {
     'javascript-fundamentals-beginners-guide': '2026-11-18T11:20:14.512Z',
     'php-programming-beginners-guide': '2026-11-18T11:20:16.092Z',
     'laravel-basics-mvc-architecture': '2026-11-18T11:20:16.347Z',
-    'flutter-dart-mobile-app-development': '2026-11-18T11:20:14.814Z'
+    'flutter-dart-mobile-app-development': '2026-11-18T11:20:14.814Z',
+    'html-interview-questions-and-answers': '2026-12-02T10:00:00.000Z',
+    'javascript-programming-concepts': '2026-12-02T10:00:00.000Z',
+    'php-fundamentals-explained': '2026-12-02T10:00:00.000Z',
+    'laravel-interview-preparation': '2026-12-02T10:00:00.000Z',
+    'mysql-practice-questions-guide': '2026-12-02T10:00:00.000Z',
+    'csharp-programming-fundamentals': '2026-12-02T10:00:00.000Z',
+    'flutter-dart-learning-resources': '2026-12-02T10:00:00.000Z'
 };
 
 const REDIRECT_OR_EXCLUDED_SITEMAP_PATHS = new Set([
@@ -169,6 +202,26 @@ const REDIRECT_OR_EXCLUDED_SITEMAP_PATHS = new Set([
     '/technologies/css3',
     '/technologies/fundamentals',
     '/technologies/programming-logic',
+    '/technologies/agile-and-devops',
+    '/technologies/sqlserver',
+    '/technologies/mui',
+    '/technologies/materialui',
+    '/technologies/node',
+    '/technologies/node.js',
+    '/technologies/expressjs',
+    '/technologies/express',
+    '/technologies/powerbi',
+    '/technologies/ts',
+    '/technologies/next.js',
+    '/technologies/next',
+    '/technologies/tailwind',
+    '/technologies/tailwind-css',
+    '/technologies/angularjs',
+    '/technologies/vuejs',
+    '/technologies/vue.js',
+    '/technologies/mssql',
+    '/technologies/c-sharp',
+    '/technologies/dotnet',
     '/games/coding-memory-match',
     '/games/csharp-complete-the-code',
     '/games/complete-the-code-csharp',
@@ -255,7 +308,7 @@ function buildSitemapXml(extraSlugs = [], extraBlogSlugs = [], options = {}) {
         ? options.techEntriesOverride
         : Array.isArray(options?.categoriesWithStats)
             ? resolvePopulatedTechnologyRoutes(options.categoriesWithStats)
-            : [];
+            : PUBLIC_ROUTES.filter(r => r.loc.startsWith('/technologies/'));
 
     const gameEntries = Array.isArray(options?.gameEntriesOverride)
         ? options.gameEntriesOverride
@@ -302,6 +355,10 @@ function buildSitemapXml(extraSlugs = [], extraBlogSlugs = [], options = {}) {
     const latestGameMs = gameEntries.reduce((max, g) => Math.max(max, new Date(g.lastmod).getTime() || 0), 0);
     const latestBlogMs = blogEntries.reduce((max, b) => Math.max(max, new Date(b.lastmod).getTime() || 0), 0);
     const latestTechMs = techRoutes.reduce((max, t) => Math.max(max, new Date(t.lastmod).getTime() || 0), 0);
+    const latestQuestionMs = AEO_QUESTIONS.reduce(
+        (max, q) => Math.max(max, new Date(q.updatedAt || q.publishedAt || 0).getTime() || 0),
+        0
+    );
 
     const resolvedCoreRoutes = CORE_PUBLIC_ROUTES.map(r => {
         let lastmod = routeLastmodOverrides[r.loc] || r.lastmod;
@@ -312,6 +369,8 @@ function buildSitemapXml(extraSlugs = [], extraBlogSlugs = [], options = {}) {
                 lastmod = new Date(latestBlogMs).toISOString();
             } else if (r.loc === '/technologies' && latestTechMs > 0) {
                 lastmod = new Date(latestTechMs).toISOString();
+            } else if (r.loc === '/questions' && latestQuestionMs > 0) {
+                lastmod = new Date(latestQuestionMs).toISOString();
             }
         }
         return { ...r, lastmod: toIsoLastmod(lastmod, r.lastmod) };
@@ -334,6 +393,12 @@ function buildSitemapXml(extraSlugs = [], extraBlogSlugs = [], options = {}) {
         ...blogEntries.map(b => ({
             loc: `/blog/${b.slug}`,
             lastmod: toIsoLastmod(b.lastmod),
+            changefreq: 'weekly',
+            priority: '0.8'
+        })),
+        ...AEO_QUESTIONS.map(q => ({
+            loc: `/questions/${q.slug}`,
+            lastmod: toIsoLastmod(q.updatedAt || q.publishedAt, '2026-12-01T11:00:00.000Z'),
             changefreq: 'weekly',
             priority: '0.8'
         }))
@@ -360,10 +425,88 @@ function buildSitemapXml(extraSlugs = [], extraBlogSlugs = [], options = {}) {
 }
 
 function buildRobotsTxt() {
-    return `# Hangbug Robots Policy
-# https://www.hangbug.com
+    const privateDisallows = [
+        'Disallow: /api/',
+        'Disallow: /admin',
+        'Disallow: /admin/',
+        'Disallow: /dashboard',
+        'Disallow: /dashboard/',
+        'Disallow: /login',
+        'Disallow: /signup',
+        'Disallow: /register',
+        'Disallow: /forgot-password',
+        'Disallow: /reset-password',
+        'Disallow: /reset-password/',
+        'Disallow: /quiz/start',
+        'Disallow: /quiz/result'
+    ].join('\n');
+
+    return `# HANGBUG Robots & AI Crawler Policy
+# Website: https://www.hangbug.com/
+# Category: Programming Education and Coding Practice Platform
+# Policy: Search and AI discovery crawlers are welcomed on public educational pages.
+# Bulk model-training crawlers are restricted, and private quizzes, user dashboards,
+# authentication flows, and backend APIs are strictly disallowed for all crawlers.
 
 User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+Allow: /favicon.ico
+Allow: /favicon-32x32.png
+Allow: /favicon-48x48.png
+Allow: /favicon.png
+Allow: /apple-touch-icon.png
+Allow: /branding/
+# Disallow private user dashboards, admin pages, active quiz sessions, authentication endpoints and APIs
+${privateDisallows}
+
+# =============================================================================
+# Search & AI Discovery Crawlers (Allowed on public content; private routes blocked)
+# =============================================================================
+
+# OpenAI ChatGPT Search discovery (distinct from GPTBot training)
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+${privateDisallows}
+
+# OpenAI user-initiated live retrieval
+User-agent: ChatGPT-User
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+${privateDisallows}
+
+# Perplexity AI search discovery
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+${privateDisallows}
+
+# Microsoft Bing & Microsoft Copilot search discovery
+User-agent: Bingbot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+${privateDisallows}
+
+# Anthropic search discovery
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+${privateDisallows}
+
+User-agent: Googlebot-Image
 Allow: /
 Allow: /favicon.ico
 Allow: /favicon-32x32.png
@@ -371,29 +514,25 @@ Allow: /favicon-48x48.png
 Allow: /favicon.png
 Allow: /apple-touch-icon.png
 Allow: /branding/
+${privateDisallows}
 
-# Disallow private user dashboards, admin pages, authentication endpoints and APIs
-Disallow: /api/
-Disallow: /admin
-Disallow: /admin/
-Disallow: /dashboard
-Disallow: /dashboard/
-Disallow: /login
-Disallow: /signup
-Disallow: /register
-Disallow: /forgot-password
-Disallow: /reset-password
-Disallow: /reset-password/
-Disallow: /quiz/start
-Disallow: /quiz/result
+# =============================================================================
+# AI Model-Training Crawlers (Restricted to protect proprietary question banks
+# and original curriculum; does NOT block Google Search / AI Overviews or
+# ChatGPT Search / Perplexity / Copilot discovery crawlers above)
+# =============================================================================
 
-User-agent: Googlebot-Image
-Allow: /favicon.ico
-Allow: /favicon-32x32.png
-Allow: /favicon-48x48.png
-Allow: /favicon.png
-Allow: /apple-touch-icon.png
-Allow: /branding/
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
 
 # Canonical Sitemap
 Sitemap: ${BASE_URL}/sitemap.xml
@@ -504,6 +643,7 @@ const STATIC_PREFIXES = [
     '/sitemap.xml',
     '/llms.txt',
     '/llms-full.txt',
+    '/brand-facts.json',
     '/ads.txt',
     '/app-ads.txt',
     '/manifest.json'
@@ -514,9 +654,11 @@ const KNOWN_EXACT_ROUTES = new Set([
     '/technologies',
     '/games',
     '/blog',
+    '/questions',
     '/leaderboard',
     '/leaderboard/full',
     '/about',
+    '/editorial-guidelines',
     '/contact',
     '/privacy-policy',
     '/terms',
@@ -528,13 +670,16 @@ const KNOWN_EXACT_ROUTES = new Set([
     '/forgot-password',
     '/reset-password',
     '/admin',
+    '/admin/book-quiz-generator',
     '/admin/knowledge-base',
     '/admin/verification-reports',
     '/admin/ai-controls',
     '/dashboard',
     '/dashboard/technologies',
+    '/dashboard/technologies/level',
     '/dashboard/quizzes',
     '/dashboard/certificates',
+    '/dashboard/games',
     '/dashboard/leaderboard',
     '/dashboard/leaderboard/full',
     '/dashboard/profile',
@@ -550,9 +695,11 @@ const TECH_SLUGS = new Set([
     'mysql', 'mongodb', 'flutter', 'dart', 'python', 'programming-fundamentals',
     'typescript', 'nextjs', 'docker', 'sql', 'tailwindcss', 'git',
     'github', 'angular', 'vue', 'django', 'bootstrap', 'wordpress',
+    'agile-devops', 'sql-server', 'azure', 'seo', 'material-ui', 'nodejs', 'excel', 'power-bi', 'csharp',
     // Aliases
     'reactjs', 'react.js', 'js', 'html5', 'css3', 'fundamentals', 'programming-logic',
-    'ts', 'next.js', 'next', 'tailwind', 'tailwind-css', 'angularjs', 'vuejs', 'vue.js'
+    'ts', 'next.js', 'next', 'tailwind', 'tailwind-css', 'angularjs', 'vuejs', 'vue.js',
+    'agile-and-devops', 'sqlserver', 'mssql', 'mui', 'materialui', 'node', 'node.js', 'express', 'expressjs', 'powerbi', 'c-sharp', 'dotnet'
 ]);
 
 const GAME_ALIAS_SLUGS = new Set([
@@ -591,13 +738,16 @@ const NOINDEX_EXACT_ROUTES = new Set([
     '/certificate/view',
     '/leaderboard/full',
     '/admin',
+    '/admin/book-quiz-generator',
     '/admin/knowledge-base',
     '/admin/verification-reports',
     '/admin/ai-controls',
     '/dashboard',
     '/dashboard/technologies',
+    '/dashboard/technologies/level',
     '/dashboard/quizzes',
     '/dashboard/certificates',
+    '/dashboard/games',
     '/dashboard/leaderboard',
     '/dashboard/leaderboard/full',
     '/dashboard/profile',
@@ -661,17 +811,17 @@ const SEO_DASHBOARD_SECTION_META = {
 
 const NOINDEX_ROUTE_META = {
     '/login': {
-        title: 'Sign In to Your Developer Account — Hangbug Quizzes',
+        title: 'Sign In: Free Interactive Quizzes & Certificates | Hangbug',
         description: 'Sign in to your Hangbug developer account to save quiz progress, track streaks, and earn verified programming certificates.',
         h1: 'Sign In to Your Hangbug Coding Account'
     },
     '/register': {
-        title: 'Sign Up Free: Coding Quizzes & Certificates | Hangbug',
+        title: 'Sign Up Free: Interactive Quizzes & Certificates | Hangbug',
         description: 'Create your free Hangbug account to practice technology quizzes, play coding games, and build verifiable software engineering credentials.',
         h1: 'Create Your Free Hangbug Developer Account'
     },
     '/signup': {
-        title: 'Sign Up Free: Coding Quizzes & Certificates | Hangbug',
+        title: 'Sign Up Free: Interactive Quizzes & Certificates | Hangbug',
         description: 'Create your free Hangbug account to practice technology quizzes, play coding games, and build verifiable software engineering credentials.',
         h1: 'Create Your Free Hangbug Developer Account'
     },
@@ -701,7 +851,7 @@ const NOINDEX_ROUTE_META = {
         h1: 'Delete Your Hangbug Account & Data'
     },
     '/certificate/view': {
-        title: 'Free Coding Certificates: Earn & Verify Online | Hangbug',
+        title: 'Earn Free Interactive Quiz Certificates Online | Hangbug',
         description: 'Verify the authenticity of Hangbug developer completion certificates by credential ID.',
         h1: 'Hangbug Developer Certificate Verification & Credential Lookup'
     },
@@ -726,7 +876,7 @@ const NOINDEX_ROUTE_META = {
         h1: 'Your Hangbug Learning Progress & Quiz History'
     },
     '/dashboard/technologies': {
-        title: 'Dashboard Practice Quizzes & Tech Tracks — Hangbug',
+        title: 'Dashboard: Free Interactive Quizzes & Practice | Hangbug',
         description: 'Browse programming language and framework tracks inside your Hangbug dashboard.',
         h1: 'Dashboard Technology Quizzes & Practice Tracks'
     },
@@ -769,6 +919,11 @@ const NOINDEX_ROUTE_META = {
         title: 'Admin Console: Questions & Platform Control — Hangbug',
         description: 'Manage Hangbug quizzes, coding games, blog tutorials, AI verification, and platform settings.',
         h1: 'Hangbug Platform & Content Administration'
+    },
+    '/admin/book-quiz-generator': {
+        title: 'Admin Book Quiz Generator — Hangbug',
+        description: 'Generate structured multiple-choice programming quizzes from technical books and chapters.',
+        h1: 'Book-to-Quiz Assessment Generator'
     },
     '/admin/knowledge-base': {
         title: 'Admin Knowledge Base & PDF RAG Library — Hangbug',
@@ -843,9 +998,12 @@ function buildSsrStructuredData(structuredData, options = {}) {
 function buildGameRouteMeta(canonicalSlug, game, structuredData, descriptionText = null) {
     const cleanCanonicalSlug = String(canonicalSlug || game.slug || '').trim().toLowerCase();
     const gameTitle = formatGameSeoTitle(game.title, game.category);
-    const gameDesc = descriptionText !== null ? descriptionText : (game.description || '');
-    const canonicalPath = `/games/${cleanCanonicalSlug}`;
     const richGameMeta = GAMES_SEO_MAP.get(cleanCanonicalSlug);
+    const rawDesc = String(descriptionText !== null ? descriptionText : (game.description || '')).trim();
+    const gameDesc = rawDesc.length >= 110
+        ? rawDesc
+        : (richGameMeta?.description || rawDesc || 'Play interactive coding and typing games on Hangbug to strengthen programming logic and developer typing speed.');
+    const canonicalPath = `/games/${cleanCanonicalSlug}`;
     const softwareApplication = {
         slug: cleanCanonicalSlug,
         name: game.title,
@@ -958,12 +1116,22 @@ function resolveConfigPageMeta(cleanPath, seoConfig, structuredData) {
     const h1 = ensureDistinctH1(cfg.h1, cfg.title);
 
     let breadcrumbs;
+    let itemList = null;
+    let course = null;
     if (cleanPath.startsWith('/technologies/') && cfg.name) {
         breadcrumbs = [
             { name: 'Home', path: '/' },
             { name: 'Technologies', path: '/technologies' },
             { name: `${cfg.name} Quizzes`, path: canonicalPath }
         ];
+        course = {
+            name: `${cfg.name} Interactive Practice Track`,
+            description: cfg.description || `Structured multi-session ${cfg.name} quizzes and hands-on coding practice on Hangbug.`,
+            url: canonicalPath,
+            educationalLevel: 'Beginner to Intermediate',
+            about: cfg.name,
+            teaches: Array.isArray(cfg.h3s) ? cfg.h3s : []
+        };
     } else if (canonicalPath === '/technologies') {
         breadcrumbs = [
             { name: 'Home', path: '/' },
@@ -978,7 +1146,7 @@ function resolveConfigPageMeta(cleanPath, seoConfig, structuredData) {
             itemList = {
                 name: 'Hangbug Coding & Typing Games',
                 description: cfg.description || '',
-                items: GAMES_SEO_LIST.map(g => ({
+                items: GAMES_SEO_LIST.slice(0, 14).map(g => ({
                     name: g.name,
                     url: `https://www.hangbug.com/games/${g.slug}`,
                     description: g.description
@@ -994,10 +1162,14 @@ function resolveConfigPageMeta(cleanPath, seoConfig, structuredData) {
         schemaType: 'WebPage',
         breadcrumbs,
         includeApplicationSchema: canonicalPath === '/' || canonicalPath === '/games',
-        itemList: null
+        itemList,
+        course
     });
 
     return {
+        slug: cfg.slug || '',
+        name: cfg.name || '',
+        path: canonicalPath,
         title: cfg.title,
         description: cfg.description || '',
         canonicalPath,
@@ -1008,6 +1180,7 @@ function resolveConfigPageMeta(cleanPath, seoConfig, structuredData) {
         h2s: Array.isArray(cfg.h2s) ? cfg.h2s : [],
         h3s: Array.isArray(cfg.h3s) ? cfg.h3s : [],
         internalLinks: Array.isArray(cfg.internalLinks) ? cfg.internalLinks : [],
+        faqs: Array.isArray(cfg.faqs) ? cfg.faqs : [],
         includeApplicationSchema: canonicalPath === '/' || canonicalPath === '/games',
         jsonLd
     };
@@ -1016,16 +1189,36 @@ function resolveConfigPageMeta(cleanPath, seoConfig, structuredData) {
 function renderSemanticPageBodyHtml(meta) {
     const h1Text = ensureDistinctH1(meta.h1, meta.title);
     const intro = meta.introContent || meta.description || '';
+    const topicLabel = meta.primaryKeyword || h1Text || 'programming practice';
     const h2s = Array.isArray(meta.h2s) ? meta.h2s : [];
     const h3s = Array.isArray(meta.h3s) ? meta.h3s : [];
+    const secondaryKeywords = Array.isArray(meta.secondaryKeywords) ? meta.secondaryKeywords : [];
     const links = Array.isArray(meta.internalLinks) ? meta.internalLinks : [];
 
+    const summaryTopics = h3s.length > 0 ? h3s : secondaryKeywords;
+    const sectionParagraphs = [
+        intro || `Build practical developer proficiency in ${topicLabel} through structured self-assessment, code analysis, and instant technical feedback.`,
+        summaryTopics.length > 0
+            ? `Key learning outcomes covered in this track include ${summaryTopics.join(', ')}. Each focused session breaks concepts into manageable practice blocks with clear explanations.`
+            : `Focused practice sessions organize ${topicLabel} into clear modules so learners can review explanations, verify outputs, and steadily raise accuracy.`,
+        `Reinforce conceptual recall with browser-based coding puzzles, bug-spotting exercises, output prediction, and developer typing challenges synchronized across web and Android.`,
+        `Continue your learning path across related Hangbug technology tracks, step-by-step tutorials, and interactive practice games.`
+    ];
+
     const sectionsHtml = h2s.length > 0
-        ? h2s.map(h2 => `<section class="space-y-2"><h2 class="text-xl font-bold">${escapeHtmlText(h2)}</h2><p class="text-sm leading-relaxed">${escapeHtmlText(intro)}</p></section>`).join('\n')
+        ? h2s.map((h2, idx) => `<section class="space-y-2"><h2 class="text-xl font-bold">${escapeHtmlText(h2)}</h2><p class="text-sm leading-relaxed">${escapeHtmlText(sectionParagraphs[idx] || sectionParagraphs[sectionParagraphs.length - 1])}</p></section>`).join('\n')
         : '';
 
-    const subSectionsHtml = h3s.length > 0
-        ? `<section class="space-y-2">${h3s.map(h3 => `<h3 class="text-base font-semibold">${escapeHtmlText(h3)}</h3>`).join('\n')}</section>`
+    const subSectionsHtml = summaryTopics.length > 0
+        ? `<section class="space-y-2"><h2 class="text-xl font-bold">Core Learning Outcomes</h2><ul class="list-disc pl-5 space-y-1.5 text-sm">${summaryTopics.map(item => `<li><strong>${escapeHtmlText(item)}:</strong> Applied questions and practical code reasoning designed to strengthen real-world understanding.</li>`).join('\n')}</ul></section>`
+        : '';
+
+    const pageFaqs = Array.isArray(meta.faqs) ? meta.faqs : [];
+    const faqHtml = pageFaqs.length > 0
+        ? `<section class="space-y-2">
+        <h2 class="text-xl font-bold">Frequently Asked Questions</h2>
+        ${pageFaqs.map(f => `<h3 class="text-base font-semibold">${escapeHtmlText(f.question)}</h3><p class="text-sm leading-relaxed">${escapeHtmlText(f.answer)}</p>`).join('\n        ')}
+    </section>`
         : '';
 
     const linksHtml = links.length > 0
@@ -1037,6 +1230,7 @@ function renderSemanticPageBodyHtml(meta) {
         ${intro ? `<p class="text-base leading-relaxed">${escapeHtmlText(intro)}</p>` : ''}
         ${sectionsHtml}
         ${subSectionsHtml}
+        ${faqHtml}
         ${linksHtml}
     </main>`;
 }
@@ -1095,6 +1289,11 @@ function isKnownAppRoute(pathname) {
         const sub = clean.slice('/blog/'.length);
         if (!sub || sub.includes('/')) return false;
         return BLOG_SLUGS.includes(sub.toLowerCase());
+    }
+    if (clean.startsWith('/questions/')) {
+        const sub = clean.slice('/questions/'.length);
+        if (!sub || sub.includes('/')) return false;
+        return Boolean(getAeoQuestionBySlug(sub));
     }
     if (clean.startsWith('/reset-password/')) {
         const token = clean.slice('/reset-password/'.length);
@@ -1254,7 +1453,9 @@ async function getPublishedTechnologyStatus(cleanPath, seoConfig) {
     const slug = cleanPath.slice('/technologies/'.length);
     const technology = seoConfig?.getTechnologySeoBySlug?.(slug);
     if (!technology) return null;
-    if (!isMongoUriConfigured(process.env.MONGODB_URI)) return null;
+    const guideEntry = TECHNOLOGY_GUIDE_CONFIGS.find(g => g.slug === technology.slug);
+    const fallbackPopulated = guideEntry ? Boolean(guideEntry.defaultPopulated) : false;
+    if (!isMongoUriConfigured(process.env.MONGODB_URI)) return fallbackPopulated;
 
     const matchNames = technology.categoryMatcher || [technology.name];
     const { getCategoryVariations } = require('../_utils/categoryMatching');
@@ -1284,7 +1485,7 @@ async function getPublishedTechnologyStatus(cleanPath, seoConfig) {
         return stats.some(item => Number(item?._count?._all || 0) > 0);
     } catch (error) {
         console.error('[Technology Availability Check Error]:', error.message);
-        return null;
+        return fallbackPopulated;
     }
 }
 
@@ -1294,6 +1495,37 @@ async function resolveAppRoute(pathname) {
     const clean = normalizePathname(pathname);
     if (!clean) {
         return { statusCode: 404, noindex: true, cleanPath: '/' };
+    }
+
+    // Questions Hub (/questions) & Direct-Answer Question Detail (/questions/:slug)
+    if (clean === '/questions') {
+        return {
+            statusCode: 200,
+            noindex: false,
+            cleanPath: '/questions',
+            meta: {
+                isQuestionsHub: true
+            }
+        };
+    }
+
+    if (clean.startsWith('/questions/')) {
+        const sub = clean.slice('/questions/'.length).toLowerCase();
+        if (!sub || sub.includes('/')) {
+            return { statusCode: 404, noindex: true, cleanPath: clean };
+        }
+        const aeoQuestion = getAeoQuestionBySlug(sub);
+        if (!aeoQuestion) {
+            return { statusCode: 404, noindex: true, cleanPath: clean };
+        }
+        return {
+            statusCode: 200,
+            noindex: false,
+            cleanPath: `/questions/${aeoQuestion.slug}`,
+            meta: {
+                aeoQuestion
+            }
+        };
     }
 
     // Blog index (/blog) — resolve actual published blog catalog
@@ -1435,6 +1667,8 @@ async function resolveAppRoute(pathname) {
         if (!sub || sub.includes('/')) {
             return { statusCode: 404, noindex: true, cleanPath: clean };
         }
+        let dbGameChecked = false;
+        let dbGamePopulated = false;
         try {
             if (isMongoUriConfigured(process.env.MONGODB_URI)) {
                 const prisma = require('../_config/prisma');
@@ -1451,6 +1685,7 @@ async function resolveAppRoute(pathname) {
                             }
                         })
                     ).catch(() => null);
+                    dbGameChecked = true;
 
                     if (game) {
                         if (game.isPublished !== true) {
@@ -1472,44 +1707,53 @@ async function resolveAppRoute(pathname) {
                             meta: buildGameRouteMeta(canonicalSlug, game, structuredData, game.description || '')
                         };
                     }
+
+                    const totalGamesInDb = await withTimeout(prisma.game.count(), 2000).catch(() => 0);
+                    dbGamePopulated = totalGamesInDb > 0;
                 }
             }
         } catch {
             // Fall through to model fallback / alias resolution if DB check fails
+            dbGameChecked = false;
         }
 
         const GameModel = require('../_models/gameModel');
         const aliasMeta = GameModel.GAME_ALIASES && GameModel.GAME_ALIASES[sub];
-        if (aliasMeta) {
+        if (aliasMeta && String(aliasMeta.baseSlug || '').toLowerCase() !== sub) {
             const targetSlug = String(aliasMeta.baseSlug || sub).trim().toLowerCase();
+            const isExtraTargetUnpublished = dbGameChecked && dbGamePopulated && RUNTIME_EXTRA_GAME_SLUGS.has(targetSlug);
+            const routeMeta = buildGameRouteMeta(
+                targetSlug,
+                aliasMeta,
+                structuredData,
+                aliasMeta.description || ''
+            );
             return {
                 statusCode: 200,
-                noindex: false,
+                noindex: isExtraTargetUnpublished,
                 cleanPath: clean,
                 fromDb: false,
-                meta: buildGameRouteMeta(
-                    targetSlug,
-                    aliasMeta,
-                    structuredData,
-                    aliasMeta.description || ''
-                )
+                meta: isExtraTargetUnpublished ? { ...routeMeta, jsonLd: null } : routeMeta
             };
         }
 
         const fallbackGame = (GameModel.INITIAL_GAMES || []).find(g => g.slug === sub && g.isPublished !== false);
         if (fallbackGame) {
             const canonicalFallbackSlug = String(fallbackGame.slug || sub).trim().toLowerCase();
+            // Keep indexability strictly aligned with sitemap eligibility: runtime extra games not published in live DB remain playable (HTTP 200) but noindex
+            const isUnlistedExtraGame = dbGameChecked && dbGamePopulated && RUNTIME_EXTRA_GAME_SLUGS.has(canonicalFallbackSlug);
+            const routeMeta = buildGameRouteMeta(
+                canonicalFallbackSlug,
+                fallbackGame,
+                structuredData,
+                fallbackGame.description || ''
+            );
             return {
                 statusCode: 200,
-                noindex: false,
+                noindex: isUnlistedExtraGame,
                 cleanPath: `/games/${canonicalFallbackSlug}`,
                 fromDb: false,
-                meta: buildGameRouteMeta(
-                    canonicalFallbackSlug,
-                    fallbackGame,
-                    structuredData,
-                    fallbackGame.description || ''
-                )
+                meta: isUnlistedExtraGame ? { ...routeMeta, jsonLd: null } : routeMeta
             };
         }
     }
@@ -1601,6 +1845,14 @@ function renderStatusHtml(resolution = { statusCode: 404, noindex: true }) {
             jsonLd: null,
             bodyHtml: renderVisible404BodyHtml()
         });
+    }
+
+    if (resolution.meta && resolution.meta.aeoQuestion) {
+        return renderCompleteQuestionDetailHtml(baseHtml, resolution.meta.aeoQuestion);
+    }
+
+    if (resolution.meta && resolution.meta.isQuestionsHub) {
+        return renderCompleteQuestionsHubHtml(baseHtml);
     }
 
     if (resolution.meta && resolution.meta.article) {
@@ -1701,7 +1953,7 @@ function renderStatusHtml(resolution = { statusCode: 404, noindex: true }) {
     return renderPublicPageHtml(baseHtml, {
         path: indexablePath,
         canonicalPath: indexablePath,
-        title: 'Hangbug — Interactive Tech Quizzes & Coding Games',
+        title: 'Hangbug: Free Interactive Quizzes, Practice & Certificates',
         robots: robotsDirective,
         omitCanonical: false,
         omitJsonLd: false,

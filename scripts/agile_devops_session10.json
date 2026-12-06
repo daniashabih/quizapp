@@ -1,0 +1,669 @@
+{
+  "category": "Agile & DevOps",
+  "session": 10,
+  "title": "Session 10: Agile Process Models - I",
+  "shortTitle": "Agile Process Models - I",
+  "totalQuestions": 60,
+  "questions": [
+    {
+      "questionText": "ASD focuses on:",
+      "options": [
+        "Rapid creation, application and evolution of software systems",
+        "Heavy planning",
+        "Documentation",
+        "Hardware design"
+      ],
+      "correctAnswer": "Rapid creation, application and evolution of software systems",
+      "explanation": "The correct answer is A) Rapid creation, application and evolution of software systems. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "ASD was derived from:",
+      "options": [
+        "Waterfall",
+        "Rapid Application Development",
+        "V-model",
+        "Spiral"
+      ],
+      "correctAnswer": "Rapid Application Development",
+      "explanation": "The correct answer is B) Rapid Application Development. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Iterations in ASD are called:",
+      "options": [
+        "Sprints",
+        "Adaptive cycles",
+        "Phases",
+        "Time-boxes"
+      ],
+      "correctAnswer": "Adaptive cycles",
+      "explanation": "The correct answer is B) Adaptive cycles. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "The adaptive life cycle has how many main phases?",
+      "options": [
+        "Three",
+        "Four",
+        "Two",
+        "Five"
+      ],
+      "correctAnswer": "Three",
+      "explanation": "The correct answer is A) Three. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "The three phases of the ASD life cycle are:",
+      "options": [
+        "Speculate, Collaborate, Learn",
+        "Plan, Do, Check",
+        "Think, Build, Ship",
+        "Explore, Plan, Release"
+      ],
+      "correctAnswer": "Speculate, Collaborate, Learn",
+      "explanation": "The correct answer is A) Speculate, Collaborate, Learn. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "How many main steps are there in the Speculate phase?",
+      "options": [
+        "Four",
+        "Three",
+        "Five",
+        "Six"
+      ],
+      "correctAnswer": "Five",
+      "explanation": "The correct answer is C) Five. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "For a larger project, initiation takes about:",
+      "options": [
+        "One year",
+        "Two to three weeks",
+        "One hour",
+        "Two days"
+      ],
+      "correctAnswer": "Two to three weeks",
+      "explanation": "The correct answer is B) Two to three weeks. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "In ASD, the project time-box is fixed based on:",
+      "options": [
+        "Scope, requirements, estimates and resource availability",
+        "Team name",
+        "Fixed budget only",
+        "Colour"
+      ],
+      "correctAnswer": "Scope, requirements, estimates and resource availability",
+      "explanation": "The correct answer is A) Scope, requirements, estimates and resource availability. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "ASD projects work best with:",
+      "options": [
+        "One-day iterations",
+        "One-year iterations",
+        "Six-month iterations",
+        "Two-week iterations"
+      ],
+      "correctAnswer": "Two-week iterations",
+      "explanation": "The correct answer is D) Two-week iterations. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Similar to the Sprint Goal in Scrum, in ASD the team develops:",
+      "options": [
+        "A contract",
+        "A budget",
+        "A theme for each iteration",
+        "A defect list"
+      ],
+      "correctAnswer": "A theme for each iteration",
+      "explanation": "The correct answer is C) A theme for each iteration. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "In ASD, who decides the priority of features?",
+      "options": [
+        "The tester",
+        "The project manager",
+        "The customer",
+        "The vendor"
+      ],
+      "correctAnswer": "The customer",
+      "explanation": "The correct answer is C) The customer. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "In the Collaborate phase, collaboration is based on:",
+      "options": [
+        "Trust and respect",
+        "Secrecy",
+        "Hierarchy",
+        "Contracts"
+      ],
+      "correctAnswer": "Trust and respect",
+      "explanation": "The correct answer is A) Trust and respect. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Who is included in collaboration in ASD?",
+      "options": [
+        "Only customers",
+        "Customer, development team, consultants and vendors",
+        "Only developers",
+        "Only managers"
+      ],
+      "correctAnswer": "Customer, development team, consultants and vendors",
+      "explanation": "The correct answer is B) Customer, development team, consultants and vendors. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "How many things are learned at the end of each ASD iteration?",
+      "options": [
+        "Four",
+        "Three",
+        "Two",
+        "Five"
+      ],
+      "correctAnswer": "Four",
+      "explanation": "The correct answer is A) Four. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "ASD recommends which group for customer feedback?",
+      "options": [
+        "Marketing group",
+        "Customer focus group",
+        "Vendor group",
+        "Test group"
+      ],
+      "correctAnswer": "Customer focus group",
+      "explanation": "The correct answer is B) Customer focus group. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Second priority in ASD learning is:",
+      "options": [
+        "Technical quality",
+        "People review",
+        "Status",
+        "Budget"
+      ],
+      "correctAnswer": "Technical quality",
+      "explanation": "The correct answer is A) Technical quality. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "In ASD, mini retrospectives help to review:",
+      "options": [
+        "Budget",
+        "Hardware",
+        "Contract",
+        "People and process"
+      ],
+      "correctAnswer": "People and process",
+      "explanation": "The correct answer is D) People and process. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "The end of each iteration in ASD is marked by:",
+      "options": [
+        "Contracts",
+        "Completed deliverables",
+        "Documents",
+        "Completed features"
+      ],
+      "correctAnswer": "Completed features",
+      "explanation": "The correct answer is D) Completed features. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "A disadvantage of ASD is that it is:",
+      "options": [
+        "Not scalable",
+        "Too cheap",
+        "Too fast",
+        "Too well documented"
+      ],
+      "correctAnswer": "Not scalable",
+      "explanation": "The correct answer is A) Not scalable. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "DSDM provides a framework for developing systems that meet:",
+      "options": [
+        "Unlimited time",
+        "Only cost constraints",
+        "No constraints",
+        "Rigid time constraints through incremental prototyping"
+      ],
+      "correctAnswer": "Rigid time constraints through incremental prototyping",
+      "explanation": "The correct answer is D) Rigid time constraints through incremental prototyping. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "DSDM is a ______ method.",
+      "options": [
+        "Waterfall",
+        "Prototype",
+        "Spiral",
+        "RAD"
+      ],
+      "correctAnswer": "RAD",
+      "explanation": "The correct answer is D) RAD. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "A typical DSDM project delivers an operational system within:",
+      "options": [
+        "Six months",
+        "Ten years",
+        "Two weeks",
+        "One day"
+      ],
+      "correctAnswer": "Six months",
+      "explanation": "The correct answer is A) Six months. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "According to DSDM, most projects fail because of:",
+      "options": [
+        "Languages",
+        "Budget",
+        "Technology",
+        "People issues rather than technology"
+      ],
+      "correctAnswer": "People issues rather than technology",
+      "explanation": "The correct answer is D) People issues rather than technology. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "How many underlying principles does DSDM have?",
+      "options": [
+        "Five",
+        "Twelve",
+        "Nine",
+        "Seven"
+      ],
+      "correctAnswer": "Nine",
+      "explanation": "The correct answer is C) Nine. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Which is a DSDM principle?",
+      "options": [
+        "Active user involvement is essential",
+        "Testing at the end",
+        "Documents first",
+        "No changes allowed"
+      ],
+      "correctAnswer": "Active user involvement is essential",
+      "explanation": "The correct answer is A) Active user involvement is essential. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "In DSDM, the essential criterion for acceptance of deliverables is:",
+      "options": [
+        "Budget",
+        "Time",
+        "Compliance to business purpose",
+        "Documentation"
+      ],
+      "correctAnswer": "Compliance to business purpose",
+      "explanation": "The correct answer is C) Compliance to business purpose. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "In DSDM, all changes during development are:",
+      "options": [
+        "Final",
+        "Irreversible",
+        "Forbidden",
+        "Reversible"
+      ],
+      "correctAnswer": "Reversible",
+      "explanation": "The correct answer is D) Reversible. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "In DSDM, testing is:",
+      "options": [
+        "Skipped",
+        "Integrated throughout the life cycle",
+        "Outsourced",
+        "Done at the end"
+      ],
+      "correctAnswer": "Integrated throughout the life cycle",
+      "explanation": "The correct answer is B) Integrated throughout the life cycle. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "In DSDM, what is fixed and what is allowed to change?",
+      "options": [
+        "Requirements fixed; time changes",
+        "All change",
+        "Time and resources fixed; requirements change",
+        "All fixed"
+      ],
+      "correctAnswer": "Time and resources fixed; requirements change",
+      "explanation": "The correct answer is C) Time and resources fixed; requirements change. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "The most important technique used in the DSDM feasibility study phase is:",
+      "options": [
+        "Surveys",
+        "Workshops",
+        "Prototyping",
+        "Contracts"
+      ],
+      "correctAnswer": "Workshops",
+      "explanation": "The correct answer is B) Workshops. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Deliverables of the Feasibility Study include the Feasibility Report, Feasibility Prototype, Global Outline Plan and:",
+      "options": [
+        "Risk Log",
+        "Contract",
+        "Test Plan",
+        "Release Notes"
+      ],
+      "correctAnswer": "Risk Log",
+      "explanation": "The correct answer is A) Risk Log. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "In the Business Study phase, requirements are prioritized and grouped into:",
+      "options": [
+        "A feasibility report",
+        "A contract",
+        "A risk log",
+        "A requirement list"
+      ],
+      "correctAnswer": "A requirement list",
+      "explanation": "The correct answer is D) A requirement list. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "In the Functional Model Iteration, requirements are converted into:",
+      "options": [
+        "Final product",
+        "Test cases only",
+        "Contracts",
+        "A functional model and prototype"
+      ],
+      "correctAnswer": "A functional model and prototype",
+      "explanation": "The correct answer is D) A functional model and prototype. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "The Design and Build Iteration integrates functional components and addresses:",
+      "options": [
+        "Business study",
+        "Training",
+        "Non-functional requirements",
+        "Contracts"
+      ],
+      "correctAnswer": "Non-functional requirements",
+      "explanation": "The correct answer is C) Non-functional requirements. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Which DSDM role has the ultimate power to make decisions and is responsible for funds?",
+      "options": [
+        "Tester",
+        "Scribe",
+        "Visionary",
+        "Executive Sponsor / Project Champion"
+      ],
+      "correctAnswer": "Executive Sponsor / Project Champion",
+      "explanation": "The correct answer is D) Executive Sponsor / Project Champion. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Which DSDM role possesses the most accurate perception of business objectives and initializes the project?",
+      "options": [
+        "Developer",
+        "Scribe",
+        "Ambassador user",
+        "Visionary"
+      ],
+      "correctAnswer": "Visionary",
+      "explanation": "The correct answer is D) Visionary. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Which DSDM role is a representative of the user community who provides feedback to developers?",
+      "options": [
+        "Facilitator",
+        "Ambassador user",
+        "Tester",
+        "Visionary"
+      ],
+      "correctAnswer": "Ambassador user",
+      "explanation": "The correct answer is B) Ambassador user. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Which DSDM role records requirements, agreements and decisions?",
+      "options": [
+        "Tester",
+        "Scribe",
+        "Facilitator",
+        "Developer"
+      ],
+      "correctAnswer": "Scribe",
+      "explanation": "The correct answer is B) Scribe. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Which DSDM role manages the progress of workshops?",
+      "options": [
+        "Tester",
+        "Visionary",
+        "Facilitator",
+        "Scribe"
+      ],
+      "correctAnswer": "Facilitator",
+      "explanation": "The correct answer is C) Facilitator. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Which DSDM role ensures that the team works effectively as a whole?",
+      "options": [
+        "Developer",
+        "Technical coordinator",
+        "Scribe",
+        "Team leader"
+      ],
+      "correctAnswer": "Team leader",
+      "explanation": "The correct answer is D) Team leader. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Which DSDM technique uses time-boxes where traditional methods use milestones?",
+      "options": [
+        "Workshop",
+        "MoSCoW",
+        "Prototyping",
+        "Time-boxing"
+      ],
+      "correctAnswer": "Time-boxing",
+      "explanation": "The correct answer is D) Time-boxing. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "MoSCoW rules are used to:",
+      "options": [
+        "Estimate cost",
+        "Test code",
+        "Assign roles",
+        "Weigh the importance of requirements"
+      ],
+      "correctAnswer": "Weigh the importance of requirements",
+      "explanation": "The correct answer is D) Weigh the importance of requirements. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "In MoSCoW, features that are important but can be omitted if time is short are:",
+      "options": [
+        "Must have",
+        "Could have",
+        "Want to have",
+        "Should have"
+      ],
+      "correctAnswer": "Should have",
+      "explanation": "The correct answer is D) Should have. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "In MoSCoW, features that add functional enhancements and can be reassigned to a later time-box are:",
+      "options": [
+        "Won't have",
+        "Could have",
+        "Must have",
+        "Should have"
+      ],
+      "correctAnswer": "Could have",
+      "explanation": "The correct answer is B) Could have. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Which MoSCoW category contains features of little value for a limited group of users?",
+      "options": [
+        "Should have",
+        "Want to have",
+        "Must have",
+        "Could have"
+      ],
+      "correctAnswer": "Want to have",
+      "explanation": "The correct answer is B) Want to have. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Which DSDM prototype ensures the product's ability to perform under load?",
+      "options": [
+        "Performance prototype",
+        "Capability prototype",
+        "Business prototype",
+        "Usability prototype"
+      ],
+      "correctAnswer": "Performance prototype",
+      "explanation": "The correct answer is A) Performance prototype. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "A disadvantage of DSDM is:",
+      "options": [
+        "Slow delivery",
+        "High cost of licensing",
+        "Poor visibility",
+        "No user involvement"
+      ],
+      "correctAnswer": "High cost of licensing",
+      "explanation": "The correct answer is B) High cost of licensing. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Crystal methodologies are based on the belief that:",
+      "options": [
+        "Tools matter most",
+        "Different projects call for different methodologies",
+        "All projects need the same method",
+        "Documentation matters most"
+      ],
+      "correctAnswer": "Different projects call for different methodologies",
+      "explanation": "The correct answer is B) Different projects call for different methodologies. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Crystal methodologies categorize projects according to size and:",
+      "options": [
+        "Colour",
+        "Location",
+        "Criticality of the system",
+        "Budget"
+      ],
+      "correctAnswer": "Criticality of the system",
+      "explanation": "The correct answer is C) Criticality of the system. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Core Crystal philosophy is credited to:",
+      "options": [
+        "Jeff Sutherland",
+        "Ken Schwaber",
+        "Kent Beck",
+        "Alistair Cockburn"
+      ],
+      "correctAnswer": "Alistair Cockburn",
+      "explanation": "The correct answer is D) Alistair Cockburn. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Crystal requires incremental development with increments of:",
+      "options": [
+        "Two years",
+        "Six months",
+        "Four months or less",
+        "One year"
+      ],
+      "correctAnswer": "Four months or less",
+      "explanation": "The correct answer is C) Four months or less. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Crystal teams must hold:",
+      "options": [
+        "Only retrospectives at end",
+        "Annual meetings",
+        "No workshops",
+        "Pre and post-increment reflection workshops"
+      ],
+      "correctAnswer": "Pre and post-increment reflection workshops",
+      "explanation": "The correct answer is D) Pre and post-increment reflection workshops. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Which Crystal technique converts a base methodology into a starter methodology?",
+      "options": [
+        "Time-boxing",
+        "MoSCoW",
+        "Reflection workshop",
+        "Methodology tuning"
+      ],
+      "correctAnswer": "Methodology tuning",
+      "explanation": "The correct answer is D) Methodology tuning. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Crystal Yellow is for teams of:",
+      "options": [
+        "8 or fewer",
+        "20-50",
+        "50-100",
+        "10-20 people"
+      ],
+      "correctAnswer": "10-20 people",
+      "explanation": "The correct answer is D) 10-20 people. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Crystal Orange is for teams of:",
+      "options": [
+        "50-100",
+        "20-50 people",
+        "10-20",
+        "Over 100"
+      ],
+      "correctAnswer": "20-50 people",
+      "explanation": "The correct answer is B) 20-50 people. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Crystal Diamond and Sapphire are used for:",
+      "options": [
+        "Small projects",
+        "Critical projects where human life could be at risk",
+        "Prototype",
+        "Hobby projects"
+      ],
+      "correctAnswer": "Critical projects where human life could be at risk",
+      "explanation": "The correct answer is B) Critical projects where human life could be at risk. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "How many common properties exist among members of the Crystal family?",
+      "options": [
+        "Eight",
+        "Six",
+        "Five",
+        "Seven"
+      ],
+      "correctAnswer": "Seven",
+      "explanation": "The correct answer is D) Seven. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "Which is a Crystal property?",
+      "options": [
+        "Heavy documentation",
+        "Strict hierarchy",
+        "Manual builds",
+        "Osmotic communication"
+      ],
+      "correctAnswer": "Osmotic communication",
+      "explanation": "The correct answer is D) Osmotic communication. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "In Crystal, \"Focus\" includes a two-hour uninterrupted period and assigning a developer to a project for a minimum of:",
+      "options": [
+        "Two weeks",
+        "Two hours",
+        "Two days",
+        "Two months"
+      ],
+      "correctAnswer": "Two days",
+      "explanation": "The correct answer is C) Two days. (Agile Process Models - I)"
+    },
+    {
+      "questionText": "\"Easy access to expert users\" in Crystal suggests a meeting with an expert user at least:",
+      "options": [
+        "Once a week for a minimum of two hours",
+        "Once a month",
+        "Once a year",
+        "Never"
+      ],
+      "correctAnswer": "Once a week for a minimum of two hours",
+      "explanation": "The correct answer is A) Once a week for a minimum of two hours. (Agile Process Models - I)"
+    }
+  ]
+}

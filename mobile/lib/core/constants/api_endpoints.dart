@@ -55,7 +55,10 @@ class ApiEndpoints {
   // Admin Specific
   static const String adminUsers = '/admin/users';
   static const String adminTechnologies = '/admin/technologies';
+  static const String adminDisableEmptyCategories = '/admin/technologies/disable-empty';
   static const String adminQuestions = '/admin/questions';
+  static const String adminQuestionCoverage = '/admin/questions/coverage';
+  static const String adminSeedHighDemand = '/admin/questions/seed-high-demand';
   static const String adminCertificates = '/admin/certificates';
   static const String adminResults = '/admin/results';
 
@@ -111,9 +114,31 @@ class ApiEndpoints {
   static const String adminAiTest = '/admin/ai/test';
   static const String adminAiCacheClear = '/admin/ai/cache/clear';
 
+  // Admin PDF Book -> Session-Wise AI MCQ Generator
+  static const String adminBookQuizJobs = '/admin/book-quiz/jobs';
+  static const String adminBookQuizUpload = '/admin/book-quiz/jobs/upload';
+  static const String adminBookQuizInitUpload = '/admin/book-quiz/jobs/init-upload';
+  static String adminBookQuizJob(String id) => '/admin/book-quiz/jobs/$id';
+  static String adminBookQuizUploadPart(String id) => '/admin/book-quiz/jobs/$id/upload-part';
+  static String adminBookQuizFinalizeUpload(String id) => '/admin/book-quiz/jobs/$id/finalize-upload';
+  static String adminBookQuizExtractStep(String id) => '/admin/book-quiz/jobs/$id/extract-step';
+  static String adminBookQuizStart(String id) => '/admin/book-quiz/jobs/$id/start';
+  static String adminBookQuizStep(String id) => '/admin/book-quiz/jobs/$id/step';
+  static String adminBookQuizPause(String id) => '/admin/book-quiz/jobs/$id/pause';
+  static String adminBookQuizResume(String id) => '/admin/book-quiz/jobs/$id/resume';
+  static String adminBookQuizRetrySession(String id, int sessionNumber) =>
+      '/admin/book-quiz/jobs/$id/sessions/$sessionNumber/retry';
+  static String adminBookQuizQuestions(String id) => '/admin/book-quiz/jobs/$id/questions';
+  static String adminBookQuizUpdateQuestion(String id, int sessionNumber, String uid) =>
+      '/admin/book-quiz/jobs/$id/sessions/$sessionNumber/questions/$uid';
+  static String adminBookQuizUploadQuestions(String id) => '/admin/book-quiz/jobs/$id/upload-questions';
+  static String adminBookQuizCancel(String id) => '/admin/book-quiz/jobs/$id/cancel';
+
   // Admin SEO & Growth Studio
   static const String adminSeoDashboard = '/admin/seo/dashboard';
   static const String adminSeoAuditRun = '/admin/seo/audit/run';
+  static const String adminSeoFixEmptyCategories =
+      '/admin/seo/fix-empty-categories';
   static const String adminSeoAiVisibilityRefresh =
       '/admin/seo/ai-visibility/refresh';
   static const String adminSeoPageSpeedRun = '/admin/seo/pagespeed/run';
@@ -128,4 +153,11 @@ class ApiEndpoints {
   static const String adminSeoSettings = '/admin/seo/settings';
   static const String adminSeoTestIntegration = '/admin/seo/integrations/test';
   static const String adminSeoImportBacklinks = '/admin/seo/backlinks/import';
+
+  // Answer Engine Optimization (AEO) — Programming Q&A & FAQs
+  static const String aeoQuestions = '/aeo/questions';
+  static String aeoQuestionBySlug(String slug) =>
+      '/aeo/questions/${Uri.encodeComponent(slug)}';
+  static String aeoFaqs(String pageKey) =>
+      '/aeo/faqs/${Uri.encodeComponent(pageKey)}';
 }

@@ -1,0 +1,669 @@
+{
+  "category": "Agile & DevOps",
+  "session": 13,
+  "title": "Session 13: Introduction to DevOps and Configuration Management",
+  "shortTitle": "Introduction to DevOps and Configuration Management",
+  "totalQuestions": 60,
+  "questions": [
+    {
+      "questionText": "DevOps stands for:",
+      "options": [
+        "Design and Operations",
+        "Deployment and Optimization",
+        "Development and Operations",
+        "Development and Orchestration"
+      ],
+      "correctAnswer": "Development and Operations",
+      "explanation": "The correct answer is C) Development and Operations. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "DevOps refers to the common practices and rules followed by:",
+      "options": [
+        "Only users",
+        "Only managers",
+        "Software developers and IT professionals while communicating",
+        "Only testers"
+      ],
+      "correctAnswer": "Software developers and IT professionals while communicating",
+      "explanation": "The correct answer is C) Software developers and IT professionals while communicating. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "How many values does DevOps have?",
+      "options": [
+        "Six",
+        "Five",
+        "Four",
+        "Three"
+      ],
+      "correctAnswer": "Four",
+      "explanation": "The correct answer is C) Four. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "The four DevOps values are:",
+      "options": [
+        "Plan, Build, Test, Deploy",
+        "Speed, Quality, Cost, Scope",
+        "People, Process, Tools, Cost",
+        "Culture, Automation, Measurement, Sharing"
+      ],
+      "correctAnswer": "Culture, Automation, Measurement, Sharing",
+      "explanation": "The correct answer is D) Culture, Automation, Measurement, Sharing. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Which is a DevOps principle?",
+      "options": [
+        "Manual deployments",
+        "Testing at the end only",
+        "The entire product cycle should be automated",
+        "Teams work in silos"
+      ],
+      "correctAnswer": "The entire product cycle should be automated",
+      "explanation": "The correct answer is C) The entire product cycle should be automated. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "In DevOps, software is developed and tested in:",
+      "options": [
+        "An isolated lab",
+        "A developer laptop only",
+        "A production-similar environment",
+        "A sandbox only"
+      ],
+      "correctAnswer": "A production-similar environment",
+      "explanation": "The correct answer is C) A production-similar environment. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "In DevOps, each module is:",
+      "options": [
+        "Tested at the end",
+        "Never tested",
+        "Tested by customer",
+        "Continuously tested for quality and output"
+      ],
+      "correctAnswer": "Continuously tested for quality and output",
+      "explanation": "The correct answer is D) Continuously tested for quality and output. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "In DevOps, developers are expected to:",
+      "options": [
+        "Try to fix issues on their own rather than depending on others",
+        "Ignore issues",
+        "Always wait for ops",
+        "Hand off all issues"
+      ],
+      "correctAnswer": "Try to fix issues on their own rather than depending on others",
+      "explanation": "The correct answer is A) Try to fix issues on their own rather than depending on others. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "An effective way to reduce deployment errors is to:",
+      "options": [
+        "Perform smaller deployments frequently",
+        "Skip deployments",
+        "Perform large deployments rarely",
+        "Deploy manually"
+      ],
+      "correctAnswer": "Perform smaller deployments frequently",
+      "explanation": "The correct answer is A) Perform smaller deployments frequently. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Without DevOps, manual deployment and lack of automated testing can lead to:",
+      "options": [
+        "Technical debt and loss of coordination",
+        "Higher quality",
+        "Faster delivery",
+        "No issues"
+      ],
+      "correctAnswer": "Technical debt and loss of coordination",
+      "explanation": "The correct answer is A) Technical debt and loss of coordination. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Organizations using DevOps typically have:",
+      "options": [
+        "No change",
+        "Great performance and profitability compared to those that do not",
+        "Slower growth",
+        "Lower profit"
+      ],
+      "correctAnswer": "Great performance and profitability compared to those that do not",
+      "explanation": "The correct answer is B) Great performance and profitability compared to those that do not. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Moving toward DevOps is a:",
+      "options": [
+        "Impossible one",
+        "Smooth and gradual process",
+        "Instant",
+        "Overnight switch"
+      ],
+      "correctAnswer": "Smooth and gradual process",
+      "explanation": "The correct answer is B) Smooth and gradual process. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "The \"Culture\" challenge in DevOps suggests DevOps should be treated as:",
+      "options": [
+        "A sudden change",
+        "A revolution",
+        "A trend",
+        "An evolution rather than a revolution"
+      ],
+      "correctAnswer": "An evolution rather than a revolution",
+      "explanation": "The correct answer is D) An evolution rather than a revolution. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "To adopt DevOps gradually, organizations should:",
+      "options": [
+        "Replace all teams",
+        "Apply to the entire model at once",
+        "Remodel a small product of an existing application first",
+        "Avoid pilots"
+      ],
+      "correctAnswer": "Remodel a small product of an existing application first",
+      "explanation": "The correct answer is C) Remodel a small product of an existing application first. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "The \"Test Automation\" practice in DevOps means testing:",
+      "options": [
+        "Continuously",
+        "Once",
+        "Only manually",
+        "Rarely"
+      ],
+      "correctAnswer": "Continuously",
+      "explanation": "The correct answer is A) Continuously. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "The \"Legacy systems\" challenge suggests moving toward:",
+      "options": [
+        "Newer microservices",
+        "Older infrastructure",
+        "Manual systems",
+        "More mainframes"
+      ],
+      "correctAnswer": "Newer microservices",
+      "explanation": "The correct answer is A) Newer microservices. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "The \"App complexity\" challenge arises because Dev and Ops use:",
+      "options": [
+        "Completely separate toolsets and metrics",
+        "No tools",
+        "Identical metrics",
+        "The same tools"
+      ],
+      "correctAnswer": "Completely separate toolsets and metrics",
+      "explanation": "The correct answer is A) Completely separate toolsets and metrics. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Organizations without a DevOps plan should first create:",
+      "options": [
+        "A clear plan with project milestones and well-defined deliverables",
+        "A budget only",
+        "A tool list",
+        "Nothing"
+      ],
+      "correctAnswer": "A clear plan with project milestones and well-defined deliverables",
+      "explanation": "The correct answer is A) A clear plan with project milestones and well-defined deliverables. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "To manage environments for DevOps, organizations can use:",
+      "options": [
+        "Paper",
+        "Only physical servers",
+        "Cloud sandboxes and other tools",
+        "Spreadsheets"
+      ],
+      "correctAnswer": "Cloud sandboxes and other tools",
+      "explanation": "The correct answer is C) Cloud sandboxes and other tools. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "The \"Tools\" challenge says to avoid:",
+      "options": [
+        "A fragmented toolset",
+        "Cloud",
+        "Open source",
+        "Automation"
+      ],
+      "correctAnswer": "A fragmented toolset",
+      "explanation": "The correct answer is A) A fragmented toolset. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "The \"Executive support\" challenge suggests:",
+      "options": [
+        "Ignoring management",
+        "Reducing funds",
+        "Avoiding meetings",
+        "Seminars and presentations about DevOps benefits"
+      ],
+      "correctAnswer": "Seminars and presentations about DevOps benefits",
+      "explanation": "The correct answer is D) Seminars and presentations about DevOps benefits. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Handovers between teams cause:",
+      "options": [
+        "Expense and delay in the project timeline",
+        "No effect",
+        "Faster delivery",
+        "Lower cost"
+      ],
+      "correctAnswer": "Expense and delay in the project timeline",
+      "explanation": "The correct answer is A) Expense and delay in the project timeline. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "The implementation of different DevOps practices is known as a:",
+      "options": [
+        "Anti-pattern",
+        "Protocol",
+        "Template",
+        "Pattern"
+      ],
+      "correctAnswer": "Pattern",
+      "explanation": "The correct answer is D) Pattern. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "How many areas does the basic DevOps pattern have in the text?",
+      "options": [
+        "Two",
+        "Three",
+        "Five",
+        "Four"
+      ],
+      "correctAnswer": "Four",
+      "explanation": "The correct answer is D) Four. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Which is a DevOps pattern area?",
+      "options": [
+        "Reduce testing",
+        "Remove monitoring",
+        "Extend delivery to production",
+        "Delay releases"
+      ],
+      "correctAnswer": "Extend delivery to production",
+      "explanation": "The correct answer is C) Extend delivery to production. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Which of the following is also a DevOps pattern area?",
+      "options": [
+        "Hide ops data",
+        "Skip planning",
+        "Isolate ops",
+        "Embed Operations knowledge into project"
+      ],
+      "correctAnswer": "Embed Operations knowledge into project",
+      "explanation": "The correct answer is D) Embed Operations knowledge into project. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Agile software development involves:",
+      "options": [
+        "Heavy documentation",
+        "Collaborative discussion among business units and building the product simultaneously",
+        "Isolated teams",
+        "Sequential phases"
+      ],
+      "correctAnswer": "Collaborative discussion among business units and building the product simultaneously",
+      "explanation": "The correct answer is B) Collaborative discussion among business units and building the product simultaneously. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "In Agile, each module is:",
+      "options": [
+        "Tested before it is finalized",
+        "Tested only at the end",
+        "Tested only in production",
+        "Never tested"
+      ],
+      "correctAnswer": "Tested before it is finalized",
+      "explanation": "The correct answer is A) Tested before it is finalized. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "In the Agile methodology, interaction among teams to create product increments is termed:",
+      "options": [
+        "Release",
+        "Sprint",
+        "Kanban",
+        "Scrum"
+      ],
+      "correctAnswer": "Scrum",
+      "explanation": "The correct answer is D) Scrum. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "A series of iterations in Scrum are called:",
+      "options": [
+        "Sprints",
+        "Epics",
+        "Phases",
+        "Releases"
+      ],
+      "correctAnswer": "Sprints",
+      "explanation": "The correct answer is A) Sprints. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "A typical Scrum team consists of:",
+      "options": [
+        "50+",
+        "One to two people",
+        "Five to nine people",
+        "20-30 people"
+      ],
+      "correctAnswer": "Five to nine people",
+      "explanation": "The correct answer is C) Five to nine people. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "In a Scrum team, members are:",
+      "options": [
+        "Divided into BA, Dev, QA",
+        "Introduced by hierarchy",
+        "Not introduced by roles; no one is superior or inferior",
+        "Ranked"
+      ],
+      "correctAnswer": "Not introduced by roles; no one is superior or inferior",
+      "explanation": "The correct answer is C) Not introduced by roles; no one is superior or inferior. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Who knows the exact output of the product as per end users and customers?",
+      "options": [
+        "Tester",
+        "Scrum master",
+        "Developer",
+        "Product owner"
+      ],
+      "correctAnswer": "Product owner",
+      "explanation": "The correct answer is D) Product owner. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Who ensures that the Scrum team is productive and follows the process?",
+      "options": [
+        "Customer",
+        "Product owner",
+        "Tester",
+        "Scrum master"
+      ],
+      "correctAnswer": "Scrum master",
+      "explanation": "The correct answer is D) Scrum master. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "The product backlog lists:",
+      "options": [
+        "Defects",
+        "Costs",
+        "Expected output and features of the product",
+        "Tasks for a sprint"
+      ],
+      "correctAnswer": "Expected output and features of the product",
+      "explanation": "The correct answer is C) Expected output and features of the product. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "The sprint backlog lists:",
+      "options": [
+        "Tasks to be completed in a sprint",
+        "Costs",
+        "Bugs",
+        "All product features"
+      ],
+      "correctAnswer": "Tasks to be completed in a sprint",
+      "explanation": "The correct answer is A) Tasks to be completed in a sprint. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Who arranges the sprint planning meeting?",
+      "options": [
+        "Developers",
+        "Product owner",
+        "Customer",
+        "Scrum master"
+      ],
+      "correctAnswer": "Product owner",
+      "explanation": "The correct answer is B) Product owner. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "In sprint planning, the selected tasks are moved from:",
+      "options": [
+        "Release to backlog",
+        "Sprint backlog to product backlog",
+        "Defects to backlog",
+        "Product backlog to sprint backlog"
+      ],
+      "correctAnswer": "Product backlog to sprint backlog",
+      "explanation": "The correct answer is D) Product backlog to sprint backlog. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "In the daily scrum, members brief about:",
+      "options": [
+        "What they completed yesterday and what they will do today",
+        "Contracts",
+        "Marketing",
+        "Cost"
+      ],
+      "correctAnswer": "What they completed yesterday and what they will do today",
+      "explanation": "The correct answer is A) What they completed yesterday and what they will do today. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "The sprint review meeting is called informal because:",
+      "options": [
+        "It is optional",
+        "It is online only",
+        "No one attends",
+        "Team members do not prepare a formal presentation"
+      ],
+      "correctAnswer": "Team members do not prepare a formal presentation",
+      "explanation": "The correct answer is D) Team members do not prepare a formal presentation. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "In the sprint retrospective, the members discuss:",
+      "options": [
+        "Budget only",
+        "Contracts",
+        "Progress, issues faced and ideas to avoid them in future sprints",
+        "Hiring"
+      ],
+      "correctAnswer": "Progress, issues faced and ideas to avoid them in future sprints",
+      "explanation": "The correct answer is C) Progress, issues faced and ideas to avoid them in future sprints. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Lean is a practice that focuses on:",
+      "options": [
+        "Delaying delivery",
+        "Adding documents",
+        "Value creation by removing waste and non-value-adding factors",
+        "Increasing meetings"
+      ],
+      "correctAnswer": "Value creation by removing waste and non-value-adding factors",
+      "explanation": "The correct answer is C) Value creation by removing waste and non-value-adding factors. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Lean became popular after being implemented by:",
+      "options": [
+        "Honda",
+        "Toyota",
+        "Boeing",
+        "Ford"
+      ],
+      "correctAnswer": "Toyota",
+      "explanation": "The correct answer is B) Toyota. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "SCM stands for:",
+      "options": [
+        "Software Configuration Management",
+        "Software Code Maintenance",
+        "Source Control Monitor",
+        "System Change Manager"
+      ],
+      "correctAnswer": "Software Configuration Management",
+      "explanation": "The correct answer is A) Software Configuration Management. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "SCM is used to:",
+      "options": [
+        "Test code",
+        "Write code",
+        "Control software development changes",
+        "Deploy code"
+      ],
+      "correctAnswer": "Control software development changes",
+      "explanation": "The correct answer is C) Control software development changes. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "SCM can track:",
+      "options": [
+        "Only costs",
+        "Who made changes and where",
+        "Nothing",
+        "Only dates"
+      ],
+      "correctAnswer": "Who made changes and where",
+      "explanation": "The correct answer is B) Who made changes and where. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Which is a function of SCM?",
+      "options": [
+        "Identifies the software product components to be controlled",
+        "Writes tests",
+        "Deploys code",
+        "Hires developers"
+      ],
+      "correctAnswer": "Identifies the software product components to be controlled",
+      "explanation": "The correct answer is A) Identifies the software product components to be controlled. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "SCM ensures developers use:",
+      "options": [
+        "Any version",
+        "The most recent version of the software product",
+        "The oldest version",
+        "A random version"
+      ],
+      "correctAnswer": "The most recent version of the software product",
+      "explanation": "The correct answer is B) The most recent version of the software product. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "SCM's status accounting and audit feature gives:",
+      "options": [
+        "User manuals",
+        "Management a clear view of the software product",
+        "Budget estimates",
+        "Test results only"
+      ],
+      "correctAnswer": "Management a clear view of the software product",
+      "explanation": "The correct answer is B) Management a clear view of the software product. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "A version control system is:",
+      "options": [
+        "A web server",
+        "A database of source code files with monitored access",
+        "A tool for UI design",
+        "A compiler"
+      ],
+      "correctAnswer": "A database of source code files with monitored access",
+      "explanation": "The correct answer is B) A database of source code files with monitored access. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Version control systems enable developers to:",
+      "options": [
+        "Only write code",
+        "Reverse changes and compare different versions",
+        "Only plan",
+        "Only deploy"
+      ],
+      "correctAnswer": "Reverse changes and compare different versions",
+      "explanation": "The correct answer is B) Reverse changes and compare different versions. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Version control ensures who can update source code?",
+      "options": [
+        "Only customers",
+        "Nobody",
+        "Only authorized users/committers",
+        "Anyone"
+      ],
+      "correctAnswer": "Only authorized users/committers",
+      "explanation": "The correct answer is C) Only authorized users/committers. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "The \"Coordinating Teams\" benefit of version control means:",
+      "options": [
+        "Developers can't edit",
+        "Developers share one copy",
+        "No conflict handling",
+        "Each developer works on a copy and conflicts are flagged"
+      ],
+      "correctAnswer": "Each developer works on a copy and conflicts are flagged",
+      "explanation": "The correct answer is D) Each developer works on a copy and conflicts are flagged. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "\"Due diligence\" in version control provides information about:",
+      "options": [
+        "Tests",
+        "Budget",
+        "Ownership of a file and who changed it and when",
+        "Defects"
+      ],
+      "correctAnswer": "Ownership of a file and who changed it and when",
+      "explanation": "The correct answer is C) Ownership of a file and who changed it and when. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Release management is used to:",
+      "options": [
+        "Hire teams",
+        "Estimate cost",
+        "Write code",
+        "Plan and manage the release of builds"
+      ],
+      "correctAnswer": "Plan and manage the release of builds",
+      "explanation": "The correct answer is D) Plan and manage the release of builds. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Agile adoption disrupts:",
+      "options": [
+        "Hardware",
+        "Application release processes",
+        "Naming rules",
+        "Coding standards"
+      ],
+      "correctAnswer": "Application release processes",
+      "explanation": "The correct answer is B) Application release processes. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Artifacts in software development are:",
+      "options": [
+        "Smaller products like use cases, models, design documents and builds",
+        "Only meetings",
+        "Only people",
+        "Only code"
+      ],
+      "correctAnswer": "Smaller products like use cases, models, design documents and builds",
+      "explanation": "The correct answer is A) Smaller products like use cases, models, design documents and builds. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Artifacts help describe the function, architecture and:",
+      "options": [
+        "Marketing",
+        "Design of software",
+        "Hardware cost",
+        "Licenses"
+      ],
+      "correctAnswer": "Design of software",
+      "explanation": "The correct answer is B) Design of software. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Symbolic artifacts are also called:",
+      "options": [
+        "Paper Models",
+        "Golden Plans",
+        "Silver Charts",
+        "Illuminated Scrolls"
+      ],
+      "correctAnswer": "Illuminated Scrolls",
+      "explanation": "The correct answer is D) Illuminated Scrolls. (Introduction to DevOps and Configuration Management)"
+    },
+    {
+      "questionText": "Practical artifacts are:",
+      "options": [
+        "Shown only to sponsors",
+        "Maintained throughout the project",
+        "Discarded at start",
+        "Never used"
+      ],
+      "correctAnswer": "Maintained throughout the project",
+      "explanation": "The correct answer is B) Maintained throughout the project. (Introduction to DevOps and Configuration Management)"
+    }
+  ]
+}

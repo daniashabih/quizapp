@@ -36,7 +36,7 @@ const resolveDashboardRouteTitle = (pathname = '') => {
     if (clean === '/admin/ai-controls') return 'Admin AI Models, Embeddings & Usage — Hangbug';
     if (clean.startsWith('/admin')) return 'Admin Console: Questions & Platform Control — Hangbug';
     if (clean.startsWith('/dashboard/technologies') || clean.startsWith('/dashboard/quizzes')) {
-        return 'Dashboard Practice Quizzes & Tech Tracks — Hangbug';
+        return 'Dashboard: Free Interactive Quizzes & Practice | Hangbug';
     }
     if (clean.startsWith('/dashboard/certificates') || clean.startsWith('/certificates')) {
         return 'My Verified Programming Certificates — Hangbug';

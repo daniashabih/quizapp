@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../core/config/ad_config.dart';
 import '../core/constants/app_colors.dart';
+import '../services/ad_service.dart';
 
 /// A reusable, memory-safe Banner Ad component for Hangbug.
 ///
@@ -26,12 +27,7 @@ class BannerAdWidget extends StatefulWidget {
   /// Optional outer margin around the banner card container.
   final EdgeInsetsGeometry? padding;
 
-  const BannerAdWidget({
-    super.key,
-    this.adUnitId,
-    this.adSize,
-    this.padding,
-  });
+  const BannerAdWidget({super.key, this.adUnitId, this.adSize, this.padding});
 
   @override
   State<BannerAdWidget> createState() => _BannerAdWidgetState();
@@ -51,9 +47,35 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   static const double _innerHorizontalPadding = 6.0;
 
   @override
+  void initState() {
+    super.initState();
+    AdService.canRequestAdsNotifier.addListener(_handleConsentChange);
+  }
+
+  void _handleConsentChange() {
+    if (!AdService.canRequestAdsNotifier.value) {
+      final ad = _bannerAd;
+      _bannerAd = null;
+      ad?.dispose();
+      if (mounted) {
+        setState(() {
+          _isLoaded = false;
+          _isLoading = false;
+        });
+      }
+      return;
+    }
+
+    if (mounted && !_isLoaded && !_isLoading) {
+      _loadBannerAd();
+    }
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (AdConfig.disableAdsForTesting ||
+    if (!AdService.canRequestAdsNotifier.value ||
+        AdConfig.disableAdsForTesting ||
         kIsWeb ||
         (defaultTargetPlatform != TargetPlatform.android &&
             defaultTargetPlatform != TargetPlatform.iOS)) {
@@ -77,14 +99,17 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   }
 
   int _computeTargetAdWidth(double screenWidth) {
-    final rawAvailable = screenWidth -
+    final rawAvailable =
+        screenWidth -
         (_preferredHorizontalMargin * 2) -
         (_innerHorizontalPadding * 2);
     return math.max(320, rawAvailable.truncate());
   }
 
   Future<void> _loadBannerAd() async {
-    if (AdConfig.disableAdsForTesting ||
+    if (!AdService.canRequestAdsNotifier.value ||
+        !AdService.isInitialized ||
+        AdConfig.disableAdsForTesting ||
         kIsWeb ||
         (defaultTargetPlatform != TargetPlatform.android &&
             defaultTargetPlatform != TargetPlatform.iOS)) {
@@ -104,9 +129,10 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
         // Use standard (non-large) anchored adaptive banner size so the ad stays
         // sleek and compact (~50-60dp) instead of taking 100-120dp vertical space.
         // ignore: deprecated_member_use
-        final adaptiveSize = await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
-          availableAdWidth,
-        );
+        final adaptiveSize =
+            await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
+              availableAdWidth,
+            );
         if (adaptiveSize != null &&
             adaptiveSize.height <= _maxAdaptiveBannerHeight) {
           targetSize = adaptiveSize;
@@ -132,7 +158,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (ad) {
-          if (!mounted) {
+          if (!mounted || !AdService.canRequestAdsNotifier.value) {
             ad.dispose();
             return;
           }
@@ -165,8 +191,10 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
             developer.log('Banner ad clicked/opened', name: 'BannerAdWidget'),
         onAdClosed: (ad) =>
             developer.log('Banner ad closed', name: 'BannerAdWidget'),
-        onAdImpression: (ad) =>
-            developer.log('Banner ad impression recorded', name: 'BannerAdWidget'),
+        onAdImpression: (ad) => developer.log(
+          'Banner ad impression recorded',
+          name: 'BannerAdWidget',
+        ),
       ),
     );
 
@@ -175,6 +203,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   void dispose() {
+    AdService.canRequestAdsNotifier.removeListener(_handleConsentChange);
     _bannerAd?.dispose();
     _bannerAd = null;
     super.dispose();
@@ -195,11 +224,15 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     final horizontalMargin = math
         .min(
           _preferredHorizontalMargin,
-          math.max(0.0, (screenWidth - adWidth - (_innerHorizontalPadding * 2) - 2) / 2),
+          math.max(
+            0.0,
+            (screenWidth - adWidth - (_innerHorizontalPadding * 2) - 2) / 2,
+          ),
         )
         .floorToDouble();
 
-    final effectivePadding = widget.padding ??
+    final effectivePadding =
+        widget.padding ??
         EdgeInsets.fromLTRB(horizontalMargin, 4.0, horizontalMargin, 8.0);
 
     return SafeArea(
@@ -211,10 +244,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
             decoration: BoxDecoration(
               color: context.cardBgColor,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: context.borderColor,
-                width: 1,
-              ),
+              border: Border.all(color: context.borderColor, width: 1),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: isDark ? 0.22 : 0.05),

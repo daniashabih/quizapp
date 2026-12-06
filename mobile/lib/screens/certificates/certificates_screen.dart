@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../core/config/app_config.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../core/utils/date_formatter.dart';
 import '../../models/certificate_model.dart';
@@ -29,7 +30,21 @@ class CertificatesScreen extends ConsumerWidget {
       backgroundColor: context.scaffoldBgColor,
       appBar: AppBar(
         titleSpacing: 16,
-        title: const Text('My Certificates'),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('My Certificates'),
+            Text(
+              AppStrings.certificatesSubtitle,
+              style: AppTextStyles.bodySmall.copyWith(
+                fontSize: 11,
+                color: context.textSecondaryColor,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
         actions: [
           const AnimatedThemeToggleButton(
             iconSize: 18,
@@ -71,7 +86,7 @@ class CertificatesScreen extends ConsumerWidget {
                     icon: Icons.workspace_premium_outlined,
                     title: 'No Certificates Yet',
                     description:
-                        'Earn verified industry-grade certificates by scoring 80% or higher on any technology quiz.',
+                        'Practice free interactive technology quizzes and score 80% or higher to unlock shareable completion certificates.',
                     actionText: 'Explore Quizzes',
                     onAction: () => context.go('/explore'),
                   );

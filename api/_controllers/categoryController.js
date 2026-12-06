@@ -1,4 +1,5 @@
 const Category = require('../_models/categoryModel');
+const { computeQuestionCoverageSummary } = require('./questionController');
 
 const createCategory = async (req, res) => {
     try {
@@ -73,4 +74,71 @@ const deleteCategory = async (req, res) => {
     }
 };
 
-module.exports = { createCategory, getCategories, updateCategory, deleteCategory };
+async function disableEmptyCategoriesCore({ categoryIds = null, onlyNonStarter = true } = {}) {
+    const coverage = await computeQuestionCoverageSummary();
+    const enabledReal = (coverage.categories || []).filter(
+        c => c && c.isEnabled !== false && c.id && !/^(mem_)?cat_|^pack_/.test(String(c.id))
+    );
+
+    let targets = [];
+    if (Array.isArray(categoryIds) && categoryIds.length > 0) {
+        const requestedIdSet = new Set(categoryIds.map(id => String(id)));
+        targets = enabledReal.filter(
+            c => requestedIdSet.has(String(c.id)) && (Number(c.directQuestionCount || 0) === 0 || Number(c.questionCount || 0) === 0)
+        );
+    } else if (onlyNonStarter) {
+        targets = enabledReal.filter(
+            c => (Number(c.questionCount || 0) === 0 && !c.hasStarterPack) || Boolean(c.isDuplicateAlias)
+        );
+    } else {
+        targets = enabledReal.filter(
+            c => Number(c.questionCount || 0) === 0 || Boolean(c.isDuplicateAlias)
+        );
+    }
+
+    const disabledCategories = [];
+    for (const cat of targets) {
+        await Category.update(cat.id, { isEnabled: false });
+        disabledCategories.push({
+            id: cat.id,
+            name: cat.name,
+            reason: cat.isDuplicateAlias
+                ? `Duplicate alias of ${cat.coveredByAlias}`
+                : cat.isCombinedTrack
+                    ? 'Unused combined track with 0 questions'
+                    : 'Empty category with 0 questions'
+        });
+    }
+
+    return {
+        success: true,
+        disabledCount: disabledCategories.length,
+        disabledCategories,
+        message: disabledCategories.length > 0
+            ? `Disabled ${disabledCategories.length} unused/duplicate empty categor${disabledCategories.length === 1 ? 'y' : 'ies'}.`
+            : 'No unused or duplicate empty categories needed disabling.'
+    };
+}
+
+const disableEmptyCategories = async (req, res) => {
+    try {
+        const { categoryIds, onlyNonStarter = true } = req.body || {};
+        const result = await disableEmptyCategoriesCore({ categoryIds, onlyNonStarter });
+        res.json(result);
+    } catch (error) {
+        console.error('Disable Empty Categories Error:', error);
+        res.status(500).json({
+            success: false,
+            message: error.message || 'Server error disabling empty categories'
+        });
+    }
+};
+
+module.exports = {
+    createCategory,
+    getCategories,
+    updateCategory,
+    deleteCategory,
+    disableEmptyCategories,
+    disableEmptyCategoriesCore
+};

@@ -21,7 +21,7 @@ class TermsScreen extends StatelessWidget {
             Semantics(
               header: true,
               child: Text(
-                'HangBug Platform Terms & Conditions of Service',
+                'Hangbug Platform Terms & Conditions of Service',
                 style: AppTextStyles.displaySmall.copyWith(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
@@ -30,7 +30,7 @@ class TermsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Last Updated: November 26, 2026',
+              'Last Updated: December 2, 2026',
               style: AppTextStyles.bodySmall.copyWith(
                 color: context.textSecondaryColor,
               ),

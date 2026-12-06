@@ -1,0 +1,647 @@
+{
+  "category": "Agile & DevOps",
+  "session": 3,
+  "title": "Session 3: Linear Process Models",
+  "shortTitle": "Linear Process Models",
+  "totalQuestions": 58,
+  "questions": [
+    {
+      "questionText": "Software is different from other products mainly because it is:",
+      "options": [
+        "A physical entity",
+        "Manufactured on assembly lines",
+        "A logical entity",
+        "Tangible"
+      ],
+      "correctAnswer": "A logical entity",
+      "explanation": "The correct answer is C) A logical entity. (Linear Process Models)"
+    },
+    {
+      "questionText": "Software engineering essentially consists of a set of steps comprising:",
+      "options": [
+        "Only hardware",
+        "Only languages",
+        "Only tools",
+        "Methods, tools and procedures"
+      ],
+      "correctAnswer": "Methods, tools and procedures",
+      "explanation": "The correct answer is D) Methods, tools and procedures. (Linear Process Models)"
+    },
+    {
+      "questionText": "A software process is a standardized approach to:",
+      "options": [
+        "Sell software",
+        "Write manuals only",
+        "Design hardware",
+        "Plan, organize and execute a software development project"
+      ],
+      "correctAnswer": "Plan, organize and execute a software development project",
+      "explanation": "The correct answer is D) Plan, organize and execute a software development project. (Linear Process Models)"
+    },
+    {
+      "questionText": "Software process models help to:",
+      "options": [
+        "Avoid documentation",
+        "Predict the budget and review progress at each stage",
+        "Eliminate testing",
+        "Remove the customer"
+      ],
+      "correctAnswer": "Predict the budget and review progress at each stage",
+      "explanation": "The correct answer is B) Predict the budget and review progress at each stage. (Linear Process Models)"
+    },
+    {
+      "questionText": "The process model chosen depends on:",
+      "options": [
+        "Only the budget",
+        "The OS used",
+        "Only the programmer's choice",
+        "The software being built"
+      ],
+      "correctAnswer": "The software being built",
+      "explanation": "The correct answer is D) The software being built. (Linear Process Models)"
+    },
+    {
+      "questionText": "The process models in the industry are broadly categorized as:",
+      "options": [
+        "Linear and Evolutionary",
+        "Agile and Waterfall only",
+        "Simple and Complex",
+        "Manual and Automated"
+      ],
+      "correctAnswer": "Linear and Evolutionary",
+      "explanation": "The correct answer is A) Linear and Evolutionary. (Linear Process Models)"
+    },
+    {
+      "questionText": "Linear process models are also referred to as:",
+      "options": [
+        "Traditional models",
+        "Iterative models",
+        "Agile models",
+        "Evolutionary models"
+      ],
+      "correctAnswer": "Traditional models",
+      "explanation": "The correct answer is A) Traditional models. (Linear Process Models)"
+    },
+    {
+      "questionText": "In a linear process model, each phase must be:",
+      "options": [
+        "Done in parallel",
+        "Completed before moving to the next phase",
+        "Skipped",
+        "Repeated forever"
+      ],
+      "correctAnswer": "Completed before moving to the next phase",
+      "explanation": "The correct answer is B) Completed before moving to the next phase. (Linear Process Models)"
+    },
+    {
+      "questionText": "The linear model begins at the:",
+      "options": [
+        "Maintenance level",
+        "System level",
+        "Coding level",
+        "Test level"
+      ],
+      "correctAnswer": "System level",
+      "explanation": "The correct answer is B) System level. (Linear Process Models)"
+    },
+    {
+      "questionText": "Linear models are built on the assumption that software can be:",
+      "options": [
+        "Changed any time freely",
+        "Built without design",
+        "Understood and described completely before a solution is designed",
+        "Developed without requirements"
+      ],
+      "correctAnswer": "Understood and described completely before a solution is designed",
+      "explanation": "The correct answer is C) Understood and described completely before a solution is designed. (Linear Process Models)"
+    },
+    {
+      "questionText": "Tight control in linear models is maintained through:",
+      "options": [
+        "Prototypes",
+        "Pair programming",
+        "Extensive written documentation, formal reviews and sign-offs",
+        "Daily meetings"
+      ],
+      "correctAnswer": "Extensive written documentation, formal reviews and sign-offs",
+      "explanation": "The correct answer is C) Extensive written documentation, formal reviews and sign-offs. (Linear Process Models)"
+    },
+    {
+      "questionText": "Which is an advantage of linear process models?",
+      "options": [
+        "Customer feedback each week",
+        "Highly flexible to change",
+        "Easy to understand and implement",
+        "No documentation"
+      ],
+      "correctAnswer": "Easy to understand and implement",
+      "explanation": "The correct answer is C) Easy to understand and implement. (Linear Process Models)"
+    },
+    {
+      "questionText": "Which advantage relates to clear hand-off between phases?",
+      "options": [
+        "Clear demarcation between two phases",
+        "Dynamic scope",
+        "Continuous feedback",
+        "Early prototype"
+      ],
+      "correctAnswer": "Clear demarcation between two phases",
+      "explanation": "The correct answer is A) Clear demarcation between two phases. (Linear Process Models)"
+    },
+    {
+      "questionText": "Milestone reviews in linear models encourage scrutiny of:",
+      "options": [
+        "Coding style",
+        "Hardware",
+        "Phase exit and entry criteria",
+        "Marketing"
+      ],
+      "correctAnswer": "Phase exit and entry criteria",
+      "explanation": "The correct answer is C) Phase exit and entry criteria. (Linear Process Models)"
+    },
+    {
+      "questionText": "Another name for the waterfall model is:",
+      "options": [
+        "Spiral model",
+        "Agile model",
+        "Linear sequential model / classic life cycle",
+        "Prototype model"
+      ],
+      "correctAnswer": "Linear sequential model / classic life cycle",
+      "explanation": "The correct answer is C) Linear sequential model / classic life cycle. (Linear Process Models)"
+    },
+    {
+      "questionText": "The waterfall model begins with:",
+      "options": [
+        "Testing",
+        "Coding",
+        "System/information engineering and modeling",
+        "Maintenance"
+      ],
+      "correctAnswer": "System/information engineering and modeling",
+      "explanation": "The correct answer is C) System/information engineering and modeling. (Linear Process Models)"
+    },
+    {
+      "questionText": "System view is essential in waterfall because software must interface with:",
+      "options": [
+        "Hardware, people and databases",
+        "Only code",
+        "Only testers",
+        "Only users"
+      ],
+      "correctAnswer": "Hardware, people and databases",
+      "explanation": "The correct answer is A) Hardware, people and databases. (Linear Process Models)"
+    },
+    {
+      "questionText": "The feasibility of the proposed system is assessed during:",
+      "options": [
+        "Maintenance",
+        "Coding",
+        "System engineering and modeling",
+        "Testing"
+      ],
+      "correctAnswer": "System engineering and modeling",
+      "explanation": "The correct answer is C) System engineering and modeling. (Linear Process Models)"
+    },
+    {
+      "questionText": "In software requirements analysis, the analyst must understand the information domain and the required:",
+      "options": [
+        "Training plan",
+        "Function, behavior, performance and interfacing",
+        "Hardware prices",
+        "Test scripts"
+      ],
+      "correctAnswer": "Function, behavior, performance and interfacing",
+      "explanation": "The correct answer is B) Function, behavior, performance and interfacing. (Linear Process Models)"
+    },
+    {
+      "questionText": "Which is NOT one of the four attributes the design phase focuses on?",
+      "options": [
+        "Marketing strategy",
+        "Interface representations",
+        "Software architecture",
+        "Data structure"
+      ],
+      "correctAnswer": "Marketing strategy",
+      "explanation": "The correct answer is A) Marketing strategy. (Linear Process Models)"
+    },
+    {
+      "questionText": "The design process translates requirements into a representation that can be assessed for quality:",
+      "options": [
+        "During maintenance",
+        "Before code generation begins",
+        "After testing",
+        "After deployment"
+      ],
+      "correctAnswer": "Before code generation begins",
+      "explanation": "The correct answer is B) Before code generation begins. (Linear Process Models)"
+    },
+    {
+      "questionText": "PDL is used in detailed design and stands for:",
+      "options": [
+        "Program Design Language",
+        "Process Development Logic",
+        "Procedural Data Layer",
+        "Project Delivery List"
+      ],
+      "correctAnswer": "Program Design Language",
+      "explanation": "The correct answer is A) Program Design Language. (Linear Process Models)"
+    },
+    {
+      "questionText": "The logic of a module in detailed design is usually specified in a language that is:",
+      "options": [
+        "Tied to the target language",
+        "Assembly only",
+        "Binary only",
+        "Independent of the target implementation language"
+      ],
+      "correctAnswer": "Independent of the target implementation language",
+      "explanation": "The correct answer is D) Independent of the target implementation language. (Linear Process Models)"
+    },
+    {
+      "questionText": "The coding phase translates:",
+      "options": [
+        "Code into test cases",
+        "Requirements into design",
+        "Design into code in a programming language",
+        "Test cases into design"
+      ],
+      "correctAnswer": "Design into code in a programming language",
+      "explanation": "The correct answer is C) Design into code in a programming language. (Linear Process Models)"
+    },
+    {
+      "questionText": "The coding phase affects which later phases?",
+      "options": [
+        "Feasibility",
+        "None",
+        "Requirements",
+        "Testing and maintenance"
+      ],
+      "correctAnswer": "Testing and maintenance",
+      "explanation": "The correct answer is D) Testing and maintenance. (Linear Process Models)"
+    },
+    {
+      "questionText": "In top-down implementation:",
+      "options": [
+        "Bottom modules are first",
+        "Only test modules",
+        "The main module is implemented first, then subordinates",
+        "All modules together"
+      ],
+      "correctAnswer": "The main module is implemented first, then subordinates",
+      "explanation": "The correct answer is C) The main module is implemented first, then subordinates. (Linear Process Models)"
+    },
+    {
+      "questionText": "In bottom-up implementation:",
+      "options": [
+        "Tests are first",
+        "Modules at the bottom of the hierarchy are implemented first",
+        "The main module is first",
+        "Interface is first"
+      ],
+      "correctAnswer": "Modules at the bottom of the hierarchy are implemented first",
+      "explanation": "The correct answer is B) Modules at the bottom of the hierarchy are implemented first. (Linear Process Models)"
+    },
+    {
+      "questionText": "Building parts of a system and testing them before integration is preferred because:",
+      "options": [
+        "It is not feasible to build the whole system in one go",
+        "It needs no design",
+        "It is cheaper in all cases",
+        "It avoids coding"
+      ],
+      "correctAnswer": "It is not feasible to build the whole system in one go",
+      "explanation": "The correct answer is A) It is not feasible to build the whole system in one go. (Linear Process Models)"
+    },
+    {
+      "questionText": "Testing focuses on logical internals and:",
+      "options": [
+        "Pricing",
+        "Functional externals",
+        "Marketing",
+        "Documentation"
+      ],
+      "correctAnswer": "Functional externals",
+      "explanation": "The correct answer is B) Functional externals. (Linear Process Models)"
+    },
+    {
+      "questionText": "The testing activity is carried out in two phases:",
+      "options": [
+        "Design and code",
+        "Components before integration, then the integrated product",
+        "Unit and deployment",
+        "Alpha and beta only"
+      ],
+      "correctAnswer": "Components before integration, then the integrated product",
+      "explanation": "The correct answer is B) Components before integration, then the integrated product. (Linear Process Models)"
+    },
+    {
+      "questionText": "Software maintenance reapplies each of the preceding phases to:",
+      "options": [
+        "Documents only",
+        "Hardware",
+        "A new program",
+        "An existing program rather than a new one"
+      ],
+      "correctAnswer": "An existing program rather than a new one",
+      "explanation": "The correct answer is D) An existing program rather than a new one. (Linear Process Models)"
+    },
+    {
+      "questionText": "Change after delivery may be required because of:",
+      "options": [
+        "Errors, environment changes or customer enhancements",
+        "Only hardware cost",
+        "Only licences",
+        "Only errors"
+      ],
+      "correctAnswer": "Errors, environment changes or customer enhancements",
+      "explanation": "The correct answer is A) Errors, environment changes or customer enhancements. (Linear Process Models)"
+    },
+    {
+      "questionText": "Each phase of waterfall ends in:",
+      "options": [
+        "A prototype",
+        "A holiday",
+        "A verification and validation activity",
+        "A new requirement"
+      ],
+      "correctAnswer": "A verification and validation activity",
+      "explanation": "The correct answer is C) A verification and validation activity. (Linear Process Models)"
+    },
+    {
+      "questionText": "The waterfall model is the ______ and most widely used paradigm.",
+      "options": [
+        "Oldest",
+        "Smallest",
+        "Newest",
+        "Fastest"
+      ],
+      "correctAnswer": "Oldest",
+      "explanation": "The correct answer is A) Oldest. (Linear Process Models)"
+    },
+    {
+      "questionText": "Waterfall is most appropriate when requirements are:",
+      "options": [
+        "Unknown",
+        "Rapidly changing",
+        "Unclear",
+        "Clear, fixed and well documented"
+      ],
+      "correctAnswer": "Clear, fixed and well documented",
+      "explanation": "The correct answer is D) Clear, fixed and well documented. (Linear Process Models)"
+    },
+    {
+      "questionText": "Which is a disadvantage of waterfall?",
+      "options": [
+        "Users can judge quality only at the end of the life cycle",
+        "Easy to arrange tasks",
+        "Well-defined milestones",
+        "Clear stages"
+      ],
+      "correctAnswer": "Users can judge quality only at the end of the life cycle",
+      "explanation": "The correct answer is A) Users can judge quality only at the end of the life cycle. (Linear Process Models)"
+    },
+    {
+      "questionText": "Waterfall follows the \"Big-bang\" approach, which means:",
+      "options": [
+        "The entire product is integrated at the end",
+        "Frequent small releases",
+        "Customer integrates",
+        "Parallel releases"
+      ],
+      "correctAnswer": "The entire product is integrated at the end",
+      "explanation": "The correct answer is A) The entire product is integrated at the end. (Linear Process Models)"
+    },
+    {
+      "questionText": "In waterfall, changes required at any phase:",
+      "options": [
+        "May end the project development",
+        "Are welcomed",
+        "Cost nothing",
+        "Are always easy"
+      ],
+      "correctAnswer": "May end the project development",
+      "explanation": "The correct answer is A) May end the project development. (Linear Process Models)"
+    },
+    {
+      "questionText": "Waterfall involves a ______ level of risk and uncertainty.",
+      "options": [
+        "High",
+        "Zero",
+        "Low",
+        "No"
+      ],
+      "correctAnswer": "High",
+      "explanation": "The correct answer is A) High. (Linear Process Models)"
+    },
+    {
+      "questionText": "The V-model is an extension of the:",
+      "options": [
+        "Scrum",
+        "Spiral model",
+        "Waterfall model",
+        "XP"
+      ],
+      "correctAnswer": "Waterfall model",
+      "explanation": "The correct answer is C) Waterfall model. (Linear Process Models)"
+    },
+    {
+      "questionText": "The V-model is also known as the:",
+      "options": [
+        "Variable model",
+        "Vision model",
+        "Verification and Validation model",
+        "Version model"
+      ],
+      "correctAnswer": "Verification and Validation model",
+      "explanation": "The correct answer is C) Verification and Validation model. (Linear Process Models)"
+    },
+    {
+      "questionText": "\"Are you building the right thing?\" expresses:",
+      "options": [
+        "Validation",
+        "Verification",
+        "Maintenance",
+        "Design"
+      ],
+      "correctAnswer": "Validation",
+      "explanation": "The correct answer is A) Validation. (Linear Process Models)"
+    },
+    {
+      "questionText": "\"Are you building the thing right?\" expresses:",
+      "options": [
+        "Verification",
+        "Validation",
+        "Planning",
+        "Release"
+      ],
+      "correctAnswer": "Verification",
+      "explanation": "The correct answer is A) Verification. (Linear Process Models)"
+    },
+    {
+      "questionText": "Verification is often an:",
+      "options": [
+        "Marketing process",
+        "Internal process",
+        "Legal process",
+        "External process"
+      ],
+      "correctAnswer": "Internal process",
+      "explanation": "The correct answer is B) Internal process. (Linear Process Models)"
+    },
+    {
+      "questionText": "Validation ensures the product meets the needs of:",
+      "options": [
+        "Only testers",
+        "Customer and other stakeholders",
+        "Only managers",
+        "Only developers"
+      ],
+      "correctAnswer": "Customer and other stakeholders",
+      "explanation": "The correct answer is B) Customer and other stakeholders. (Linear Process Models)"
+    },
+    {
+      "questionText": "The left side of the V represents:",
+      "options": [
+        "Validation",
+        "Integration",
+        "Decomposition of requirements and creation of specifications",
+        "Maintenance"
+      ],
+      "correctAnswer": "Decomposition of requirements and creation of specifications",
+      "explanation": "The correct answer is C) Decomposition of requirements and creation of specifications. (Linear Process Models)"
+    },
+    {
+      "questionText": "The right side of the V represents:",
+      "options": [
+        "Requirement decomposition",
+        "Planning",
+        "Design",
+        "Integration of parts and validation"
+      ],
+      "correctAnswer": "Integration of parts and validation",
+      "explanation": "The correct answer is D) Integration of parts and validation. (Linear Process Models)"
+    },
+    {
+      "questionText": "In the V-model, the user acceptance tests are designed in the:",
+      "options": [
+        "Coding phase",
+        "Deployment",
+        "Requirements analysis phase",
+        "Module design phase"
+      ],
+      "correctAnswer": "Requirements analysis phase",
+      "explanation": "The correct answer is C) Requirements analysis phase. (Linear Process Models)"
+    },
+    {
+      "questionText": "In the V-model, the system test plan is created during:",
+      "options": [
+        "Maintenance",
+        "System design",
+        "Unit testing",
+        "Coding"
+      ],
+      "correctAnswer": "System design",
+      "explanation": "The correct answer is B) System design. (Linear Process Models)"
+    },
+    {
+      "questionText": "The integration test plan is created in the:",
+      "options": [
+        "Maintenance",
+        "Coding phase",
+        "High-level design phase",
+        "Unit test phase"
+      ],
+      "correctAnswer": "High-level design phase",
+      "explanation": "The correct answer is C) High-level design phase. (Linear Process Models)"
+    },
+    {
+      "questionText": "The unit test design is developed during:",
+      "options": [
+        "Requirement analysis",
+        "Architecture design",
+        "Acceptance",
+        "Module design (low-level design)"
+      ],
+      "correctAnswer": "Module design (low-level design)",
+      "explanation": "The correct answer is D) Module design (low-level design). (Linear Process Models)"
+    },
+    {
+      "questionText": "Another name for module design is:",
+      "options": [
+        "Low-level design",
+        "System design",
+        "High-level design",
+        "Architecture"
+      ],
+      "correctAnswer": "Low-level design",
+      "explanation": "The correct answer is A) Low-level design. (Linear Process Models)"
+    },
+    {
+      "questionText": "Unit testing verifies the internal logic of code by testing every possible branch; this is known as:",
+      "options": [
+        "Stress testing",
+        "Regression",
+        "Test coverage",
+        "Smoke testing"
+      ],
+      "correctAnswer": "Test coverage",
+      "explanation": "The correct answer is C) Test coverage. (Linear Process Models)"
+    },
+    {
+      "questionText": "Black box testing is usually done at which stage of the V-model?",
+      "options": [
+        "Maintenance",
+        "Coding",
+        "System and architecture design",
+        "Module design"
+      ],
+      "correctAnswer": "System and architecture design",
+      "explanation": "The correct answer is C) System and architecture design. (Linear Process Models)"
+    },
+    {
+      "questionText": "Which is a disadvantage of the V-model?",
+      "options": [
+        "Higher chance of success",
+        "Easy to understand",
+        "Very rigid, like waterfall",
+        "Specific deliverables"
+      ],
+      "correctAnswer": "Very rigid, like waterfall",
+      "explanation": "The correct answer is C) Very rigid, like waterfall. (Linear Process Models)"
+    },
+    {
+      "questionText": "A V-model advantage over waterfall is that:",
+      "options": [
+        "It allows scope changes easily",
+        "Test plans are developed early",
+        "It supports prototypes",
+        "It is more flexible"
+      ],
+      "correctAnswer": "Test plans are developed early",
+      "explanation": "The correct answer is B) Test plans are developed early. (Linear Process Models)"
+    },
+    {
+      "questionText": "In the V-model, no early prototypes are available because:",
+      "options": [
+        "Testing is skipped",
+        "Users reject prototypes",
+        "It's too costly",
+        "Software is developed in the implementation phase"
+      ],
+      "correctAnswer": "Software is developed in the implementation phase",
+      "explanation": "The correct answer is D) Software is developed in the implementation phase. (Linear Process Models)"
+    },
+    {
+      "questionText": "A drawback of linear models noted in the text is that:",
+      "options": [
+        "They are too flexible",
+        "An initial design is likely flawed, and late discovery of design defects causes costly over-runs",
+        "Defects are found early",
+        "They never need documents"
+      ],
+      "correctAnswer": "An initial design is likely flawed, and late discovery of design defects causes costly over-runs",
+      "explanation": "The correct answer is B) An initial design is likely flawed, and late discovery of design defects causes costly over-runs. (Linear Process Models)"
+    }
+  ]
+}

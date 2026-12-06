@@ -102,6 +102,24 @@ class SeoColors {
 
   static Color primaryBrand(BuildContext context) =>
       context.isDarkMode ? const Color(0xFF34D399) : primaryDarkGreen;
+
+  static Color badgeAmberBg(BuildContext context) =>
+      context.isDarkMode ? const Color(0xFF2C2212) : const Color(0xFFFEF5E7);
+
+  static Color badgeAmberBorder(BuildContext context) =>
+      context.isDarkMode ? const Color(0xFF78350F) : const Color(0xFFF8DFB6);
+
+  static Color badgeAmberText(BuildContext context) =>
+      context.isDarkMode ? AppColors.darkWarning : const Color(0xFFB45309);
+
+  static Color badgeRedBg(BuildContext context) =>
+      context.isDarkMode ? const Color(0xFF2D1618) : const Color(0xFFFCEEED);
+
+  static Color badgeRedBorder(BuildContext context) =>
+      context.isDarkMode ? const Color(0xFF7F1D1D) : const Color(0xFFF8C9C6);
+
+  static Color badgeRedText(BuildContext context) =>
+      context.isDarkMode ? AppColors.darkError : const Color(0xFFB91C1C);
 }
 
 class SeoStatusBadge extends StatelessWidget {

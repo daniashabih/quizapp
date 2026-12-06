@@ -1,0 +1,556 @@
+{
+  "pageFaqs": {
+    "home": [
+      {
+        "question": "Where can I practice programming quizzes online for free?",
+        "answer": "Hangbug lets you practice free, session-based programming quizzes online across HTML, JavaScript, React, PHP, Laravel, MySQL, MongoDB, Python, Dart, C#, and other active tracks—complete with instant answer explanations and progress saving across web and Android."
+      },
+      {
+        "question": "How does Hangbug help beginners improve coding skills?",
+        "answer": "Instead of passive reading, Hangbug combines focused multiple-choice sessions, instant technical explanations, interactive bug-finding and output-prediction games, and developer typing drills so beginners actively apply syntax and logic every day."
+      },
+      {
+        "question": "How do Hangbug score-based completion certificates work?",
+        "answer": "When you complete a published technology quiz track and achieve 80% or higher, Hangbug generates a digital Certificate of Completion showing your score, issue date, and unique verification ID that you can download or share on LinkedIn."
+      },
+      {
+        "question": "Can I sync my quiz progress between the Hangbug website and Android app?",
+        "answer": "Yes. Signing in with the same Hangbug account synchronizes your saved in-progress quiz attempts, completed results, leaderboard XP, and earned certificates across hangbug.com and the Hangbug Android app."
+      }
+    ],
+    "technologies": [
+      {
+        "question": "How are Hangbug programming quiz sessions organized?",
+        "answer": "Each active technology track groups published multiple-choice questions into sequential topic sessions (such as Session 1, Session 2, and full-track mode). You receive immediate answer checking and clear explanations after every question."
+      },
+      {
+        "question": "Why do only certain technology tracks appear in the live quiz catalog?",
+        "answer": "Hangbug displays only enabled technology categories that contain verified, published questions so learners never start an empty track. New sessions appear automatically as question banks are published."
+      },
+      {
+        "question": "Can I pause a technology quiz and resume it later?",
+        "answer": "Yes. Authenticated learners can save an in-progress session at any time and resume from the exact question where they stopped on either the web platform or the Hangbug mobile app."
+      },
+      {
+        "question": "Can I retake a quiz session to raise my accuracy and unlock a certificate?",
+        "answer": "Yes. You can retake any published session as many times as needed to review missed explanations, raise your score above the 80% passing threshold, and improve your overall accuracy."
+      }
+    ],
+    "blog": [
+      {
+        "question": "How should I combine Hangbug tutorials with coding quizzes?",
+        "answer": "Read one focused tutorial section, inspect the working code snippets, and immediately take the linked technology quiz session or coding game to test active recall while the concepts are fresh."
+      },
+      {
+        "question": "What is the difference between Hangbug Blog Guides and Programming Q&A pages?",
+        "answer": "Blog guides provide long-form, step-by-step tutorials covering a full technology foundation, whereas Programming Q&A pages deliver concise direct answers, comparison tables, and quick code examples for specific questions."
+      },
+      {
+        "question": "Are Hangbug tutorials suited for coding interview preparation?",
+        "answer": "Yes. Each guide highlights real-world architecture patterns, common syntax pitfalls, and hands-on practice links that align closely with junior and mid-level technical interview topics."
+      }
+    ],
+    "games": [
+      {
+        "question": "How do interactive coding games improve real programming skills?",
+        "answer": "Coding games train high-frequency engineering reflexes—spotting syntax and logic defects in Find the Bug, mentally executing loops and closures in Output Predictor, ordering algorithmic steps in Code Puzzle, and writing queries in SQL Challenge."
+      },
+      {
+        "question": "Do I need an account to play Hangbug coding and typing games?",
+        "answer": "No account is required to play browser games immediately. Creating a free account lets you save personal high scores, track WPM records, bookmark favorite games, and compete on the global leaderboard."
+      },
+      {
+        "question": "How do Hangbug developer typing games measure WPM and accuracy?",
+        "answer": "Typing challenges calculate live Words Per Minute (WPM) and character-level accuracy across real programming keywords, brackets, operators, and syntax tokens—helping developers type code faster with fewer typos."
+      },
+      {
+        "question": "Which programming languages are supported in Hangbug coding games?",
+        "answer": "Games support multiple tracks—including HTML, CSS, JavaScript, React, PHP, Laravel, MySQL, Python, Dart, Flutter, and C#—and let you switch difficulty between Beginner, Intermediate, and Advanced."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which technologies are covered in Hangbug Programming Q&A guides?",
+        "answer": "Hangbug publishes direct-answer guides strictly for supported platform tracks—HTML, CSS, JavaScript, React.js, PHP & Laravel, MySQL, MongoDB, Python, Dart & Flutter, Node.js, and C#—alongside practical study and interview-preparation guides."
+      },
+      {
+        "question": "How are Hangbug direct answers structured for quick learning?",
+        "answer": "Every question page opens with a concise 40–60 word direct answer, followed by scannable key takeaways, detailed explanations or comparison tables, practical code snippets, and links to practice quizzes and games."
+      },
+      {
+        "question": "Can I practice the concepts right after reading an answer?",
+        "answer": "Yes. Every Q&A page links directly to the matching Hangbug quiz track, interactive coding game, and step-by-step tutorial so you can immediately verify your understanding."
+      }
+    ],
+    "contact": [
+      {
+        "question": "How long does Hangbug support take to reply to inquiries?",
+        "answer": "Our support team reviews messages submitted through the Contact page or sent to support@hangbug.com in order of receipt and typically replies within 24 to 48 business hours."
+      },
+      {
+        "question": "What details should I include when reporting a quiz question error or bug?",
+        "answer": "Include the technology track name, session number, question prompt summary, and whether you encountered the issue on web or Android so our editorial and engineering team can verify and fix it quickly."
+      },
+      {
+        "question": "How do I troubleshoot a certificate verification lookup or missing download?",
+        "answer": "Share the email associated with your Hangbug account, the technology track, and your HB-CERT verification ID when contacting support so we can inspect the assessment record and resolve the issue."
+      },
+      {
+        "question": "How do I request account deletion or submit a privacy request?",
+        "answer": "Submit a deletion request on the Account Deletion page, review our Privacy Policy for data handling disclosures, or email support@hangbug.com directly from your registered account email."
+      }
+    ]
+  },
+  "technologyFaqs": {
+    "html": [
+      {
+        "question": "What topics are tested in Hangbug HTML quizzes?",
+        "answer": "HTML sessions test semantic HTML5 landmarks (<header>, <nav>, <main>, <article>, <footer>), accessible form labels and validation attributes, heading hierarchy, metadata tags, and block vs. inline element behavior."
+      },
+      {
+        "question": "Where can I practice HTML questions with instant explanations?",
+        "answer": "Launch any published session on this HTML track page for immediate MCQ feedback, then switch to HTML Find the Bug or HTML Code Puzzle to practice fixing markup errors directly."
+      },
+      {
+        "question": "Should beginners study semantic HTML before CSS and JavaScript?",
+        "answer": "Yes. Mastering clean document structure, heading order, and accessible form controls first makes CSS layout styling and JavaScript DOM selection dramatically easier and more reliable."
+      }
+    ],
+    "css": [
+      {
+        "question": "What CSS layout and styling skills can I practice on Hangbug?",
+        "answer": "Practice selector specificity, cascade inheritance, the CSS box model, one-dimensional Flexbox alignment, two-dimensional CSS Grid tracks, responsive media queries, and custom properties."
+      },
+      {
+        "question": "When should I use Flexbox vs. CSS Grid during practice challenges?",
+        "answer": "Use Flexbox for single-axis alignment such as navigation bars, toolbars, and centering elements; use CSS Grid when controlling rows and columns simultaneously in multi-column layouts."
+      },
+      {
+        "question": "How can I debug CSS layout bugs faster?",
+        "answer": "Start by checking box-sizing: border-box, selector specificity conflicts, flex/grid container rules, and stacking contexts—then reinforce those patterns with Hangbug’s CSS Find the Bug and Code Puzzle games."
+      }
+    ],
+    "javascript": [
+      {
+        "question": "How can I test my JavaScript knowledge before a technical interview?",
+        "answer": "Complete the sequential JavaScript ES6+ sessions on this page to benchmark scope, closures, arrays, and Promises, then run JavaScript Output Predictor to verify your mental trace of async execution and the event loop."
+      },
+      {
+        "question": "Which JavaScript concepts appear most often in Hangbug assessments?",
+        "answer": "Key topics include let vs. const vs. var scoping, lexical closures, hoisting, strict equality (===), higher-order array methods (map, filter, reduce), Promises, async/await, and DOM event propagation."
+      },
+      {
+        "question": "How do I unlock a Hangbug JavaScript completion certificate?",
+        "answer": "Score 80% or higher on a published JavaScript quiz assessment to generate a downloadable score-based certificate with a unique verification ID."
+      }
+    ],
+    "react": [
+      {
+        "question": "Which React.js hooks and patterns are covered in Hangbug quizzes?",
+        "answer": "React sessions focus on functional components, JSX rules, one-way props flow, useState, useEffect dependency arrays, list reconciliation keys, memoization (useMemo/useCallback), and avoiding stale closures."
+      },
+      {
+        "question": "Do I need strong JavaScript fundamentals before taking React quizzes?",
+        "answer": "Having comfort with ES6 destructuring, arrow functions, array map/filter, and immutable object updates makes React state management and hook behavior much easier to reason about."
+      },
+      {
+        "question": "How can I practice React debugging alongside multiple-choice quizzes?",
+        "answer": "Pair the React quiz track with React Code Puzzle and Find the Bug to spot missing hook dependencies, direct state mutations, and broken JSX expressions."
+      }
+    ],
+    "php": [
+      {
+        "question": "What server-side PHP skills are tested in this quiz track?",
+        "answer": "PHP quizzes evaluate strict typing, associative arrays, superglobals ($_GET, $_POST, $_SESSION), object-oriented PHP (classes, interfaces, traits, namespaces), error handling, and parameterized PDO queries."
+      },
+      {
+        "question": "Is PHP practice on Hangbug aligned with modern PHP 8?",
+        "answer": "Yes. Questions and tutorials emphasize modern PHP practices—including typed parameters, prepared statements for SQL safety, password_hash/password_verify, and clean OOP structure."
+      },
+      {
+        "question": "What should I study right after finishing PHP fundamentals?",
+        "answer": "Move to the Laravel MVC track and MySQL quizzes to connect server-side PHP syntax with routing, Eloquent ORM models, and relational database queries."
+      }
+    ],
+    "laravel": [
+      {
+        "question": "What Laravel MVC topics do Hangbug sessions focus on?",
+        "answer": "Laravel practice covers web and API routing, controller actions, middleware pipelines, Blade template escaping, Eloquent ORM relationships, migrations, and Form Request validation."
+      },
+      {
+        "question": "How does Eloquent ORM prevent common SQL pitfalls in Laravel?",
+        "answer": "Eloquent binds query parameters safely to defend against SQL injection and offers eager loading (with()) to eliminate N+1 database query bottlenecks."
+      },
+      {
+        "question": "Which companion resources pair best with Laravel quiz practice?",
+        "answer": "Combine this track with the Laravel MVC Architecture guide, PHP quizzes, and MySQL JOIN/primary key practice for complete full-stack backend fluency."
+      }
+    ],
+    "mysql": [
+      {
+        "question": "Which SQL and MySQL skills are assessed on Hangbug?",
+        "answer": "MySQL practice covers SELECT filtering, WHERE vs. HAVING, GROUP BY aggregations, INNER/LEFT/RIGHT JOINs, primary and foreign key constraints, normalization, B-Tree indexing, and ACID transactions."
+      },
+      {
+        "question": "How can I practice writing real SQL queries interactively?",
+        "answer": "Launch Hangbug’s SQL Challenge game right alongside the MySQL quiz sessions to write and test SELECT, JOIN, and GROUP BY queries against safe practice tables."
+      },
+      {
+        "question": "Why are primary keys and JOIN types tested so heavily in database interviews?",
+        "answer": "Primary keys guarantee row uniqueness and relational integrity, while choosing INNER vs. LEFT JOIN determines whether unmatched records appear or disappear in production reports."
+      }
+    ],
+    "mongodb": [
+      {
+        "question": "What MongoDB and NoSQL topics are covered in Hangbug quizzes?",
+        "answer": "MongoDB sessions test BSON document design, embedded vs. referenced schemas, CRUD methods, query operators ($in, $gt, $elemMatch), compound indexes, and aggregation pipelines ($match, $group, $lookup, $project)."
+      },
+      {
+        "question": "When should developers choose MongoDB over a relational database like MySQL?",
+        "answer": "MongoDB fits hierarchical or rapidly evolving document schemas and horizontal sharding workloads well, whereas MySQL excels at strictly normalized multi-table relational integrity."
+      }
+    ],
+    "flutter": [
+      {
+        "question": "What Flutter UI and state concepts can I practice here?",
+        "answer": "Flutter practice covers StatelessWidget vs. StatefulWidget lifecycles, BuildContext, responsive Row/Column/Stack/Expanded layouts, ListView builders, navigation, and asynchronous UI updates."
+      },
+      {
+        "question": "Should I practice Dart quizzes alongside Flutter challenges?",
+        "answer": "Yes. Understanding Dart sound null safety, Futures, Streams, named constructors, and mixins directly strengthens your Flutter widget architecture and debugging speed."
+      }
+    ],
+    "dart": [
+      {
+        "question": "Which Dart language features are tested in Hangbug quizzes?",
+        "answer": "Dart sessions test sound null safety (?, !, ??, late), Future and Stream async programming, classes, factory constructors, mixins, generics, and typed collections."
+      },
+      {
+        "question": "How does Dart practice help Flutter mobile developers?",
+        "answer": "Solid command of Dart’s null-safety rules, async/await error handling, and immutable model design prevents common runtime issues in cross-platform Flutter apps."
+      }
+    ],
+    "python": [
+      {
+        "question": "What Python topics are covered across Hangbug quiz sessions?",
+        "answer": "Python quizzes evaluate mutable vs. immutable types (lists, tuples, dicts, sets), list comprehensions, generators (yield), decorators, OOP principles, exceptions, and runtime execution behavior."
+      },
+      {
+        "question": "How can I sharpen Python debugging skills alongside quizzes?",
+        "answer": "Follow each Python quiz session with Python Find the Bug and Output Predictor to catch indentation, mutable default argument, and slicing bugs quickly."
+      }
+    ],
+    "programming-fundamentals": [
+      {
+        "question": "What core computer science topics belong to Programming Fundamentals?",
+        "answer": "This track unites boolean logic, control flow, recursion, the four Object-Oriented Programming pillars (encapsulation, abstraction, inheritance, polymorphism), data structures, and Big-O complexity analysis."
+      },
+      {
+        "question": "Why practice language-agnostic fundamentals before specializing?",
+        "answer": "Mastering loops, conditionals, OOP design, and data structure trade-offs transfers seamlessly whether you later build apps in JavaScript, Python, PHP, Dart, or C#."
+      }
+    ],
+    "sql": [
+      {
+        "question": "What standard SQL concepts are emphasized in Hangbug SQL quizzes?",
+        "answer": "SQL sessions cover logical query execution order (FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY), NULL-safe predicates, JOIN semantics, CTEs, window functions, and index design."
+      },
+      {
+        "question": "Can I practice SQL syntax interactively in the browser?",
+        "answer": "Yes. Pair the SQL track with Hangbug’s SQL Challenge game to write live queries against isolated sample schemas with instant result verification."
+      }
+    ],
+    "agile-devops": [
+      {
+        "question": "Which Agile and DevOps practices are tested in this quiz track?",
+        "answer": "Agile & DevOps sessions cover Scrum roles and sprint ceremonies, Kanban WIP limits, continuous integration and deployment (CI/CD), automated testing gates, infrastructure as code, and observability."
+      },
+      {
+        "question": "How does practicing Agile & DevOps MCQs help prepare for engineering roles?",
+        "answer": "Scenario-based sessions reinforce delivery workflows, release safety patterns like blue-green deployments, and cross-functional collaboration principles commonly evaluated in developer and DevOps interviews."
+      }
+    ],
+    "sql-server": [
+      {
+        "question": "What Microsoft SQL Server and T-SQL skills are evaluated on Hangbug?",
+        "answer": "SQL Server sessions test T-SQL SELECT queries, JOINs, CTEs, window functions, stored procedures, views, triggers, clustered vs. non-clustered indexes, transactions, and backup fundamentals."
+      },
+      {
+        "question": "How do SQL Server quizzes differ from MySQL practice sessions?",
+        "answer": "While both teach relational fundamentals, the SQL Server track focuses specifically on Microsoft T-SQL syntax (TOP, IDENTITY, MERGE, TRY...CATCH) and SQL Server indexing and administration concepts."
+      }
+    ],
+    "azure": [
+      {
+        "question": "What Microsoft Azure cloud concepts are covered across these quiz sessions?",
+        "answer": "Azure sessions test cloud service models (IaaS, PaaS, SaaS), regions and availability zones, Resource Groups, App Services, Virtual Machines, Blob Storage tiers, Virtual Networks, Entra ID, RBAC, and Key Vault."
+      },
+      {
+        "question": "Are Hangbug Azure quizzes useful for AZ-900 and cloud fundamentals review?",
+        "answer": "Yes. Sequential sessions reinforce core Azure architecture, identity governance, networking, and cost-management vocabulary with instant explanations after every question."
+      }
+    ],
+    "seo": [
+      {
+        "question": "Which technical and on-page SEO concepts are tested in Hangbug SEO quizzes?",
+        "answer": "SEO sessions cover crawlability (robots.txt, XML sitemaps, HTTP status codes), canonical tags, semantic heading hierarchy, Schema.org structured data, Core Web Vitals, internal linking, and search intent."
+      },
+      {
+        "question": "Why should web developers practice technical SEO fundamentals?",
+        "answer": "Developers directly control rendering strategy, semantic HTML, canonical URLs, metadata, and page speed—making technical SEO fluency critical for building discoverable production web applications."
+      }
+    ],
+    "material-ui": [
+      {
+        "question": "What Material UI (MUI) React concepts are covered in this quiz track?",
+        "answer": "Material UI sessions evaluate core MUI layout primitives (Box, Stack, Grid, Container), form controls, accessible dialogs, ThemeProvider palette customization, dark mode tokens, and the sx prop."
+      },
+      {
+        "question": "Should I practice React.js quizzes before attempting Material UI sessions?",
+        "answer": "Comfort with React props, state hooks, and component composition makes Material UI theming, controlled inputs, and responsive breakpoint patterns much easier to master."
+      }
+    ],
+    "nodejs": [
+      {
+        "question": "What Node.js and Express.js backend topics appear in Hangbug quizzes?",
+        "answer": "Node.js & Express sessions test the non-blocking event loop, CommonJS vs. ESM modules, async I/O, Express routing, middleware pipelines, REST API status codes, error handling, JWT auth, and database integration."
+      },
+      {
+        "question": "How can I pair Node.js quizzes with hands-on JavaScript practice?",
+        "answer": "Review our Node.js and REST API direct-answer guides, complete the Express & Node.js sessions, and reinforce async Promise tracing in JavaScript Output Predictor."
+      }
+    ],
+    "excel": [
+      {
+        "question": "Which Microsoft Excel formulas and analytics features are tested here?",
+        "answer": "Excel quizzes cover relative vs. absolute references ($A$1), logical IF/AND/OR formulas, lookup functions (VLOOKUP, XLOOKUP, INDEX/MATCH), SUMIFS/COUNTIFS aggregations, PivotTables, and data validation."
+      },
+      {
+        "question": "Who benefits most from practicing Hangbug Excel sessions?",
+        "answer": "Students, analysts, and developers preparing for spreadsheet assessments or business reporting roles benefit from instant formula explanations that clarify common #N/A, #REF!, and range-locking mistakes."
+      }
+    ],
+    "power-bi": [
+      {
+        "question": "What Power BI, Power Query, and DAX concepts are evaluated in this track?",
+        "answer": "Power BI sessions test Power Query ETL transformations, star-schema fact and dimension modeling, relationship cardinality, DAX filter context (CALCULATE, RELATED, time intelligence), and dashboard visuals."
+      },
+      {
+        "question": "How do Excel and SQL skills complement Power BI quiz practice?",
+        "answer": "SQL familiarity helps you reason about joins and star-schema aggregation, while Excel formula fluency accelerates learning DAX row context and calculated measures."
+      }
+    ],
+    "csharp": [
+      {
+        "question": "What C# and .NET programming fundamentals can I practice on Hangbug?",
+        "answer": "C# practice on Hangbug covers value vs. reference types, single-dimensional and multidimensional arrays, OOP pillars, generic collections, LINQ queries, and exception handling through interactive coding games and Q&A guides."
+      },
+      {
+        "question": "Which interactive coding games support C# practice?",
+        "answer": "Play Code Puzzle, Find the Bug, Output Predictor, Missing Code, Complete the Code, and dedicated C# OOP, Collections, LINQ, and Exception Handling challenges directly in your browser or on Android."
+      }
+    ]
+  },
+  "gameFaqs": {
+    "code-puzzle": [
+      {
+        "question": "What programming skill does Code Puzzle train?",
+        "answer": "Code Puzzle strengthens algorithmic sequencing and control-flow intuition by challenging you to reconstruct shuffled code blocks into working functions across multiple languages."
+      },
+      {
+        "question": "How does Code Puzzle score speed and accuracy?",
+        "answer": "Points increase when you assemble valid code blocks cleanly with minimal swaps, and you can filter puzzles by programming track and difficulty level."
+      }
+    ],
+    "find-the-bug": [
+      {
+        "question": "What kinds of errors appear in Find the Bug?",
+        "answer": "Find the Bug trains real code-review reflexes by hiding syntax mistakes, off-by-one loop bounds, wrong operators, and type errors inside concise multi-language snippets."
+      },
+      {
+        "question": "How does Find the Bug help with technical interviews and code reviews?",
+        "answer": "Scanning short snippets under time pressure builds the habit of checking edge cases, variable scope, strict equality, and return statements before running code."
+      }
+    ],
+    "output-predictor": [
+      {
+        "question": "Why is Output Predictor effective for technical interview prep?",
+        "answer": "Mentally tracing loops, variable scope, closures, and operator precedence mirrors live whiteboard and screening interviews where you must predict execution without a debugger."
+      },
+      {
+        "question": "Which languages can I trace inside Output Predictor?",
+        "answer": "Use the technology selector above Output Predictor to trace JavaScript, Python, PHP, Dart, C#, and general programming logic snippets across Beginner to Advanced levels."
+      }
+    ],
+    "sql-challenge": [
+      {
+        "question": "Is it safe to run SQL queries in Hangbug SQL Challenge?",
+        "answer": "Yes. SQL Challenge executes your SELECT, WHERE, JOIN, and GROUP BY queries against isolated client-side practice tables, giving instant feedback without touching any live database."
+      },
+      {
+        "question": "Which SQL clauses are practiced in SQL Challenge?",
+        "answer": "Challenges progress from basic SELECT filtering and ORDER BY sorting to multi-table INNER/LEFT JOINs, aggregate functions, GROUP BY, and HAVING conditions."
+      }
+    ],
+    "code-scramble": [
+      {
+        "question": "How does Code Scramble differ from Code Puzzle?",
+        "answer": "Code Scramble focuses on rapid statement-level sequencing under time pressure so you quickly recognize valid declaration, condition, and return order."
+      },
+      {
+        "question": "Can I replay Code Scramble across different difficulty tiers?",
+        "answer": "Yes. Switch between Beginner, Intermediate, and Advanced difficulty presets anytime to practice progressively denser multi-branch code blocks."
+      }
+    ],
+    "missing-code": [
+      {
+        "question": "How does Missing Code improve syntax recall?",
+        "answer": "By masking critical keywords, operators, and method tokens, Missing Code forces active syntax recall rather than passive recognition."
+      },
+      {
+        "question": "What happens when I pick the wrong token in Missing Code?",
+        "answer": "You get immediate verification feedback so you see why the correct keyword or operator is required to compile and run cleanly."
+      }
+    ],
+    "logic-builder": [
+      {
+        "question": "Who should play Logic Builder?",
+        "answer": "Logic Builder is ideal for learners sharpening algorithmic reasoning, boolean truth tables, conditional branching, and step-by-step state transformations."
+      },
+      {
+        "question": "Do I need advanced framework knowledge before trying Logic Builder?",
+        "answer": "No. Logic Builder emphasizes core computational thinking—loops, predicates, and state flow—making it accessible for beginners and valuable warm-up for experienced developers."
+      }
+    ],
+    "memory-match": [
+      {
+        "question": "How does Coding Memory Match reinforce computer science vocabulary?",
+        "answer": "Pairing programming terms with their exact syntax, complexity, or behavior strengthens fast conceptual recall for exams and interviews."
+      },
+      {
+        "question": "How is performance scored in Coding Memory Match?",
+        "answer": "Scoring rewards accurate pair matching in fewer flips and shorter completion time, with personal bests saved automatically when you sign in."
+      }
+    ],
+    "speed-typing": [
+      {
+        "question": "How does Speed Typing measure developer typing throughput?",
+        "answer": "Speed Typing calculates real-time Words Per Minute (WPM) and character-level accuracy using software engineering vocabulary and realistic technical passages."
+      },
+      {
+        "question": "Does Speed Typing track my personal WPM records?",
+        "answer": "Yes. Authenticated players automatically record their best WPM and accuracy scores across both web and Android."
+      }
+    ],
+    "code-typing": [
+      {
+        "question": "Why is Code Typing more effective for programmers than generic typing tests?",
+        "answer": "Code Typing drills high-frequency programming symbols—curly braces, brackets, arrows, semicolons, quotes, and camelCase identifiers—that regular prose tests rarely cover."
+      },
+      {
+        "question": "Can I choose specific programming languages in Code Typing?",
+        "answer": "Yes. Filter prompts by technology track and difficulty level above the Code Typing arena to practice idioms in your preferred stack."
+      }
+    ],
+    "sixty-second-challenge": [
+      {
+        "question": "What makes 60-Second Challenge different from regular typing drills?",
+        "answer": "60-Second Challenge runs a strict one-minute timed sprint designed to test sustained coding rhythm and error control under countdown pressure."
+      },
+      {
+        "question": "How should beginners raise their 60-Second Challenge WPM without losing accuracy?",
+        "answer": "Focus on hitting 95%+ accuracy first at a steady pace; smooth, backspace-free typing naturally increases net WPM faster than rushing through mistakes."
+      }
+    ],
+    "error-free-typing": [
+      {
+        "question": "What rule defines Hangbug’s Error-Free Typing challenge?",
+        "answer": "Error-Free Typing enforces strict zero-mistake streaks—forcing deliberate finger placement on symbols and keywords so you eliminate habitual syntax typos."
+      },
+      {
+        "question": "When should developers use Error-Free Typing in their routine?",
+        "answer": "Use a 3-minute Error-Free Typing warm-up before timed sprints to break sloppy keystroke habits on brackets, operators, and indentation."
+      }
+    ],
+    "syntax-typing": [
+      {
+        "question": "What does Syntax Typing focus on compared to general typing speed?",
+        "answer": "Syntax Typing isolates reserved language keywords, type annotations, declarations, and imports across JavaScript, Python, PHP, Dart, and C# to accelerate muscle memory."
+      },
+      {
+        "question": "Can Syntax Typing help beginners learn new language syntax faster?",
+        "answer": "Yes. Repeatedly typing authentic declarations and method signatures builds kinetic recall alongside conceptual quiz sessions."
+      }
+    ],
+    "word-rain": [
+      {
+        "question": "How do you play Word Rain on Hangbug?",
+        "answer": "Technical keywords fall down the screen and you type each word accurately before it reaches the bottom, building rapid keyboard reaction speed and spelling recall."
+      },
+      {
+        "question": "How does difficulty scale in Word Rain?",
+        "answer": "As your streak climbs—or when you select Intermediate or Advanced difficulty—programming terms fall faster and include longer technical identifiers."
+      }
+    ],
+    "csharp-oop-challenge": [
+      {
+        "question": "Which C# object-oriented principles are tested in C# OOP Challenge?",
+        "answer": "Rounds cover encapsulation, access modifiers, inheritance, virtual/override polymorphism, abstract classes, and interface contracts in modern .NET."
+      },
+      {
+        "question": "What companion guides pair well with C# OOP Challenge?",
+        "answer": "Review our What is C#? and MVC Architecture Q&A guides to connect object-oriented design patterns directly with interactive challenge rounds."
+      }
+    ],
+    "csharp-collections-challenge": [
+      {
+        "question": "Which .NET collection types appear in C# Collections Challenge?",
+        "answer": "Challenges evaluate List<T>, Dictionary<TKey, TValue>, HashSet<T>, Queue<T>, Stack<T>, and fixed arrays—focusing on lookup complexity and safe iteration."
+      },
+      {
+        "question": "How does this game clarify arrays vs. generic collections in C#?",
+        "answer": "Interactive scenarios contrast fixed-size single/multidimensional arrays with dynamically resizing List<T> and keyed Dictionary lookups."
+      }
+    ],
+    "csharp-linq-challenge": [
+      {
+        "question": "What LINQ operators can I practice in C# LINQ Challenge?",
+        "answer": "Practice Where filtering, Select projection, OrderBy sorting, GroupBy aggregation, FirstOrDefault, Any, All, and deferred execution behavior."
+      },
+      {
+        "question": "Why is deferred execution a key topic in C# LINQ challenges?",
+        "answer": "Understanding when a LINQ query actually enumerates (such as on ToList() or foreach) prevents subtle production bugs and redundant database calls."
+      }
+    ],
+    "csharp-exception-handling": [
+      {
+        "question": "What error-handling patterns are drilled in C# Exception Handling?",
+        "answer": "Rounds test try/catch/finally flow, exception catch ordering from specific to general, exception filters (when), and deterministic resource cleanup with using statements."
+      },
+      {
+        "question": "Why is the finally block highlighted in C# debugging practice?",
+        "answer": "The finally block executes whether an exception is thrown or handled, ensuring file handles, streams, and database connections are released reliably."
+      }
+    ],
+    "complete-the-code": [
+      {
+        "question": "What makes Complete the Code different from multiple-choice quizzes?",
+        "answer": "Complete the Code requires supplying missing method bodies, loop bounds, and return expressions so the snippet satisfies expected logic checks."
+      },
+      {
+        "question": "Can I switch languages and difficulty inside Complete the Code?",
+        "answer": "Yes. Use the technology and difficulty menus above the game board to practice C#, JavaScript, Python, and other supported tracks."
+      }
+    ],
+    "csharp-quiz-challenge": [
+      {
+        "question": "What .NET and CLR concepts are covered in C# Quiz Challenge?",
+        "answer": "Rapid-fire rounds test value vs. reference types, stack vs. heap allocation, garbage collection, nullable reference types, and async/await Tasks."
+      },
+      {
+        "question": "How can I review C# arrays before playing C# Quiz Challenge?",
+        "answer": "Read Hangbug’s direct-answer guides on Arrays in C# and 1D vs. Multidimensional Arrays for quick syntax refreshers before starting a round."
+      }
+    ]
+  }
+}

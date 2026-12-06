@@ -47,7 +47,7 @@ function isSummaryOrBoxProse(line) {
     if (/^(the|this|in\s+this)\s+(session|chapter|unit|module|lesson)\s+(explains|describes|covers|introduces|discusses|outlines|defines|presents|focuses|students)/i.test(clean)) {
         return true;
     }
-    if (/^(learning\s+objectives|overview|introduction|\d+\.\d+\s+)/i.test(clean)) {
+    if (/^(learning\s+objectives\b|overview$|introduction$|\d+\.\d+\s+)/i.test(clean)) {
         return true;
     }
     if (clean.length > 90 && /[.!?]$/.test(clean)) return true;

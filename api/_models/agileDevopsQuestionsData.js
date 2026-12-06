@@ -1,6 +1,6 @@
 /**
  * Comprehensive Question Bank for Agile & DevOps (16 Sessions, 939 Questions)
- * Category: Agile and DevOps
+ * Category: Agile & DevOps
  */
 
 const AGILE_DEVOPS_SESSIONS = {
@@ -25,7 +25,7 @@ const AGILE_DEVOPS_SESSIONS = {
 const AGILE_DEVOPS_QUESTIONS = [
   {
     "id": "agile_devops_s01_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "In which decade did electronic computers evolve?",
@@ -40,7 +40,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "In the early days of computing, which area posed the major challenge?",
@@ -55,7 +55,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "The term \"software engineering\" was coined at conferences sponsored by which body?",
@@ -70,7 +70,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "The term software engineering was coined in Europe in which year?",
@@ -85,7 +85,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "The 'software crisis' arose because:",
@@ -100,7 +100,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "According to IEEE, software engineering is the application of a ______ approach to development, operation and maintenance of software.",
@@ -115,7 +115,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Which discipline's goal is to deal with the software crisis?",
@@ -130,7 +130,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Software takes on a dual role. It is:",
@@ -145,7 +145,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "As a product, software is best described as an:",
@@ -160,7 +160,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Operating systems, networks and software tools are examples of software acting as:",
@@ -175,7 +175,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "IEEE defines software as a collection of:",
@@ -190,7 +190,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Which of the following is NOT a component of software?",
@@ -205,7 +205,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Data structures in software are used to:",
@@ -220,7 +220,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Documentation in software describes:",
@@ -235,7 +235,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Unlike a simple program, a programming system product is generally used by:",
@@ -250,7 +250,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Software falls under the category of:",
@@ -265,7 +265,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Why is software generally provided with a proper user interface?",
@@ -280,7 +280,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "A software process is defined as:",
@@ -295,7 +295,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "The desired result of a software process is:",
@@ -310,7 +310,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "The fundamental objectives of a software process are:",
@@ -325,7 +325,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "\"Optimality\" of a process means that it should:",
@@ -340,7 +340,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "\"Scalability\" of a process means that it should:",
@@ -355,7 +355,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "A process that cannot handle large software projects is said to lack:",
@@ -370,7 +370,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Which property determines how accurately the outcome of a project can be predicted before completion?",
@@ -385,7 +385,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "A predictable process is also said to be under:",
@@ -400,7 +400,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Which cost generally exceeds the development cost during the life of software?",
@@ -415,7 +415,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Which should be the goal of a process, according to the Bell Labs survey discussed?",
@@ -430,7 +430,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Errors should ideally be detected:",
@@ -445,7 +445,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "The cost of correcting an error depends on:",
@@ -460,7 +460,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "If an error is corrected after coding, then:",
@@ -475,7 +475,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "A process that learns from previous projects and improves itself exhibits:",
@@ -490,7 +490,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Why should a software process not be a static entity?",
@@ -505,7 +505,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "The product of software engineering is a:",
@@ -520,7 +520,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Software, unlike other engineered products, is:",
@@ -535,7 +535,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Software is developed or engineered; it is:",
@@ -550,7 +550,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "For software, \"manufacturing\" is a trivial process of:",
@@ -565,7 +565,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Software production primarily deals with:",
@@ -580,7 +580,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "The characteristic that sets software apart from other engineering products, because it can be modified easily, is:",
@@ -595,7 +595,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "A change in software should be viewed as a change in:",
@@ -610,7 +610,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "The hardware failure rate curve is commonly known as the:",
@@ -625,7 +625,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Hardware shows a high failure rate in its early life because of:",
@@ -640,7 +640,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Hardware failure rate rises again over time because of:",
@@ -655,7 +655,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Software is not susceptible to:",
@@ -670,7 +670,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "In the actual software failure curve, spikes appear because:",
@@ -685,7 +685,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Software is said to deteriorate because of:",
@@ -700,7 +700,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "When a hardware component wears out, it is replaced by a spare part. For software:",
@@ -715,7 +715,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Maintenance of software compared to hardware is:",
@@ -730,7 +730,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Most software is:",
@@ -745,7 +745,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "The concept of building software from existing components is known as:",
@@ -760,7 +760,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Which technology has helped create software engineering components?",
@@ -775,7 +775,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Software can be classified into which two categories?",
@@ -790,7 +790,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Which of the following is application software?",
@@ -805,7 +805,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Which is an example of system software?",
@@ -820,7 +820,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Copyrighted software distributed free for a trial period is called:",
@@ -835,7 +835,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Tailor-made software developed at a user's request is:",
@@ -850,7 +850,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Software donated for public use with no copyright restrictions is:",
@@ -865,7 +865,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Copyrighted software provided at no cost is called:",
@@ -880,7 +880,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Software that serves as the interface between user, application software and hardware is:",
@@ -895,7 +895,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s01_q059",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 1,
     "sessionTitle": "Software Characteristics",
     "questionText": "Anti-virus software, firewalls and disk defragmenters are examples of:",
@@ -910,7 +910,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "SDLC stands for:",
@@ -925,7 +925,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "SDLC is a process that consists of:",
@@ -940,7 +940,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "SDLC is applied to:",
@@ -955,7 +955,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which of the following is a business requirement that SDLC has to meet?",
@@ -970,7 +970,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "The cost vs. benefit ratio of a system is a measure of:",
@@ -985,7 +985,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Strong management control in SDLC requires developers to:",
@@ -1000,7 +1000,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "In the 1940s and 50s, coding shifted from scientific applications to:",
@@ -1015,7 +1015,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which decade saw the need for analysis and design in addition to implementation?",
@@ -1030,7 +1030,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Early analysis techniques mentioned in the text include:",
@@ -1045,7 +1045,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "ADS stands for:",
@@ -1060,7 +1060,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "TAG stands for:",
@@ -1075,7 +1075,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which new principle was incorporated into early analysis techniques?",
@@ -1090,7 +1090,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "The top-down approach in early SDLC helped eliminate:",
@@ -1105,7 +1105,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "The top-down approach focused first on analysis, then design, and finally on:",
@@ -1120,7 +1120,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Capturing requirements refers to:",
@@ -1135,7 +1135,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which is a reason why SDLC has become increasingly important?",
@@ -1150,7 +1150,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "For sensitive purposes such as updating medical records, software must:",
@@ -1165,7 +1165,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which is the first phase of a typical SDLC?",
@@ -1180,7 +1180,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "The SDLC starts with which phase, in which the client's problem is identified?",
@@ -1195,7 +1195,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "The basic goal of requirement analysis is to:",
@@ -1210,7 +1210,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which technique uses context-free questions to gain a basic understanding of the problem?",
@@ -1225,7 +1225,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which technique is ideal when a wide spectrum of responses is required from a large group such as factory workers?",
@@ -1240,7 +1240,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which technique helps the analyst understand data, its movement and usage within an organization by examining existing documents?",
@@ -1255,7 +1255,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which technique helps detect problems that users are unaware of or hesitant to talk about?",
@@ -1270,7 +1270,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "After gathering requirements, the team needs to:",
@@ -1285,7 +1285,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "\"A system is a collection of interrelated components that work together to achieve some common objective.\" This describes:",
@@ -1300,7 +1300,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "System analysis is the specification of:",
@@ -1315,7 +1315,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which is an objective of system analysis?",
@@ -1330,7 +1330,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which step is the first and foremost check in the software engineering practice to temper over-enthusiastic automation?",
@@ -1345,7 +1345,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "A feasibility study checks whether the proposed system is possible, affordable and:",
@@ -1360,7 +1360,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which of these is NOT one of the aspects checked in a feasibility study?",
@@ -1375,7 +1375,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Determining the need for change within an organization is called:",
@@ -1390,7 +1390,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Studying the effect of the change on the organization's economics is:",
@@ -1405,7 +1405,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Evaluating technologies to implement the change within cost and resource limits is:",
@@ -1420,7 +1420,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "The document in which requirements are specified is the:",
@@ -1435,7 +1435,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Requirement analysis helps to bridge the communication gap between:",
@@ -1450,7 +1450,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Functional analysis relates to the precise definition of:",
@@ -1465,7 +1465,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "In the car example, \"fuel-efficient engine giving x miles per gallon\" is a:",
@@ -1480,7 +1480,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "In the car example, \"size of the chassis\" is a:",
@@ -1495,7 +1495,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "In the car example, \"power brakes\" is a:",
@@ -1510,7 +1510,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which stage's final goal is to produce a model or prototype of the system?",
@@ -1525,7 +1525,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Design is best described as:",
@@ -1540,7 +1540,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "The design model comprises data design, architectural design, interface design and:",
@@ -1555,7 +1555,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "ER diagrams and data dictionary act as a source of information for:",
@@ -1570,7 +1570,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which design defines the relationships among the major structural elements of the program?",
@@ -1585,7 +1585,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which design describes how software communicates with other systems and with people who use it?",
@@ -1600,7 +1600,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Component-level design transforms structural elements of architecture into:",
@@ -1615,7 +1615,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "A good design should be modular, which means:",
@@ -1630,7 +1630,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "It is estimated that more than what percentage of software development problems arise at the building/implementation stage?",
@@ -1645,7 +1645,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which of the following is a standard implementation activity?",
@@ -1660,7 +1660,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Physical procedures in implementation refer to:",
@@ -1675,7 +1675,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "The best way to deal with user reluctance to a new system is to:",
@@ -1690,7 +1690,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Unit testing is done by:",
@@ -1705,7 +1705,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which testing checks if all components compile and agree with each other?",
@@ -1720,7 +1720,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Functional testing is performed by:",
@@ -1735,7 +1735,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Maintenance activities may account for what share of total project costs?",
@@ -1750,7 +1750,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "Which is NOT a maintenance activity?",
@@ -1765,7 +1765,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "In the ABC Insurance case study, testing was proposed to be:",
@@ -1780,7 +1780,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s02_q059",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 2,
     "sessionTitle": "Software Development Life Cycle",
     "questionText": "In the ABC Insurance case, existing customer data was migrated:",
@@ -1795,7 +1795,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Software is different from other products mainly because it is:",
@@ -1810,7 +1810,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Software engineering essentially consists of a set of steps comprising:",
@@ -1825,7 +1825,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "A software process is a standardized approach to:",
@@ -1840,7 +1840,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Software process models help to:",
@@ -1855,7 +1855,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The process model chosen depends on:",
@@ -1870,7 +1870,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The process models in the industry are broadly categorized as:",
@@ -1885,7 +1885,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Linear process models are also referred to as:",
@@ -1900,7 +1900,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "In a linear process model, each phase must be:",
@@ -1915,7 +1915,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The linear model begins at the:",
@@ -1930,7 +1930,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Linear models are built on the assumption that software can be:",
@@ -1945,7 +1945,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Tight control in linear models is maintained through:",
@@ -1960,7 +1960,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Which is an advantage of linear process models?",
@@ -1975,7 +1975,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Which advantage relates to clear hand-off between phases?",
@@ -1990,7 +1990,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Milestone reviews in linear models encourage scrutiny of:",
@@ -2005,7 +2005,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Another name for the waterfall model is:",
@@ -2020,7 +2020,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The waterfall model begins with:",
@@ -2035,7 +2035,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "System view is essential in waterfall because software must interface with:",
@@ -2050,7 +2050,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The feasibility of the proposed system is assessed during:",
@@ -2065,7 +2065,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "In software requirements analysis, the analyst must understand the information domain and the required:",
@@ -2080,7 +2080,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Which is NOT one of the four attributes the design phase focuses on?",
@@ -2095,7 +2095,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The design process translates requirements into a representation that can be assessed for quality:",
@@ -2110,7 +2110,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "PDL is used in detailed design and stands for:",
@@ -2125,7 +2125,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The logic of a module in detailed design is usually specified in a language that is:",
@@ -2140,7 +2140,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The coding phase translates:",
@@ -2155,7 +2155,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The coding phase affects which later phases?",
@@ -2170,7 +2170,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "In top-down implementation:",
@@ -2185,7 +2185,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "In bottom-up implementation:",
@@ -2200,7 +2200,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Building parts of a system and testing them before integration is preferred because:",
@@ -2215,7 +2215,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Testing focuses on logical internals and:",
@@ -2230,7 +2230,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The testing activity is carried out in two phases:",
@@ -2245,7 +2245,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Software maintenance reapplies each of the preceding phases to:",
@@ -2260,7 +2260,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Change after delivery may be required because of:",
@@ -2275,7 +2275,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Each phase of waterfall ends in:",
@@ -2290,7 +2290,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The waterfall model is the ______ and most widely used paradigm.",
@@ -2305,7 +2305,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Waterfall is most appropriate when requirements are:",
@@ -2320,7 +2320,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Which is a disadvantage of waterfall?",
@@ -2335,7 +2335,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Waterfall follows the \"Big-bang\" approach, which means:",
@@ -2350,7 +2350,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "In waterfall, changes required at any phase:",
@@ -2365,7 +2365,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Waterfall involves a ______ level of risk and uncertainty.",
@@ -2380,7 +2380,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The V-model is an extension of the:",
@@ -2395,7 +2395,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The V-model is also known as the:",
@@ -2410,7 +2410,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "\"Are you building the right thing?\" expresses:",
@@ -2425,7 +2425,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "\"Are you building the thing right?\" expresses:",
@@ -2440,7 +2440,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Verification is often an:",
@@ -2455,7 +2455,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Validation ensures the product meets the needs of:",
@@ -2470,7 +2470,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The left side of the V represents:",
@@ -2485,7 +2485,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The right side of the V represents:",
@@ -2500,7 +2500,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "In the V-model, the user acceptance tests are designed in the:",
@@ -2515,7 +2515,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "In the V-model, the system test plan is created during:",
@@ -2530,7 +2530,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The integration test plan is created in the:",
@@ -2545,7 +2545,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "The unit test design is developed during:",
@@ -2560,7 +2560,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Another name for module design is:",
@@ -2575,7 +2575,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Unit testing verifies the internal logic of code by testing every possible branch; this is known as:",
@@ -2590,7 +2590,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Black box testing is usually done at which stage of the V-model?",
@@ -2605,7 +2605,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "Which is a disadvantage of the V-model?",
@@ -2620,7 +2620,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "A V-model advantage over waterfall is that:",
@@ -2635,7 +2635,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "In the V-model, no early prototypes are available because:",
@@ -2650,7 +2650,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s03_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 3,
     "sessionTitle": "Linear Process Models",
     "questionText": "A drawback of linear models noted in the text is that:",
@@ -2665,7 +2665,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Prototyping was developed to overcome the limitations of the:",
@@ -2680,7 +2680,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "A prototype is best described as:",
@@ -2695,7 +2695,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "A prototype may display functionality but may not actually hold:",
@@ -2710,7 +2710,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Software prototyping helps to know customer requirements at:",
@@ -2725,7 +2725,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Which organizations are mentioned as following prototyping?",
@@ -2740,7 +2740,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "In the first step of designing a prototype, which requirements are identified?",
@@ -2755,7 +2755,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Which aspects are NOT considered in the basic requirements identification step?",
@@ -2770,7 +2770,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "The initial prototype illustrates:",
@@ -2785,7 +2785,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "In the review step of prototyping, the prototype is presented to:",
@@ -2800,7 +2800,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "In the revision and enhancement step, factors negotiated with the customer include:",
@@ -2815,7 +2815,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "The prototype cycle repeats until:",
@@ -2830,7 +2830,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "A vertical prototype is:",
@@ -2845,7 +2845,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Vertical prototypes are:",
@@ -2860,7 +2860,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "A horizontal prototype displays:",
@@ -2875,7 +2875,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Horizontal prototypes may be used in:",
@@ -2890,7 +2890,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "The prototype model is best suited for projects that:",
@@ -2905,7 +2905,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Which projects typically do NOT benefit from prototyping?",
@@ -2920,7 +2920,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Prototyping is useful when users are:",
@@ -2935,7 +2935,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Prototyping is considered when requirements are:",
@@ -2950,7 +2950,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Prototyping is beneficial when the project has:",
@@ -2965,7 +2965,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "A critical system needed immediately is a good case for prototyping because:",
@@ -2980,7 +2980,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Which is an advantage of prototyping?",
@@ -2995,7 +2995,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Prototyping helps detect problems:",
@@ -3010,7 +3010,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "The major disadvantage of prototyping is:",
@@ -3025,7 +3025,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Why do users request repeated changes in prototyping?",
@@ -3040,7 +3040,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Evolutionary models are:",
@@ -3055,7 +3055,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Evolutionary models enable engineers to develop:",
@@ -3070,7 +3070,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "In the Waterfall model, tasks are contained:",
@@ -3085,7 +3085,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "In the iterative model, tasks are contained:",
@@ -3100,7 +3100,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Unlike Waterfall, the iterative model does not start with:",
@@ -3115,7 +3115,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "In an iterative process, a new version of software is created:",
@@ -3130,7 +3130,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Every iteration acts like a:",
@@ -3145,7 +3145,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "At the end of each iteration, what is delivered?",
@@ -3160,7 +3160,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "The key to successful iterative development is correct validation of requirements, verification and:",
@@ -3175,7 +3175,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Which is a benefit of the iterative approach?",
@@ -3190,7 +3190,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "In the iterative approach, integration is:",
@@ -3205,7 +3205,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Integration in non-iterative projects may take up to what portion of total effort?",
@@ -3220,7 +3220,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Iterative integration is broken into how many smaller integrations (per the text)?",
@@ -3235,7 +3235,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "In iterative development, risks are:",
@@ -3250,7 +3250,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "In iterative development, testers start testing:",
@@ -3265,7 +3265,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Iterative approach facilitates:",
@@ -3280,7 +3280,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Iterative development results in a more:",
@@ -3295,7 +3295,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "COTS stands for:",
@@ -3310,7 +3310,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "A problem of the initial release in evolutionary development is that it may be:",
@@ -3325,7 +3325,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Initial releases often defer considerations such as:",
@@ -3340,7 +3340,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Which model was proposed by Boehm in 1988?",
@@ -3355,7 +3355,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "The spiral model couples the iterative nature of prototyping with:",
@@ -3370,7 +3370,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "A key feature that determines the next step in spiral model is:",
@@ -3385,7 +3385,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "In the spiral model, inner cycles represent:",
@@ -3400,7 +3400,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "The spiral model is divided into framework activities also called:",
@@ -3415,7 +3415,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "How many task regions does the spiral model in the text contain?",
@@ -3430,7 +3430,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "In the spiral model, which task region defines resources and timelines?",
@@ -3445,7 +3445,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Which task region assesses technical and management risks?",
@@ -3460,7 +3460,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Which task region builds representations of the application?",
@@ -3475,7 +3475,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Which task region constructs, tests, installs and provides user support?",
@@ -3490,7 +3490,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Which task region obtains customer feedback?",
@@ -3505,7 +3505,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "In the spiral model, the team moves around the spiral in which direction?",
@@ -3520,7 +3520,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "The spiral model uses prototyping as a:",
@@ -3535,7 +3535,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q059",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "A disadvantage of the spiral model is that it:",
@@ -3550,7 +3550,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s04_q060",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 4,
     "sessionTitle": "Iterative Process Models",
     "questionText": "Spiral model is suitable when the customer:",
@@ -3565,7 +3565,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Traditional software engineering methods are considered:",
@@ -3580,7 +3580,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "RAD stands for:",
@@ -3595,7 +3595,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "RAD uses very little:",
@@ -3610,7 +3610,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "RAD relies on the concept of:",
@@ -3625,7 +3625,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "In RAD, several prototypes representing functional modules are:",
@@ -3640,7 +3640,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "RAD employs which development strategies?",
@@ -3655,7 +3655,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "RAD uses small dedicated teams working on:",
@@ -3670,7 +3670,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "How many main objectives does the RAD process meet in the text?",
@@ -3685,7 +3685,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Which is a RAD objective?",
@@ -3700,7 +3700,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "How many phases are there in the RAD model discussed?",
@@ -3715,7 +3715,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "The first phase of RAD is:",
@@ -3730,7 +3730,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "In RAD, which phase identifies the flow of information between business functions?",
@@ -3745,7 +3745,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "In RAD, which phase reviews gathered information in terms of data objects?",
@@ -3760,7 +3760,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "In a banking app, data objects such as customers and accounts are identified in:",
@@ -3775,7 +3775,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "In RAD, which phase describes how insertion, deletion or update is performed on a data object?",
@@ -3790,7 +3790,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Prototypes of actual systems are built in which RAD phase?",
@@ -3805,7 +3805,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "In RAD, testing time is reduced because:",
@@ -3820,7 +3820,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "RAD is suitable when:",
@@ -3835,7 +3835,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "RAD requires resources such as:",
@@ -3850,7 +3850,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "An advantage of RAD is that:",
@@ -3865,7 +3865,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "A disadvantage of RAD is:",
@@ -3880,7 +3880,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "RAD is not suitable for low-cost projects because:",
@@ -3895,7 +3895,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Rapid development in RAD may compromise:",
@@ -3910,7 +3910,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "In component-based development, an application is built from:",
@@ -3925,7 +3925,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Component-based development allows upgrading by:",
@@ -3940,7 +3940,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Sharing components between applications creates opportunities for reuse but also:",
@@ -3955,7 +3955,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "The paradigm that models the real world as a series of objects is:",
@@ -3970,7 +3970,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Object-oriented classes encapsulate:",
@@ -3985,7 +3985,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "The component assembly model incorporates many characteristics of the:",
@@ -4000,7 +4000,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "The component assembly model builds applications from:",
@@ -4015,7 +4015,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "The engineering activity in component assembly begins with:",
@@ -4030,7 +4030,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "The component assembly model leads to:",
@@ -4045,7 +4045,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Reusability studies reported component assembly leads to what reduction in development cycle time?",
@@ -4060,7 +4060,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Which is an architecture commonly used in component-based development?",
@@ -4075,7 +4075,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "CORBA stands for:",
@@ -4090,7 +4090,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "RMI stands for:",
@@ -4105,7 +4105,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "SOAP stands for:",
@@ -4120,7 +4120,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Which is an advantage of component-based development?",
@@ -4135,7 +4135,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Which way of reconfiguring component-based software removes unnecessary and redundant steps?",
@@ -4150,7 +4150,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Combining unconnected processes into a larger coordinated process is:",
@@ -4165,7 +4165,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "A disadvantage of component-based development is:",
@@ -4180,7 +4180,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "AOSD stands for:",
@@ -4195,7 +4195,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "AOSD originated from research at:",
@@ -4210,7 +4210,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "AOSD separates secondary functions from the main program's:",
@@ -4225,7 +4225,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Cross-cutting concerns are changes that:",
@@ -4240,7 +4240,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Any demand, requirement or expectation on a software system by a stakeholder is a:",
@@ -4255,7 +4255,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "A module that contains a concern is called:",
@@ -4270,7 +4270,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "A well-defined point in program execution where an aspect is applied is a:",
@@ -4285,7 +4285,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "A specifically defined subset of join points is a:",
@@ -4300,7 +4300,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Code executed when a join point is reached is the:",
@@ -4315,7 +4315,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Weavers are special compilers that:",
@@ -4330,7 +4330,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Which is an advantage of AOSD?",
@@ -4345,7 +4345,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Which is a disadvantage of AOSD?",
@@ -4360,7 +4360,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Standardized processes are essential for:",
@@ -4375,7 +4375,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Tailoring is:",
@@ -4390,7 +4390,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Process may be tailored with respect to scope, formality, frequency and:",
@@ -4405,7 +4405,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Which factor may need to be considered for tailoring a process?",
@@ -4420,7 +4420,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "Web Engineering is an ______ process.",
@@ -4435,7 +4435,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q059",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "In Web engineering, which framework activity identifies goals and scope of the WebApp?",
@@ -4450,7 +4450,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s05_q060",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 5,
     "sessionTitle": "Specialized Process Models",
     "questionText": "In Web engineering, the Modeling activity incorporates two parallel tasks: content design and:",
@@ -4465,7 +4465,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Traditional models such as waterfall assume that:",
@@ -4480,7 +4480,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Agile is a solution for businesses wanting development processes that are:",
@@ -4495,7 +4495,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Which industries benefit most from Agile due to rapidly changing needs?",
@@ -4510,7 +4510,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Goldman (1995) defined agility as:",
@@ -4525,7 +4525,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Agile in software development is a style of adapting a process model that combines:",
@@ -4540,7 +4540,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "In an Agile paradigm, each aspect of development is:",
@@ -4555,7 +4555,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "The \"analysis paralysis\" phenomenon is less likely in Agile because:",
@@ -4570,7 +4570,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "In the text, the work cycle in Agile is limited to about:",
@@ -4585,7 +4585,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Agile SDLC follows the principle of:",
@@ -4600,7 +4600,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Short fixed-duration iterations in Agile are known as:",
@@ -4615,7 +4615,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Which key feature states each iteration is a mini-increment built on top of the previous one?",
@@ -4630,7 +4630,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Which feature involves a lot of client involvement and face-to-face interaction?",
@@ -4645,7 +4645,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "The 80/20 rule in Agile is used to decide:",
@@ -4660,7 +4660,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "In Agile, high priority features are:",
@@ -4675,7 +4675,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "In Agile, because the whole team is empowered to take decisions:",
@@ -4690,7 +4690,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "\"People centric\" in Agile means more emphasis on:",
@@ -4705,7 +4705,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Agile is based on ______ whereas traditional models are based on ______.",
@@ -4720,7 +4720,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Predictive teams depend entirely on:",
@@ -4735,7 +4735,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "In traditional models, changes in later stages go through:",
@@ -4750,7 +4750,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Agile teams typically are:",
@@ -4765,7 +4765,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "In traditional development, requirements are:",
@@ -4780,7 +4780,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "In Agile, requirements:",
@@ -4795,7 +4795,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "The Agile manifesto emerged in which year?",
@@ -4810,7 +4810,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "The Agile manifesto emerged at a ski lodge in:",
@@ -4825,7 +4825,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "How many principles does the Agile manifesto consist of?",
@@ -4840,7 +4840,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "\"Individuals and interactions\" are valued over:",
@@ -4855,7 +4855,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "\"Working software\" is valued over:",
@@ -4870,7 +4870,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "\"Customer collaboration\" is valued over:",
@@ -4885,7 +4885,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "In the manifesto, the items on the right have value, but the items on the left are valued:",
@@ -4900,7 +4900,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Which is the first core value of the Agile manifesto?",
@@ -4915,7 +4915,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Inspect-and-adapt cycles work only when team members exhibit respect, transparency, trust and:",
@@ -4930,7 +4930,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Positive conflict in teams leads to:",
@@ -4945,7 +4945,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Agile promotes self-organization by encouraging members to:",
@@ -4960,7 +4960,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Industry data suggests Agile projects have about what success rate versus traditional projects?",
@@ -4975,7 +4975,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Industry reports predict more than what percent of product requirements change during development?",
@@ -4990,7 +4990,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "\"Humphrey's Law\" states that:",
@@ -5005,7 +5005,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Which law states that a system's value grows as approximately the square of the number of users?",
@@ -5020,7 +5020,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "In Agile, 20% of features are said to hold ______ of the value.",
@@ -5035,7 +5035,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Approximately what percentage of developers use Agile today according to the text?",
@@ -5050,7 +5050,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Which Agile principle uses working software to measure progress?",
@@ -5065,7 +5065,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Which Agile principle advocates sustainable development at a constant pace?",
@@ -5080,7 +5080,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "The best architectures, requirements and designs arise from:",
@@ -5095,7 +5095,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Extreme Programming derives its name from taking successful traditional practices to:",
@@ -5110,7 +5110,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Scrum is described as:",
@@ -5125,7 +5125,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Scrum follows an ______ approach.",
@@ -5140,7 +5140,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "ASD stands for:",
@@ -5155,7 +5155,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "ASD is used in business transactions involving:",
@@ -5170,7 +5170,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Lean advises making decisions:",
@@ -5185,7 +5185,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "AUP is a simplified version of:",
@@ -5200,7 +5200,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Crystal methodologies are mainly applied to teams of about:",
@@ -5215,7 +5215,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Crystal is suitable for systems that are:",
@@ -5230,7 +5230,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "DSDM is mainly used for projects with:",
@@ -5245,7 +5245,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "DSDM's Pareto principle states that:",
@@ -5260,7 +5260,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "DSDM stands for:",
@@ -5275,7 +5275,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Agile methods are NOT appropriate for projects that:",
@@ -5290,7 +5290,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Agile is not used for projects where documents must be:",
@@ -5305,7 +5305,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "In the case study, Company B decided to:",
@@ -5320,7 +5320,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "RUP was developed by:",
@@ -5335,7 +5335,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q059",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "Which is NOT a RUP phase?",
@@ -5350,7 +5350,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s06_q060",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 6,
     "sessionTitle": "Agile Software Development - I",
     "questionText": "In RUP, the project idea is defined and feasibility decided during:",
@@ -5365,7 +5365,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "The key difference between Agile phases and waterfall phases is that Agile phases incorporate:",
@@ -5380,7 +5380,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "In Agile, new features identified during the life cycle are planned across:",
@@ -5395,7 +5395,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "A sprint is:",
@@ -5410,7 +5410,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "The duration of each sprint depends on:",
@@ -5425,7 +5425,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "The Requirements Analysis phase may consist of which three sub-stages?",
@@ -5440,7 +5440,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "The Conception phase is sometimes called:",
@@ -5455,7 +5455,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "The Initiation phase is sometimes called:",
@@ -5470,7 +5470,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "The Conception phase helps to:",
@@ -5485,7 +5485,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "The Initiation phase takes place during roughly the first:",
@@ -5500,7 +5500,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "In the Initiation phase, the project is initiated through:",
@@ -5515,7 +5515,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Which phase involves creating design strategies to model the system?",
@@ -5530,7 +5530,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Which is the final stage of Agile development?",
@@ -5545,7 +5545,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "In traditional approaches, stakeholder sign-off is needed:",
@@ -5560,7 +5560,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "In Agile, to push development to the next phase, what is needed?",
@@ -5575,7 +5575,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "In software engineering, an artifact is:",
@@ -5590,7 +5590,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Which is an example of an artifact?",
@@ -5605,7 +5605,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Which Agile artifact is a short overview statement showing how a product supports the organization's strategies?",
@@ -5620,7 +5620,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "The Product backlog comprises:",
@@ -5635,7 +5635,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "The Product roadmap comprises:",
@@ -5650,7 +5650,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "The Release plan comprises:",
@@ -5665,7 +5665,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "The Sprint backlog comprises:",
@@ -5680,7 +5680,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Tasks in the sprint backlog must be ranked by:",
@@ -5695,7 +5695,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "An Increment indicates:",
@@ -5710,7 +5710,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Which is an advantage of Agile?",
@@ -5725,7 +5725,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Which is a disadvantage of Agile?",
@@ -5740,7 +5740,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Which statement about Agile is an advantage?",
@@ -5755,7 +5755,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "A disadvantage of Agile is that it:",
@@ -5770,7 +5770,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Minimum documentation in Agile can lead to:",
@@ -5785,7 +5785,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Agile is heavily dependent on:",
@@ -5800,7 +5800,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Agile requires a strong:",
@@ -5815,7 +5815,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Velocity is measured by:",
@@ -5830,7 +5830,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Velocity is used to measure:",
@@ -5845,7 +5845,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "In the first iteration, the team's velocity is:",
@@ -5860,7 +5860,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Story points are used in which framework for estimating work?",
@@ -5875,7 +5875,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Which units are used in XP for estimating work?",
@@ -5890,7 +5890,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "If team size changes, the velocity must be:",
@@ -5905,7 +5905,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "A team completes 20 stories in a sprint with 3 story points each. Its velocity is:",
@@ -5920,7 +5920,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "A backlog has 400 story points and the team averages 40 points per sprint. Sprints required:",
@@ -5935,7 +5935,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Velocity data is depicted in:",
@@ -5950,7 +5950,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Big visible charts are charts:",
@@ -5965,7 +5965,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Big visible charts implement which Agile values?",
@@ -5980,7 +5980,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "A burndown chart tracks:",
@@ -5995,7 +5995,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "In a burndown chart, the vertical axis measures:",
@@ -6010,7 +6010,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "In a burndown chart, the horizontal axis marks:",
@@ -6025,7 +6025,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Sprint burndowns are often tracked using:",
@@ -6040,7 +6040,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Release burndowns are often tracked using:",
@@ -6055,7 +6055,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "A burnup chart tracks:",
@@ -6070,7 +6070,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "A burnup chart can show what that a burndown chart finds difficult to show?",
@@ -6085,7 +6085,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "In a burnup chart, the bottom line represents:",
@@ -6100,7 +6100,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "In a burnup chart, the top line represents:",
@@ -6115,7 +6115,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Scope creep in a burnup chart is seen when:",
@@ -6130,7 +6130,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Process improvement charts are used to:",
@@ -6145,7 +6145,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Process improvement charts stay:",
@@ -6160,7 +6160,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Which is an example of a big visible chart apart from burndown?",
@@ -6175,7 +6175,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "An informative workspace is:",
@@ -6190,7 +6190,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "An important feature of an informative workspace is that it:",
@@ -6205,7 +6205,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Why are hand-drawn charts a solution in informative workspaces?",
@@ -6220,7 +6220,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "A task board has at minimum these columns:",
@@ -6235,7 +6235,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q059",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "A task board mostly displays:",
@@ -6250,7 +6250,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s07_q060",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 7,
     "sessionTitle": "Agile Software Development - II",
     "questionText": "Ideally, a task board consists of:",
@@ -6265,7 +6265,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "XP concentrates mainly on:",
@@ -6280,7 +6280,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "The first XP project was started in:",
@@ -6295,7 +6295,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "XP was designed so that organizations could adopt:",
@@ -6310,7 +6310,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "The main focus of XP is on:",
@@ -6325,7 +6325,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "An advantage of XP is that it empowers developers to handle changes in requirements:",
@@ -6340,7 +6340,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In XP the customer:",
@@ -6355,7 +6355,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "The XP practice \"Sit together\" means:",
@@ -6370,7 +6370,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "The XP practice \"Energized team\" discourages:",
@@ -6385,7 +6385,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "Pair programming refers to:",
@@ -6400,7 +6400,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "User stories in XP are:",
@@ -6415,7 +6415,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In XP, who estimates the user stories?",
@@ -6430,7 +6430,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "The XP \"Weekly cycle\" begins with:",
@@ -6445,7 +6445,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In the Quarterly cycle, the team picks:",
@@ -6460,7 +6460,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "\"Ten-minute build\" promotes:",
@@ -6475,7 +6475,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In \"Test-first programming\", a user story is fulfilled when:",
@@ -6490,7 +6490,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "TDD stands for:",
@@ -6505,7 +6505,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "After a test passes in TDD, the developer:",
@@ -6520,7 +6520,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In Continuous integration, programmers check in code:",
@@ -6535,7 +6535,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "Incremental design means:",
@@ -6550,7 +6550,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In XP, short use cases (stories) can be put on:",
@@ -6565,7 +6565,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "User stories must be:",
@@ -6580,7 +6580,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "An iteration in XP is typically:",
@@ -6595,7 +6595,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "How many values is XP based on?",
@@ -6610,7 +6610,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "The XP value \"Simplicity\" means:",
@@ -6625,7 +6625,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "The XP value \"Feedback\" includes:",
@@ -6640,7 +6640,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "How many phases are in the XP life cycle described?",
@@ -6655,7 +6655,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In the Exploration phase, customers write:",
@@ -6670,7 +6670,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In Exploration, the team builds a prototype to check:",
@@ -6685,7 +6685,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "The Planning phase usually takes:",
@@ -6700,7 +6700,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In the Iterations to Release phase, each iteration takes:",
@@ -6715,7 +6715,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "The first iteration in \"Iterations to Release\" creates:",
@@ -6730,7 +6730,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In the Productionizing phase, the system goes through:",
@@ -6745,7 +6745,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In the Maintenance phase, development velocity:",
@@ -6760,7 +6760,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In the Death phase:",
@@ -6775,7 +6775,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "Which is NOT a reason for the Death phase?",
@@ -6790,7 +6790,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "User story cards contain:",
@@ -6805,7 +6805,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "The task list represents:",
@@ -6820,7 +6820,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In XP, programmers are:",
@@ -6835,7 +6835,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "CRC cards are recorded during:",
@@ -6850,7 +6850,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "Customer Acceptance Tests are developed by:",
@@ -6865,7 +6865,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "Successful conclusion of customer acceptance tests denotes:",
@@ -6880,7 +6880,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "Visible wall graphs usually depict:",
@@ -6895,7 +6895,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "Which XP role teaches the team the XP process and monitors it?",
@@ -6910,7 +6910,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "The coach in XP is basically a:",
@@ -6925,7 +6925,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "Which XP role traces estimates and provides feedback to improve future ones?",
@@ -6940,7 +6940,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "Which XP role helps customers write tests, runs functional tests and broadcasts results?",
@@ -6955,7 +6955,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "Which is an advantage of XP?",
@@ -6970,7 +6970,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "XP bases cost estimates on:",
@@ -6985,7 +6985,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In XP, resilience refers to:",
@@ -7000,7 +7000,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "XP provides cost savings by:",
@@ -7015,7 +7015,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "XP reduces risk by:",
@@ -7030,7 +7030,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "A disadvantage of XP is that it is:",
@@ -7045,7 +7045,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "A disadvantage of XP is that:",
@@ -7060,7 +7060,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "Too much refactoring in XP can be:",
@@ -7075,7 +7075,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "In the case study, WDSGlobal formed regions in:",
@@ -7090,7 +7090,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "Which source control system had performance issues, taking up to 40 minutes to synchronize?",
@@ -7105,7 +7105,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "The new source control system chosen was:",
@@ -7120,7 +7120,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "The \"Boot Camp\" was meant to:",
@@ -7135,7 +7135,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q059",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "\"Rotating Guru\" involved:",
@@ -7150,7 +7150,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s08_q060",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 8,
     "sessionTitle": "Extreme Programming",
     "questionText": "Which user acceptance testing framework was adopted in the case study?",
@@ -7165,7 +7165,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Scrum is best described as:",
@@ -7180,7 +7180,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Scrum has been used to manage complex product development since:",
@@ -7195,7 +7195,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Scrum is not a process or technique but a:",
@@ -7210,7 +7210,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Each sprint delivers:",
@@ -7225,7 +7225,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Scrum includes how many essential artifacts?",
@@ -7240,7 +7240,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The product backlog is a:",
@@ -7255,7 +7255,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The sprint backlog is a:",
@@ -7270,7 +7270,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Scrum is based on:",
@@ -7285,7 +7285,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Empiricism states that knowledge comes from:",
@@ -7300,7 +7300,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Transparency requires significant aspects of the process to be:",
@@ -7315,7 +7315,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "In Scrum, inspection should not be:",
@@ -7330,7 +7330,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Adaptation means that if a process deviates from acceptable limits, it is:",
@@ -7345,7 +7345,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Which is a rule/characteristic of Scrum?",
@@ -7360,7 +7360,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Scrum breaks down large products into:",
@@ -7375,7 +7375,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The Scrum value \"Focus\" means:",
@@ -7390,7 +7390,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The Scrum value \"Courage\" arises because the team:",
@@ -7405,7 +7405,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The Scrum value \"Commitment\" arises because the team:",
@@ -7420,7 +7420,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The Scrum value \"Respect\" means members:",
@@ -7435,7 +7435,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Which phase includes system architecture modification and high-level design?",
@@ -7450,7 +7450,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "In which phase is a design review meeting held with each team putting forth strategies?",
@@ -7465,7 +7465,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "In a Scrum development sprint, which step closes the packets and creates an executable version?",
@@ -7480,7 +7480,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The \"Review\" step in a sprint involves:",
@@ -7495,7 +7495,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The \"Adjust\" step in a sprint:",
@@ -7510,7 +7510,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Closure includes integration, system test, user documentation, training and:",
@@ -7525,7 +7525,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Scrum uses time-boxed events so that:",
@@ -7540,7 +7540,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "A sprint is a:",
@@ -7555,7 +7555,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The duration of a sprint is usually:",
@@ -7570,7 +7570,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Sprints limit risk to:",
@@ -7585,7 +7585,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Only the ______ has the authority to cancel a sprint.",
@@ -7600,7 +7600,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The Sprint Planning Meeting is time-boxed to what maximum for a one-month sprint?",
@@ -7615,7 +7615,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The Sprint Planning Meeting consists of how many parts?",
@@ -7630,7 +7630,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Who selects items from the product backlog during sprint planning?",
@@ -7645,7 +7645,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The product backlog items selected for a sprint along with the plan form the:",
@@ -7660,7 +7660,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "By the end of sprint planning, planned work is divided into units of:",
@@ -7675,7 +7675,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The Daily Scrum is held:",
@@ -7690,7 +7690,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The Daily Scrum is the responsibility of the:",
@@ -7705,7 +7705,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The Sprint Review for a one-month sprint is time-boxed to:",
@@ -7720,7 +7720,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "In the Sprint Review, the team presents:",
@@ -7735,7 +7735,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The Sprint Retrospective for a one-month sprint is time-boxed to:",
@@ -7750,7 +7750,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The purpose of the Sprint Retrospective is to:",
@@ -7765,7 +7765,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Who is the only person responsible for managing the product backlog?",
@@ -7780,7 +7780,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The product owner is:",
@@ -7795,7 +7795,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The development team is responsible for:",
@@ -7810,7 +7810,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The ideal development team size excludes:",
@@ -7825,7 +7825,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Fewer than how many team members decreases interaction and causes skill constraints?",
@@ -7840,7 +7840,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The Scrum Master's responsibility is to ensure:",
@@ -7855,7 +7855,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Removing obstacles that hinder team progress is a duty of the:",
@@ -7870,7 +7870,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The product backlog exists:",
@@ -7885,7 +7885,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "A product backlog is called a \"living artefact\" because:",
@@ -7900,7 +7900,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Who is responsible for all estimates in backlog grooming?",
@@ -7915,7 +7915,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Who can change the sprint backlog during a sprint?",
@@ -7930,7 +7930,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The sprint burndown chart is a:",
@@ -7945,7 +7945,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Story points are used to:",
@@ -7960,7 +7960,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The impediment backlog is:",
@@ -7975,7 +7975,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "In the Dutch Railways case, the first attempt to build the PUB system used:",
@@ -7990,7 +7990,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "The first vendor's project was cancelled after:",
@@ -8005,7 +8005,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "In the case study, who filled the product owner role?",
@@ -8020,7 +8020,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "Which tool did the distributed Scrum teams use to track sprint progress?",
@@ -8035,7 +8035,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q059",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "In the case study, a separate team with architectural focus was created to:",
@@ -8050,7 +8050,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s09_q060",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 9,
     "sessionTitle": "Scrum",
     "questionText": "In the case study, extensive Dutch documentation was handled by:",
@@ -8065,7 +8065,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "ASD focuses on:",
@@ -8080,7 +8080,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "ASD was derived from:",
@@ -8095,7 +8095,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Iterations in ASD are called:",
@@ -8110,7 +8110,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "The adaptive life cycle has how many main phases?",
@@ -8125,7 +8125,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "The three phases of the ASD life cycle are:",
@@ -8140,7 +8140,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "How many main steps are there in the Speculate phase?",
@@ -8155,7 +8155,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "For a larger project, initiation takes about:",
@@ -8170,7 +8170,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "In ASD, the project time-box is fixed based on:",
@@ -8185,7 +8185,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "ASD projects work best with:",
@@ -8200,7 +8200,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Similar to the Sprint Goal in Scrum, in ASD the team develops:",
@@ -8215,7 +8215,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "In ASD, who decides the priority of features?",
@@ -8230,7 +8230,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "In the Collaborate phase, collaboration is based on:",
@@ -8245,7 +8245,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Who is included in collaboration in ASD?",
@@ -8260,7 +8260,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "How many things are learned at the end of each ASD iteration?",
@@ -8275,7 +8275,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "ASD recommends which group for customer feedback?",
@@ -8290,7 +8290,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Second priority in ASD learning is:",
@@ -8305,7 +8305,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "In ASD, mini retrospectives help to review:",
@@ -8320,7 +8320,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "The end of each iteration in ASD is marked by:",
@@ -8335,7 +8335,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "A disadvantage of ASD is that it is:",
@@ -8350,7 +8350,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "DSDM provides a framework for developing systems that meet:",
@@ -8365,7 +8365,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "DSDM is a ______ method.",
@@ -8380,7 +8380,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "A typical DSDM project delivers an operational system within:",
@@ -8395,7 +8395,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "According to DSDM, most projects fail because of:",
@@ -8410,7 +8410,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "How many underlying principles does DSDM have?",
@@ -8425,7 +8425,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Which is a DSDM principle?",
@@ -8440,7 +8440,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "In DSDM, the essential criterion for acceptance of deliverables is:",
@@ -8455,7 +8455,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "In DSDM, all changes during development are:",
@@ -8470,7 +8470,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "In DSDM, testing is:",
@@ -8485,7 +8485,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "In DSDM, what is fixed and what is allowed to change?",
@@ -8500,7 +8500,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "The most important technique used in the DSDM feasibility study phase is:",
@@ -8515,7 +8515,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Deliverables of the Feasibility Study include the Feasibility Report, Feasibility Prototype, Global Outline Plan and:",
@@ -8530,7 +8530,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "In the Business Study phase, requirements are prioritized and grouped into:",
@@ -8545,7 +8545,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "In the Functional Model Iteration, requirements are converted into:",
@@ -8560,7 +8560,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "The Design and Build Iteration integrates functional components and addresses:",
@@ -8575,7 +8575,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Which DSDM role has the ultimate power to make decisions and is responsible for funds?",
@@ -8590,7 +8590,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Which DSDM role possesses the most accurate perception of business objectives and initializes the project?",
@@ -8605,7 +8605,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Which DSDM role is a representative of the user community who provides feedback to developers?",
@@ -8620,7 +8620,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Which DSDM role records requirements, agreements and decisions?",
@@ -8635,7 +8635,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Which DSDM role manages the progress of workshops?",
@@ -8650,7 +8650,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Which DSDM role ensures that the team works effectively as a whole?",
@@ -8665,7 +8665,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Which DSDM technique uses time-boxes where traditional methods use milestones?",
@@ -8680,7 +8680,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "MoSCoW rules are used to:",
@@ -8695,7 +8695,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "In MoSCoW, features that are important but can be omitted if time is short are:",
@@ -8710,7 +8710,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "In MoSCoW, features that add functional enhancements and can be reassigned to a later time-box are:",
@@ -8725,7 +8725,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Which MoSCoW category contains features of little value for a limited group of users?",
@@ -8740,7 +8740,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Which DSDM prototype ensures the product's ability to perform under load?",
@@ -8755,7 +8755,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "A disadvantage of DSDM is:",
@@ -8770,7 +8770,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Crystal methodologies are based on the belief that:",
@@ -8785,7 +8785,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Crystal methodologies categorize projects according to size and:",
@@ -8800,7 +8800,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Core Crystal philosophy is credited to:",
@@ -8815,7 +8815,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Crystal requires incremental development with increments of:",
@@ -8830,7 +8830,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Crystal teams must hold:",
@@ -8845,7 +8845,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Which Crystal technique converts a base methodology into a starter methodology?",
@@ -8860,7 +8860,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Crystal Yellow is for teams of:",
@@ -8875,7 +8875,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Crystal Orange is for teams of:",
@@ -8890,7 +8890,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Crystal Diamond and Sapphire are used for:",
@@ -8905,7 +8905,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "How many common properties exist among members of the Crystal family?",
@@ -8920,7 +8920,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "Which is a Crystal property?",
@@ -8935,7 +8935,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q059",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "In Crystal, \"Focus\" includes a two-hour uninterrupted period and assigning a developer to a project for a minimum of:",
@@ -8950,7 +8950,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s10_q060",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 10,
     "sessionTitle": "Agile Process Models - I",
     "questionText": "\"Easy access to expert users\" in Crystal suggests a meeting with an expert user at least:",
@@ -8965,7 +8965,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "FDD is ideal for use by:",
@@ -8980,7 +8980,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "FDD stands for:",
@@ -8995,7 +8995,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "After the overall model, FDD proceeds with a series of how long iterations of \"design by feature, build by feature\"?",
@@ -9010,7 +9010,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "In Domain Object Modeling, the best technique is considered to be:",
@@ -9025,7 +9025,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "In UML in Color, which color denotes the role assumed by a person in an organization?",
@@ -9040,7 +9040,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "In UML in Color, which color stands for a party, place or thing?",
@@ -9055,7 +9055,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "In UML in Color, auxiliary classes and interfaces are:",
@@ -9070,7 +9070,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "In FDD, a \"feature\" should be completable within:",
@@ -9085,7 +9085,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "A Feature Set is:",
@@ -9100,7 +9100,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "When a feature involves multiple classes, the ______ coordinates the efforts.",
@@ -9115,7 +9115,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Which FDD best practice aims at publicizing good practices, conventions and culture?",
@@ -9130,7 +9130,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Configuration management in FDD helps to:",
@@ -9145,7 +9145,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "The first FDD process is:",
@@ -9160,7 +9160,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "The five FDD processes include: Develop overall model, Build features list, Plan by feature, Design by feature and:",
@@ -9175,7 +9175,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Which FDD role is the administrative head of the project?",
@@ -9190,7 +9190,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Which FDD role manages day-to-day development activities?",
@@ -9205,7 +9205,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Which FDD role leads small teams through design and development?",
@@ -9220,7 +9220,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Which FDD role represents the knowledge database (users, sponsors, business analysts)?",
@@ -9235,7 +9235,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Which FDD role sets up and runs the regular build process?",
@@ -9250,7 +9250,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Which FDD role creates small development tools for teams?",
@@ -9265,7 +9265,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "LSD stands for:",
@@ -9280,7 +9280,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "How many key principles form the backbone of LSD?",
@@ -9295,7 +9295,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "The first principle of Lean is:",
@@ -9310,7 +9310,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Seven types of waste in software development include partially done work, extra features, relearning, handoffs, delays, task switching and:",
@@ -9325,7 +9325,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Which Lean tool detects waste by focusing on value-to-client products?",
@@ -9340,7 +9340,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Which Lean principle encourages feedback, iterations, synchronization and set-based development?",
@@ -9355,7 +9355,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "In synchronization, each team member should integrate:",
@@ -9370,7 +9370,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Which Lean principle postpones decision-making as long as possible?",
@@ -9385,7 +9385,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "\"Last Responsible Moment\" is when:",
@@ -9400,7 +9400,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "The fundamental measurement of a queue is:",
@@ -9415,7 +9415,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "\"Cost of Delay\" considers the effect of delays on:",
@@ -9430,7 +9430,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Which quote is from William McKnight, a 3M leader?",
@@ -9445,7 +9445,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "\"Master developers\" in Lean leadership include chief programmers, architects and:",
@@ -9460,7 +9460,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Conceptual integrity means:",
@@ -9475,7 +9475,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Domain models understood by both users and developers, used in joint modeling, is called:",
@@ -9490,7 +9490,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Developer tests ensure that:",
@@ -9505,7 +9505,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "In Lean \"See the Whole,\" it is not ideal to track defects per developer because less than ______ of defects are under the developer's control.",
@@ -9520,7 +9520,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Per the Standish Group study mentioned, up to ______ of delivered features are not used.",
@@ -9535,7 +9535,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Which model categorizes product attributes as must-be, performance and attractive factors?",
@@ -9550,7 +9550,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "The Kanban method emphasizes:",
@@ -9565,7 +9565,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "AUP stands for:",
@@ -9580,7 +9580,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "The AUP principle \"Your staff knows what they are doing\" means people:",
@@ -9595,7 +9595,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "The AUP overall development cycle consists of how many phases?",
@@ -9610,7 +9610,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "The four AUP phases are:",
@@ -9625,7 +9625,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "The Construction phase in AUP aims to develop:",
@@ -9640,7 +9640,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "How many disciplines are performed in each AUP iteration?",
@@ -9655,7 +9655,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Which AUP discipline covers RUP's Business Modeling, Requirements, and Analysis and Design?",
@@ -9670,7 +9670,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Model storming sessions in AUP last a maximum of about:",
@@ -9685,7 +9685,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Who coined the term \"User Story\" in 1996?",
@@ -9700,7 +9700,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "The user story template is:",
@@ -9715,7 +9715,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "In user stories, \"Conversations\" mainly deal with:",
@@ -9730,7 +9730,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Who usually has the final word on product vision and requirements in story conversations?",
@@ -9745,7 +9745,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "About what percentage of a sprint is assigned to preparation for the upcoming sprint (backlog refinement)?",
@@ -9760,7 +9760,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Failure to settle acceptance criteria before the sprint leads to:",
@@ -9775,7 +9775,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "In the INVEST quality factors, \"Independent\" means:",
@@ -9790,7 +9790,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "\"Negotiable\" in user stories means:",
@@ -9805,7 +9805,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Agile best practices recommend migration to Agile methodologies to be:",
@@ -9820,7 +9820,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Under Agile best practices, the length of each iteration should be:",
@@ -9835,7 +9835,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q059",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Under Agile, project value is gauged by:",
@@ -9850,7 +9850,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s11_q060",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 11,
     "sessionTitle": "Agile Process Models - II",
     "questionText": "Agile jargon recommends replacing \"requirements\" with:",
@@ -9865,7 +9865,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "One of the most critical factors for project success is:",
@@ -9880,7 +9880,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Choosing an inappropriate SDLC can expose a project to the risk of:",
@@ -9895,7 +9895,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Because characteristics of more than one SDLC may suit a project, often:",
@@ -9910,7 +9910,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In the screwdriver toolkit analogy, the \"screws\" represent:",
@@ -9925,7 +9925,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In the screwdriver toolkit analogy, the \"driver\" remains the same, meaning:",
@@ -9940,7 +9940,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Which factor should be considered while selecting an SDLC?",
@@ -9955,7 +9955,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Which is NOT a listed parameter for selecting an SDLC?",
@@ -9970,7 +9970,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Team composition and location matters because teams may be:",
@@ -9985,7 +9985,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Work atmosphere and culture matters because Agile emphasizes:",
@@ -10000,7 +10000,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "SDLC models and practices should align with:",
@@ -10015,7 +10015,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "The Waterfall model follows a:",
@@ -10030,7 +10030,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "The Waterfall model was adopted from which industries?",
@@ -10045,7 +10045,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Agile methods propose alternatives to:",
@@ -10060,7 +10060,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Agile approaches are typically used to help businesses respond to:",
@@ -10075,7 +10075,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Agile, the important components are designed first so that the customer can:",
@@ -10090,7 +10090,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Waterfall, a detailed plan is drawn up at the:",
@@ -10105,7 +10105,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Agile, the customer's team is:",
@@ -10120,7 +10120,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Waterfall, the development team works:",
@@ -10135,7 +10135,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Agile, each iteration is executed in:",
@@ -10150,7 +10150,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Waterfall, development is divided into:",
@@ -10165,7 +10165,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Agile, testing is:",
@@ -10180,7 +10180,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Waterfall, testing is:",
@@ -10195,7 +10195,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Agile, features are delivered:",
@@ -10210,7 +10210,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Waterfall, features are delivered:",
@@ -10225,7 +10225,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Waterfall, changes require:",
@@ -10240,7 +10240,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Agile gives precedence to:",
@@ -10255,7 +10255,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Documentation in Agile is more like:",
@@ -10270,7 +10270,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Waterfall, documentation is:",
@@ -10285,7 +10285,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Agile, calculating development time for large projects is:",
@@ -10300,7 +10300,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Waterfall, the release date:",
@@ -10315,7 +10315,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In the Prescient Software case study, the electric project used:",
@@ -10330,7 +10330,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In the case study, the gas project used:",
@@ -10345,7 +10345,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In the electric (Waterfall) project, the customer was involved only during:",
@@ -10360,7 +10360,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "A shortfall in the electric project was:",
@@ -10375,7 +10375,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In the gas project, the team hit rough spots because:",
@@ -10390,7 +10390,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Which iteration was chosen for in-depth study in the gas project?",
@@ -10405,7 +10405,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "The field engineers reduced the pseudo-code from 800 lines to:",
@@ -10420,7 +10420,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In the gas project, developers were given:",
@@ -10435,7 +10435,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "The gas project was finally delivered:",
@@ -10450,7 +10450,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "The gas project's success was credited to:",
@@ -10465,7 +10465,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Which models in Table 12.2 are compared?",
@@ -10480,7 +10480,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In the comparison table, which model has requirements that are \"not well understood\" at the beginning?",
@@ -10495,7 +10495,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In the comparison table, which model is characterized by low cost?",
@@ -10510,7 +10510,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Which model in the table has risk analysis performed?",
@@ -10525,7 +10525,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Agile, the entire responsibility of the project lies with:",
@@ -10540,7 +10540,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Waterfall, a problem can occur if:",
@@ -10555,7 +10555,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "In Agile, detection of incorrect documentation can be done:",
@@ -10570,7 +10570,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "According to Agile vs. Waterfall, regression testing before deployment is enabled by testing in:",
@@ -10585,7 +10585,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Waterfall requires the entire software to be assembled before:",
@@ -10600,7 +10600,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "Agile focuses less on documentation and more on:",
@@ -10615,7 +10615,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s12_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 12,
     "sessionTitle": "Comparing Agile with Traditional Models",
     "questionText": "All SDLC methodologies:",
@@ -10630,7 +10630,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "DevOps stands for:",
@@ -10645,7 +10645,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "DevOps refers to the common practices and rules followed by:",
@@ -10660,7 +10660,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "How many values does DevOps have?",
@@ -10675,7 +10675,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "The four DevOps values are:",
@@ -10690,7 +10690,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Which is a DevOps principle?",
@@ -10705,7 +10705,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "In DevOps, software is developed and tested in:",
@@ -10720,7 +10720,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "In DevOps, each module is:",
@@ -10735,7 +10735,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "In DevOps, developers are expected to:",
@@ -10750,7 +10750,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "An effective way to reduce deployment errors is to:",
@@ -10765,7 +10765,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Without DevOps, manual deployment and lack of automated testing can lead to:",
@@ -10780,7 +10780,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Organizations using DevOps typically have:",
@@ -10795,7 +10795,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Moving toward DevOps is a:",
@@ -10810,7 +10810,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "The \"Culture\" challenge in DevOps suggests DevOps should be treated as:",
@@ -10825,7 +10825,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "To adopt DevOps gradually, organizations should:",
@@ -10840,7 +10840,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "The \"Test Automation\" practice in DevOps means testing:",
@@ -10855,7 +10855,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "The \"Legacy systems\" challenge suggests moving toward:",
@@ -10870,7 +10870,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "The \"App complexity\" challenge arises because Dev and Ops use:",
@@ -10885,7 +10885,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Organizations without a DevOps plan should first create:",
@@ -10900,7 +10900,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "To manage environments for DevOps, organizations can use:",
@@ -10915,7 +10915,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "The \"Tools\" challenge says to avoid:",
@@ -10930,7 +10930,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "The \"Executive support\" challenge suggests:",
@@ -10945,7 +10945,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Handovers between teams cause:",
@@ -10960,7 +10960,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "The implementation of different DevOps practices is known as a:",
@@ -10975,7 +10975,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "How many areas does the basic DevOps pattern have in the text?",
@@ -10990,7 +10990,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Which is a DevOps pattern area?",
@@ -11005,10 +11005,10 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
-    "questionText": "Which is a DevOps pattern area?",
+    "questionText": "Which of the following is also a DevOps pattern area?",
     "options": [
       "Hide ops data",
       "Skip planning",
@@ -11020,7 +11020,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Agile software development involves:",
@@ -11035,7 +11035,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "In Agile, each module is:",
@@ -11050,7 +11050,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "In the Agile methodology, interaction among teams to create product increments is termed:",
@@ -11065,7 +11065,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "A series of iterations in Scrum are called:",
@@ -11080,7 +11080,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "A typical Scrum team consists of:",
@@ -11095,7 +11095,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "In a Scrum team, members are:",
@@ -11110,7 +11110,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Who knows the exact output of the product as per end users and customers?",
@@ -11125,7 +11125,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Who ensures that the Scrum team is productive and follows the process?",
@@ -11140,7 +11140,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "The product backlog lists:",
@@ -11155,7 +11155,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "The sprint backlog lists:",
@@ -11170,7 +11170,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Who arranges the sprint planning meeting?",
@@ -11185,7 +11185,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "In sprint planning, the selected tasks are moved from:",
@@ -11200,7 +11200,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "In the daily scrum, members brief about:",
@@ -11215,7 +11215,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "The sprint review meeting is called informal because:",
@@ -11230,7 +11230,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "In the sprint retrospective, the members discuss:",
@@ -11245,7 +11245,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Lean is a practice that focuses on:",
@@ -11260,7 +11260,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Lean became popular after being implemented by:",
@@ -11275,7 +11275,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "SCM stands for:",
@@ -11290,7 +11290,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "SCM is used to:",
@@ -11305,7 +11305,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "SCM can track:",
@@ -11320,7 +11320,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Which is a function of SCM?",
@@ -11335,7 +11335,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "SCM ensures developers use:",
@@ -11350,7 +11350,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "SCM's status accounting and audit feature gives:",
@@ -11365,7 +11365,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "A version control system is:",
@@ -11380,7 +11380,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Version control systems enable developers to:",
@@ -11395,7 +11395,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Version control ensures who can update source code?",
@@ -11410,7 +11410,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "The \"Coordinating Teams\" benefit of version control means:",
@@ -11425,7 +11425,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "\"Due diligence\" in version control provides information about:",
@@ -11440,7 +11440,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Release management is used to:",
@@ -11455,7 +11455,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Agile adoption disrupts:",
@@ -11470,7 +11470,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Artifacts in software development are:",
@@ -11485,7 +11485,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Artifacts help describe the function, architecture and:",
@@ -11500,7 +11500,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q059",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Symbolic artifacts are also called:",
@@ -11515,7 +11515,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s13_q060",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 13,
     "sessionTitle": "Introduction to DevOps and Configuration Management",
     "questionText": "Practical artifacts are:",
@@ -11530,7 +11530,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Continuous Integration (CI) is a practice that helps developers:",
@@ -11545,7 +11545,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "In CI, if developer A works offline until the end and developer B commits earlier, then A will:",
@@ -11560,7 +11560,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "A key advantage of CI is that developers can:",
@@ -11575,7 +11575,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "CI can be described as:",
@@ -11590,7 +11590,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Which CI best practice suggests preferably a single mainline per project?",
@@ -11605,7 +11605,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Which CI best practice automates tasks like compiling, moving files and loading schemas?",
@@ -11620,7 +11620,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Which CI practice says that if the self-test fails, the build must fail?",
@@ -11635,7 +11635,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "\"Everyone commits to the mainline every day\" lets developers:",
@@ -11650,7 +11650,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Each commit should build the mainline on:",
@@ -11665,7 +11665,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "When a mainline build fails, the developer should:",
@@ -11680,7 +11680,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "\"Keep the build fast\" means the build should take:",
@@ -11695,7 +11695,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "\"Test in a clone of the production environment\" helps to:",
@@ -11710,7 +11710,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "\"Make it easy for anyone to get the latest executable\" means:",
@@ -11725,7 +11725,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "\"Everyone can see what is happening\" means each team member should:",
@@ -11740,7 +11740,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "\"Automate deployment\" means developers get scripts that:",
@@ -11755,7 +11755,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "CD can be achieved with the help of:",
@@ -11770,7 +11770,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "In CI, developers must ensure the build is:",
@@ -11785,7 +11785,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "A risk of CI is that:",
@@ -11800,7 +11800,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Automating integration tasks ensures:",
@@ -11815,7 +11815,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "The most appealing advantage of CI is:",
@@ -11830,7 +11830,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Frequent integration in CI is:",
@@ -11845,7 +11845,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Without CI, the time between integrations is:",
@@ -11860,7 +11860,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Continuous Delivery is a software development practice where developers:",
@@ -11875,7 +11875,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "In CD, changes may include:",
@@ -11890,7 +11890,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "While performing CD, developers must ensure that the source code:",
@@ -11905,7 +11905,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Which is a benefit of Continuous Delivery?",
@@ -11920,7 +11920,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Continuous Delivery ensures that software deployment is:",
@@ -11935,7 +11935,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Tasks like deployment, environment provisioning and regression testing are automated in CD to:",
@@ -11950,7 +11950,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Due to automation of important stages, developers can achieve:",
@@ -11965,7 +11965,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "In CD, the cost of finding and fixing errors early is:",
@@ -11980,7 +11980,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Continuous Delivery results in \"Better products\" because:",
@@ -11995,7 +11995,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "CD leads to \"Happier teams\" because:",
@@ -12010,7 +12010,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "In Continuous Delivery, the deployment to production is:",
@@ -12025,7 +12025,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Continuous Delivery doesn't complete the entire DevOps cycle because:",
@@ -12040,7 +12040,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "In Continuous Testing, developers:",
@@ -12055,7 +12055,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "The goal of Continuous Testing is:",
@@ -12070,7 +12070,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Continuous Testing acts as a borderline between:",
@@ -12085,7 +12085,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Continuous Testing evaluates the system requirements with respect to:",
@@ -12100,7 +12100,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Continuous Testing reduces delivery time by:",
@@ -12115,7 +12115,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Because tests are automated, developers can concentrate on:",
@@ -12130,7 +12130,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "The last step in CI is:",
@@ -12145,7 +12145,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "In Continuous Deployment, deployment is:",
@@ -12160,7 +12160,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "In the SDLC, the correct order of CI, CD, and Continuous Deployment is:",
@@ -12175,7 +12175,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "In Continuous Delivery, the lead time to deliver a change is:",
@@ -12190,7 +12190,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Continuous Deployment involves ______ time to deliver a change.",
@@ -12205,7 +12205,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Which of the following is NOT a CI best practice?",
@@ -12220,7 +12220,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "The CI rule \"Fix broken builds immediately\" aims at:",
@@ -12235,7 +12235,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Frequent integration reduces:",
@@ -12250,7 +12250,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Version control flags a message when two developers:",
@@ -12265,7 +12265,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "CI helps ensure other team members can:",
@@ -12280,7 +12280,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Which provides immediate feedback on business risks in the build?",
@@ -12295,7 +12295,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s14_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 14,
     "sessionTitle": "Continuous Integration and Delivery",
     "questionText": "Using CI, developers integrate:",
@@ -12310,7 +12310,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "In Continuous Deployment, source code is:",
@@ -12325,7 +12325,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "In Continuous Deployment, automated testing is performed on code in:",
@@ -12340,7 +12340,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "After deployment, developers recheck:",
@@ -12355,7 +12355,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Before Continuous Deployment, developers perform:",
@@ -12370,7 +12370,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "In Continuous Deployment, each change goes through the pipeline and is:",
@@ -12385,7 +12385,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "In Continuous Delivery, developers are able to deploy frequently but:",
@@ -12400,7 +12400,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Continuous Delivery is:",
@@ -12415,7 +12415,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Not every organization performs Continuous Deployment, but they perform Continuous Delivery because:",
@@ -12430,7 +12430,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "If a quality error is found during automated deployment:",
@@ -12445,7 +12445,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "A benefit of Continuous Deployment is:",
@@ -12460,7 +12460,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "ARA helps orchestrate:",
@@ -12475,7 +12475,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "An ARA core activity that creates a collection of deployable files is:",
@@ -12490,7 +12490,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "ARA activity that helps in delivery of tested builds to the next environment:",
@@ -12505,7 +12505,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "ARA activity that documents audit trails:",
@@ -12520,7 +12520,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "ARA tools provide Role-Based Access Control, abbreviated as:",
@@ -12535,7 +12535,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "ARA tools support authentication so that:",
@@ -12550,7 +12550,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "ARA tools also provide:",
@@ -12565,7 +12565,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "A typical CD pipeline stage that creates binaries and performs unit testing is:",
@@ -12580,7 +12580,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "In the Test Automation stage, developers check functionality, security, performance and:",
@@ -12595,7 +12595,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "In Deployment Automation, the new version is first tested in:",
@@ -12610,7 +12610,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Automated platform provisioning simplifies:",
@@ -12625,7 +12625,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Cloud orchestration is:",
@@ -12640,7 +12640,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "The term \"orchestration\" is derived from:",
@@ -12655,7 +12655,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Cloud orchestration arranges and coordinates automated tasks following:",
@@ -12670,7 +12670,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Cloud orchestration results in:",
@@ -12685,7 +12685,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Cloud orchestration is delivered by:",
@@ -12700,7 +12700,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "CMP stands for:",
@@ -12715,7 +12715,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "DevOps orchestration refers to:",
@@ -12730,7 +12730,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "DevOps teams need cloud infrastructure connected to access multiple:",
@@ -12745,7 +12745,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Continuous monitoring is the process by which:",
@@ -12760,7 +12760,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "APM is used to implement:",
@@ -12775,7 +12775,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "APM monitors, analyzes and manages:",
@@ -12790,7 +12790,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "APM helps to quickly identify:",
@@ -12805,7 +12805,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "A good practice is to start using APM solutions:",
@@ -12820,7 +12820,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Which APM feature measures performance of each web request and transaction?",
@@ -12835,7 +12835,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Which APM feature lets developers get down to the code level to understand slow performance and errors?",
@@ -12850,7 +12850,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Which APM feature identifies problems related to server CPU and memory?",
@@ -12865,7 +12865,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Which APM feature monitors browser load and render time for web pages?",
@@ -12880,7 +12880,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "RUM stands for:",
@@ -12895,7 +12895,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "APM tools can track errors:",
@@ -12910,7 +12910,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Which is NOT an aspect of DevOps APM?",
@@ -12925,7 +12925,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "\"Continuous availability\" ensures that applications:",
@@ -12940,7 +12940,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "\"Continuous security\" ensures:",
@@ -12955,7 +12955,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "\"Continuous insights\" signify:",
@@ -12970,7 +12970,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "In Traditional vs. Continuous Monitoring, continuous monitoring is required:",
@@ -12985,7 +12985,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Monitoring development milestones helps to find out:",
@@ -13000,7 +13000,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Known vulnerabilities are listed in the:",
@@ -13015,7 +13015,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Deployment monitoring involves configuring build servers to:",
@@ -13030,7 +13030,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Server health monitoring ensures:",
@@ -13045,7 +13045,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Activity monitoring tracks:",
@@ -13060,7 +13060,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "TTD stands for:",
@@ -13075,7 +13075,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "TTM stands for:",
@@ -13090,7 +13090,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "The time taken to find the root cause and ensure the issue does not reappear is:",
@@ -13105,7 +13105,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "\"Validated learning\" means:",
@@ -13120,7 +13120,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "\"Telemetry\" is:",
@@ -13135,7 +13135,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Telemetry can use agents installed in deployment environments or:",
@@ -13150,7 +13150,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Synthetic monitoring provides:",
@@ -13165,7 +13165,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Which of these is a continuous monitoring tool mentioned?",
@@ -13180,7 +13180,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q059",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Which is also mentioned as a continuous monitoring/alerting tool?",
@@ -13195,7 +13195,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s15_q060",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 15,
     "sessionTitle": "Continuous Deployment and Monitoring",
     "questionText": "Continuous monitoring with a Continuous Deployment release pipeline lets developers:",
@@ -13210,7 +13210,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q001",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "DevOps requires which two teams to work in collaboration?",
@@ -13225,7 +13225,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q002",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Automation in DevOps is:",
@@ -13240,7 +13240,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q003",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Which of the following is NOT a listed phase of the DevOps life cycle?",
@@ -13255,7 +13255,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q004",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "The DevOps life cycle phases are Plan, Build, Continuous Integration, Deploy, Operate and:",
@@ -13270,7 +13270,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q005",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Tools used in the Plan phase should provide:",
@@ -13285,7 +13285,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q006",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Which is a common tool used in the Plan phase?",
@@ -13300,7 +13300,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q007",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Which tools are used in the Build phase for provisioning?",
@@ -13315,7 +13315,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q008",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Which tool helps provision individual development environments?",
@@ -13330,7 +13330,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q009",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Infrastructure as code means developers:",
@@ -13345,7 +13345,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q010",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "With infrastructure as code, provisioning code is stored in:",
@@ -13360,7 +13360,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q011",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Infrastructure as code reduces the need for:",
@@ -13375,7 +13375,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q012",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Pull requests are:",
@@ -13390,7 +13390,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q013",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Which tools are popular in the Continuous Integration phase?",
@@ -13405,7 +13405,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q014",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "CI tools should automatically apply tests to development branches and allow push to master when:",
@@ -13420,7 +13420,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q015",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Automated testing helps the operations team to:",
@@ -13435,7 +13435,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q016",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Which tool is mentioned for automated testing in the DevOps cycle?",
@@ -13450,7 +13450,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q017",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "In the Deploy phase, tools should have:",
@@ -13465,7 +13465,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q018",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Developers automate deploys to the ______ environment first.",
@@ -13480,7 +13480,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q019",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Which tools are used for automated deployment, along with HipChat to control deployments from chat rooms?",
@@ -13495,7 +13495,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q020",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "In the Operate phase, developers monitor:",
@@ -13510,7 +13510,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q021",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Which tools are popular in the Operate phase?",
@@ -13525,7 +13525,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q022",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Which tool is used for incident, change and problem tracking?",
@@ -13540,7 +13540,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q023",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "A deployment pipeline:",
@@ -13555,7 +13555,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q024",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "A deployment pipeline provides:",
@@ -13570,7 +13570,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q025",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Which tool is an open source version control system that keeps versions of source code, webpages and documents?",
@@ -13585,7 +13585,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q026",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "SVN stands for:",
@@ -13600,7 +13600,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q027",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "When two people change the same file simultaneously in Subversion:",
@@ -13615,7 +13615,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q028",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Apache Ant is a ______-based tool for automating software build processes.",
@@ -13630,7 +13630,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q029",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "In Apache Ant, build files are scripted in:",
@@ -13645,7 +13645,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q030",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Apache Ant can be used to build:",
@@ -13660,7 +13660,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q031",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Jenkins is:",
@@ -13675,7 +13675,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q032",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Jenkins automates tasks such as:",
@@ -13690,7 +13690,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q033",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Jenkins supports version control tools such as:",
@@ -13705,7 +13705,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q034",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "A Jenkinsfile is:",
@@ -13720,7 +13720,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q035",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "The Jenkinsfile should be:",
@@ -13735,7 +13735,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q036",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Jenkinsfile helps to:",
@@ -13750,7 +13750,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q037",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "To create a Jenkins job, click:",
@@ -13765,7 +13765,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q038",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "In the Jenkins job example, the project type selected is:",
@@ -13780,7 +13780,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q039",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "In Jenkins, the \"Poll SCM\" option is selected under:",
@@ -13795,7 +13795,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q040",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Plugins can be downloaded from:",
@@ -13810,7 +13810,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q041",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Puppet is:",
@@ -13825,7 +13825,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q042",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Puppet information is stored in files named:",
@@ -13840,7 +13840,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q043",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "In Puppet, system information is identified via the ______ utility.",
@@ -13855,7 +13855,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q044",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Puppet manifests are compiled into a:",
@@ -13870,7 +13870,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q045",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Puppet in a client-server environment has the server acting as the:",
@@ -13885,7 +13885,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q046",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "The Puppet agent first collects:",
@@ -13900,7 +13900,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q047",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "In the Puppet workflow, the master creates a custom configuration called:",
@@ -13915,7 +13915,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q048",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Puppet Enterprise can automatically detect and correct:",
@@ -13930,7 +13930,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q049",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Puppet has four use cases: infrastructure, configuration management, failover and:",
@@ -13945,7 +13945,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q050",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Puppet allows developers to use standardized modules from the:",
@@ -13960,7 +13960,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q051",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Chef is a:",
@@ -13975,7 +13975,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q052",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Chef converts infrastructure into code that is:",
@@ -13990,7 +13990,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q053",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "In Chef, machine setup is described in a:",
@@ -14005,7 +14005,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q054",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "A cookbook in Chef is:",
@@ -14020,7 +14020,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q055",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Cookbooks are stored on the:",
@@ -14035,7 +14035,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q056",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Which Chef component interacts with nodes on the Chef server?",
@@ -14050,7 +14050,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q057",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Which tool is used to test cookbooks?",
@@ -14065,7 +14065,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q058",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Chef-client is installed on:",
@@ -14080,7 +14080,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q059",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Chef Automate is:",
@@ -14095,7 +14095,7 @@ const AGILE_DEVOPS_QUESTIONS = [
   },
   {
     "id": "agile_devops_s16_q060",
-    "category": "Agile and DevOps",
+    "category": "Agile & DevOps",
     "session": 16,
     "sessionTitle": "DevOps Tools",
     "questionText": "Chef Automate can be used to publish new cookbooks to:",

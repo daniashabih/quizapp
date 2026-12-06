@@ -1,0 +1,973 @@
+{
+  "html": {
+    "slug": "html",
+    "name": "HTML",
+    "category": "Frontend Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "HTML (HyperText Markup Language) is the foundational markup language of the World Wide Web. Every web page relies on HTML to define document structure, semantic meaning, hyperlinks, embedded media, and interactive form controls.",
+    "whatItIs": "HTML is a declarative markup language standardized by the WHATWG Living Standard that organizes web content into a hierarchical Document Object Model (DOM) tree interpreted by browsers, search engines, and assistive technologies.",
+    "whatItIsUsedFor": [
+      "Structuring web pages, technical documentation, blogs, and web application shells with semantic landmarks",
+      "Creating accessible forms, input validation workflows, and user data submission interfaces",
+      "Embedding responsive images, audio, video, SVG graphics, and interactive iframes",
+      "Providing machine-readable metadata (<title>, <meta>, canonical links, JSON-LD) for search engines and AI discovery systems"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Semantic HTML5 Elements",
+        "definition": "Tags such as <header>, <nav>, <main>, <article>, <section>, <aside>, and <footer> that describe content meaning rather than appearance.",
+        "example": "<main><article><h1>Guide</h1></article></main>"
+      },
+      {
+        "concept": "DOCTYPE & Standards Mode",
+        "definition": "The <!doctype html> preamble instructs browsers to render using modern HTML5 standards instead of legacy quirks mode.",
+        "example": "<!doctype html>"
+      },
+      {
+        "concept": "Accessible Forms & Labels",
+        "definition": "Pairing <label for=\"id\"> with form inputs and native constraint attributes (required, type=\"email\", pattern) improves usability and screen-reader support.",
+        "example": "<label for=\"email\">Email</label><input id=\"email\" type=\"email\" required />"
+      },
+      {
+        "concept": "Script Loading (async vs. defer)",
+        "definition": "async downloads in parallel and executes immediately when ready; defer downloads in parallel and executes in document order after HTML parsing completes.",
+        "example": "<script defer src=\"/app.js\"></script>"
+      },
+      {
+        "concept": "Void Elements",
+        "definition": "Self-contained elements such as <img>, <input>, <meta>, <link>, <br>, and <hr> that cannot contain child nodes or closing tags.",
+        "example": "<img src=\"/logo.png\" alt=\"HANGBUG logo\" width=\"160\" height=\"48\" />"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between semantic HTML elements and generic div elements?",
+        "answer": "Semantic elements (<main>, <article>, <nav>, <header>, <footer>) communicate structural roles to browsers, screen readers, and search crawlers, whereas <div> is a meaningless container used only for grouping or styling."
+      },
+      {
+        "question": "Why should a web page normally contain only one h1 heading?",
+        "answer": "Using a single <h1> followed by sequential <h2> and <h3> headings creates a clear document outline that helps assistive technologies navigate sections and signals the page's primary topic to search engines."
+      },
+      {
+        "question": "When should you use script defer instead of script async in HTML?",
+        "answer": "Use defer for application scripts that depend on DOM readiness or execution order, because deferred scripts wait until HTML parsing finishes and execute in order. Use async only for independent third-party scripts such as analytics."
+      },
+      {
+        "question": "How do alt attributes on img elements affect accessibility and SEO?",
+        "answer": "The alt attribute provides text read aloud by screen readers, displays when an image fails to load, and supplies image context to crawlers. Purely decorative images should use an empty alt=\"\" attribute."
+      }
+    ],
+    "learningObjectives": [
+      "Author standards-compliant HTML5 documents with proper metadata, language attributes, and viewport settings",
+      "Replace generic container markup with semantic landmarks and valid heading hierarchies",
+      "Build accessible HTML forms using explicit labels, fieldsets, native validation, and ARIA attributes where needed",
+      "Optimize media embeds and script loading attributes to prevent layout shifts and parser blocking"
+    ],
+    "relatedTechnologies": [
+      { "slug": "css", "name": "CSS", "reason": "Styles HTML documents with responsive Flexbox, Grid, and typography rules." },
+      { "slug": "javascript", "name": "JavaScript", "reason": "Adds interactive behavior and dynamic DOM updates to HTML pages." },
+      { "slug": "react", "name": "React.js", "reason": "Builds reusable UI components that render semantic HTML via JSX." }
+    ],
+    "quizInfo": "Hangbug's HTML track organizes multiple-choice questions into focused sessions covering HTML5 semantics, forms, attributes, accessibility, and document structure. Answers are verified immediately with explanations, saved progress syncs across web and Android, and score-based completion certificates are available where currently enabled upon scoring 80% or higher.",
+    "references": [
+      { "title": "HTML Living Standard", "url": "https://html.spec.whatwg.org/multipage/", "publisher": "WHATWG" },
+      { "title": "MDN Web Docs: HTML", "url": "https://developer.mozilla.org/en-US/docs/Web/HTML", "publisher": "Mozilla MDN" },
+      { "title": "WCAG 2.2 Accessibility Guidelines", "url": "https://www.w3.org/TR/WCAG22/", "publisher": "W3C" }
+    ]
+  },
+  "css": {
+    "slug": "css",
+    "name": "CSS",
+    "category": "Frontend Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "CSS (Cascading Style Sheets) controls the visual presentation, layout architecture, typography, color systems, and responsive adaptation of HTML documents across desktop, tablet, and mobile viewports.",
+    "whatItIs": "CSS is a declarative stylesheet language maintained by the W3C CSS Working Group that applies formatting rules to DOM elements based on selectors, cascade layers, inheritance, and specificity.",
+    "whatItIsUsedFor": [
+      "Building responsive one-dimensional and two-dimensional web layouts with Flexbox and CSS Grid",
+      "Implementing scalable design systems using CSS custom properties (variables) and dark/light themes",
+      "Adapting interfaces across screen sizes and user preferences with media queries and container queries",
+      "Creating smooth micro-interactions, transitions, and hardware-accelerated keyframe animations"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "CSS Box Model",
+        "definition": "Every element renders as concentric content, padding, border, and margin layers; box-sizing: border-box includes padding and border inside declared dimensions.",
+        "example": "*, *::before, *::after { box-sizing: border-box; }"
+      },
+      {
+        "concept": "Selector Specificity & Cascade",
+        "definition": "Resolves conflicting rules by comparing inline styles, ID selectors, class/attribute/pseudo-class selectors, and type selectors.",
+        "example": "#nav .link.active > span /* specificity (1, 2, 1) */"
+      },
+      {
+        "concept": "Flexbox Layout",
+        "definition": "A one-dimensional layout system for distributing space and aligning items along a main row or column axis.",
+        "example": ".toolbar { display: flex; justify-content: space-between; align-items: center; }"
+      },
+      {
+        "concept": "CSS Grid Layout",
+        "definition": "A two-dimensional layout system that manages explicit rows, columns, tracks, and gaps simultaneously.",
+        "example": ".grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }"
+      },
+      {
+        "concept": "CSS Custom Properties",
+        "definition": "Runtime-cascading variables prefixed with -- that enable consistent theming and dynamic dark mode switching.",
+        "example": ":root { --brand: #193D35; } .btn { background: var(--brand); }"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "When should you use CSS Flexbox versus CSS Grid?",
+        "answer": "Use Flexbox for one-dimensional layouts where items flow primarily in a single row or column (navbars, button bars, centered cards). Use CSS Grid for two-dimensional page structures where alignment across both rows and columns matters."
+      },
+      {
+        "question": "What does box-sizing: border-box do in CSS?",
+        "answer": "With box-sizing: border-box, an element's declared width and height include its padding and border rather than adding them on top, preventing unexpected overflow in responsive grids."
+      },
+      {
+        "question": "How is rem different from em in CSS?",
+        "answer": "rem scales relative to the root <html> element's font size, keeping spacing and typography predictable across nested components. em scales relative to the immediate parent element's font size, which compounds in deep trees."
+      },
+      {
+        "question": "What creates a new stacking context in CSS?",
+        "answer": "A stacking context is created by the root element, positioned elements with a non-auto z-index, flex or grid items with z-index, or elements with opacity less than 1, transform, filter, or isolation: isolate."
+      }
+    ],
+    "learningObjectives": [
+      "Predict which style rule wins by calculating cascade order, inheritance, and selector specificity",
+      "Construct responsive page grids and component alignments with CSS Grid and Flexbox",
+      "Prevent layout overflow using border-box sizing, relative units (rem, %, vw), and media queries",
+      "Architect maintainable themes using CSS custom properties and prefers-color-scheme support"
+    ],
+    "relatedTechnologies": [
+      { "slug": "html", "name": "HTML", "reason": "Supplies the semantic document structure targeted by CSS selectors." },
+      { "slug": "tailwindcss", "name": "Tailwind CSS", "reason": "Applies CSS utilities directly in markup for rapid design-system styling." },
+      { "slug": "javascript", "name": "JavaScript", "reason": "Toggles classes, themes, and interactive UI states dynamically." }
+    ],
+    "quizInfo": "Hangbug's CSS practice track tests selector specificity, layout systems, box-model geometry, positioning, and responsive techniques through interactive coding games and published quiz tracks where available, with immediate explanations and cross-platform progress sync.",
+    "references": [
+      { "title": "MDN Web Docs: CSS", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS", "publisher": "Mozilla MDN" },
+      { "title": "W3C CSS Specifications", "url": "https://www.w3.org/Style/CSS/specs.en.html", "publisher": "W3C" }
+    ]
+  },
+  "javascript": {
+    "slug": "javascript",
+    "name": "JavaScript",
+    "category": "Frontend & Full-Stack Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "JavaScript is the standardized scripting language of the web, powering interactive browser applications, Node.js backend services, desktop apps, and cross-platform mobile software.",
+    "whatItIs": "JavaScript (ECMAScript) is a high-level, dynamically typed, multi-paradigm programming language supporting event-driven, functional, and prototype-based object-oriented programming.",
+    "whatItIsUsedFor": [
+      "Building interactive web user interfaces and single-page applications in browsers",
+      "Developing REST APIs, real-time servers, and CLI tools with Node.js and Express",
+      "Handling asynchronous network requests, streams, and event-driven workflows",
+      "Powering frontend frameworks such as React, Next.js, Angular, and Vue"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Block Scoping (let & const)",
+        "definition": "let and const scope variables to their enclosing block {} and reside in the Temporal Dead Zone before initialization, avoiding legacy var hoisting bugs.",
+        "example": "const limit = 10; let score = 0;"
+      },
+      {
+        "concept": "Closures",
+        "definition": "A function bundled with references to its outer lexical environment, allowing inner functions to retain access to outer variables after the outer function returns.",
+        "example": "const makeCounter = () => { let n = 0; return () => ++n; };"
+      },
+      {
+        "concept": "Event Loop & Microtasks",
+        "definition": "JavaScript executes synchronous call-stack frames first, then drains the microtask queue (Promise callbacks) before processing macrotasks (setTimeout, I/O).",
+        "example": "Promise.resolve().then(() => console.log('microtask'));"
+      },
+      {
+        "concept": "Promises & async/await",
+        "definition": "Objects representing eventual completion or failure of asynchronous operations, consumed cleanly with async functions, await, and try/catch blocks.",
+        "example": "const res = await fetch('/api/categories'); const data = await res.json();"
+      },
+      {
+        "concept": "Higher-Order Array Methods",
+        "definition": "Declarative methods (.map, .filter, .reduce, .some, .every) that transform collections without mutating the original array.",
+        "example": "const passed = scores.filter(s => s >= 80);"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between == and === in JavaScript?",
+        "answer": "The == operator performs loose equality with implicit type coercion (for example, 5 == '5' evaluates to true), while === checks strict equality of both value and type without coercion (5 === '5' evaluates to false). Strict equality (===) is recommended in almost all cases."
+      },
+      {
+        "question": "Why do Promise callbacks run before setTimeout(..., 0) in JavaScript?",
+        "answer": "Promise .then/.catch/.finally handlers are queued in the microtask queue, which the JavaScript event loop drains completely after the current call stack finishes and before picking the next macrotask such as setTimeout."
+      },
+      {
+        "question": "How does lexical this work in arrow functions compared to regular functions?",
+        "answer": "Arrow functions do not bind their own this value; instead, they inherit this lexically from the enclosing scope at definition time. Regular functions determine this dynamically based on how they are called."
+      },
+      {
+        "question": "What is a closure in JavaScript and why is it useful?",
+        "answer": "A closure occurs when an inner function remembers and accesses variables from its outer function's scope even after the outer function has returned. Closures enable private state encapsulation, function factories, memoization, and event callbacks."
+      }
+    ],
+    "learningObjectives": [
+      "Distinguish var, let, and const scoping rules, hoisting behavior, and Temporal Dead Zone errors",
+      "Trace execution order across synchronous frames, Promises, async/await, and timers",
+      "Write concise, immutable data transformations using map, filter, reduce, destructuring, and spread syntax",
+      "Explain prototype inheritance, closures, strict equality, and DOM event propagation"
+    ],
+    "relatedTechnologies": [
+      { "slug": "typescript", "name": "TypeScript", "reason": "Adds static compile-time type checking on top of JavaScript." },
+      { "slug": "react", "name": "React.js", "reason": "Uses modern JavaScript (ES6+) to compose reactive UI components." },
+      { "slug": "html", "name": "HTML", "reason": "Provides the DOM structure manipulated by client-side JavaScript." }
+    ],
+    "quizInfo": "Hangbug's JavaScript track features session-based MCQs covering ES6+ syntax, closures, Promises, async/await, arrays, and event loop output tracing, paired with interactive Output Predictor and Find the Bug games. Score 80% or higher to earn a verifiable certificate where certificates are enabled.",
+    "references": [
+      { "title": "ECMAScript Language Specification (ECMA-262)", "url": "https://tc39.es/ecma262/", "publisher": "TC39 / Ecma International" },
+      { "title": "MDN Web Docs: JavaScript", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript", "publisher": "Mozilla MDN" }
+    ]
+  },
+  "react": {
+    "slug": "react",
+    "name": "React.js",
+    "category": "Frontend Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "React.js is a widely adopted JavaScript library for building declarative, component-based user interfaces for web applications and cross-platform experiences.",
+    "whatItIs": "React is a UI library maintained by Meta and the open-source community that models interfaces as composable functions of state and props, efficiently reconciling UI updates through a virtual component tree.",
+    "whatItIsUsedFor": [
+      "Building single-page web applications and interactive dashboards with reusable components",
+      "Managing complex client UI state, asynchronous data fetching, and form workflows",
+      "Powering full-stack frameworks like Next.js with Server Components and streaming rendering",
+      "Sharing component architecture patterns across web and mobile ecosystems"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Components & Props",
+        "definition": "Functions that accept read-only props and return JSX describing UI; data flows one-way from parent to child.",
+        "example": "function Badge({ score }) { return <span>{score}%</span>; }"
+      },
+      {
+        "concept": "useState & Immutable Updates",
+        "definition": "Stores local component state and triggers re-renders when updated via new object or array references rather than in-place mutation.",
+        "example": "setItems(prev => [...prev, nextItem]);"
+      },
+      {
+        "concept": "useEffect & Cleanup",
+        "definition": "Synchronizes components with external systems (subscriptions, timers, network calls) and cleans up resources when dependencies change or unmount.",
+        "example": "useEffect(() => { const id = setInterval(tick, 1000); return () => clearInterval(id); }, []);"
+      },
+      {
+        "concept": "Reconciliation & Keys",
+        "definition": "Stable, unique key props on list items let React match elements accurately across re-renders instead of recreating DOM nodes.",
+        "example": "items.map(item => <li key={item.id}>{item.name}</li>)"
+      },
+      {
+        "concept": "Memoization (useMemo / useCallback)",
+        "definition": "Caches derived values or callback references between renders to avoid unnecessary recalculations or child re-renders when profiling shows a bottleneck.",
+        "example": "const sorted = useMemo(() => [...list].sort(compare), [list]);"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "Why should you avoid using array index as a React key for dynamic lists?",
+        "answer": "When items are inserted, removed, or reordered, array indices shift across different items, causing React to associate existing component state and DOM inputs with the wrong data item. Use a stable unique identifier such as item.id."
+      },
+      {
+        "question": "Why must React state be updated immutably instead of mutating objects directly?",
+        "answer": "React compares previous and next state using Object.is reference equality. Mutating an object or array in place preserves the same reference, so React may skip re-rendering the component."
+      },
+      {
+        "question": "What are the Rules of Hooks in React?",
+        "answer": "Hooks must only be called at the top level of a React function component or custom hook—never inside loops, conditions, or nested functions—so React preserves hook state order consistently across every render."
+      },
+      {
+        "question": "When is useEffect unnecessary in React components?",
+        "answer": "You do not need useEffect to derive values from existing props or state (calculate them during render) or to handle user events (put logic directly in event handlers). Reserve useEffect for synchronizing with external systems."
+      }
+    ],
+    "learningObjectives": [
+      "Compose modular functional components with clean prop contracts and semantic JSX",
+      "Manage state transitions and side effects safely using useState, useReducer, useEffect, and Context",
+      "Prevent stale closures, missing effect dependencies, and unstable list-key bugs",
+      "Profile and optimize component rendering using memoization and proper state placement"
+    ],
+    "relatedTechnologies": [
+      { "slug": "javascript", "name": "JavaScript", "reason": "Provides the ES6+ language foundation used in every React component." },
+      { "slug": "nextjs", "name": "Next.js", "reason": "Extends React with routing, Server Components, and production SSR/SSG." },
+      { "slug": "typescript", "name": "TypeScript", "reason": "Adds compile-time type safety for React props, hooks, and API payloads." }
+    ],
+    "quizInfo": "Hangbug's React.js track provides multi-session MCQ assessments covering JSX, props, hooks, lifecycle cleanup, Context, and rendering performance, with immediate technical explanations and score-based certificates where currently enabled (80% default threshold).",
+    "references": [
+      { "title": "React Official Documentation", "url": "https://react.dev/learn", "publisher": "React Team" },
+      { "title": "React Reference: Built-in Hooks", "url": "https://react.dev/reference/react/hooks", "publisher": "React Team" }
+    ]
+  },
+  "php": {
+    "slug": "php",
+    "name": "PHP",
+    "category": "Backend Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "PHP (Hypertext Preprocessor) is a server-side scripting language powering a large share of dynamic websites, content management systems, and enterprise web APIs worldwide.",
+    "whatItIs": "PHP is an open-source, general-purpose server-side programming language optimized for web development, featuring modern strict typing, object-oriented architecture, enums, attributes, and JIT execution in PHP 8.x.",
+    "whatItIsUsedFor": [
+      "Building server-rendered web applications and RESTful JSON APIs",
+      "Powering frameworks such as Laravel and Symfony and platforms like WordPress",
+      "Processing HTTP requests, sessions, authentication workflows, and file uploads",
+      "Interacting securely with relational databases like MySQL and PostgreSQL via PDO"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Strict Scalar Typing",
+        "definition": "Enabling declare(strict_types=1); enforces exact parameter and return types instead of silently coercing strings and integers.",
+        "example": "declare(strict_types=1); function add(int $a, int $b): int { return $a + $b; }"
+      },
+      {
+        "concept": "PDO Prepared Statements",
+        "definition": "Separates SQL command structure from bound parameter values at the database driver level to prevent SQL injection attacks.",
+        "example": "$stmt = $pdo->prepare('SELECT * FROM users WHERE email = :email'); $stmt->execute(['email' => $email]);"
+      },
+      {
+        "concept": "PHP 8 OOP & Constructor Promotion",
+        "definition": "Declares class properties, visibility modifiers, readonly flags, and assignments directly in __construct parameters.",
+        "example": "final readonly class UserDto { public function __construct(public string $email) {} }"
+      },
+      {
+        "concept": "match Expression",
+        "definition": "A strict-comparison (===), value-returning alternative to switch with no accidental fall-through.",
+        "example": "$label = match ($code) { 200 => 'OK', 404 => 'Not Found', default => 'Error' };"
+      },
+      {
+        "concept": "Composer & PSR-4 Autoloading",
+        "definition": "Standard dependency management and namespace-to-directory class autoloading used across modern PHP projects.",
+        "example": "namespace App\\Services; use PDO;"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "How does PDO protect PHP applications against SQL injection?",
+        "answer": "With PDO prepared statements (and PDO::ATTR_EMULATE_PREPARES set to false), the SQL query template is compiled separately from user-supplied parameters, so untrusted input can never alter the SQL syntax tree."
+      },
+      {
+        "question": "What is the difference between include, require, and require_once in PHP?",
+        "answer": "include emits a warning and continues execution if a file is missing, whereas require triggers a fatal error and halts execution. require_once behaves like require while ensuring the file is loaded at most once."
+      },
+      {
+        "question": "How do interfaces, abstract classes, and traits differ in PHP OOP?",
+        "answer": "Interfaces define method contracts without state; abstract classes share base state and partial implementation via single inheritance; traits allow horizontal reuse of methods across unrelated classes."
+      },
+      {
+        "question": "Why is password_hash() preferred over md5() or sha1() in PHP?",
+        "answer": "password_hash() uses slow, salted, adaptive algorithms (bcrypt or Argon2id) designed to resist brute-force and rainbow-table attacks, whereas md5 and sha1 are fast unsalted hashes unsuitable for passwords."
+      }
+    ],
+    "learningObjectives": [
+      "Write type-safe PHP 8 code using strict_types, union types, readonly properties, and match expressions",
+      "Design clean object-oriented architectures with namespaces, interfaces, traits, and Composer PSR-4 autoloading",
+      "Query relational databases securely with PDO prepared statements and proper error handling",
+      "Prevent common web vulnerabilities including SQL injection, XSS, and insecure session handling"
+    ],
+    "relatedTechnologies": [
+      { "slug": "laravel", "name": "Laravel", "reason": "The leading PHP MVC framework for full-stack web applications and APIs." },
+      { "slug": "mysql", "name": "MySQL", "reason": "The most common relational database paired with PHP backends." },
+      { "slug": "wordpress", "name": "WordPress", "reason": "Open-source CMS architecture built on PHP hooks and templates." }
+    ],
+    "quizInfo": "Hangbug's PHP quiz sessions assess PHP syntax, arrays, superglobals, OOP patterns, and PDO database security with instant answer feedback and downloadable certificates where enabled (80% default passing score).",
+    "references": [
+      { "title": "PHP Official Manual", "url": "https://www.php.net/manual/en/", "publisher": "The PHP Group" },
+      { "title": "PHP Data Objects (PDO) Documentation", "url": "https://www.php.net/manual/en/book.pdo.php", "publisher": "The PHP Group" }
+    ]
+  },
+  "laravel": {
+    "slug": "laravel",
+    "name": "Laravel",
+    "category": "Backend Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Laravel is an expressive, full-featured PHP web application framework designed around clean MVC architecture, developer productivity, and built-in tooling for routing, ORM queries, queues, and authentication.",
+    "whatItIs": "Laravel is an open-source MVC framework for PHP that provides a service container, Eloquent ORM, Blade templating, schema migrations, middleware pipelines, and the Artisan command-line interface.",
+    "whatItIsUsedFor": [
+      "Developing production web applications, SaaS platforms, and RESTful API backends in PHP",
+      "Modeling relational schemas with versioned migrations and Eloquent ORM relationships",
+      "Handling request validation, authentication, authorization policies, and rate limiting via middleware",
+      "Running asynchronous background jobs, scheduled tasks, and event-driven notifications"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "MVC & Service Container",
+        "definition": "Separates data models, Blade/JSON views, and controllers while automatically resolving class dependencies via dependency injection.",
+        "example": "public function __construct(private QuizService $quizzes) {}"
+      },
+      {
+        "concept": "Eloquent ORM & Eager Loading",
+        "definition": "Active Record ORM mapping tables to PHP models; using with() prevents N+1 query bottlenecks.",
+        "example": "Category::with('questions')->where('is_enabled', true)->get();"
+      },
+      {
+        "concept": "Middleware Pipeline",
+        "definition": "Layers that inspect, transform, or reject HTTP requests before they reach controllers (auth, CSRF, throttling).",
+        "example": "Route::middleware(['auth:sanctum', 'throttle:60,1'])->get('/profile', ...);"
+      },
+      {
+        "concept": "Migrations & Seeders",
+        "definition": "Version-controlled PHP classes defining reproducible database table schemas and initial data.",
+        "example": "php artisan migrate --force"
+      },
+      {
+        "concept": "Mass Assignment Protection",
+        "definition": "Defining $fillable or $guarded on Eloquent models prevents unauthorized request fields from overwriting sensitive columns.",
+        "example": "protected $fillable = ['title', 'slug', 'excerpt'];"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the N+1 query problem in Laravel Eloquent and how do you solve it?",
+        "answer": "An N+1 query problem occurs when loading N parent models executes 1 query and then accessing a lazy-loaded relationship in a loop executes N extra queries. Solve it using eager loading with ->with('relation')."
+      },
+      {
+        "question": "What is the difference between a Laravel Service Provider and Middleware?",
+        "answer": "A Service Provider registers and bootstraps application bindings inside the IoC Service Container at startup. Middleware filters individual HTTP requests and responses as they pass through routes."
+      },
+      {
+        "question": "Why should Form Request classes be used for validation in Laravel?",
+        "answer": "Form Request classes encapsulate authorization checks and validation rules outside controllers, keeping controller actions thin, reusable, and easier to test."
+      },
+      {
+        "question": "How does Route Model Binding work in Laravel?",
+        "answer": "Implicit Route Model Binding inspects type-hinted Eloquent model parameters in route callbacks or controller methods and automatically fetches the matching database record or returns a 404 response."
+      }
+    ],
+    "learningObjectives": [
+      "Trace the complete Laravel HTTP request lifecycle from index.php through middleware and controllers",
+      "Model one-to-many and many-to-many relationships cleanly while avoiding N+1 queries",
+      "Protect routes and models using Form Requests, Policies, Gates, CSRF tokens, and $fillable rules",
+      "Organize database evolution cleanly using migrations, factories, and Artisan commands"
+    ],
+    "relatedTechnologies": [
+      { "slug": "php", "name": "PHP", "reason": "Laravel is built on modern object-oriented PHP 8+." },
+      { "slug": "mysql", "name": "MySQL", "reason": "Common relational database engine managed through Eloquent and migrations." },
+      { "slug": "javascript", "name": "JavaScript", "reason": "Powers interactive frontends and API consumers connected to Laravel." }
+    ],
+    "quizInfo": "Hangbug's Laravel practice track covers MVC routing, Eloquent relationships, middleware, Blade templating, validation, and migrations with instant verification and score-based certificates where supported (80% default passing threshold).",
+    "references": [
+      { "title": "Laravel Official Documentation", "url": "https://laravel.com/docs", "publisher": "Laravel" },
+      { "title": "Eloquent ORM Relationships Guide", "url": "https://laravel.com/docs/eloquent-relationships", "publisher": "Laravel" }
+    ]
+  },
+  "mysql": {
+    "slug": "mysql",
+    "name": "MySQL",
+    "category": "Database Engineering",
+    "lastUpdated": "2026-12-02",
+    "introduction": "MySQL is one of the world's most widely deployed open-source relational database management systems (RDBMS), relied upon for transactional web applications, e-commerce platforms, and analytics workloads.",
+    "whatItIs": "MySQL is a structured, SQL-compliant relational database server (defaulting to the ACID-compliant InnoDB storage engine) that stores data in normalized tables linked by primary and foreign keys.",
+    "whatItIsUsedFor": [
+      "Persisting structured application data such as user accounts, orders, quiz attempts, and certificates",
+      "Enforcing relational integrity with primary keys, foreign keys, unique constraints, and ACID transactions",
+      "Running aggregated reporting queries with JOIN, GROUP BY, HAVING, and window functions",
+      "Scaling read-heavy web platforms using composite B-Tree indexes and read replicas"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "INNER JOIN vs. LEFT JOIN",
+        "definition": "INNER JOIN returns only rows matching in both tables; LEFT JOIN keeps every row from the left table with NULLs when the right table has no match.",
+        "example": "SELECT u.name, r.score FROM users u LEFT JOIN results r ON u.id = r.user_id;"
+      },
+      {
+        "concept": "WHERE vs. HAVING",
+        "definition": "WHERE filters individual rows before grouping; HAVING filters grouped aggregate results after GROUP BY.",
+        "example": "SELECT category, AVG(score) FROM results GROUP BY category HAVING AVG(score) >= 80;"
+      },
+      {
+        "concept": "B-Tree & Composite Indexes",
+        "definition": "Balanced tree data structures that speed up lookups from O(N) full scans to O(log N); composite indexes follow the leftmost-prefix rule.",
+        "example": "CREATE INDEX idx_results_user_cat ON results (user_id, category);"
+      },
+      {
+        "concept": "ACID Transactions (InnoDB)",
+        "definition": "Guarantees Atomicity, Consistency, Isolation, and Durability for multi-statement operations using COMMIT and ROLLBACK.",
+        "example": "START TRANSACTION; UPDATE ...; COMMIT;"
+      },
+      {
+        "concept": "Database Normalization (1NF–3NF)",
+        "definition": "Reduces redundant data and update anomalies by organizing attributes into focused tables linked via foreign keys.",
+        "example": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between WHERE and HAVING in MySQL?",
+        "answer": "WHERE filters raw rows before GROUP BY executes and cannot reference aggregate functions like COUNT() or AVG(). HAVING filters groups after GROUP BY has computed aggregates."
+      },
+      {
+        "question": "How does the leftmost-prefix rule work for composite indexes in MySQL?",
+        "answer": "An index on (a, b, c) can efficiently satisfy queries filtering on (a), (a, b), or (a, b, c), but cannot use the index for lookups filtering only on (b) or (c) without column (a)."
+      },
+      {
+        "question": "What is the difference between PRIMARY KEY and UNIQUE constraints?",
+        "answer": "A table can have only one PRIMARY KEY, which uniquely identifies every row and forbids NULL values. A table can have multiple UNIQUE constraints, which also enforce uniqueness but allow NULL values in MySQL."
+      },
+      {
+        "question": "How do you inspect whether a MySQL query uses an index?",
+        "answer": "Prefix the SELECT statement with EXPLAIN (or EXPLAIN ANALYZE in MySQL 8) to inspect the access type, selected index (key), estimated rows scanned, and extra operations such as Using filesort or Using temporary."
+      }
+    ],
+    "learningObjectives": [
+      "Write accurate multi-table SELECT, INNER JOIN, LEFT JOIN, GROUP BY, and HAVING queries",
+      "Design normalized relational table schemas with primary keys, foreign keys, and constraints",
+      "Analyze query execution plans with EXPLAIN and create effective B-Tree and composite indexes",
+      "Apply InnoDB ACID transactions and parameterized queries to protect data integrity"
+    ],
+    "relatedTechnologies": [
+      { "slug": "sql", "name": "SQL", "reason": "Covers ANSI SQL query semantics, CTEs, and window functions across RDBMS engines." },
+      { "slug": "php", "name": "PHP", "reason": "Frequently connects to MySQL through PDO prepared statements." },
+      { "slug": "mongodb", "name": "MongoDB", "reason": "Offers a document-oriented NoSQL contrast to MySQL's relational model." }
+    ],
+    "quizInfo": "Hangbug's MySQL track pairs MCQ assessments on joins, aggregations, schemas, and indexing with the interactive SQL Challenge coding game. Earn verifiable certificates where supported by scoring 80% or higher.",
+    "references": [
+      { "title": "MySQL 8.4 Reference Manual", "url": "https://dev.mysql.com/doc/refman/8.4/en/", "publisher": "Oracle / MySQL" },
+      { "title": "MySQL Optimization & EXPLAIN Output", "url": "https://dev.mysql.com/doc/refman/8.4/en/using-explain.html", "publisher": "Oracle / MySQL" }
+    ]
+  },
+  "mongodb": {
+    "slug": "mongodb",
+    "name": "MongoDB",
+    "category": "Database Engineering",
+    "lastUpdated": "2026-12-02",
+    "introduction": "MongoDB is a leading document-oriented NoSQL database designed for flexible schemas, horizontal scaling, and high-throughput modern web and mobile applications.",
+    "whatItIs": "MongoDB stores records as binary JSON (BSON) documents grouped into collections, supporting rich query operators, secondary indexes, replica sets, sharding, and multi-stage aggregation pipelines.",
+    "whatItIsUsedFor": [
+      "Storing hierarchical or evolving JSON-like application documents without rigid schema migrations",
+      "Building Node.js, Express, Python, and cloud-native backends (including MongoDB Atlas)",
+      "Computing analytics and transformations with multi-stage aggregation pipelines",
+      "Scaling globally distributed workloads with replica sets and horizontal sharding"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "BSON Documents & Collections",
+        "definition": "Collections hold JSON-like BSON documents with typed fields (ObjectId, Date, Int32, arrays, embedded objects).",
+        "example": "{ _id: ObjectId(...), category: 'MongoDB', tags: ['nosql', 'bson'] }"
+      },
+      {
+        "concept": "Embedding vs. Referencing",
+        "definition": "Embed tightly coupled bounded subdocuments for single-read locality; reference separate collections for large or many-to-many relationships.",
+        "example": "Embed quiz options inside a question; reference userId on quiz results."
+      },
+      {
+        "concept": "Aggregation Pipeline",
+        "definition": "Processes documents through sequential stages such as $match, $group, $project, $sort, and $lookup.",
+        "example": "db.results.aggregate([{ $match: { passed: true } }, { $group: { _id: '$tech', avg: { $avg: '$score' } } }])"
+      },
+      {
+        "concept": "Compound & Multikey Indexes",
+        "definition": "Compound indexes accelerate multi-field queries following the Equality-Sort-Range (ESR) guideline; multikey indexes index array fields.",
+        "example": "db.questions.createIndex({ category: 1, session: 1 })"
+      },
+      {
+        "concept": "Replica Sets & Sharding",
+        "definition": "Replica sets provide high availability and automatic failover; sharding partitions large collections horizontally across nodes.",
+        "example": "Primary node handles writes; secondaries replicate the oplog."
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "When should you embed documents versus reference another collection in MongoDB?",
+        "answer": "Embed related data when it is frequently read together and stays bounded in size (such as options inside a quiz question). Reference another collection when related lists can grow unboundedly or are shared across many parent documents."
+      },
+      {
+        "question": "Why should $match appear as early as possible in a MongoDB aggregation pipeline?",
+        "answer": "Placing $match at the start of the pipeline lets MongoDB use collection indexes and filters out irrelevant documents early, reducing memory and CPU overhead in downstream stages like $group and $sort."
+      },
+      {
+        "question": "What is the ESR rule for MongoDB compound indexes?",
+        "answer": "ESR stands for Equality, Sort, Range: order compound index keys with exact-match fields first, sort fields second, and range filter fields ($gt, $lt) last to minimize index scanning and avoid in-memory sorts."
+      },
+      {
+        "question": "What is the difference between findOne() and find() in MongoDB?",
+        "answer": "find() returns a lazy cursor that iterates over all matching documents, whereas findOne() returns the single first matching document directly (or null if none matches)."
+      }
+    ],
+    "learningObjectives": [
+      "Model real-world entities cleanly in BSON using embedding and referencing trade-offs",
+      "Write CRUD queries using comparison, logical, element, and array update operators",
+      "Construct multi-stage aggregation pipelines ($match, $group, $lookup, $project, $unwind)",
+      "Design compound indexes using the ESR rule and verify plans with explain('executionStats')"
+    ],
+    "relatedTechnologies": [
+      { "slug": "mysql", "name": "MySQL", "reason": "Relational SQL counterpart for comparing schema normalization vs. document modeling." },
+      { "slug": "javascript", "name": "JavaScript", "reason": "MongoDB's query syntax and Node.js drivers integrate naturally with JSON/JavaScript." },
+      { "slug": "react", "name": "React.js", "reason": "Commonly paired with MongoDB and Node.js in full-stack MERN applications." }
+    ],
+    "quizInfo": "Hangbug's MongoDB track features session-based quizzes covering BSON modeling, CRUD operators, aggregation pipelines, indexing, and replication with immediate explanations and certificates where currently enabled (80% default score).",
+    "references": [
+      { "title": "MongoDB Official Manual", "url": "https://www.mongodb.com/docs/manual/", "publisher": "MongoDB" },
+      { "title": "Aggregation Pipeline Reference", "url": "https://www.mongodb.com/docs/manual/core/aggregation-pipeline/", "publisher": "MongoDB" }
+    ]
+  },
+  "flutter": {
+    "slug": "flutter",
+    "name": "Flutter",
+    "category": "Mobile Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Flutter is Google's open-source UI toolkit for compiling natively rendered Android, iOS, web, and desktop applications from a single Dart codebase.",
+    "whatItIs": "Flutter is a declarative, widget-driven cross-platform UI framework powered by the Dart language and its own high-performance Impeller/Skia rendering engine.",
+    "whatItIsUsedFor": [
+      "Building cross-platform Android and iOS mobile apps from one unified codebase (including Hangbug's Android app)",
+      "Delivering smooth 60fps/120fps Material 3 and Cupertino user interfaces with custom animations",
+      "Rapidly prototyping and iterating UI layouts using stateful Hot Reload",
+      "Targeting mobile, web, and desktop form factors with shared business logic and REST API clients"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "StatelessWidget vs. StatefulWidget",
+        "definition": "StatelessWidget describes immutable UI derived solely from constructor arguments; StatefulWidget pairs with a mutable State object that calls setState() to schedule rebuilds.",
+        "example": "class ScoreBadge extends StatelessWidget { ... }"
+      },
+      {
+        "concept": "Layout Constraints Model",
+        "definition": "Flutter follows one core rule: constraints go down from parent to child, sizes go up from child to parent, and the parent sets the position.",
+        "example": "Expanded(child: ListView.builder(...))"
+      },
+      {
+        "concept": "Widget, Element, and RenderObject Trees",
+        "definition": "Immutable Widget blueprints create persistent Element instances that manage mutable RenderObjects responsible for layout and painting.",
+        "example": "const Text('Hangbug') reuses identical widget instances across rebuilds."
+      },
+      {
+        "concept": "State Management (Riverpod / Provider / BLoC)",
+        "definition": "Separates business state and async API fetching from UI widgets to keep rebuild scopes small and testable.",
+        "example": "final categoriesAsync = ref.watch(categoriesProvider);"
+      },
+      {
+        "concept": "Declarative Routing (go_router)",
+        "definition": "Maps URL paths, deep links, shell navigation tabs, and auth guards declaratively to Flutter screens.",
+        "example": "context.push('/legal/about');"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between Hot Reload and Hot Restart in Flutter?",
+        "answer": "Hot Reload injects updated Dart code into the running VM and rebuilds the widget tree while preserving current application state. Hot Restart resets application state completely and restarts from main()."
+      },
+      {
+        "question": "Why does putting a ListView inside a Column cause an unbounded height error in Flutter?",
+        "answer": "A Column gives its non-flex children infinite vertical height constraints, and a ListView tries to expand to fill available vertical space. Wrapping the ListView in Expanded or Flexible provides a bounded height constraint."
+      },
+      {
+        "question": "When should you use const constructors on Flutter widgets?",
+        "answer": "Using const constructors allows Dart to canonicalize immutable widgets at compile time so Flutter can skip rebuilding unchanged subtrees during parent setState() calls."
+      },
+      {
+        "question": "What is BuildContext in Flutter?",
+        "answer": "BuildContext is a handle to a widget's location (its Element) inside the widget tree. It lets widgets look up inherited ancestors such as Theme.of(context), MediaQuery.of(context), and Navigator.of(context)."
+      }
+    ],
+    "learningObjectives": [
+      "Choose appropriately between StatelessWidget and StatefulWidget and manage State lifecycle hooks",
+      "Solve responsive mobile layout constraints cleanly using Row, Column, Expanded, Flexible, and LayoutBuilder",
+      "Manage asynchronous data loading and app-wide state cleanly with FutureBuilder, StreamBuilder, or Riverpod",
+      "Configure declarative navigation, theming, and Material 3 accessibility practices"
+    ],
+    "relatedTechnologies": [
+      { "slug": "dart", "name": "Dart", "reason": "The sound null-safe programming language used to write all Flutter applications." },
+      { "slug": "programming-fundamentals", "name": "Programming Fundamentals", "reason": "Strengthens OOP, async logic, and data structures used in mobile architecture." },
+      { "slug": "javascript", "name": "JavaScript", "reason": "Useful when connecting Flutter clients to Node.js/Express REST backends." }
+    ],
+    "quizInfo": "Hangbug offers Flutter interactive coding games, study resources, and companion Dart quiz sessions so mobile developers can test widget lifecycle knowledge, layout constraints, and reactive state management across web and Android.",
+    "references": [
+      { "title": "Flutter Official Documentation", "url": "https://docs.flutter.dev/", "publisher": "Google Flutter Team" },
+      { "title": "Understanding Constraints in Flutter", "url": "https://docs.flutter.dev/ui/layout/constraints", "publisher": "Google Flutter Team" }
+    ]
+  },
+  "dart": {
+    "slug": "dart",
+    "name": "Dart",
+    "category": "Mobile & Language Development",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Dart is a client-optimized, strongly typed programming language developed by Google with sound null safety, modern pattern matching, and both JIT and AOT compilation.",
+    "whatItIs": "Dart is an object-oriented, garbage-collected, sound null-safe programming language powering Flutter mobile, web, and desktop applications as well as server and CLI tools.",
+    "whatItIsUsedFor": [
+      "Writing Flutter UI code, state controllers, and business logic compiled natively to ARM/x64",
+      "Handling asynchronous API requests and real-time event pipelines via Futures and Streams",
+      "Building command-line utilities and cross-platform developer tooling",
+      "Enforcing compile-time null safety to eliminate entire classes of runtime null-reference crashes"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Sound Null Safety",
+        "definition": "Variables are non-nullable by default; nullable types require ? (String?) and are handled safely via ??, ?., and null checks.",
+        "example": "String displayName = userName ?? 'Learner';"
+      },
+      {
+        "concept": "final vs. const",
+        "definition": "final variables are assigned once at runtime; const values are compile-time constants that are deeply immutable and canonicalized.",
+        "example": "final now = DateTime.now(); const threshold = 80;"
+      },
+      {
+        "concept": "Futures, async/await & Streams",
+        "definition": "Future represents a single asynchronous value; Stream delivers an asynchronous sequence of events over time.",
+        "example": "Future<List<Category>> fetchCategories() async { ... }"
+      },
+      {
+        "concept": "Mixins & Extensions",
+        "definition": "Mixins share reusable class behaviors without multiple inheritance; extension methods add utility members to existing types.",
+        "example": "extension StringCap on String { String get trimmed => trim(); }"
+      },
+      {
+        "concept": "Dart 3 Records, Sealed Classes & Patterns",
+        "definition": "Supports lightweight tuple records, exhaustive switch expressions over sealed hierarchies, and destructuring.",
+        "example": "final (score, passed) = (88, true);"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between final and const in Dart?",
+        "answer": "A final variable can only be set once, and its value can be determined at runtime (such as DateTime.now()). A const variable must be known at compile time and creates a deeply immutable, canonicalized constant."
+      },
+      {
+        "question": "When should you use the late keyword in Dart?",
+        "answer": "Use late when a non-nullable variable will definitely be initialized before it is first read (such as in Flutter's initState) or for lazy initialization of an expensive expression. Reading an uninitialized late variable throws a LateInitializationError."
+      },
+      {
+        "question": "How do Isolates achieve concurrency in Dart?",
+        "answer": "Dart code runs inside single-threaded isolates that do not share mutable memory; instead, isolates communicate by passing messages over ports, avoiding shared-memory race conditions and locks."
+      },
+      {
+        "question": "What is the difference between a Future and a Stream in Dart?",
+        "answer": "A Future resolves asynchronously to at most one value or error (like a single HTTP response). A Stream delivers zero, one, or many asynchronous values over time (like WebSocket messages or UI events)."
+      }
+    ],
+    "learningObjectives": [
+      "Write sound null-safe Dart code using nullable types, null-aware operators, and late variables responsibly",
+      "Build asynchronous workflows with Future, async/await, Stream, and error handling",
+      "Use classes, factory constructors, mixins, generics, and Dart 3 sealed classes with exhaustive switches",
+      "Transform typed Lists, Sets, and Maps with collection-if, collection-for, and spread operators"
+    ],
+    "relatedTechnologies": [
+      { "slug": "flutter", "name": "Flutter", "reason": "Google's cross-platform UI toolkit built directly on Dart." },
+      { "slug": "programming-fundamentals", "name": "Programming Fundamentals", "reason": "Reinforces object-oriented principles and data structures used in Dart." },
+      { "slug": "typescript", "name": "TypeScript", "reason": "Shares similar static type-safety concepts for client-side engineering." }
+    ],
+    "quizInfo": "Hangbug's Dart quiz track provides published multi-session MCQ assessments covering null safety, Futures, Streams, OOP, mixins, and collections, with instant explanations and certificates where currently supported (80% default score).",
+    "references": [
+      { "title": "Dart Language Tour", "url": "https://dart.dev/language", "publisher": "Dart Team / Google" },
+      { "title": "Understanding Sound Null Safety", "url": "https://dart.dev/null-safety/understanding-null-safety", "publisher": "Dart Team / Google" }
+    ]
+  },
+  "python": {
+    "slug": "python",
+    "name": "Python",
+    "category": "Backend & General Programming",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Python is a high-level, readable, general-purpose programming language widely used across web backends, data engineering, automation, scientific computing, and machine learning.",
+    "whatItIs": "Python is an interpreted, dynamically typed, multi-paradigm language designed around code readability, an extensive standard library, and an ecosystem of packages managed via pip and uv.",
+    "whatItIsUsedFor": [
+      "Building backend web services and APIs using Django, FastAPI, and Flask",
+      "Automating workflows, scripting DevOps tasks, and processing files and APIs",
+      "Analyzing datasets, running statistical workflows, and building AI/ML pipelines",
+      "Teaching computer science fundamentals, algorithms, and rapid problem solving"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Mutable vs. Immutable Types",
+        "definition": "Lists, dicts, and sets can be mutated in place; ints, floats, strings, and tuples are immutable and safe as dictionary keys.",
+        "example": "coords = (10, 20)  # immutable tuple"
+      },
+      {
+        "concept": "Comprehensions & Generators",
+        "definition": "List/dict comprehensions build collections concisely; generator expressions and yield produce items lazily with O(1) memory.",
+        "example": "squares = (x * x for x in range(1000))"
+      },
+      {
+        "concept": "Decorators & Context Managers",
+        "definition": "Decorators wrap functions to extend behavior; with statements guarantee deterministic resource cleanup via __enter__ and __exit__.",
+        "example": "with open('data.csv', encoding='utf-8') as f: rows = f.readlines()"
+      },
+      {
+        "concept": "Data Structures & Big-O",
+        "definition": "dict and set offer average O(1) membership lookups via hash tables, whereas list membership checks are O(N).",
+        "example": "seen = set(); if item in seen: ..."
+      },
+      {
+        "concept": "OOP & Dunder Methods",
+        "definition": "Classes support inheritance, dataclasses, and special methods (__init__, __repr__, __eq__) to integrate with built-in Python operations.",
+        "example": "@dataclass class Result: score: int; passed: bool"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "Why should you avoid mutable default arguments in Python functions?",
+        "answer": "Default parameter values are evaluated once when the function is defined, not on every call. Using def add(item, items=[]) shares the same list across calls; instead, default to None and initialize items = [] inside the function."
+      },
+      {
+        "question": "What is the difference between a Python list and a tuple?",
+        "answer": "Lists are mutable (elements can be appended, modified, or removed) while tuples are immutable once created. Tuples use slightly less memory and can serve as dictionary keys or set elements when all items are hashable."
+      },
+      {
+        "question": "How do generators differ from list comprehensions in Python?",
+        "answer": "A list comprehension computes and stores all elements in memory immediately. A generator yields one item at a time on demand, making it ideal for large files or infinite streams."
+      },
+      {
+        "question": "What is the difference between is and == in Python?",
+        "answer": "== compares value equality (invoking __eq__), whereas is checks object identity (whether two references point to the exact same object in memory). Always use is None rather than == None."
+      }
+    ],
+    "learningObjectives": [
+      "Select optimal Python data structures (list, tuple, set, dict) based on mutability and lookup complexity",
+      "Write Pythonic functions with comprehensions, generators, decorators, and context managers",
+      "Model clean objects using classes, dataclasses, exception handling, and type hints",
+      "Debug scoping, shallow vs. deep copies, and runtime execution behavior accurately"
+    ],
+    "relatedTechnologies": [
+      { "slug": "django", "name": "Django", "reason": "Batteries-included Python web framework for rapid backend engineering." },
+      { "slug": "sql", "name": "SQL", "reason": "Essential for querying relational databases from Python services and analytics scripts." },
+      { "slug": "programming-fundamentals", "name": "Programming Fundamentals", "reason": "Strengthens algorithmic thinking and Big-O analysis practiced in Python." }
+    ],
+    "quizInfo": "Hangbug's Python quiz track tests data structures, functions, generators, OOP, and Pythonic edge cases across structured sessions with instant feedback and score-based certificates where enabled (80% default passing score).",
+    "references": [
+      { "title": "Python 3 Official Documentation", "url": "https://docs.python.org/3/", "publisher": "Python Software Foundation" },
+      { "title": "PEP 8 – Style Guide for Python Code", "url": "https://peps.python.org/pep-0008/", "publisher": "Python Software Foundation" }
+    ]
+  },
+  "sql": {
+    "slug": "sql",
+    "name": "SQL",
+    "category": "Database Engineering",
+    "lastUpdated": "2026-12-02",
+    "introduction": "SQL (Structured Query Language) is the universal declarative language for defining schemas, querying relational datasets, computing aggregations, and managing transactional consistency across relational databases.",
+    "whatItIs": "SQL is an ANSI/ISO standardized query language used across MySQL, PostgreSQL, Microsoft SQL Server, Oracle, and SQLite to query, transform, and administer relational data.",
+    "whatItIsUsedFor": [
+      "Extracting, filtering, joining, and aggregating structured records for applications and analytics",
+      "Computing rankings, running totals, and cohort metrics with window functions and CTEs",
+      "Enforcing data integrity through table schemas, constraints, and ACID transactions",
+      "Optimizing backend query latency with indexes and SARGable predicates"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Logical Query Execution Order",
+        "definition": "SQL evaluates FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, and LIMIT—not top-to-bottom as written.",
+        "example": "Aliases declared in SELECT cannot be referenced in WHERE."
+      },
+      {
+        "concept": "NULL Three-Valued Logic",
+        "definition": "NULL represents an unknown value; comparisons with = NULL evaluate to UNKNOWN, so queries must use IS NULL or IS NOT NULL.",
+        "example": "SELECT * FROM users WHERE deleted_at IS NULL;"
+      },
+      {
+        "concept": "Window Functions",
+        "definition": "Functions like ROW_NUMBER(), RANK(), DENSE_RANK(), and SUM() OVER (...) compute analytics without collapsing rows.",
+        "example": "SELECT name, score, DENSE_RANK() OVER (ORDER BY score DESC) AS rnk FROM results;"
+      },
+      {
+        "concept": "Common Table Expressions (CTEs)",
+        "definition": "Named temporary result sets defined with WITH that improve readability for multi-step or recursive queries.",
+        "example": "WITH top_scores AS (SELECT user_id, MAX(score) AS best FROM results GROUP BY user_id) SELECT * FROM top_scores;"
+      },
+      {
+        "concept": "SARGable Predicates",
+        "definition": "Search-Argument-able conditions avoid wrapping indexed columns in functions so the query planner can use B-Tree indexes.",
+        "example": "WHERE created_at >= '2026-01-01' AND created_at < '2027-01-01'"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between ROW_NUMBER(), RANK(), and DENSE_RANK() in SQL?",
+        "answer": "For tied values (e.g., 95, 95, 90), ROW_NUMBER() assigns unique sequential integers (1, 2, 3), RANK() assigns equal ranks with gaps (1, 1, 3), and DENSE_RANK() assigns equal ranks without gaps (1, 1, 2)."
+      },
+      {
+        "question": "What is the difference between UNION and UNION ALL?",
+        "answer": "UNION merges result sets and removes duplicate rows (which requires sorting or hashing overhead). UNION ALL keeps all rows including duplicates and is faster when duplicates are impossible or desired."
+      },
+      {
+        "question": "Why does WHERE YEAR(created_at) = 2026 often prevent index usage?",
+        "answer": "Applying a function to an indexed column makes the predicate non-SARGable, forcing a full scan. Rewriting it as a range check (created_at >= '2026-01-01' AND created_at < '2027-01-01') allows an index range scan."
+      },
+      {
+        "question": "How does EXISTS differ from IN in SQL subqueries?",
+        "answer": "EXISTS short-circuits as soon as a single matching row is found and handles NULL values safely, whereas NOT IN can return zero rows unexpectedly if the subquery contains any NULL."
+      }
+    ],
+    "learningObjectives": [
+      "Trace SQL logical execution order and write NULL-safe predicates and JOIN conditions",
+      "Use GROUP BY, HAVING, CASE expressions, CTEs, and window functions for analytical reporting",
+      "Distinguish UNION vs. UNION ALL, EXISTS vs. IN, and transactional isolation guarantees",
+      "Write SARGable queries and design composite indexes for fast relational performance"
+    ],
+    "relatedTechnologies": [
+      { "slug": "mysql", "name": "MySQL", "reason": "Applies SQL directly in one of the most popular open-source RDBMS engines." },
+      { "slug": "mongodb", "name": "MongoDB", "reason": "Contrasts relational SQL joins with NoSQL document modeling and aggregation pipelines." },
+      { "slug": "python", "name": "Python", "reason": "Commonly pairs with SQL for backend services and data engineering pipelines." }
+    ],
+    "quizInfo": "Hangbug's SQL practice combines published SQL/database MCQ sessions with the interactive SQL Challenge game, providing immediate explanations and verifiable certificates where currently supported (80% default score).",
+    "references": [
+      { "title": "PostgreSQL SQL Language Reference", "url": "https://www.postgresql.org/docs/current/sql.html", "publisher": "PostgreSQL Global Development Group" },
+      { "title": "MySQL SQL Statements Reference", "url": "https://dev.mysql.com/doc/refman/8.4/en/sql-statements.html", "publisher": "Oracle / MySQL" }
+    ]
+  },
+  "programming-fundamentals": {
+    "slug": "programming-fundamentals",
+    "name": "Programming Fundamentals",
+    "category": "Computer Science Foundations",
+    "lastUpdated": "2026-12-02",
+    "introduction": "Programming Fundamentals establish the language-independent computer science skills every developer relies on: control-flow logic, Object-Oriented Programming (OOP), data structures, and algorithmic complexity.",
+    "whatItIs": "Programming Fundamentals encompass core software engineering building blocks—variables, conditionals, loops, recursion, encapsulation, inheritance, polymorphism, data structures, and Big-O performance analysis.",
+    "whatItIsUsedFor": [
+      "Building transferable problem-solving intuition across JavaScript, Python, PHP, C#, and Dart",
+      "Designing maintainable software modules using OOP and SOLID principles",
+      "Choosing efficient data structures and algorithms for scalable applications",
+      "Preparing for university computer science exams and technical coding interviews"
+    ],
+    "importantConcepts": [
+      {
+        "concept": "Four Pillars of OOP",
+        "definition": "Encapsulation (hiding internal state), Abstraction (exposing clear interfaces), Inheritance (reusing hierarchies), and Polymorphism (uniform calls with specialized behavior).",
+        "example": "shape.area() computes circle or rectangle area polymorphically."
+      },
+      {
+        "concept": "Big-O Complexity",
+        "definition": "Describes worst-case growth of runtime or memory relative to input size N: O(1), O(log N), O(N), O(N log N), O(N^2).",
+        "example": "Binary search runs in O(log N); hash map lookup averages O(1)."
+      },
+      {
+        "concept": "Core Data Structures",
+        "definition": "Arrays (indexed), Linked Lists (pointer-chained), Stacks (LIFO), Queues (FIFO), Hash Maps (key-value), and Trees/Graphs (hierarchical/networked).",
+        "example": "Use a Queue for Breadth-First Search (BFS) and a Stack for Depth-First Search (DFS)."
+      },
+      {
+        "concept": "Recursion & Base Cases",
+        "definition": "Functions that solve a problem by calling themselves on smaller subproblems until reaching a terminating base case.",
+        "example": "function fact(n) { return n <= 1 ? 1 : n * fact(n - 1); }"
+      }
+    ],
+    "commonQuestions": [
+      {
+        "question": "What is the difference between a Stack and a Queue?",
+        "answer": "A Stack follows Last-In, First-Out (LIFO) order—like function call frames or undo history. A Queue follows First-In, First-Out (FIFO) order—like task schedulers and breadth-first traversal."
+      },
+      {
+        "question": "Why does Big-O notation drop constant factors and lower-order terms?",
+        "answer": "Big-O measures asymptotic scalability as input size N becomes large. For large N, dominant growth terms (like N^2 vs. N log N) determine scalability far more than constant multipliers."
+      },
+      {
+        "question": "What is the difference between composition and inheritance in OOP?",
+        "answer": "Inheritance models an 'is-a' hierarchy by subclassing a parent class, while composition models a 'has-a' relationship by combining smaller focused objects. Composition is generally preferred for flexibility and looser coupling."
+      },
+      {
+        "question": "What happens if a recursive function lacks a reachable base case?",
+        "answer": "Without a reachable terminating base case, recursive calls grow the call stack indefinitely until the runtime throws a stack overflow error."
+      }
+    ],
+    "learningObjectives": [
+      "Trace boolean expressions, loop invariants, conditional branches, and recursive call stacks accurately",
+      "Explain and apply encapsulation, abstraction, inheritance, polymorphism, and composition",
+      "Select appropriate data structures based on time and space complexity trade-offs",
+      "Solve foundational algorithmic problems cleanly while handling boundary and empty-input edge cases"
+    ],
+    "relatedTechnologies": [
+      { "slug": "python", "name": "Python", "reason": "Expressive language ideal for practicing algorithms and data structures." },
+      { "slug": "javascript", "name": "JavaScript", "reason": "Applies core logic and functional patterns across web stacks." },
+      { "slug": "dart", "name": "Dart", "reason": "Demonstrates strong typing, OOP, and collections in modern mobile apps." }
+    ],
+    "quizInfo": "Hangbug's Programming Fundamentals experience pairs logic, OOP, and DSA learning resources with interactive games like Logic Builder, Output Predictor, and Coding Memory Match, plus language-specific quiz tracks.",
+    "references": [
+      { "title": "MIT OpenCourseWare: Introduction to Algorithms", "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/", "publisher": "MIT OCW" },
+      { "title": "MDN Web Docs: Learn Web Development", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development", "publisher": "Mozilla MDN" }
+    ]
+  }
+}

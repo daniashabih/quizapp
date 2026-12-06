@@ -95,11 +95,11 @@ export default function Auth({ initialMode = 'login' }) {
 
     usePageSeo({
         title: isSignUp
-            ? 'Sign Up Free: Coding Quizzes & Certificates | Hangbug'
-            : 'Sign In to Your Developer Account — Hangbug Quizzes',
+            ? 'Sign Up Free: Interactive Quizzes & Certificates | Hangbug'
+            : 'Sign In: Free Interactive Quizzes & Certificates | Hangbug',
         description: isSignUp
-            ? 'Create your HangBug account to test your programming skills and earn verified certificates.'
-            : 'Sign in to HangBug to practice web development quizzes, track your progress, and view certificates.',
+            ? 'Create your Hangbug account to test your programming skills and earn verified certificates.'
+            : 'Sign in to Hangbug to practice web development quizzes, track your progress, and view certificates.',
         canonicalPath: isSignUp ? '/register' : '/login',
         noindex: true,
         disableStructuredData: true
@@ -127,15 +127,23 @@ export default function Auth({ initialMode = 'login' }) {
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
     const redirectParam = queryParams.get('redirect') || queryParams.get('from');
-    const from = (typeof location.state?.from === 'string' ? location.state.from : location.state?.from?.pathname) ||
+    const fromLocation = typeof location.state?.from === 'object' && location.state?.from !== null ? location.state.from : null;
+    const from = (typeof location.state?.from === 'string' ? location.state.from : fromLocation?.pathname) ||
                  redirectParam ||
                  '/dashboard';
+    const fromState = fromLocation?.state;
 
     const getTargetDestination = (user) => {
         if (from && from !== '/dashboard' && from !== '/dashboard/') {
             return from;
         }
         return user?.role === 'admin' ? '/dashboard/admin' : '/dashboard';
+    };
+
+    const navigateAfterAuth = (user) => {
+        const destination = getTargetDestination(user);
+        const preserveState = destination === from && fromState !== undefined;
+        navigate(destination, { replace: true, ...(preserveState ? { state: fromState } : {}) });
     };
 
     // Real-time password requirement validations
@@ -189,7 +197,7 @@ export default function Auth({ initialMode = 'login' }) {
                         } else {
                             trackLogin('google');
                         }
-                        navigate(getTargetDestination(user), { replace: true });
+                        navigateAfterAuth(user);
                     }
                 } catch (err) {
                     setErrorMessage(err.message || 'Google Sign-In failed');
@@ -250,7 +258,7 @@ export default function Auth({ initialMode = 'login' }) {
                                     } else {
                                         trackLogin('google');
                                     }
-                                    navigate(getTargetDestination(user), { replace: true });
+                                    navigateAfterAuth(user);
                                 }
                             } catch (err) {
                                 setErrorMessage(err.message || 'Google Sign-In failed');
@@ -374,13 +382,13 @@ export default function Auth({ initialMode = 'login' }) {
                 const user = await signup(name, email, password);
                 if (user) {
                     trackSignUp('email');
-                    navigate(getTargetDestination(user), { replace: true });
+                    navigateAfterAuth(user);
                 }
             } else {
                 const user = await login(email, password);
                 if (user) {
                     trackLogin('email');
-                    navigate(getTargetDestination(user), { replace: true });
+                    navigateAfterAuth(user);
                 }
             }
         } catch (err) {
@@ -399,7 +407,7 @@ export default function Auth({ initialMode = 'login' }) {
                     <div className="text-center mb-4 sm:mb-6">
                         <BrandLogo variant="mark" size="lg" className="mx-auto mb-2" />
                         <h1 className="text-2xl sm:text-3xl font-display font-bold text-[var(--foreground)] mb-1">
-                            {isSignUp ? 'Create your Account' : 'Welcome back to HangBug'}
+                            {isSignUp ? 'Create your Account' : 'Welcome back to Hangbug'}
                         </h1>
                         <p className="text-[var(--foreground-secondary)] text-xs sm:text-sm">
                             {isSignUp
@@ -468,17 +476,27 @@ export default function Auth({ initialMode = 'login' }) {
 
                         {/* Success Alert Box (e.g. from password reset) */}
                         {location.state?.message && !errorMessage && (
-                            <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-start gap-2 animate-fade-in">
-                                <Check size={16} className="shrink-0 mt-0.5 text-emerald-600" />
+                            <div role="status" aria-live="polite" className="mb-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 text-xs flex items-start gap-2 animate-fade-in">
+                                <Check size={16} className="shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                                 <span>{location.state.message}</span>
                             </div>
                         )}
 
                         {/* Error Alert Box if any */}
                         {errorMessage && (
-                            <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2 animate-fade-in">
-                                <ShieldAlert size={16} className="shrink-0 mt-0.5" />
+                            <div role="alert" aria-live="assertive" className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 text-red-700 dark:text-red-200 text-xs flex items-start gap-2 animate-fade-in">
+                                <ShieldAlert size={16} className="shrink-0 mt-0.5" aria-hidden="true" />
                                 <span>{errorMessage}</span>
+                            </div>
+                        )}
+
+                        {/* Honest Free Account Benefits (Sign Up Mode) */}
+                        {isSignUp && (
+                            <div className="mb-4 p-3 rounded-xl bg-[var(--muted-bg)]/70 border border-[var(--card-border)] space-y-1 text-[11px] text-[var(--foreground-muted)]">
+                                <p className="font-bold text-[var(--foreground)]">Free account includes:</p>
+                                <p className="flex items-center gap-1.5"><Check size={12} className="text-[#193D35] dark:text-emerald-400 shrink-0" aria-hidden="true" /> Save &amp; resume quizzes across web and Android</p>
+                                <p className="flex items-center gap-1.5"><Check size={12} className="text-[#193D35] dark:text-emerald-400 shrink-0" aria-hidden="true" /> Track quiz scores, accuracy, and leaderboard XP</p>
+                                <p className="flex items-center gap-1.5"><Check size={12} className="text-[#193D35] dark:text-emerald-400 shrink-0" aria-hidden="true" /> Unlock score-based completion certificates at 80%+</p>
                             </div>
                         )}
 
@@ -528,7 +546,6 @@ export default function Auth({ initialMode = 'login' }) {
                                                     type="button"
                                                     onClick={() => setShowPass(!showPass)}
                                                     className="input-suffix-action"
-                                                    tabIndex={-1}
                                                     aria-label={showPass ? 'Hide password' : 'Show password'}
                                                 >
                                                     {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -550,8 +567,7 @@ export default function Auth({ initialMode = 'login' }) {
                                                     type="button"
                                                     onClick={() => setShowConfirm(!showConfirm)}
                                                     className="input-suffix-action"
-                                                    tabIndex={-1}
-                                                    aria-label={showConfirm ? 'Hide password' : 'Show password'}
+                                                    aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
                                                 >
                                                     {showConfirm ? <EyeOff size={15} /> : <Eye size={15} />}
                                                 </button>
@@ -601,7 +617,6 @@ export default function Auth({ initialMode = 'login' }) {
                                                 type="button"
                                                 onClick={() => setShowPass(!showPass)}
                                                 className="input-suffix-action"
-                                                tabIndex={-1}
                                                 aria-label={showPass ? 'Hide password' : 'Show password'}
                                             >
                                                 {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -654,9 +669,9 @@ export default function Auth({ initialMode = 'login' }) {
                                     <button
                                         type="button"
                                         onClick={() => { setIsSignUp(false); setErrorMessage(''); }}
-                                        className="font-semibold text-[#163B34] hover:underline cursor-pointer"
+                                        className="font-semibold text-[#163B34] dark:text-emerald-400 hover:underline cursor-pointer"
                                     >
-                                        Login
+                                        Sign In
                                     </button>
                                 </>
                             ) : (
@@ -665,12 +680,18 @@ export default function Auth({ initialMode = 'login' }) {
                                     <button
                                         type="button"
                                         onClick={() => { setIsSignUp(true); setErrorMessage(''); }}
-                                        className="font-semibold text-[#163B34] hover:underline cursor-pointer"
+                                        className="font-semibold text-[#163B34] dark:text-emerald-400 hover:underline cursor-pointer"
                                     >
-                                        Create one
+                                        Create a free account
                                     </button>
                                 </>
                             )}
+                        </p>
+                        <p className="text-center text-[11px] text-[var(--foreground-muted)] mt-2.5">
+                            Just exploring?{' '}
+                            <Link to="/technologies" className="font-semibold text-[#163B34] dark:text-emerald-400 hover:underline">
+                                Browse quizzes &amp; coding games
+                            </Link>
                         </p>
                     </div>
                 </div>

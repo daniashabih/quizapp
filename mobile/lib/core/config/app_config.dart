@@ -15,6 +15,8 @@ class AppConfig {
   static const String apiBaseUrl = baseUrl;
 
   // Legal and Documentation URLs
+  static const String aboutUrl = 'https://www.hangbug.com/about';
+  static const String editorialGuidelinesUrl = 'https://www.hangbug.com/editorial-guidelines';
   static const String privacyPolicyUrl = 'https://www.hangbug.com/privacy-policy';
   static const String termsOfServiceUrl = 'https://www.hangbug.com/terms';
   static const String accountDeletionUrl = 'https://www.hangbug.com/delete-account';

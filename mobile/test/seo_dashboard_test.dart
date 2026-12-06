@@ -405,6 +405,68 @@ void main() {
     expect(find.textContaining('/games/code-puzzle'), findsOneWidget);
   });
 
+  testWidgets(
+      'SeoTechnicalTab renders Robots.txt allowed AI search discovery bots and restricted training bots',
+      (WidgetTester tester) async {
+    final payload = SeoDashboardPayload.fromJson({
+      'success': true,
+      'data': {
+        'project': {
+          'domain': 'www.hangbug.com',
+          'siteUrl': 'https://www.hangbug.com',
+          'integrations': <String, dynamic>{},
+        },
+        'technical': {
+          'robotsTxt': {
+            'status': 'Good',
+            'valid': true,
+            'blocksRoot': false,
+            'allowedAiSearchBots': [
+              'OAI-SearchBot',
+              'ChatGPT-User',
+              'PerplexityBot',
+              'Bingbot',
+              'Claude-SearchBot',
+            ],
+            'blockedAiSearchBots': [],
+            'restrictedTrainingBots': [
+              'GPTBot',
+              'Google-Extended',
+              'CCBot',
+              'ClaudeBot',
+            ],
+            'explanation':
+                'robots.txt allows public search & AI discovery crawling, protects private dashboards/APIs, intentionally restricts bulk model-training bots (GPTBot, Google-Extended, CCBot, ClaudeBot), and points to sitemap.xml.',
+          },
+        },
+      },
+    });
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: SeoTechnicalTab(
+              data: payload,
+              onRunPageSpeed: (url, strategy, {bool forceRefresh = false}) async {},
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Robots.txt'), findsOneWidget);
+    expect(
+      find.textContaining('Allowed AI Search Discovery: OAI-SearchBot'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('Restricted Model-Training Bots: GPTBot'),
+      findsOneWidget,
+    );
+  });
+
   test('SeoAffectedUrl resolves explicit label and legacy /technologies category detail', () {
     final explicit = SeoAffectedUrl.fromJson({
       'url': '/technologies/css',
@@ -508,5 +570,148 @@ void main() {
     expect(find.text('Django (/technologies)'), findsOneWidget);
     expect(find.text('+1 more'), findsOneWidget);
     expect(find.text('/technologies'), findsNothing);
+  });
+
+  testWidgets(
+      'SeoAuditTab & SeoContentTab expose one-tap Auto-Fix, Seed Packs, and Disable actions for empty/low tracks',
+      (WidgetTester tester) async {
+    String? lastMode;
+    List<String>? lastCategories;
+    List<String>? lastCategoryIds;
+
+    Future<void> fakeFix({
+      String mode = 'both',
+      List<String>? categories,
+      List<String>? categoryIds,
+      bool onlyEmpty = true,
+      bool includeLowCoverage = false,
+      bool onlyNonStarter = true,
+    }) async {
+      lastMode = mode;
+      lastCategories = categories;
+      lastCategoryIds = categoryIds;
+    }
+
+    final payload = SeoDashboardPayload.fromJson({
+      'success': true,
+      'data': {
+        'project': {
+          'domain': 'www.hangbug.com',
+          'siteUrl': 'https://www.hangbug.com',
+        },
+        'audit': {
+          'pagesScanned': 30,
+          'issues': [
+            {
+              'id': 'empty_tech_categories_opportunity',
+              'title': 'Technology Tracks Ready for Quiz Questions & Landing Guides',
+              'bucket': 'opportunity',
+              'severity': 'Low',
+              'status': 'Needs attention',
+              'type': 'content',
+              'whatIsIssue': '3 enabled category record(s) have 0 quiz questions.',
+              'whyItMatters': 'Capture search demand.',
+              'affectedUrls': [
+                {
+                  'url': '/technologies/css',
+                  'label': 'CSS (/technologies/css)',
+                  'detail': 'Category "CSS" has 0 questions',
+                },
+              ],
+              'affectedCount': 1,
+              'recommendedAction':
+                  'Add quiz questions via Admin -> Questions Bank or AI Generator for high-demand technologies (or disable unused/duplicate categories).',
+              'howToFix': 'Populate questions.',
+              'source': 'MongoDB Categories & Questions',
+            },
+          ],
+        },
+        'content': {
+          'bestPerformingArticles': [],
+          'contentNeedingImprovement': [],
+          'missingMetaDescriptions': [],
+          'duplicateOrMissingTitles': [],
+          'technologyCoverage': [
+            {
+              'id': 'cat_css',
+              'name': 'CSS',
+              'isEnabled': true,
+              'questionCount': 0,
+              'hasStarterPack': true,
+              'starterPackName': 'CSS',
+              'starterPackCount': 25,
+              'isDuplicateAlias': false,
+            },
+            {
+              'id': 'cat_js',
+              'name': 'JavaScript',
+              'isEnabled': true,
+              'questionCount': 6,
+              'hasStarterPack': true,
+              'starterPackName': 'JavaScript',
+              'starterPackCount': 25,
+              'isDuplicateAlias': false,
+            },
+            {
+              'id': 'cat_react_dup',
+              'name': 'React',
+              'isEnabled': true,
+              'questionCount': 399,
+              'directQuestionCount': 0,
+              'coveredByAlias': 'React.js',
+              'isDuplicateAlias': true,
+              'hasStarterPack': false,
+            },
+          ],
+        },
+      },
+    });
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: Column(
+              children: [
+                SeoAuditTab(
+                  data: payload,
+                  isAuditing: false,
+                  onRunAudit: () {},
+                  onFixEmptyCategories: fakeFix,
+                ),
+                SeoContentTab(
+                  data: payload,
+                  onFixEmptyCategories: fakeFix,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Auto-Fix & Re-Audit'), findsOneWidget);
+    expect(find.text('Disable Unused'), findsOneWidget);
+    expect(find.textContaining('Technology Track Quiz Coverage'), findsOneWidget);
+    expect(find.text('Seed 2 High-Demand Packs'), findsOneWidget);
+    expect(find.text('Alias of React.js'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Auto-Fix & Re-Audit'));
+    await tester.tap(find.text('Auto-Fix & Re-Audit'));
+    await tester.pump();
+    expect(lastMode, equals('both'));
+
+    await tester.ensureVisible(find.text('+25 Pack').first);
+    await tester.tap(find.text('+25 Pack').first);
+    await tester.pump();
+    expect(lastMode, equals('seed'));
+    expect(lastCategories, equals(['CSS']));
+
+    await tester.ensureVisible(find.text('Disable').last);
+    await tester.tap(find.text('Disable').last);
+    await tester.pump();
+    expect(lastMode, equals('disable'));
+    expect(lastCategoryIds, equals(['cat_react_dup']));
   });
 }

@@ -254,6 +254,36 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         borderRadius: BorderRadius.circular(11),
                       ),
                       child: Icon(
+                        Icons.info_outline_rounded,
+                        size: 20,
+                        color: context.brandAccentColor,
+                      ),
+                    ),
+                    title: Text(
+                      'About Hangbug & Editorial Guidelines',
+                      style: AppTextStyles.labelBold,
+                    ),
+                    subtitle: Text(
+                      'Platform facts, topic resources, and content standards',
+                      style: AppTextStyles.bodySmall.copyWith(
+                        color: context.textSecondaryColor,
+                      ),
+                    ),
+                    trailing: Icon(
+                      Icons.chevron_right_rounded,
+                      color: context.textMutedColor,
+                    ),
+                    onTap: () => context.push('/legal/about'),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: context.brandAccentColor.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+                      child: Icon(
                         Icons.privacy_tip_outlined,
                         size: 20,
                         color: context.brandAccentColor,

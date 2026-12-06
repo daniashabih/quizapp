@@ -297,13 +297,6 @@ function formatJob(job, sessions = null) {
     };
 }
 
-function isJobLocked(job, nowMs = Date.now()) {
-    if (!job?.processingLockId || !String(job.processingLockId).trim()) return false;
-    const refTime = job.processingHeartbeatAt || job.processingLockedAt;
-    if (!refTime) return false;
-    return (nowMs - new Date(refTime).getTime()) < LOCK_TTL_MS;
-}
-
 async function acquireJobLock(jobId) {
     if (activeJobLocks.has(jobId)) {
         return { acquired: false, lockId: '' };
@@ -819,7 +812,10 @@ async function runJobExtractionStep(jobId, { timeBudgetMs = DEFAULT_EXTRACT_BUDG
                 processingHeartbeatAt: new Date()
             }
         }).catch(() => job);
-        throw Object.assign(new Error(msg), { status: err?.status || 500, job: failedJob });
+        throw Object.assign(new Error(msg), {
+            status: err?.status || 500,
+            job: formatJob(failedJob, existingSessions)
+        });
     } finally {
         await releaseJobLock(job.id, lock.lockId);
     }
@@ -984,7 +980,7 @@ function runDeterministicValidation({
 
     const cleanOptions = rawOptions.map(opt =>
         String(opt ?? '')
-            .replace(/^[A-D][).:\-]\s+/i, '')
+            .replace(/^[A-D][).:-]\s+/i, '')
             .trim()
     );
     if (cleanOptions.some(o => o.length === 0)) {

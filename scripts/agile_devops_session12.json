@@ -1,0 +1,570 @@
+{
+  "category": "Agile & DevOps",
+  "session": 12,
+  "title": "Session 12: Comparing Agile with Traditional Models",
+  "shortTitle": "Comparing Agile with Traditional Models",
+  "totalQuestions": 51,
+  "questions": [
+    {
+      "questionText": "One of the most critical factors for project success is:",
+      "options": [
+        "The office location",
+        "The SDLC methodology used",
+        "The programming font",
+        "The team colour"
+      ],
+      "correctAnswer": "The SDLC methodology used",
+      "explanation": "The correct answer is B) The SDLC methodology used. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Choosing an inappropriate SDLC can expose a project to the risk of:",
+      "options": [
+        "Damage to software quality, budget overruns and hampered PM best practices",
+        "Faster delivery only",
+        "No risk",
+        "Better quality"
+      ],
+      "correctAnswer": "Damage to software quality, budget overruns and hampered PM best practices",
+      "explanation": "The correct answer is A) Damage to software quality, budget overruns and hampered PM best practices. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Because characteristics of more than one SDLC may suit a project, often:",
+      "options": [
+        "The oldest is used",
+        "Only one is allowed",
+        "A mix of two or more methodologies is chosen",
+        "None is used"
+      ],
+      "correctAnswer": "A mix of two or more methodologies is chosen",
+      "explanation": "The correct answer is C) A mix of two or more methodologies is chosen. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In the screwdriver toolkit analogy, the \"screws\" represent:",
+      "options": [
+        "Project requirements",
+        "The customer",
+        "The team",
+        "The SDLC"
+      ],
+      "correctAnswer": "Project requirements",
+      "explanation": "The correct answer is A) Project requirements. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In the screwdriver toolkit analogy, the \"driver\" remains the same, meaning:",
+      "options": [
+        "The team never changes",
+        "The customer never changes",
+        "The project never changes",
+        "The base process/tooling stays while the choice changes by requirement"
+      ],
+      "correctAnswer": "The base process/tooling stays while the choice changes by requirement",
+      "explanation": "The correct answer is D) The base process/tooling stays while the choice changes by requirement. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Which factor should be considered while selecting an SDLC?",
+      "options": [
+        "Brand colour",
+        "Nature of the product (new product or new feature)",
+        "Office furniture",
+        "Parking space"
+      ],
+      "correctAnswer": "Nature of the product (new product or new feature)",
+      "explanation": "The correct answer is B) Nature of the product (new product or new feature). (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Which is NOT a listed parameter for selecting an SDLC?",
+      "options": [
+        "Size and resource availability",
+        "Team composition and location",
+        "Simplicity of the data in the project",
+        "Complexity of functionalities"
+      ],
+      "correctAnswer": "Simplicity of the data in the project",
+      "explanation": "The correct answer is C) Simplicity of the data in the project. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Team composition and location matters because teams may be:",
+      "options": [
+        "None",
+        "In-house or geographically spread",
+        "Always local",
+        "Always remote"
+      ],
+      "correctAnswer": "In-house or geographically spread",
+      "explanation": "The correct answer is B) In-house or geographically spread. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Work atmosphere and culture matters because Agile emphasizes:",
+      "options": [
+        "Documentation",
+        "Contracts",
+        "Silos",
+        "Teamwork"
+      ],
+      "correctAnswer": "Teamwork",
+      "explanation": "The correct answer is D) Teamwork. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "SDLC models and practices should align with:",
+      "options": [
+        "Personal choices",
+        "Competitors only",
+        "Business objectives of the organization",
+        "Market rumours"
+      ],
+      "correctAnswer": "Business objectives of the organization",
+      "explanation": "The correct answer is C) Business objectives of the organization. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "The Waterfall model follows a:",
+      "options": [
+        "Spiral path",
+        "Random design",
+        "Sequential design with a steady downward trend",
+        "Iterative loop"
+      ],
+      "correctAnswer": "Sequential design with a steady downward trend",
+      "explanation": "The correct answer is C) Sequential design with a steady downward trend. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "The Waterfall model was adopted from which industries?",
+      "options": [
+        "Construction and manufacturing",
+        "Healthcare",
+        "Retail",
+        "Aviation only"
+      ],
+      "correctAnswer": "Construction and manufacturing",
+      "explanation": "The correct answer is A) Construction and manufacturing. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Agile methods propose alternatives to:",
+      "options": [
+        "Programming languages",
+        "Hardware",
+        "Databases",
+        "Traditional project management"
+      ],
+      "correctAnswer": "Traditional project management",
+      "explanation": "The correct answer is D) Traditional project management. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Agile approaches are typically used to help businesses respond to:",
+      "options": [
+        "Stable markets",
+        "Unpredictability",
+        "Certainty",
+        "Regulations"
+      ],
+      "correctAnswer": "Unpredictability",
+      "explanation": "The correct answer is B) Unpredictability. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Agile, the important components are designed first so that the customer can:",
+      "options": [
+        "Never change",
+        "Alter requirements without affecting progress",
+        "Sign contracts",
+        "Reject the project"
+      ],
+      "correctAnswer": "Alter requirements without affecting progress",
+      "explanation": "The correct answer is B) Alter requirements without affecting progress. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Waterfall, a detailed plan is drawn up at the:",
+      "options": [
+        "Customer's request only",
+        "End",
+        "Middle",
+        "Start accounting for every detail"
+      ],
+      "correctAnswer": "Start accounting for every detail",
+      "explanation": "The correct answer is D) Start accounting for every detail. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Agile, the customer's team is:",
+      "options": [
+        "Only at the end",
+        "Involved and works hand-in-hand with the development team",
+        "Only at start",
+        "Absent"
+      ],
+      "correctAnswer": "Involved and works hand-in-hand with the development team",
+      "explanation": "The correct answer is B) Involved and works hand-in-hand with the development team. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Waterfall, the development team works:",
+      "options": [
+        "Independently with barely any customer involvement",
+        "With constant customer input",
+        "In pairs",
+        "In sprints"
+      ],
+      "correctAnswer": "Independently with barely any customer involvement",
+      "explanation": "The correct answer is A) Independently with barely any customer involvement. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Agile, each iteration is executed in:",
+      "options": [
+        "Two to four days",
+        "Two to four weeks",
+        "Two to four months",
+        "Two to four years"
+      ],
+      "correctAnswer": "Two to four weeks",
+      "explanation": "The correct answer is B) Two to four weeks. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Waterfall, development is divided into:",
+      "options": [
+        "Iterations",
+        "Sprints",
+        "Phases",
+        "Cycles"
+      ],
+      "correctAnswer": "Phases",
+      "explanation": "The correct answer is C) Phases. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Agile, testing is:",
+      "options": [
+        "Incorporated into each iteration",
+        "Done by customers",
+        "Skipped",
+        "A separate final phase"
+      ],
+      "correctAnswer": "Incorporated into each iteration",
+      "explanation": "The correct answer is A) Incorporated into each iteration. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Waterfall, testing is:",
+      "options": [
+        "In each sprint",
+        "Continuous",
+        "Skipped",
+        "A phase following development"
+      ],
+      "correctAnswer": "A phase following development",
+      "explanation": "The correct answer is D) A phase following development. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Agile, features are delivered:",
+      "options": [
+        "Each time an iteration ends",
+        "All at once at the end",
+        "Quarterly",
+        "Never"
+      ],
+      "correctAnswer": "Each time an iteration ends",
+      "explanation": "The correct answer is A) Each time an iteration ends. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Waterfall, features are delivered:",
+      "options": [
+        "Weekly",
+        "Every iteration",
+        "Daily",
+        "All at once to the client"
+      ],
+      "correctAnswer": "All at once to the client",
+      "explanation": "The correct answer is D) All at once to the client. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Waterfall, changes require:",
+      "options": [
+        "No effort",
+        "Small edits",
+        "Only documentation",
+        "Re-doing the entire implementation phase"
+      ],
+      "correctAnswer": "Re-doing the entire implementation phase",
+      "explanation": "The correct answer is D) Re-doing the entire implementation phase. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Agile gives precedence to:",
+      "options": [
+        "Documentation",
+        "Software development",
+        "Contracts",
+        "Planning"
+      ],
+      "correctAnswer": "Software development",
+      "explanation": "The correct answer is B) Software development. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Documentation in Agile is more like:",
+      "options": [
+        "A handbook that is easy to understand",
+        "A contract",
+        "A dissertation",
+        "A formal legal document"
+      ],
+      "correctAnswer": "A handbook that is easy to understand",
+      "explanation": "The correct answer is A) A handbook that is easy to understand. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Waterfall, documentation is:",
+      "options": [
+        "Informal",
+        "A vital part of the process",
+        "Skipped",
+        "Optional"
+      ],
+      "correctAnswer": "A vital part of the process",
+      "explanation": "The correct answer is B) A vital part of the process. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Agile, calculating development time for large projects is:",
+      "options": [
+        "A challenge",
+        "Not required",
+        "Fixed",
+        "Easy"
+      ],
+      "correctAnswer": "A challenge",
+      "explanation": "The correct answer is A) A challenge. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Waterfall, the release date:",
+      "options": [
+        "Is flexible",
+        "Can be calculated for all projects from the detailed plan",
+        "Is random",
+        "Can't be calculated"
+      ],
+      "correctAnswer": "Can be calculated for all projects from the detailed plan",
+      "explanation": "The correct answer is B) Can be calculated for all projects from the detailed plan. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In the Prescient Software case study, the electric project used:",
+      "options": [
+        "The Waterfall approach",
+        "RAD",
+        "The Agile approach",
+        "XP"
+      ],
+      "correctAnswer": "The Waterfall approach",
+      "explanation": "The correct answer is A) The Waterfall approach. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In the case study, the gas project used:",
+      "options": [
+        "The Waterfall approach",
+        "An Agile approach",
+        "V-model",
+        "Spiral"
+      ],
+      "correctAnswer": "An Agile approach",
+      "explanation": "The correct answer is B) An Agile approach. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In the electric (Waterfall) project, the customer was involved only during:",
+      "options": [
+        "Requirements",
+        "User Acceptance Test",
+        "Design",
+        "Coding"
+      ],
+      "correctAnswer": "User Acceptance Test",
+      "explanation": "The correct answer is B) User Acceptance Test. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "A shortfall in the electric project was:",
+      "options": [
+        "High customer involvement",
+        "Lower cost",
+        "A huge gap between estimated and actual delivery date",
+        "Early delivery"
+      ],
+      "correctAnswer": "A huge gap between estimated and actual delivery date",
+      "explanation": "The correct answer is C) A huge gap between estimated and actual delivery date. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In the gas project, the team hit rough spots because:",
+      "options": [
+        "The logic was complex and did not match test cases",
+        "There was no team",
+        "The customer disappeared",
+        "There was no budget"
+      ],
+      "correctAnswer": "The logic was complex and did not match test cases",
+      "explanation": "The correct answer is A) The logic was complex and did not match test cases. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Which iteration was chosen for in-depth study in the gas project?",
+      "options": [
+        "Tenth",
+        "Third",
+        "Seventh",
+        "First"
+      ],
+      "correctAnswer": "Seventh",
+      "explanation": "The correct answer is C) Seventh. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "The field engineers reduced the pseudo-code from 800 lines to:",
+      "options": [
+        "100 lines",
+        "400 lines",
+        "200 lines",
+        "50 lines"
+      ],
+      "correctAnswer": "200 lines",
+      "explanation": "The correct answer is C) 200 lines. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In the gas project, developers were given:",
+      "options": [
+        "One month",
+        "No break",
+        "Two weeks' time off",
+        "One day"
+      ],
+      "correctAnswer": "Two weeks' time off",
+      "explanation": "The correct answer is C) Two weeks' time off. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "The gas project was finally delivered:",
+      "options": [
+        "Never",
+        "Late",
+        "Over budget",
+        "Before the deadline and within estimated budget"
+      ],
+      "correctAnswer": "Before the deadline and within estimated budget",
+      "explanation": "The correct answer is D) Before the deadline and within estimated budget. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "The gas project's success was credited to:",
+      "options": [
+        "Hardware",
+        "Luck",
+        "The size of the team",
+        "The Agile training team and the decision to regroup"
+      ],
+      "correctAnswer": "The Agile training team and the decision to regroup",
+      "explanation": "The correct answer is D) The Agile training team and the decision to regroup. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Which models in Table 12.2 are compared?",
+      "options": [
+        "Only RAD and DSDM",
+        "Only Scrum and XP",
+        "Waterfall, V-Model, Prototype, Incremental, Spiral, RAD",
+        "Only Waterfall and Agile"
+      ],
+      "correctAnswer": "Waterfall, V-Model, Prototype, Incremental, Spiral, RAD",
+      "explanation": "The correct answer is C) Waterfall, V-Model, Prototype, Incremental, Spiral, RAD. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In the comparison table, which model has requirements that are \"not well understood\" at the beginning?",
+      "options": [
+        "Prototype",
+        "Spiral",
+        "Waterfall",
+        "V-Model"
+      ],
+      "correctAnswer": "Prototype",
+      "explanation": "The correct answer is A) Prototype. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In the comparison table, which model is characterized by low cost?",
+      "options": [
+        "Waterfall",
+        "Spiral",
+        "Prototype",
+        "V-Model"
+      ],
+      "correctAnswer": "Waterfall",
+      "explanation": "The correct answer is A) Waterfall. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Which model in the table has risk analysis performed?",
+      "options": [
+        "Waterfall",
+        "Spiral",
+        "RAD",
+        "Prototype"
+      ],
+      "correctAnswer": "Spiral",
+      "explanation": "The correct answer is B) Spiral. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Agile, the entire responsibility of the project lies with:",
+      "options": [
+        "Only the dev team",
+        "Only the tester",
+        "The whole team along with the customer",
+        "Only the manager"
+      ],
+      "correctAnswer": "The whole team along with the customer",
+      "explanation": "The correct answer is C) The whole team along with the customer. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Waterfall, a problem can occur if:",
+      "options": [
+        "The customer participates",
+        "The plan is flexible",
+        "Testing is early",
+        "Inaccurate or inadequate information was provided while drafting the plan"
+      ],
+      "correctAnswer": "Inaccurate or inadequate information was provided while drafting the plan",
+      "explanation": "The correct answer is D) Inaccurate or inadequate information was provided while drafting the plan. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "In Agile, detection of incorrect documentation can be done:",
+      "options": [
+        "Never",
+        "Later",
+        "Only at the end",
+        "Sooner"
+      ],
+      "correctAnswer": "Sooner",
+      "explanation": "The correct answer is D) Sooner. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "According to Agile vs. Waterfall, regression testing before deployment is enabled by testing in:",
+      "options": [
+        "The maintenance phase",
+        "The design phase",
+        "The final phase",
+        "Each iteration"
+      ],
+      "correctAnswer": "Each iteration",
+      "explanation": "The correct answer is D) Each iteration. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Waterfall requires the entire software to be assembled before:",
+      "options": [
+        "Verification can be carried out",
+        "Requirements",
+        "Planning",
+        "Design"
+      ],
+      "correctAnswer": "Verification can be carried out",
+      "explanation": "The correct answer is A) Verification can be carried out. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "Agile focuses less on documentation and more on:",
+      "options": [
+        "Active participation and discussion among the team",
+        "Heavy plans",
+        "Phase gates",
+        "Contracts"
+      ],
+      "correctAnswer": "Active participation and discussion among the team",
+      "explanation": "The correct answer is A) Active participation and discussion among the team. (Comparing Agile with Traditional Models)"
+    },
+    {
+      "questionText": "All SDLC methodologies:",
+      "options": [
+        "Are obsolete",
+        "Have their advantages and disadvantages",
+        "Are identical",
+        "Are perfect"
+      ],
+      "correctAnswer": "Have their advantages and disadvantages",
+      "explanation": "The correct answer is B) Have their advantages and disadvantages. (Comparing Agile with Traditional Models)"
+    }
+  ]
+}

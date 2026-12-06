@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_strings.dart';
+import '../../core/constants/app_strings.dart';
 import '../../../models/game_model.dart';
 import '../../../providers/game_provider.dart';
 import '../../../widgets/empty_state_widget.dart';
@@ -10,6 +12,7 @@ import '../../../widgets/loading_state_widget.dart';
 import '../../../widgets/banner_ad_widget.dart';
 import '../../../widgets/tech_logo_widget.dart';
 import '../../widgets/animated_theme_toggle.dart';
+import '../../widgets/faq_section_widget.dart';
 
 class GamesHubScreen extends ConsumerStatefulWidget {
   const GamesHubScreen({super.key});
@@ -218,11 +221,26 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
           children: [
             Icon(Icons.sports_esports_rounded, color: context.brandAccentColor, size: 24),
             const SizedBox(width: 8),
-            const Flexible(
-              child: Text(
-                'Coding & Typing Games',
-                style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18),
-                overflow: TextOverflow.ellipsis,
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    'Coding & Typing Games',
+                    style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    AppStrings.gamesSubtitle,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      color: context.textSecondaryColor,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
               ),
             ),
           ],
@@ -1398,6 +1416,13 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
                               );
                             },
                           ),
+                        const SizedBox(height: 20),
+                        const FaqSectionWidget(
+                          pageKey: 'games',
+                          title: 'Coding & Typing Games — FAQs',
+                          subtitle:
+                              'Learn how Hangbug interactive games sharpen debugging, output prediction, SQL, and typing speed.',
+                        ),
                         const SizedBox(height: 24),
                       ],
                     ),

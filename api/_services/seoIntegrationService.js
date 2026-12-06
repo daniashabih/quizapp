@@ -2683,14 +2683,15 @@ function getPrioritizedAuditableUrls(config = {}, latestAudit = null, pagespeedS
         ['/technologies/react', 'React.js Quiz & Track (/technologies/react)'],
         ['/technologies/python', 'Python Quiz & Track (/technologies/python)'],
         ['/technologies/html', 'HTML5 Quiz & Track (/technologies/html)'],
-        ['/technologies/css', 'CSS3 Quiz & Track (/technologies/css)'],
         ['/technologies/php', 'PHP Quiz & Track (/technologies/php)'],
         ['/technologies/laravel', 'Laravel Quiz & Track (/technologies/laravel)'],
         ['/technologies/mysql', 'MySQL Quiz & Track (/technologies/mysql)'],
+        ['/technologies/sql-server', 'SQL Server Quiz & Track (/technologies/sql-server)'],
         ['/technologies/mongodb', 'MongoDB Quiz & Track (/technologies/mongodb)'],
-        ['/technologies/csharp', 'C# & .NET Quiz & Track (/technologies/csharp)'],
-        ['/technologies/flutter', 'Flutter Quiz & Track (/technologies/flutter)'],
-        ['/technologies/dart', 'Dart Quiz & Track (/technologies/dart)']
+        ['/technologies/dart', 'Dart Quiz & Track (/technologies/dart)'],
+        ['/technologies/agile-devops', 'Agile & DevOps Quiz & Track (/technologies/agile-devops)'],
+        ['/technologies/azure', 'Microsoft Azure Quiz & Track (/technologies/azure)'],
+        ['/technologies/nodejs', 'Node.js & Express Quiz & Track (/technologies/nodejs)']
     ];
     for (const [p, lbl] of defaultTechPages) {
         addUnique(p, lbl, 'Important Technology Pages', 2);
@@ -2703,8 +2704,9 @@ function getPrioritizedAuditableUrls(config = {}, latestAudit = null, pagespeedS
         }
     }
 
-    // Priority 3: Published Blog Articles
+    // Priority 3: Published Blog Articles & Q&A Guides
     addUnique('/blog', '/blog (Tutorials & Articles Hub)', 'Published Blog Articles', 3);
+    addUnique('/questions', '/questions (Programming Q&A Hub)', 'Published Blog Articles', 3);
     const articles = latestAudit?.summary?.contentReport?.bestPerformingArticles || [];
     for (const art of articles.slice(0, 20)) {
         if (art?.slug) {
@@ -2721,12 +2723,12 @@ function getPrioritizedAuditableUrls(config = {}, latestAudit = null, pagespeedS
     // Priority 4: Important Public Game Pages
     addUnique('/games', '/games (Interactive Coding Games Hub)', 'Important Public Game Pages', 4);
     const defaultGamePages = [
+        ['/games/code-puzzle', 'Code Puzzle (/games/code-puzzle)'],
+        ['/games/find-the-bug', 'Find The Bug (/games/find-the-bug)'],
+        ['/games/output-predictor', 'Output Predictor (/games/output-predictor)'],
+        ['/games/sql-challenge', 'SQL Challenge (/games/sql-challenge)'],
         ['/games/memory-match', 'Coding Memory Match (/games/memory-match)'],
-        ['/games/code-jumble', 'Code Jumble (/games/code-jumble)'],
-        ['/games/bug-hunter', 'Bug Hunter (/games/bug-hunter)'],
-        ['/games/syntax-sprint', 'Syntax Sprint (/games/syntax-sprint)'],
-        ['/games/sql-builder', 'SQL Query Builder (/games/sql-builder)'],
-        ['/games/output-predictor', 'Output Predictor (/games/output-predictor)']
+        ['/games/syntax-typing', 'Syntax Typing (/games/syntax-typing)']
     ];
     for (const [p, lbl] of defaultGamePages) {
         addUnique(p, lbl, 'Important Public Game Pages', 4);

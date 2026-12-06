@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     Code2, Bug, Terminal, Shuffle, HelpCircle, Cpu, Database,
-    Layers, Keyboard, Gauge, Timer, ShieldCheck, Hash, CloudRain
+    Layers, Keyboard, Gauge, Timer, ShieldCheck, Hash, CloudRain, Sparkles
 } from 'lucide-react';
 
 /**
