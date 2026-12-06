@@ -28,7 +28,7 @@ export default function InputField({
     return (
         <div className={`space-y-1 ${className}`}>
             {(label || labelRight) && (
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-1">
                     {label && (
                         <label htmlFor={id} className="input-label text-xs">
                             {label}
@@ -54,7 +54,7 @@ export default function InputField({
                     autoComplete={autoComplete}
                     autoFocus={autoFocus}
                     disabled={disabled}
-                    className={`input-core text-xs sm:text-sm ${inputClassName}`}
+                    className={`input-core text-base sm:text-sm ${inputClassName}`}
                     {...rest}
                 />
                 {suffix && (

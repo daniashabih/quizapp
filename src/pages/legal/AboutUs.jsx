@@ -46,11 +46,11 @@ export default function AboutUs() {
                 </div>
 
                 {/* Hero Header */}
-                <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-12 mb-10 shadow-sm text-center relative overflow-hidden">
+                <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-5 sm:p-12 mb-10 shadow-sm text-center relative overflow-hidden">
                     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3E5C5] text-[#193D35] text-xs font-bold border border-[#E2D0A6] mb-4">
                         <Sparkles size={14} /> Official Platform Overview
                     </div>
-                    <h1 className="text-3xl sm:text-5xl font-display font-extrabold text-[var(--foreground)] tracking-tight mb-4 max-w-3xl mx-auto leading-tight">
+                    <h1 className="text-2xl xs:text-3xl sm:text-5xl font-display font-extrabold text-[var(--foreground)] tracking-tight mb-4 max-w-3xl mx-auto leading-tight">
                         About Hangbug: <span className="text-[#193D35]">Interactive Coding Quizzes, Games &amp; Skill Practice</span>
                     </h1>
                     <p className="text-sm sm:text-base text-[var(--foreground-muted)] max-w-2xl mx-auto leading-relaxed">
@@ -59,12 +59,12 @@ export default function AboutUs() {
                 </div>
 
                 {/* Section 1: What is Hangbug? */}
-                <section aria-labelledby="what-is-hangbug" className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 mb-10 space-y-4 shadow-xs">
+                <section aria-labelledby="what-is-hangbug" className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-5 sm:p-10 mb-10 space-y-4 shadow-xs">
                     <h2 id="what-is-hangbug" className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">
                         What is Hangbug?
                     </h2>
-                    <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
-                        <strong>Hangbug</strong> (<a href="https://www.hangbug.com/" className="text-[#193D35] font-semibold underline">https://www.hangbug.com/</a>) is an online technology learning and skill assessment platform where students, software developers, and programming enthusiasts can practice technology-related multiple-choice quizzes (MCQs), test their programming and web development knowledge, play interactive coding and typing games, track their quiz performance, and earn score-based completion certificates.
+                    <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed break-words">
+                        <strong>Hangbug</strong> (<a href="https://www.hangbug.com/" className="text-[#193D35] font-semibold underline break-all">https://www.hangbug.com/</a>) is an online technology learning and skill assessment platform where students, software developers, and programming enthusiasts can practice technology-related multiple-choice quizzes (MCQs), test their programming and web development knowledge, play interactive coding and typing games, track their quiz performance, and earn score-based completion certificates.
                     </p>
                     <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
                         Hangbug is strictly an educational programming practice and skill assessment platform. It is not a software bug-tracking tool, issue tracker, or cybersecurity vulnerability reporting service.

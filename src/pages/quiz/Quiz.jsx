@@ -945,23 +945,24 @@ const Quiz = () => {
             {/* ═══════════════════════════════════════════════════════════
                  1. TOP HEADER (TRACK INFO & PROGRESS)
                ═══════════════════════════════════════════════════════════ */}
-            <header className="relative h-14 sm:h-16 shrink-0 border-b border-[var(--card-border)] bg-[var(--nav-bg)] backdrop-blur-xl px-3 sm:px-6 lg:px-8 flex items-center justify-between z-20 gap-2">
+            <header className="relative h-14 sm:h-16 shrink-0 border-b border-[var(--card-border)] bg-[var(--nav-bg)] backdrop-blur-xl px-2.5 xs:px-3 sm:px-6 lg:px-8 flex items-center justify-between z-20 gap-1.5 sm:gap-2">
                 {/* Left: Exit + Track Info */}
-                <div className="min-w-0 flex items-center gap-1.5 sm:gap-3 shrink">
+                <div className="min-w-0 flex items-center gap-1 xs:gap-1.5 sm:gap-3 shrink">
                     <button
                         onClick={() => setShowExitConfirm(true)}
-                        className="p-1.5 sm:p-2 rounded-xl text-[var(--foreground-muted)] hover:text-red-500 hover:bg-red-500/10 transition-all cursor-pointer shrink-0"
+                        className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl text-[var(--foreground-muted)] hover:text-red-500 hover:bg-red-500/10 transition-all cursor-pointer shrink-0"
                         title="Exit Quiz"
+                        aria-label="Exit Quiz"
                     >
                         <ArrowLeft size={18} />
                     </button>
 
                     <div className="h-4 sm:h-5 w-px bg-[var(--card-border)] hidden sm:block shrink-0" />
 
-                    <div className="min-w-0 flex items-center gap-1.5 sm:gap-2">
+                    <div className="min-w-0 flex items-center gap-1 xs:gap-1.5 sm:gap-2">
                         <h1 className="font-display font-extrabold text-xs sm:text-sm text-[var(--foreground)] flex items-center gap-1.5 truncate m-0">
-                            <BookOpen size={15} className="text-[#193D35] shrink-0" />
-                            <span className="truncate max-w-[90px] xs:max-w-[140px] sm:max-w-none">{selectedCategory}</span>
+                            <BookOpen size={15} className="text-[#193D35] hidden xs:block shrink-0" />
+                            <span className="truncate max-w-[78px] xs:max-w-[140px] sm:max-w-none">{selectedCategory}</span>
                             <span className="hidden sm:inline font-semibold text-[var(--foreground-muted)] shrink-0">Practice Quiz</span>
                         </h1>
                         <span
@@ -996,7 +997,7 @@ const Quiz = () => {
                 </div>
 
                 {/* Right: Live Save Status, Save & Exit, Flag, and Question Navigator HUD */}
-                <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <div className="flex items-center gap-1 xs:gap-1.5 sm:gap-2.5 shrink-0">
                     {/* Live Auto-Save Status Pill */}
                     <div 
                         className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--muted-bg)] border border-[var(--card-border)] text-[11px] font-medium transition-all select-none"
@@ -1026,7 +1027,7 @@ const Quiz = () => {
                     <button
                         onClick={() => setShowSaveConfirmModal(true)}
                         disabled={isSavingAndExiting}
-                        className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-[#D19A45]/40 bg-[#F3E5C5] dark:bg-[#D19A45]/20 text-[#193D35] dark:text-[#F3E5C5] hover:bg-[#EAD8B0] dark:hover:bg-[#D19A45]/30 hover:border-[#D19A45] font-bold text-xs transition-all shadow-xs cursor-pointer shrink-0"
+                        className="min-h-10 flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-[#D19A45]/40 bg-[#F3E5C5] dark:bg-[#D19A45]/20 text-[#193D35] dark:text-[#F3E5C5] hover:bg-[#EAD8B0] dark:hover:bg-[#D19A45]/30 hover:border-[#D19A45] font-bold text-xs transition-all shadow-xs cursor-pointer shrink-0"
                         title="Save progress and return to dashboard (Ctrl+S)"
                     >
                         {isSavingAndExiting ? (
@@ -1034,7 +1035,7 @@ const Quiz = () => {
                         ) : (
                             <BookmarkCheck size={14} className="text-[#193D35] dark:text-[#F3E5C5]" />
                         )}
-                        <span className="hidden xs:inline">Save & Exit</span>
+                        <span className="hidden sm:inline">Save & Exit</span>
                     </button>
 
                     {/* Theme Toggle */}
@@ -1043,7 +1044,8 @@ const Quiz = () => {
                     {/* Flag / Bookmark Button */}
                     <button
                         onClick={() => toggleFlag(currentQ.id)}
-                        className={`p-1.5 sm:p-2 rounded-xl border transition-all cursor-pointer shrink-0 ${
+                        aria-label={isCurrentFlagged ? 'Flagged for review' : 'Flag for review'}
+                        className={`min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl border transition-all cursor-pointer shrink-0 ${
                             isCurrentFlagged
                                 ? 'bg-[#F3E5C5] text-[#D19A45] border-[#D19A45] shadow-xs'
                                 : 'text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:bg-[var(--muted-bg)] border-[var(--card-border)]'
@@ -1056,7 +1058,7 @@ const Quiz = () => {
                     {/* Matrix / Navigator Drawer Toggle */}
                     <button
                         onClick={() => setNavigatorOpen(prev => !prev)}
-                        className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                        className={`min-h-10 flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer shrink-0 ${
                             navigatorOpen
                                 ? 'bg-[#193D35] text-white border-[#193D35] shadow-xs'
                                 : 'bg-[var(--muted-bg)] text-[var(--foreground)] border-[var(--card-border)] hover:border-[#193D35]'
@@ -1103,7 +1105,7 @@ const Quiz = () => {
                             {/* Step 2: Question Prompt Title Card */}
                             <div
                                 data-testid="quiz-question-card"
-                                className="w-full p-4 sm:p-6 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] border-l-4 border-l-[#193D35] shadow-xs"
+                                className="w-full max-w-full overflow-x-auto p-4 sm:p-6 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] border-l-4 border-l-[#193D35] shadow-xs"
                             >
                                 <h2 className="text-sm sm:text-base lg:text-lg font-display font-bold text-[var(--foreground)] leading-snug sm:leading-relaxed whitespace-pre-line break-words">
                                     {currentQ?.question_text || currentQ?.questionText}
@@ -1287,7 +1289,7 @@ const Quiz = () => {
                             <button
                                 onClick={handlePrevQuestion}
                                 disabled={currentIndex === 0}
-                                className="btn-secondary text-xs sm:text-sm py-2 sm:py-2.5 px-3 sm:px-5 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1.5"
+                                className="btn-secondary min-h-11 text-xs sm:text-sm py-2 sm:py-2.5 px-3.5 sm:px-5 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1.5"
                             >
                                 <ChevronLeft size={16} /> <span>Prev</span>
                             </button>
@@ -1313,14 +1315,14 @@ const Quiz = () => {
                             {isLastQuestion ? (
                                 <button
                                     onClick={() => setShowConfirmSubmit(true)}
-                                    className="btn-primary text-xs sm:text-sm py-2 sm:py-2.5 px-4 sm:px-6 shadow-md shadow-[#193D35]/20 cursor-pointer flex items-center gap-1.5"
+                                    className="btn-primary min-h-11 text-xs sm:text-sm py-2 sm:py-2.5 px-4 sm:px-6 shadow-md shadow-[#193D35]/20 cursor-pointer flex items-center gap-1.5"
                                 >
                                     <Send size={14} /> <span>Submit</span>
                                 </button>
                             ) : (
                                 <button
                                     onClick={handleNextQuestion}
-                                    className="btn-primary text-xs sm:text-sm py-2 sm:py-2.5 px-4 sm:px-6 shadow-sm shadow-[#193D35]/15 cursor-pointer flex items-center gap-1.5"
+                                    className="btn-primary min-h-11 text-xs sm:text-sm py-2 sm:py-2.5 px-4 sm:px-6 shadow-sm shadow-[#193D35]/15 cursor-pointer flex items-center gap-1.5"
                                 >
                                     <span>Next</span> <ChevronRight size={16} />
                                 </button>
@@ -1339,7 +1341,7 @@ const Quiz = () => {
 
                 {/* Question Navigator Panel */}
                 <aside
-                    className={`fixed lg:static top-0 right-0 h-full z-50 lg:z-10 w-full max-w-sm sm:w-96 lg:w-80 xl:w-96 bg-[var(--card-bg)] border-l border-[var(--card-border)] flex flex-col justify-between shrink-0 transition-all duration-300 ease-in-out ${
+                    className={`fixed lg:static top-0 right-0 h-full z-50 lg:z-10 w-[min(22rem,88vw)] sm:w-96 lg:w-80 xl:w-96 bg-[var(--card-bg)] border-l border-[var(--card-border)] flex flex-col justify-between shrink-0 transition-all duration-300 ease-in-out ${
                         navigatorOpen
                             ? 'translate-x-0 lg:flex shadow-2xl lg:shadow-none'
                             : 'translate-x-full lg:hidden pointer-events-none'
@@ -1376,7 +1378,7 @@ const Quiz = () => {
                                 <span>Questions Map</span>
                                 <span className="text-[#193D35] font-mono">{answeredCount} of {questions.length} Answered</span>
                             </div>
-                            <div className="grid grid-cols-5 gap-2.5">
+                            <div className="grid grid-cols-4 xs:grid-cols-5 gap-2 sm:gap-2.5">
                                 {questions.map((q, idx) => {
                                     const active = currentIndex === idx;
                                     const answered = selectedAnswers[q.id] !== undefined;
@@ -1464,7 +1466,7 @@ const Quiz = () => {
             {/* Resume Active Attempt Modal */}
             {pendingResumeAttempt && createPortal(
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
-                    <div className="card p-6 sm:p-8 rounded-3xl max-w-md w-full space-y-5 shadow-2xl border border-[var(--card-border)]">
+                    <div className="card p-5 sm:p-8 rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto space-y-5 shadow-2xl border border-[var(--card-border)]">
                         <div className="w-14 h-14 rounded-2xl bg-[#193D35]/10 text-[#193D35] flex items-center justify-center mx-auto">
                             <PlayCircle size={28} />
                         </div>
@@ -1481,7 +1483,7 @@ const Quiz = () => {
                                     setPendingResumeAttempt(null);
                                     restoreAttempt(att);
                                 }}
-                                className="w-full btn-primary py-2.5 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                                className="w-full btn-primary py-2.5 min-h-11 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md"
                             >
                                 <PlayCircle size={15} /> Resume Quiz (Question {(pendingResumeAttempt.currentQuestionIndex || 0) + 1})
                             </button>
@@ -1498,7 +1500,7 @@ const Quiz = () => {
                                     }
                                     await startFreshQuiz();
                                 }}
-                                className="w-full btn-secondary py-2.5 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
+                                className="w-full btn-secondary py-2.5 min-h-11 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
                             >
                                 <RotateCcw size={15} /> Discard & Start Over
                             </button>
@@ -1511,7 +1513,7 @@ const Quiz = () => {
             {/* Save & Exit Confirmation Modal */}
             {showSaveConfirmModal && createPortal(
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
-                    <div className="card p-6 rounded-3xl max-w-sm w-full space-y-4 shadow-2xl border border-[var(--card-border)]">
+                    <div className="card p-5 sm:p-6 rounded-3xl max-w-sm w-full max-h-[90dvh] overflow-y-auto space-y-4 shadow-2xl border border-[var(--card-border)]">
                         <div className="w-12 h-12 rounded-2xl bg-[#D19A45]/15 text-[#D19A45] flex items-center justify-center mx-auto">
                             <BookmarkCheck size={24} />
                         </div>
@@ -1521,10 +1523,10 @@ const Quiz = () => {
                                 Your answers, question index, and evaluated results will be securely saved. You can resume anytime from your dashboard.
                             </p>
                         </div>
-                        <div className="flex gap-2.5 pt-2">
+                        <div className="flex flex-col-reverse xs:flex-row gap-2.5 pt-2">
                             <button
                                 onClick={() => setShowSaveConfirmModal(false)}
-                                className="flex-1 btn-secondary py-2 text-xs font-bold cursor-pointer"
+                                className="flex-1 btn-secondary py-2.5 min-h-11 text-xs font-bold cursor-pointer justify-center"
                             >
                                 Continue Quiz
                             </button>
@@ -1533,7 +1535,7 @@ const Quiz = () => {
                                     setShowSaveConfirmModal(false);
                                     handleSaveAndExit();
                                 }}
-                                className="flex-1 btn-primary py-2 text-xs font-bold cursor-pointer"
+                                className="flex-1 btn-primary py-2.5 min-h-11 text-xs font-bold cursor-pointer justify-center"
                             >
                                 Save & Exit
                             </button>
@@ -1546,7 +1548,7 @@ const Quiz = () => {
             {/* Confirm Submit Modal */}
             {showConfirmSubmit && createPortal(
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
-                    <div className="card p-6 sm:p-7 rounded-3xl max-w-sm w-full space-y-4 shadow-2xl border border-[var(--card-border)]">
+                    <div className="card p-5 sm:p-7 rounded-3xl max-w-sm w-full max-h-[90dvh] overflow-y-auto space-y-4 shadow-2xl border border-[var(--card-border)]">
                         <div className="w-12 h-12 rounded-2xl bg-[#193D35]/10 text-[#193D35] flex items-center justify-center mx-auto">
                             <Send size={22} />
                         </div>
@@ -1561,10 +1563,10 @@ const Quiz = () => {
                                 )}
                             </p>
                         </div>
-                        <div className="flex gap-2.5 pt-2">
+                        <div className="flex flex-col-reverse xs:flex-row gap-2.5 pt-2">
                             <button
                                 onClick={() => setShowConfirmSubmit(false)}
-                                className="flex-1 btn-secondary py-2 text-xs font-bold cursor-pointer"
+                                className="flex-1 btn-secondary py-2.5 min-h-11 text-xs font-bold cursor-pointer justify-center"
                             >
                                 Review
                             </button>
@@ -1573,7 +1575,7 @@ const Quiz = () => {
                                     setShowConfirmSubmit(false);
                                     handleSubmitQuiz();
                                 }}
-                                className="flex-1 btn-primary py-2 text-xs font-bold cursor-pointer shadow-md"
+                                className="flex-1 btn-primary py-2.5 min-h-11 text-xs font-bold cursor-pointer shadow-md justify-center"
                             >
                                 Submit Now
                             </button>
@@ -1586,7 +1588,7 @@ const Quiz = () => {
             {/* Exit Confirmation Modal */}
             {showExitConfirm && createPortal(
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
-                    <div className="card p-6 rounded-3xl max-w-sm w-full space-y-4 shadow-2xl border border-[var(--card-border)]">
+                    <div className="card p-5 sm:p-6 rounded-3xl max-w-sm w-full max-h-[90dvh] overflow-y-auto space-y-4 shadow-2xl border border-[var(--card-border)]">
                         <div className="w-12 h-12 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto">
                             <AlertCircle size={24} />
                         </div>
@@ -1602,7 +1604,7 @@ const Quiz = () => {
                                     setShowExitConfirm(false);
                                     handleSaveAndExit();
                                 }}
-                                className="w-full btn-primary py-2 text-xs font-bold cursor-pointer"
+                                className="w-full btn-primary py-2.5 min-h-11 text-xs font-bold cursor-pointer justify-center"
                             >
                                 Save Progress & Exit
                             </button>
@@ -1611,13 +1613,13 @@ const Quiz = () => {
                                     setShowExitConfirm(false);
                                     handleDiscardAndExit();
                                 }}
-                                className="w-full btn-secondary py-2 text-xs font-bold cursor-pointer text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
+                                className="w-full btn-secondary py-2.5 min-h-11 text-xs font-bold cursor-pointer justify-center text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
                             >
                                 Discard & Exit
                             </button>
                             <button
                                 onClick={() => setShowExitConfirm(false)}
-                                className="w-full py-1.5 text-xs text-[var(--foreground-muted)] hover:text-[var(--foreground)] cursor-pointer"
+                                className="w-full py-2 min-h-10 text-xs text-[var(--foreground-muted)] hover:text-[var(--foreground)] cursor-pointer"
                             >
                                 Cancel
                             </button>

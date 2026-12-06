@@ -413,7 +413,7 @@ export default function Auth({ initialMode = 'login' }) {
                         <button
                             type="button"
                             onClick={() => { setIsSignUp(false); setErrorMessage(''); }}
-                            className={`flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer ${
+                            className={`flex-1 py-2 min-h-10 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer ${
                                 !isSignUp
                                     ? 'bg-[#163B34] text-[#FCFAF4] shadow-sm'
                                     : 'text-[var(--foreground-secondary)] hover:text-[var(--foreground)]'
@@ -424,7 +424,7 @@ export default function Auth({ initialMode = 'login' }) {
                         <button
                             type="button"
                             onClick={() => { setIsSignUp(true); setErrorMessage(''); }}
-                            className={`flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer ${
+                            className={`flex-1 py-2 min-h-10 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer ${
                                 isSignUp
                                     ? 'bg-[#163B34] text-[#FCFAF4] shadow-sm'
                                     : 'text-[var(--foreground-secondary)] hover:text-[var(--foreground)]'
@@ -435,14 +435,14 @@ export default function Auth({ initialMode = 'login' }) {
                     </div>
 
                     {/* Main Auth Card */}
-                    <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-6 shadow-lg">
+                    <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-4 xs:p-5 sm:p-6 shadow-lg">
                         {/* Google Sign-In Button */}
                         <div className="mb-4">
                             <button
                                 type="button"
                                 onClick={handleGoogleAuth}
                                 disabled={loading || googleLoading}
-                                className="btn-social text-xs sm:text-sm w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] hover:bg-[var(--muted-bg)] text-[var(--foreground)] font-semibold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                                className="btn-social text-xs sm:text-sm w-full min-h-11 flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] hover:bg-[var(--muted-bg)] text-[var(--foreground)] font-semibold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                             >
                                 {googleLoading ? (
                                     <>
@@ -611,7 +611,7 @@ export default function Auth({ initialMode = 'login' }) {
 
                                     {/* Remember Me Checkbox */}
                                     <div className="pt-2 flex items-center">
-                                        <label className="flex items-center gap-2 text-xs text-[var(--foreground-secondary)] cursor-pointer select-none">
+                                        <label className="flex items-center gap-2 min-h-9 text-xs text-[var(--foreground-secondary)] cursor-pointer select-none">
                                             <input
                                                 type="checkbox"
                                                 checked={rememberMe}
@@ -628,7 +628,7 @@ export default function Auth({ initialMode = 'login' }) {
                             <button
                                 type="submit"
                                 disabled={loading || (isSignUp && !isPasswordValid)}
-                                className="btn-primary w-full py-2.5 rounded-xl text-xs sm:text-sm mt-2 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed bg-[#163B34] hover:bg-[#1F4D44] text-white"
+                                className="btn-primary w-full py-2.5 min-h-11 rounded-xl text-xs sm:text-sm mt-2 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed bg-[#163B34] hover:bg-[#1F4D44] text-white"
                             >
                                 {loading ? (
                                     <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin" />

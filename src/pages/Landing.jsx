@@ -86,7 +86,7 @@ export default function Landing() {
     const totalQuestions = activeTechs.reduce((sum, t) => sum + (t.questionCount || 0), 0);
 
     return (
-        <div className="min-h-screen w-full bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col overflow-x-hidden relative transition-colors duration-300">
+        <div className="min-h-screen w-full bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col overflow-x-clip relative transition-colors duration-300">
             {/* Background ambient glowing gradients */}
             <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
                 <div className="absolute top-0 left-[-5%] w-[500px] h-[500px] bg-[#193D35]/5 rounded-full blur-[140px]" />
@@ -125,7 +125,7 @@ export default function Landing() {
                             initial={{ opacity: 0, y: 15 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: 0.15 }}
-                            className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[var(--foreground)] tracking-tight leading-[1.12]"
+                            className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[var(--foreground)] tracking-tight leading-[1.14]"
                         >
                             Learn Programming, <br className="hidden sm:inline" />
                             Practice <span className="text-gradient">Tech Quizzes</span> &amp; Earn Certificates
@@ -149,18 +149,18 @@ export default function Landing() {
                             className="w-full max-w-lg space-y-2 pt-1"
                         >
                             <div className="relative flex items-center">
-                                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--foreground-muted)] pointer-events-none" size={18} aria-hidden="true" />
+                                <Search className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-[var(--foreground-muted)] pointer-events-none" size={18} aria-hidden="true" />
                                 <input
                                     type="text"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     aria-label="Search technology quizzes"
                                     placeholder="Search technology (e.g. HTML, JavaScript, PHP, C#)…"
-                                    className="input-field pl-11 pr-32 py-3 text-sm rounded-2xl border-[var(--input-border)] focus:border-[#193D35] shadow-sm"
+                                    className="input-field pl-10 sm:pl-11 pr-24 xs:pr-32 py-3 text-sm rounded-2xl border-[var(--input-border)] focus:border-[#193D35] shadow-sm"
                                 />
                                 <Link
                                     to="/technologies#catalog"
-                                    className="absolute right-2 top-1/2 -translate-y-1/2 btn-primary text-xs py-2 px-4 rounded-xl shadow-xs inline-flex items-center gap-1"
+                                    className="absolute right-1.5 sm:right-2 top-1/2 -translate-y-1/2 btn-primary text-xs py-2 px-2.5 xs:px-4 rounded-xl shadow-xs inline-flex items-center gap-1"
                                     aria-label="Explore all technologies"
                                 >
                                     Explore <ArrowRight size={13} />
@@ -176,15 +176,15 @@ export default function Landing() {
                                 >
                                     <p className="text-[10px] font-semibold text-[var(--foreground-muted)] uppercase tracking-wider px-2">Matching Techs</p>
                                     {filteredTechs.length > 0 ? (
-                                        <div className="grid grid-cols-2 gap-1.5">
+                                        <div className="grid grid-cols-1 xs:grid-cols-2 gap-1.5">
                                             {filteredTechs.map(t => (
                                                 <Link
                                                     key={t.id || t.name}
                                                     to={t.slug ? `/technologies/${t.slug}` : '/technologies'}
-                                                    className="flex items-center justify-between p-2 rounded-xl hover:bg-[var(--muted-bg)] transition-colors text-xs font-semibold text-[var(--foreground)]"
+                                                    className="flex items-center justify-between gap-2 p-2 rounded-xl hover:bg-[var(--muted-bg)] transition-colors text-xs font-semibold text-[var(--foreground)]"
                                                 >
-                                                    <span>{t.name}</span>
-                                                    <span className="text-[10px] text-[var(--foreground-muted)] font-normal">{t.questionCount || 0} Qs</span>
+                                                    <span className="truncate">{t.name}</span>
+                                                    <span className="text-[10px] text-[var(--foreground-muted)] font-normal shrink-0">{t.questionCount || 0} Qs</span>
                                                 </Link>
                                             ))}
                                         </div>
@@ -202,12 +202,12 @@ export default function Landing() {
                             transition={{ duration: 0.5, delay: 0.3 }}
                             className="flex flex-wrap items-center gap-3 pt-2"
                         >
-                            <Link to="/register" className="btn-primary text-sm py-3 px-6 rounded-2xl shadow-md group">
+                            <Link to="/register" className="btn-primary w-full xs:w-auto justify-center text-sm py-3 px-6 rounded-2xl shadow-md group min-h-11">
                                 Start Free Assessment
                                 <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
                             </Link>
 
-                            <Link to="/technologies" className="btn-secondary text-sm py-3 px-5 rounded-2xl">
+                            <Link to="/technologies" className="btn-secondary w-full xs:w-auto justify-center text-sm py-3 px-5 rounded-2xl min-h-11">
                                 Browse {activeTechs.length > 0 ? `${activeTechs.length}+ Tech Tracks` : 'Technologies'}
                             </Link>
                         </motion.div>
@@ -217,7 +217,7 @@ export default function Landing() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ duration: 0.6, delay: 0.4 }}
-                            className="pt-4 border-t border-[var(--card-border)] grid grid-cols-3 gap-4 max-w-lg"
+                            className="pt-4 border-t border-[var(--card-border)] grid grid-cols-3 gap-2 sm:gap-4 max-w-lg"
                         >
                             <div>
                                 <p className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">{activeTechs.length || 0}+</p>
@@ -242,7 +242,7 @@ export default function Landing() {
                         className="lg:col-span-6 flex flex-col justify-center"
                     >
                         {/* Interactive Mode Pills */}
-                        <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-[var(--muted-bg)] border border-[var(--card-border)] mb-3 self-center sm:self-start overflow-x-auto max-w-full">
+                        <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-[var(--muted-bg)] border border-[var(--card-border)] mb-3 self-stretch sm:self-start overflow-x-auto no-scrollbar max-w-full">
                             {[
                                 { id: 'assessment', label: 'Live Quiz Demo', icon: Sparkles },
                                 { id: 'features', label: 'Key Features', icon: BrainCircuit },
@@ -281,19 +281,19 @@ export default function Landing() {
                                         transition={{ duration: 0.25 }}
                                         className="space-y-4 my-auto"
                                     >
-                                        <div className="flex items-center justify-between border-b border-[var(--card-border)] pb-3">
-                                            <div className="flex items-center gap-2.5">
+                                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+                                            <div className="flex items-center gap-2.5 min-w-0">
                                                 <BrandLogo variant="mark" size="md" />
-                                                <div>
-                                                    <p className="text-xs font-bold text-[var(--foreground)]">Hangbug Assessment</p>
-                                                    <p className="text-[10px] text-[var(--foreground-muted)]">Interactive Technology MCQ Quiz</p>
+                                                <div className="min-w-0">
+                                                    <p className="text-xs font-bold text-[var(--foreground)] truncate">Hangbug Assessment</p>
+                                                    <p className="text-[10px] text-[var(--foreground-muted)] truncate">Interactive Technology MCQ Quiz</p>
                                                 </div>
                                             </div>
-                                            <span className="badge-emerald text-[10px] font-bold">Live Simulation</span>
+                                            <span className="badge-emerald text-[10px] font-bold shrink-0">Live Simulation</span>
                                         </div>
 
                                         <div className="p-3.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)]">
-                                            <div className="flex items-center justify-between mb-2">
+                                            <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
                                                 <span className="text-xs font-semibold text-[var(--foreground)]">Web Development &amp; Programming Track</span>
                                                 <span className="text-[10px] font-bold text-[#193D35]">Question 12/15</span>
                                             </div>
@@ -335,7 +335,7 @@ export default function Landing() {
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, y: -10 }}
                                         transition={{ duration: 0.25 }}
-                                        className="grid grid-cols-2 gap-3 my-auto"
+                                        className="grid grid-cols-1 xs:grid-cols-2 gap-3 my-auto"
                                     >
                                         {[
                                             { icon: BrainCircuit, title: "MCQ Tech Quizzes", desc: "Session-based multiple-choice quizzes across programming tracks.", color: "text-[#193D35]" },
@@ -369,28 +369,28 @@ export default function Landing() {
                                         className="my-auto space-y-3"
                                     >
                                         <div className="p-4 rounded-2xl bg-[#193D35] text-[#FCFAF4] shadow-md relative overflow-hidden border border-[#193D35]">
-                                            <div className="flex items-center justify-between mb-3">
+                                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                                                 <BrandLogo variant="mark" size="sm" />
                                                 <span className="text-[10px] font-semibold tracking-wider uppercase bg-[#D19A45]/30 px-2 py-0.5 rounded-full text-white border border-[#D19A45]/40">Score-Based Certificate</span>
                                             </div>
                                             <p className="text-[10px] text-[#F3E5C5] uppercase tracking-widest font-semibold">Certificate of Completion</p>
-                                            <h3 className="text-lg font-display font-bold mb-1">JavaScript &amp; Modern Web Stack</h3>
-                                            <div className="flex items-center justify-between pt-2 border-t border-white/20 text-xs">
+                                            <h3 className="text-base sm:text-lg font-display font-bold mb-1">JavaScript &amp; Modern Web Stack</h3>
+                                            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/20 text-xs">
                                                 <div>
                                                     <p className="text-[9px] text-[#F3E5C5]">Issued To</p>
                                                     <p className="font-bold text-white">Verified Learner</p>
                                                 </div>
-                                                <div className="text-right">
+                                                <div className="text-left xs:text-right">
                                                     <p className="text-[9px] text-[#F3E5C5]">Score</p>
                                                     <p className="font-bold text-white font-extrabold">96% (Pass)</p>
                                                 </div>
-                                                <div className="p-1.5 bg-white/10 rounded-lg backdrop-blur-xs">
+                                                <div className="p-1.5 bg-white/10 rounded-lg backdrop-blur-xs shrink-0">
                                                     <QrCode size={20} className="text-white" />
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <div className="flex items-center justify-between text-xs text-[var(--foreground-muted)] px-1">
+                                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--foreground-muted)] px-1">
                                             <div className="flex items-center gap-1.5">
                                                 <CheckCircle2 size={14} className="text-[#67966D]" />
                                                 <span className="font-medium">LinkedIn Shareable</span>
@@ -510,7 +510,7 @@ export default function Landing() {
                             </Link>
                         </div>
 
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
+                        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
                             {availableCoreTechnologies.filter(tech => tech.slug).map((tech) => (
                                 <Link
                                     key={tech.name}

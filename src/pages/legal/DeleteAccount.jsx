@@ -162,7 +162,7 @@ export default function DeleteAccount() {
                 </div>
 
                 {/* Hero Header */}
-                <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 mb-8 shadow-sm relative overflow-hidden">
+                <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-5 sm:p-10 mb-8 shadow-sm relative overflow-hidden">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-100 dark:bg-red-950/50 text-red-700 dark:text-red-400 text-xs font-bold border border-red-200 dark:border-red-900/50 mb-4">
                         <Trash2 size={14} /> Account & Data Deletion
                     </div>
@@ -197,12 +197,12 @@ export default function DeleteAccount() {
                             <div className="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 flex items-center justify-center font-bold text-sm shrink-0">
                                 {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
                             </div>
-                            <div>
+                            <div className="min-w-0">
                                 <p className="text-xs font-semibold text-amber-800 dark:text-amber-400 uppercase tracking-wider">
                                     Currently Signed In
                                 </p>
-                                <p className="text-sm font-bold text-[var(--foreground)]">
-                                    {user.name} <span className="font-normal text-[var(--foreground-muted)]">({user.email})</span>
+                                <p className="text-sm font-bold text-[var(--foreground)] break-words">
+                                    {user.name} <span className="font-normal text-[var(--foreground-muted)] break-all">({user.email})</span>
                                 </p>
                             </div>
                         </div>
@@ -211,7 +211,7 @@ export default function DeleteAccount() {
                             type="button"
                             disabled={deletingLive}
                             onClick={handleLiveDelete}
-                            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs sm:text-sm transition-all shadow-md shadow-red-600/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                            className="w-full sm:w-auto px-5 py-2.5 min-h-11 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs sm:text-sm transition-all shadow-md shadow-red-600/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
                         >
                             <Trash2 size={16} />
                             {deletingLive ? 'Deleting Account...' : 'Instant Delete (Logged In)'}
@@ -227,12 +227,12 @@ export default function DeleteAccount() {
                     </h2>
 
                     {/* Method 1: Web Request Form */}
-                    <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-6 sm:p-8 shadow-sm">
-                        <div className="flex items-center gap-3 mb-4">
-                            <div className="w-9 h-9 rounded-xl bg-[#F3E5C5] text-[#193D35] flex items-center justify-center font-bold text-sm">
+                    <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 shadow-sm">
+                        <div className="flex items-start sm:items-center gap-3 mb-4">
+                            <div className="w-9 h-9 rounded-xl bg-[#F3E5C5] text-[#193D35] flex items-center justify-center font-bold text-sm shrink-0">
                                 <Globe size={18} />
                             </div>
-                            <div>
+                            <div className="min-w-0">
                                 <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
                                     Option 1: Submit Online Deletion Request (Web)
                                 </h3>
@@ -243,7 +243,7 @@ export default function DeleteAccount() {
                         </div>
 
                         {submittedSuccess ? (
-                            <div className="p-6 rounded-2xl bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-900/40 text-center space-y-3 animate-fade-up">
+                            <div className="p-5 sm:p-6 rounded-2xl bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-900/40 text-center space-y-3 animate-fade-up">
                                 <div className="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-400 flex items-center justify-center mx-auto">
                                     <CheckCircle2 size={24} />
                                 </div>
@@ -251,7 +251,7 @@ export default function DeleteAccount() {
                                     Deletion Request Received
                                 </h4>
                                 <p className="text-xs sm:text-sm text-green-800 dark:text-green-400 max-w-md mx-auto">
-                                    Your request to delete account data for <strong>{email}</strong> has been logged.
+                                    Your request to delete account data for <strong className="break-all">{email}</strong> has been logged.
                                     If this account exists in our system, all requested data will be permanently wiped within 30 days.
                                 </p>
                                 <button
@@ -279,7 +279,7 @@ export default function DeleteAccount() {
                                         placeholder="developer@example.com"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
-                                        className="w-full px-4 py-2.5 rounded-xl border border-[var(--card-border)] bg-[var(--input-bg,var(--page-bg))] text-[var(--foreground)] text-sm focus:outline-none focus:ring-2 focus:ring-[#193D35] transition-all"
+                                        className="w-full px-4 py-2.5 rounded-xl border border-[var(--card-border)] bg-[var(--input-bg,var(--page-bg))] text-[var(--foreground)] text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#193D35] transition-all"
                                     />
                                     <p className="text-[11px] text-[var(--foreground-muted)] mt-1">
                                         Must match the email address associated with your HangBug account.
@@ -349,7 +349,7 @@ export default function DeleteAccount() {
                                         placeholder="Let us know how we could improve (optional)..."
                                         value={reason}
                                         onChange={(e) => setReason(e.target.value)}
-                                        className="w-full px-4 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--input-bg,var(--page-bg))] text-[var(--foreground)] text-sm focus:outline-none focus:ring-2 focus:ring-[#193D35] transition-all resize-none"
+                                        className="w-full px-4 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--input-bg,var(--page-bg))] text-[var(--foreground)] text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#193D35] transition-all resize-none"
                                     />
                                 </div>
 
@@ -371,7 +371,7 @@ export default function DeleteAccount() {
                                 <button
                                     type="submit"
                                     disabled={submitting}
-                                    className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-semibold text-xs sm:text-sm transition-all shadow-md shadow-red-600/20 flex items-center justify-center gap-2 cursor-pointer"
+                                    className="w-full sm:w-auto px-6 py-2.5 min-h-11 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-semibold text-xs sm:text-sm transition-all shadow-md shadow-red-600/20 flex items-center justify-center gap-2 cursor-pointer"
                                 >
                                     <Trash2 size={16} />
                                     {submitting ? 'Submitting Request...' : 'Submit Deletion Request'}
@@ -381,12 +381,12 @@ export default function DeleteAccount() {
                     </div>
 
                     {/* Method 2: Mobile App In-App Steps */}
-                    <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-6 sm:p-8 shadow-sm">
-                        <div className="flex items-center gap-3 mb-4">
-                            <div className="w-9 h-9 rounded-xl bg-[#193D35] text-white flex items-center justify-center font-bold text-sm">
+                    <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 shadow-sm">
+                        <div className="flex items-start sm:items-center gap-3 mb-4">
+                            <div className="w-9 h-9 rounded-xl bg-[#193D35] text-white flex items-center justify-center font-bold text-sm shrink-0">
                                 <Smartphone size={18} />
                             </div>
-                            <div>
+                            <div className="min-w-0">
                                 <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
                                     Option 2: Delete Directly Inside the Mobile App (Instant)
                                 </h3>
@@ -396,7 +396,7 @@ export default function DeleteAccount() {
                             </div>
                         </div>
 
-                        <div className="grid sm:grid-cols-4 gap-3 pt-2">
+                        <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
                             <div className="p-4 rounded-xl border border-[var(--card-border)] bg-[var(--page-bg)] space-y-1.5">
                                 <span className="inline-block px-2 py-0.5 rounded bg-[#F3E5C5] text-[#193D35] font-bold text-[10px]">
                                     STEP 1
@@ -440,16 +440,16 @@ export default function DeleteAccount() {
                     </div>
 
                     {/* Method 3: Email Support */}
-                    <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                        <div className="flex items-center gap-3">
+                    <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div className="flex items-start sm:items-center gap-3">
                             <div className="w-9 h-9 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] text-[var(--foreground)] flex items-center justify-center font-bold text-sm shrink-0">
                                 <Mail size={18} />
                             </div>
-                            <div>
+                            <div className="min-w-0">
                                 <h3 className="text-base font-bold text-[var(--foreground)]">
                                     Option 3: Manual Request via Support Email
                                 </h3>
-                                <p className="text-xs text-[var(--foreground-muted)]">
+                                <p className="text-xs text-[var(--foreground-muted)] break-words">
                                     You can also email our compliance officer directly at <a href="mailto:support@hangbug.com" className="text-[#193D35] font-bold underline">support@hangbug.com</a>.
                                 </p>
                             </div>
@@ -457,7 +457,7 @@ export default function DeleteAccount() {
 
                         <a
                             href="mailto:support@hangbug.com?subject=HangBug%20Account%20Deletion%20Request&body=Hello%20HangBug%20Support,%0A%0APlease%20permanently%20delete%20my%20HangBug%20account%20and%20all%20associated%20data.%0A%0ARegistered%20Email:%20[Your%20Email%20Here]%0A%0AThank%20you."
-                            className="w-full sm:w-auto px-4 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--page-bg)] hover:bg-[var(--muted-bg)] text-xs font-bold text-[var(--foreground)] transition-colors flex items-center justify-center gap-2"
+                            className="w-full sm:w-auto px-4 py-2.5 min-h-10 rounded-xl border border-[var(--card-border)] bg-[var(--page-bg)] hover:bg-[var(--muted-bg)] text-xs font-bold text-[var(--foreground)] transition-colors flex items-center justify-center gap-2 shrink-0"
                         >
                             <Mail size={14} /> Send Email Request
                         </a>
@@ -465,7 +465,7 @@ export default function DeleteAccount() {
                 </div>
 
                 {/* Data Deletion & Retention Disclosure (Google Play Mandate) */}
-                <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 mb-12 shadow-sm space-y-6">
+                <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-5 sm:p-10 mb-12 shadow-sm space-y-6">
                     <div>
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3E5C5] text-[#193D35] text-xs font-bold border border-[#E2D0A6] mb-2">
                             <FileText size={14} /> Policy Disclosure

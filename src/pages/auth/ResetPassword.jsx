@@ -176,7 +176,7 @@ export default function ResetPassword() {
                         <ArrowLeft size={15} /> Back to Login
                     </Link>
 
-                    <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-6 sm:p-8 shadow-lg">
+                    <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 shadow-lg">
                         {/* Token Verifying State */}
                         {verifying && (
                             <div className="text-center py-10">
@@ -202,13 +202,13 @@ export default function ResetPassword() {
                                 <div className="space-y-2">
                                     <Link
                                         to="/forgot-password"
-                                        className="btn-primary w-full justify-center py-2.5 text-xs sm:text-sm flex items-center gap-2"
+                                        className="btn-primary w-full justify-center py-2.5 min-h-11 text-xs sm:text-sm flex items-center gap-2"
                                     >
                                         Request New Reset Link <ArrowRight size={15} />
                                     </Link>
                                     <Link
                                         to="/login"
-                                        className="btn-secondary w-full justify-center py-2.5 text-xs sm:text-sm flex items-center gap-2"
+                                        className="btn-secondary w-full justify-center py-2.5 min-h-11 text-xs sm:text-sm flex items-center gap-2"
                                     >
                                         Return to Login
                                     </Link>
@@ -230,7 +230,7 @@ export default function ResetPassword() {
                                 </p>
                                 <Link
                                     to="/login"
-                                    className="btn-primary w-full justify-center py-2.5 text-xs sm:text-sm inline-flex items-center gap-2"
+                                    className="btn-primary w-full justify-center py-2.5 min-h-11 text-xs sm:text-sm inline-flex items-center gap-2"
                                 >
                                     Proceed to Login <ArrowRight size={15} />
                                 </Link>
@@ -242,7 +242,7 @@ export default function ResetPassword() {
                             <>
                                 <div className="text-center mb-6">
                                     <BrandLogo variant="mark" size="md" className="mx-auto mb-3" />
-                                    <h1 className="text-2xl sm:text-3xl font-display font-bold text-[var(--foreground)] mb-1">
+                                    <h1 className="text-xl xs:text-2xl sm:text-3xl font-display font-bold text-[var(--foreground)] mb-1">
                                         Create a New Account Password
                                     </h1>
                                     <p className="text-xs sm:text-sm text-[var(--foreground-secondary)]">
@@ -335,7 +335,7 @@ export default function ResetPassword() {
                                     <button
                                         type="submit"
                                         disabled={submitting || !isFormValid}
-                                        className="btn-primary w-full justify-center py-2.5 text-xs sm:text-sm flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="btn-primary w-full justify-center py-2.5 min-h-11 text-xs sm:text-sm flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         {submitting ? (
                                             <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin" />

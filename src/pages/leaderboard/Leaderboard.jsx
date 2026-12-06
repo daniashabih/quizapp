@@ -144,7 +144,7 @@ const LeaderboardPage = ({ mode: propMode }) => {
             {/* Page Header Banner */}
             <section
                 aria-label="Global Rankings Header"
-                className={`relative overflow-hidden rounded-3xl border px-6 py-8 sm:px-10 sm:py-10 mb-8 transition-colors ${
+                className={`relative overflow-hidden rounded-3xl border px-4 py-6 sm:px-10 sm:py-10 mb-8 transition-colors ${
                     isDark
                         ? 'bg-gradient-to-br from-[#1C2128] via-[#161B22] to-[#0D1117] border-[#30363D]'
                         : 'bg-gradient-to-br from-white via-[#FAF8F5] to-[#F3EFEA] border-[#E6E0D6] shadow-sm'
@@ -152,7 +152,7 @@ const LeaderboardPage = ({ mode: propMode }) => {
             >
                 <div className="relative z-10 flex flex-col items-center text-center max-w-3xl mx-auto">
                     {/* Mode switcher / Pill badge */}
-                    <div className="flex items-center gap-2 mb-4">
+                    <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
                         <div className="badge badge-emerald inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full shadow-xs">
                             <Trophy className="w-4 h-4 shrink-0" aria-hidden="true" />
                             <span className="font-semibold tracking-wide">
@@ -171,7 +171,7 @@ const LeaderboardPage = ({ mode: propMode }) => {
                     </div>
 
                     <h1
-                        className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight mb-3 leading-tight ${
+                        className={`text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight mb-3 leading-tight ${
                             isDark ? 'text-[#F0F6FC]' : 'text-[#1A1D1C]'
                         }`}
                     >
@@ -191,7 +191,7 @@ const LeaderboardPage = ({ mode: propMode }) => {
             </section>
 
             {/* Quick Stats Grid */}
-            <section aria-label="Leaderboard Summary Statistics" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+            <section aria-label="Leaderboard Summary Statistics" className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
                 {statCards.map((stat, idx) => {
                     const Icon = stat.icon;
                     return (

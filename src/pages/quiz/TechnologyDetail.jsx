@@ -331,7 +331,7 @@ export default function TechnologyDetail() {
                 </nav>
 
                 {/* Hero Section with Single Clear H1, Intro Content, and Descriptive Image Alt */}
-                <section className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 shadow-sm relative overflow-hidden">
+                <section className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-5 sm:p-10 shadow-sm relative overflow-hidden">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                         <div className="lg:col-span-8 space-y-4">
                             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3E5C5] text-[#193D35] text-xs font-bold border border-[#E2D0A6]">
@@ -475,7 +475,7 @@ export default function TechnologyDetail() {
                                             </button>
                                         </div>
 
-                                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+                                        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
                                             {sessions.map((s) => (
                                                 <button
                                                     key={`${cat.name}-s-${s.session}`}
@@ -512,7 +512,7 @@ export default function TechnologyDetail() {
                                         : 'This technology does not currently have a published quiz track. Browse Hangbug coding games or return to the Technologies page to see tracks with published questions.'}
                                 </p>
                             </div>
-                            <div className="flex items-center gap-2 shrink-0">
+                            <div className="flex flex-wrap items-center gap-2 shrink-0">
                                 {(() => {
                                     const guideMeta = resolveGameTechnologyGuide(seoConfig.slug, seoConfig.name);
                                     return (

@@ -100,14 +100,14 @@ export default function Result() {
                 <div className="w-full animate-fade-up">
                     <div className="card overflow-hidden shadow-xl">
                         {/* Header */}
-                        <div className="p-6 lg:p-8 text-center bg-gradient-to-b from-[var(--muted-bg)] to-[var(--card-bg)]">
+                        <div className="p-5 sm:p-6 lg:p-8 text-center bg-gradient-to-b from-[var(--muted-bg)] to-[var(--card-bg)]">
                             <div className="relative inline-flex mb-3">
                                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#193D35] flex items-center justify-center text-3xl sm:text-4xl shadow-xl text-[#FCFAF4]">
                                     {passed ? '🏆' : '📚'}
                                 </div>
                                 {passed && <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#D19A45] flex items-center justify-center shadow-md"><Sparkles size={12} className="text-white" /></div>}
                             </div>
-                            <h1 className="text-2xl lg:text-3xl font-display font-extrabold text-[var(--foreground)] mb-1">
+                            <h1 className="text-xl xs:text-2xl lg:text-3xl font-display font-extrabold text-[var(--foreground)] mb-1">
                                 {passed ? `Congratulations! ${assessmentLabel} Passed` : `Keep Practicing ${assessmentLabel}`}
                             </h1>
                             <p className="text-[var(--foreground-muted)] text-xs mb-4">{passed ? `You passed ${assessmentLabel}!` : 'Review and try again.'}</p>
@@ -147,10 +147,10 @@ export default function Result() {
                                 ))}
                             </div>
 
-                            <div className="grid grid-cols-2 gap-2.5">
-                                <div className="p-3 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)]">
+                            <div className="grid grid-cols-1 xs:grid-cols-2 gap-2.5">
+                                <div className="p-3 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] min-w-0">
                                     <p className="text-[9px] font-semibold text-[var(--foreground-muted)] uppercase mb-0.5">Technology & Session</p>
-                                    <p className="text-xs font-bold text-[var(--foreground)]">{category} ({assessmentLabel})</p>
+                                    <p className="text-xs font-bold text-[var(--foreground)] break-words">{category} ({assessmentLabel})</p>
                                 </div>
                                 <div className="p-3 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)]">
                                     <p className="text-[9px] font-semibold text-[var(--foreground-muted)] uppercase mb-0.5">Status</p>
@@ -159,23 +159,28 @@ export default function Result() {
                             </div>
 
                             <div className="space-y-2">
-                                <div className="grid grid-cols-2 gap-2.5">
-                                    <Link to="/quiz/start" state={{ category, language: category, session }} className="btn-primary justify-center py-2.5 text-xs sm:text-sm">
+                                <div className="grid grid-cols-1 xs:grid-cols-2 gap-2.5">
+                                    <Link to="/quiz/start" state={{ category, language: category, session }} className="btn-primary min-h-11 justify-center py-2.5 text-xs sm:text-sm">
                                         <RotateCcw size={14} /> Retry {assessmentLabel}
                                     </Link>
-                                    <Link to="/technologies" className="btn-secondary justify-center py-2.5 text-xs sm:text-sm">
+                                    <Link to="/technologies" className="btn-secondary min-h-11 justify-center py-2.5 text-xs sm:text-sm">
                                         <Home size={14} /> Select Session
                                     </Link>
                                 </div>
                                 {passed && certificateId && (
-                                    <div className="flex items-center justify-center gap-3 pt-1">
+                                    <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                                         <Link to={`/certificate/view?id=${encodeURIComponent(certificateId)}`}
-                                            className="flex items-center gap-1.5 text-xs font-semibold text-[#193D35] hover:underline transition-colors">
+                                            className="inline-flex min-h-10 items-center gap-1.5 px-2 text-xs font-semibold text-[#193D35] hover:underline transition-colors">
                                             <Download size={13} /> View Certificate
                                         </Link>
-                                        <button className="flex items-center gap-1.5 text-xs font-semibold text-[var(--foreground-muted)] hover:text-[#193D35] transition-colors">
+                                        <a
+                                            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${window.location.origin}/certificate/view?id=${encodeURIComponent(certificateId)}`)}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex min-h-10 items-center gap-1.5 px-2 text-xs font-semibold text-[var(--foreground-muted)] hover:text-[#193D35] transition-colors"
+                                        >
                                             <Linkedin size={13} /> Share
-                                        </button>
+                                        </a>
                                     </div>
                                 )}
                             </div>

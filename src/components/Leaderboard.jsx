@@ -294,7 +294,7 @@ const Leaderboard = ({
         <div className="w-full space-y-6">
             {/* Top Navigation Bar in Full Mode */}
             {!isTop5 && (
-                <div className="flex items-center justify-between gap-4 p-4 rounded-2xl border transition-colors bg-[var(--card-bg)] border-[var(--card-border)] shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl border transition-colors bg-[var(--card-bg)] border-[var(--card-border)] shadow-xs">
                     <div className="flex items-center gap-3">
                         <button
                             type="button"
@@ -340,7 +340,7 @@ const Leaderboard = ({
                                     role="tab"
                                     aria-selected={active}
                                     onClick={() => setTimeframe(tf.id)}
-                                    className={`flex-1 lg:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                                    className={`flex-1 lg:flex-initial px-2.5 xs:px-4 py-2 min-h-9 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
                                         active
                                             ? 'bg-[#285A4D] text-white shadow-xs'
                                             : isDark
@@ -370,7 +370,7 @@ const Leaderboard = ({
                                 placeholder="Search user or tech..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className={`w-full pl-10 pr-9 py-2 rounded-xl text-sm border transition-all focus:outline-none ${
+                                className={`w-full pl-10 pr-9 py-2 rounded-xl text-base sm:text-sm border transition-all focus:outline-none ${
                                     isDark
                                         ? 'bg-[#0D1117] border-[#30363D] text-[#F0F6FC] placeholder-[#8B949E] focus:border-[#3FB950]'
                                         : 'bg-[#FAF8F5] border-[#E6E0D6] text-[#1A1D1C] placeholder-[#8C9490] focus:border-[#285A4D] focus:bg-white'
@@ -402,7 +402,7 @@ const Leaderboard = ({
                                 aria-label="Filter by technology category"
                                 value={category}
                                 onChange={(e) => setCategory(e.target.value)}
-                                className={`w-full pl-10 pr-9 py-2 rounded-xl text-sm font-medium border appearance-none cursor-pointer transition-all focus:outline-none ${
+                                className={`w-full pl-10 pr-9 py-2 rounded-xl text-base sm:text-sm font-medium border appearance-none cursor-pointer transition-all focus:outline-none ${
                                     isDark
                                         ? 'bg-[#0D1117] border-[#30363D] text-[#F0F6FC] focus:border-[#3FB950]'
                                         : 'bg-[#FAF8F5] border-[#E6E0D6] text-[#1A1D1C] focus:border-[#285A4D] focus:bg-white'
@@ -647,7 +647,7 @@ const Leaderboard = ({
                                         }`}
                                     >
                                         {/* Highlight Header */}
-                                        <div className="flex items-center justify-between w-full mb-3">
+                                        <div className="flex flex-wrap items-center justify-between gap-1.5 w-full mb-3">
                                             <span
                                                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border ${badgeColors}`}
                                             >
@@ -810,13 +810,13 @@ const Leaderboard = ({
                                                 : 'border-[#E6E0D6] text-[#5C6460] bg-[#FAF8F5]/60'
                                         }`}
                                     >
-                                        <th className="py-3.5 px-6 w-20">Rank</th>
-                                        <th className="py-3.5 px-6">Participant</th>
-                                        <th className="py-3.5 px-6">Top Category</th>
-                                        <th className="py-3.5 px-6 text-center">Quizzes</th>
-                                        <th className="py-3.5 px-6">Avg Accuracy</th>
-                                        <th className="py-3.5 px-6">Streak</th>
-                                        <th className="py-3.5 px-6 text-right">Total XP</th>
+                                        <th className="py-3.5 px-3 lg:px-5 xl:px-6 w-16 lg:w-20 whitespace-nowrap">Rank</th>
+                                        <th className="py-3.5 px-3 lg:px-5 xl:px-6 whitespace-nowrap">Participant</th>
+                                        <th className="py-3.5 px-3 lg:px-5 xl:px-6 whitespace-nowrap">Top Category</th>
+                                        <th className="py-3.5 px-3 lg:px-5 xl:px-6 text-center whitespace-nowrap">Quizzes</th>
+                                        <th className="py-3.5 px-3 lg:px-5 xl:px-6 whitespace-nowrap">Avg Accuracy</th>
+                                        <th className="py-3.5 px-3 lg:px-5 xl:px-6 whitespace-nowrap">Streak</th>
+                                        <th className="py-3.5 px-3 lg:px-5 xl:px-6 text-right whitespace-nowrap">Total XP</th>
                                     </tr>
                                 </thead>
                                 <tbody className={`divide-y text-sm ${isDark ? 'divide-[#30363D]' : 'divide-[#E6E0D6]'}`}>
@@ -852,15 +852,15 @@ const Leaderboard = ({
                                                 }`}
                                             >
                                                 {/* Rank */}
-                                                <td className="py-4 px-6 whitespace-nowrap">
+                                                <td className="py-4 px-3 lg:px-5 xl:px-6 whitespace-nowrap">
                                                     {getRankBadge(userRow.rank)}
                                                 </td>
 
                                                 {/* Participant */}
-                                                <td className="py-4 px-6 whitespace-nowrap">
-                                                    <div className="flex items-center gap-3.5">
+                                                <td className="py-4 px-3 lg:px-5 xl:px-6 whitespace-nowrap">
+                                                    <div className="flex items-center gap-3">
                                                         <div
-                                                            className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs shrink-0 border overflow-hidden ${
+                                                            className={`w-9 h-9 lg:w-10 lg:h-10 rounded-full flex items-center justify-center font-bold text-xs shrink-0 border overflow-hidden ${
                                                                 isGold
                                                                     ? 'border-2 border-amber-400 ring-2 ring-amber-400/20 bg-amber-500/10 text-amber-600'
                                                                     : isSilver
@@ -877,7 +877,7 @@ const Leaderboard = ({
                                                         <div className="min-w-0">
                                                             <div className="flex items-center gap-2">
                                                                 <span
-                                                                    className={`font-bold truncate ${
+                                                                    className={`font-bold truncate max-w-[140px] lg:max-w-[220px] ${
                                                                         isDark ? 'text-[#F0F6FC]' : 'text-[#1A1D1C]'
                                                                     }`}
                                                                 >
@@ -907,7 +907,7 @@ const Leaderboard = ({
                                                 </td>
 
                                                 {/* Top Category */}
-                                                <td className="py-4 px-6 whitespace-nowrap">
+                                                <td className="py-4 px-3 lg:px-5 xl:px-6 whitespace-nowrap">
                                                     <span
                                                         className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium border ${
                                                             isDark
@@ -920,7 +920,7 @@ const Leaderboard = ({
                                                 </td>
 
                                                 {/* Quizzes Completed */}
-                                                <td className="py-4 px-6 whitespace-nowrap text-center">
+                                                <td className="py-4 px-3 lg:px-5 xl:px-6 whitespace-nowrap text-center">
                                                     <span
                                                         className={`inline-flex items-center gap-1.5 font-mono font-bold text-sm ${
                                                             isDark ? 'text-[#F0F6FC]' : 'text-[#1A1D1C]'
@@ -937,9 +937,9 @@ const Leaderboard = ({
                                                 </td>
 
                                                 {/* Avg Accuracy */}
-                                                <td className="py-4 px-6 whitespace-nowrap">
-                                                    <div className="flex items-center gap-2.5">
-                                                        <div className="w-20 progress-bar">
+                                                <td className="py-4 px-3 lg:px-5 xl:px-6 whitespace-nowrap">
+                                                    <div className="flex items-center gap-2">
+                                                        <div className="w-16 lg:w-20 progress-bar">
                                                             <div
                                                                 className="progress-bar-fill"
                                                                 style={{
@@ -958,7 +958,7 @@ const Leaderboard = ({
                                                 </td>
 
                                                 {/* Streak */}
-                                                <td className="py-4 px-6 whitespace-nowrap">
+                                                <td className="py-4 px-3 lg:px-5 xl:px-6 whitespace-nowrap">
                                                     <div
                                                         className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold px-2.5 py-1 rounded-lg border ${
                                                             isDark
@@ -972,7 +972,7 @@ const Leaderboard = ({
                                                 </td>
 
                                                 {/* Total XP */}
-                                                <td className="py-4 px-6 whitespace-nowrap text-right">
+                                                <td className="py-4 px-3 lg:px-5 xl:px-6 whitespace-nowrap text-right">
                                                     <div
                                                         className={`inline-flex items-center gap-1.5 font-mono font-bold px-3 py-1 rounded-lg border ${
                                                             isGold
@@ -1090,7 +1090,7 @@ const Leaderboard = ({
                                         </div>
 
                                         <div
-                                            className={`grid grid-cols-3 gap-2 pt-2 border-t text-xs ${
+                                            className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 pt-2 border-t text-xs ${
                                                 isDark ? 'border-[#30363D]/60' : 'border-[#E6E0D6]/70'
                                             }`}
                                         >
@@ -1106,7 +1106,7 @@ const Leaderboard = ({
                                                     {userCard.score}%
                                                 </span>
                                             </div>
-                                            <div className="flex items-center justify-end gap-1 font-mono font-bold">
+                                            <div className="flex items-center gap-1 font-mono font-bold">
                                                 <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-500" aria-hidden="true" />
                                                 <span className={isDark ? 'text-[#F0F6FC]' : 'text-[#1A1D1C]'}>
                                                     {userCard.streak || '1d'}
@@ -1143,11 +1143,11 @@ const Leaderboard = ({
                                 <button
                                     type="button"
                                     onClick={handleSeeMore}
-                                    className="btn-primary mt-2 inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                                    className="btn-primary mt-2 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-8 py-3 sm:py-3.5 min-h-11 rounded-xl font-bold text-xs xs:text-sm sm:text-base shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                                 >
-                                    <Trophy className="w-4 h-4" />
+                                    <Trophy className="w-4 h-4 shrink-0" />
                                     <span>See More ({totalRanked - 5} More Learners)</span>
-                                    <ArrowRight className="w-4 h-4" />
+                                    <ArrowRight className="w-4 h-4 shrink-0" />
                                 </button>
                             </div>
                         </div>
@@ -1160,12 +1160,12 @@ const Leaderboard = ({
                                 isDark ? 'bg-[#161B22] border-[#30363D]' : 'bg-white border-[#E6E0D6] shadow-xs'
                             }`}
                         >
-                            <div className={`text-xs font-medium ${isDark ? 'text-[#8B949E]' : 'text-[#5C6460]'}`}>
+                            <div className={`text-xs font-medium text-center sm:text-left ${isDark ? 'text-[#8B949E]' : 'text-[#5C6460]'}`}>
                                 Showing page <span className="font-bold text-[var(--foreground)]">{safeCurrentPage}</span> of{' '}
                                 <span className="font-bold text-[var(--foreground)]">{totalPages}</span> ({totalRanked} total learners)
                             </div>
 
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex flex-wrap items-center justify-center gap-1.5">
                                 {/* First page */}
                                 <button
                                     type="button"

@@ -270,7 +270,7 @@ export default function Technologies() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-8">
                 <div className="badge-emerald mx-auto mb-3"><Sparkles size={12} /> Technologies</div>
-                <h1 className="text-3xl lg:text-4xl font-display font-extrabold text-[var(--foreground)] mb-2">Choose Your <span className="underline decoration-current/25 underline-offset-4">Tech Stack</span> <span className="block sm:inline text-xl lg:text-2xl font-bold text-[var(--foreground-muted)]">— Programming &amp; Technology Quizzes</span></h1>
+                <h1 className="text-2xl xs:text-3xl lg:text-4xl font-display font-extrabold text-[var(--foreground)] mb-2">Choose Your <span className="underline decoration-current/25 underline-offset-4">Tech Stack</span> <span className="block sm:inline text-lg xs:text-xl lg:text-2xl font-bold text-[var(--foreground-muted)]">— Programming &amp; Technology Quizzes</span></h1>
                 <p className="text-sm text-[var(--foreground-muted)] max-w-2xl mx-auto">
                     Browse technology tracks with published questions. Select an available category below to choose a session and start your quiz.
                 </p>
@@ -424,12 +424,12 @@ export default function Technologies() {
                                     </div>
                                     
                                     <div>
-                                        <div className="flex items-center justify-between pt-2.5 border-t border-[var(--card-border)]">
+                                        <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2.5 border-t border-[var(--card-border)]">
                                             <div className="flex items-center gap-1.5 text-xs text-[var(--foreground-muted)]">
-                                                <BookOpen size={13} /> {cat.questionCount !== undefined ? `${cat.questionCount} Questions` : 'Questions Bank'}
+                                                <BookOpen size={13} className="shrink-0" /> {cat.questionCount !== undefined ? `${cat.questionCount} Questions` : 'Questions Bank'}
                                             </div>
                                             <div className="flex items-center gap-1.5 text-xs text-[var(--foreground-muted)]">
-                                                <Layers size={13} /> 
+                                                <Layers size={13} className="shrink-0" /> 
                                                 {hasMultipleSessions
                                                     ? (cat.sessions.length > 5 ? `${cat.sessions.length} Sessions` : `Sessions: ${cat.sessions.join(', ')}`)
                                                     : (Array.isArray(cat.sessions) && cat.sessions.length === 1 ? `Session ${cat.sessions[0]}` : 'Multi-Session')}
@@ -482,7 +482,7 @@ export default function Technologies() {
                     className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in"
                     onClick={(e) => { if (e.target === e.currentTarget) setSelectedCatForSession(null); }}
                 >
-                    <div className="card p-6 sm:p-7 rounded-3xl max-w-lg w-full shadow-2xl space-y-5 animate-scale-in relative border border-[var(--card-border)] bg-[var(--card-bg)] max-h-[90vh] overflow-y-auto">
+                    <div className="card p-4 xs:p-6 sm:p-7 rounded-3xl max-w-lg w-full shadow-2xl space-y-5 animate-scale-in relative border border-[var(--card-border)] bg-[var(--card-bg)] max-h-[90dvh] overflow-y-auto">
                         {/* Modal Header */}
                         <div className="flex items-start justify-between">
                             <div className="flex items-center gap-3">
@@ -575,7 +575,7 @@ export default function Technologies() {
                                     )}
 
                                     {/* Option 2: Individual Sessions Grid */}
-                                    <div className={`${hasSessionTitles ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1' : 'grid grid-cols-2 sm:grid-cols-3 gap-2.5'} mb-3`}>
+                                    <div className={`${hasSessionTitles ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1' : 'grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-2.5'} mb-3`}>
                                         {sessionsList.map(s => {
                                             const isSelected = !isCustomMode && chosenSession === s.session;
                                             const customTitle = s.title && s.title !== `Session ${s.session}` ? s.title : null;
@@ -690,18 +690,18 @@ export default function Technologies() {
                                 </div>
 
                                 {/* Modal Actions */}
-                                <div className="flex gap-2.5 pt-2">
+                                <div className="flex flex-col-reverse xs:flex-row gap-2.5 pt-2">
                                     <button
                                         type="button"
                                         onClick={() => setSelectedCatForSession(null)}
-                                        className="btn-secondary flex-1 justify-center text-xs py-2.5 cursor-pointer"
+                                        className="btn-secondary flex-1 justify-center text-xs py-2.5 min-h-11 cursor-pointer"
                                     >
                                         Cancel
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => handleStartQuiz()}
-                                        className="btn-primary flex-1 justify-center text-xs py-2.5 shadow-md shadow-[#193D35]/20 cursor-pointer font-bold"
+                                        className="btn-primary flex-1 justify-center text-xs py-2.5 min-h-11 shadow-md shadow-[#193D35]/20 cursor-pointer font-bold"
                                     >
                                         <Play size={14} /> {
                                             !isCustomMode && chosenSession === 'all'

@@ -134,14 +134,14 @@ function CodeBlock({ code, language }) {
     };
 
     return (
-        <div className="my-6 rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-xl font-mono text-xs">
-            <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-slate-400">
-                <span className="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">
+        <div className="my-6 max-w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-xl font-mono text-xs">
+            <div className="flex items-center justify-between gap-2 px-3.5 sm:px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-slate-400">
+                <span className="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider truncate">
                     {language || 'code'}
                 </span>
                 <button
                     onClick={handleCopy}
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors text-[11px]"
+                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors text-[11px] shrink-0 cursor-pointer"
                 >
                     {copied ? (
                         <>
@@ -156,7 +156,7 @@ function CodeBlock({ code, language }) {
                     )}
                 </button>
             </div>
-            <pre className="p-4 overflow-x-auto text-slate-200 leading-relaxed font-mono">
+            <pre className="p-3.5 sm:p-4 overflow-x-auto max-w-full text-slate-200 leading-relaxed font-mono">
                 <code>{code}</code>
             </pre>
         </div>
@@ -207,7 +207,7 @@ function renderInlineTokens(tokens, keyPrefix = 't') {
         }
         if (token.type === 'code') {
             return (
-                <code key={key} className="px-1.5 py-0.5 rounded bg-[var(--muted-bg)] text-[#193D35] dark:text-emerald-400 font-mono text-xs border border-[var(--card-border)]">
+                <code key={key} className="px-1.5 py-0.5 rounded bg-[var(--muted-bg)] text-[#193D35] dark:text-emerald-400 font-mono text-xs border border-[var(--card-border)] break-words">
                     {token.value}
                 </code>
             );
@@ -329,8 +329,8 @@ function MarkdownRenderer({ content }) {
                 }
                 if (block.type === 'table') {
                     return (
-                        <div key={idx} className="my-6 overflow-x-auto rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)]">
-                            <table className="w-full border-collapse text-left">
+                        <div key={idx} className="my-6 overflow-x-auto max-w-full rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)]">
+                            <table className="min-w-[440px] w-full border-collapse text-left">
                                 <thead className="bg-[var(--muted-bg)]/60">
                                     <tr>
                                         {block.headers.map((header, hIdx) => (
@@ -515,7 +515,7 @@ export default function BlogDetail() {
 
             <main className="flex-grow pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-10">
                 {/* Breadcrumbs */}
-                <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--foreground-muted)] overflow-x-auto py-1">
+                <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--foreground-muted)] overflow-x-auto no-scrollbar py-1">
                     <Link to="/" className="hover:text-[var(--foreground)] transition-colors shrink-0">Home</Link>
                     <ChevronRight size={12} className="shrink-0" />
                     <Link to="/blog" className="hover:text-[var(--foreground)] transition-colors shrink-0">Blog</Link>
@@ -547,25 +547,25 @@ export default function BlogDetail() {
                     </div>
 
                     {/* Single Meaningful H1 Heading */}
-                    <h1 className="text-3xl sm:text-5xl font-black text-[var(--foreground)] tracking-tight leading-tight">
+                    <h1 className="text-2xl xs:text-3xl sm:text-5xl font-black text-[var(--foreground)] tracking-tight leading-tight">
                         {decodeHtmlEntities(activeArticle.title)}
                     </h1>
 
-                    <p className="text-base sm:text-lg text-[var(--foreground-muted)] leading-relaxed">
+                    <p className="text-sm xs:text-base sm:text-lg text-[var(--foreground-muted)] leading-relaxed">
                         {decodeHtmlEntities(activeArticle.excerpt)}
                     </p>
 
                     {/* Author & Share Bar */}
                     <div className="pt-4 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-4">
-                        <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-[#193D35] text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                        <div className="flex items-center gap-3 min-w-0">
+                            <div className="w-10 h-10 rounded-full bg-[#193D35] text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">
                                 {activeArticle.authorAvatar || 'HB'}
                             </div>
-                            <div>
-                                <p className="text-xs font-bold text-[var(--foreground)]">{activeArticle.authorName || 'Hangbug Editorial Team'}</p>
-                                <div className="flex items-center gap-2 text-[11px] text-[var(--foreground-muted)]">
+                            <div className="min-w-0">
+                                <p className="text-xs font-bold text-[var(--foreground)] truncate">{activeArticle.authorName || 'Hangbug Editorial Team'}</p>
+                                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[var(--foreground-muted)]">
                                     <span>{activeArticle.authorRole || 'Technical Educators'}</span>
-                                    <span>•</span>
+                                    <span className="hidden xs:inline">•</span>
                                     <div className="flex items-center gap-1">
                                         <Calendar size={11} />
                                         <time dateTime={datePublishedIso}>{formatDate(activeArticle.publishedAt)}</time>
@@ -578,7 +578,7 @@ export default function BlogDetail() {
                         <div className="flex items-center gap-2">
                             <button
                                 onClick={handleCopyShareLink}
-                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] hover:border-[#193D35] text-xs font-semibold text-[var(--foreground)] transition-all shadow-xs"
+                                className="min-h-10 flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] hover:border-[#193D35] text-xs font-semibold text-[var(--foreground)] transition-all shadow-xs cursor-pointer"
                             >
                                 {copiedShare ? (
                                     <>
@@ -597,7 +597,7 @@ export default function BlogDetail() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Share on Twitter"
-                                className="p-2 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] hover:border-[#193D35] text-[var(--foreground-muted)] hover:text-[#193D35] transition-all"
+                                className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] hover:border-[#193D35] text-[var(--foreground-muted)] hover:text-[#193D35] transition-all"
                             >
                                 <Twitter size={14} />
                             </a>
@@ -606,7 +606,7 @@ export default function BlogDetail() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Share on LinkedIn"
-                                className="p-2 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] hover:border-[#193D35] text-[var(--foreground-muted)] hover:text-[#193D35] transition-all"
+                                className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] hover:border-[#193D35] text-[var(--foreground-muted)] hover:text-[#193D35] transition-all"
                             >
                                 <Linkedin size={14} />
                             </a>
@@ -702,7 +702,7 @@ export default function BlogDetail() {
                             </Link>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             {relatedArticles.map((rel) => (
                                 <Link
                                     key={rel.id || rel.slug}

@@ -271,14 +271,14 @@ export default function BlogList() {
 
             <main className="flex-grow pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-12">
                 {/* Hero Header */}
-                <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#193D35]/15 via-[var(--card-bg)] to-[var(--muted-bg)] border border-[var(--card-border)] p-8 sm:p-12 shadow-sm">
+                <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#193D35]/15 via-[var(--card-bg)] to-[var(--muted-bg)] border border-[var(--card-border)] p-5 xs:p-7 sm:p-12 shadow-sm">
                     <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 rounded-full bg-[#193D35]/10 blur-3xl pointer-events-none" />
                     <div className="relative z-10 max-w-3xl space-y-4">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#193D35]/10 text-[#193D35] dark:text-emerald-400 border border-[#193D35]/20">
                             <Sparkles size={14} />
                             <span>Hangbug Educational Blog &amp; Guides</span>
                         </div>
-                        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-[var(--foreground)] leading-tight">
+                        <h1 className="text-2xl xs:text-3xl sm:text-5xl font-black tracking-tight text-[var(--foreground)] leading-tight">
                             Learn Programming <span className="text-[#193D35] dark:text-emerald-400">Step by Step</span>{' '}
                             <span className="block sm:inline text-xl sm:text-3xl font-bold text-[var(--foreground-muted)]">— Tutorials &amp; Coding Guides</span>
                         </h1>
@@ -568,7 +568,7 @@ export default function BlogList() {
 
                     {/* Pagination */}
                     {totalPages > 1 && (
-                        <nav aria-label="Blog pagination" className="pt-6 flex items-center justify-center gap-2">
+                        <nav aria-label="Blog pagination" className="pt-6 flex flex-wrap items-center justify-center gap-2">
                             <button
                                 onClick={() => handlePageChange(currentPage - 1)}
                                 disabled={currentPage <= 1}
@@ -607,7 +607,7 @@ export default function BlogList() {
                 </section>
 
                 {/* Practical Skill Assessment CTA */}
-                <section className="rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-emerald-500/30 p-8 sm:p-10 text-white shadow-xl">
+                <section className="rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-emerald-500/30 p-5 xs:p-7 sm:p-10 text-white shadow-xl">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                         <div className="lg:col-span-8 space-y-3">
                             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">

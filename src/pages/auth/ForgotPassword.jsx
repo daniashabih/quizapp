@@ -95,11 +95,11 @@ export default function ForgotPassword() {
                         <ArrowLeft size={15} /> Back to Login
                     </Link>
 
-                    <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-6 sm:p-8 shadow-lg">
+                    <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 shadow-lg">
                         {/* Brand Icon & Heading */}
                         <div className="text-center mb-6">
                             <BrandLogo variant="mark" size="md" className="mx-auto mb-3" />
-                            <h1 className="text-2xl sm:text-3xl font-display font-bold text-[var(--foreground)] mb-1">
+                            <h1 className="text-xl xs:text-2xl sm:text-3xl font-display font-bold text-[var(--foreground)] mb-1">
                                 Reset Access to Your HangBug Account
                             </h1>
                             <p className="text-xs sm:text-sm text-[var(--foreground-secondary)] max-w-xs mx-auto">
@@ -135,7 +135,7 @@ export default function ForgotPassword() {
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="btn-primary w-full justify-center py-2.5 text-xs sm:text-sm flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                                    className="btn-primary w-full justify-center py-2.5 min-h-11 text-xs sm:text-sm flex items-center gap-2 cursor-pointer disabled:opacity-50"
                                 >
                                     {loading ? (
                                         <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin" />
@@ -153,7 +153,7 @@ export default function ForgotPassword() {
                                 </div>
                                 <h2 className="text-lg font-display font-bold text-[var(--foreground)] mb-1">Check your inbox</h2>
                                 <p className="text-xs text-[var(--foreground-secondary)] mb-4 leading-relaxed">
-                                    If an account is associated with <strong className="text-[var(--foreground)]">{email}</strong>, you will receive a secure password reset link valid for 30 minutes.
+                                    If an account is associated with <strong className="text-[var(--foreground)] break-all">{email}</strong>, you will receive a secure password reset link valid for 30 minutes.
                                 </p>
 
                                 <div className="space-y-3">

@@ -18,7 +18,7 @@ export default function NotFound() {
             <Navbar />
 
             <main className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full flex flex-col items-center justify-center text-center">
-                <div className="w-full max-w-lg bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-8 sm:p-12 shadow-sm space-y-6">
+                <div className="w-full max-w-lg bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-5 xs:p-8 sm:p-12 shadow-sm space-y-6">
                     {/* Badge */}
                     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-bold border border-red-500/20">
                         <Compass size={14} className="animate-spin text-red-500" style={{ animationDuration: '6s' }} />
@@ -55,7 +55,7 @@ export default function NotFound() {
                     </div>
 
                     {/* Help hint */}
-                    <div className="pt-4 border-t border-[var(--card-border)] flex items-center justify-center gap-4 text-xs text-[var(--foreground-muted)]">
+                    <div className="pt-4 border-t border-[var(--card-border)] flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[var(--foreground-muted)]">
                         <Link to="/games" className="inline-flex items-center gap-1.5 hover:text-[#193D35] dark:hover:text-emerald-400 transition-colors">
                             <Gamepad2 size={14} /> Play Coding Games
                         </Link>

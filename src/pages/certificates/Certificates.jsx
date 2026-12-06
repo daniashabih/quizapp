@@ -125,22 +125,22 @@ export default function Certificates() {
                 </Link>
             </div>
 
-            <div className="grid grid-cols-3 gap-4">
-                <div className="card p-5 rounded-2xl text-center">
+            <div className="grid grid-cols-1 xs:grid-cols-3 gap-3 sm:gap-4">
+                <div className="card p-4 sm:p-5 rounded-2xl text-center">
                     <div className="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-300 flex items-center justify-center mx-auto mb-2">
                         <Award size={18} className="text-black" />
                     </div>
                     <p className="text-2xl font-display font-bold text-[var(--foreground)]">{earnedCount}</p>
                     <p className="text-[10px] font-semibold text-[var(--foreground-muted)] uppercase tracking-wider">Earned</p>
                 </div>
-                <div className="card p-5 rounded-2xl text-center">
+                <div className="card p-4 sm:p-5 rounded-2xl text-center">
                     <div className="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-300 flex items-center justify-center mx-auto mb-2">
                         <Lock size={18} className="text-black" />
                     </div>
                     <p className="text-2xl font-display font-bold text-[var(--foreground)]">{availableTracks.length}</p>
                     <p className="text-[10px] font-semibold text-[var(--foreground-muted)] uppercase tracking-wider">Available Tracks</p>
                 </div>
-                <div className="card p-5 rounded-2xl text-center">
+                <div className="card p-4 sm:p-5 rounded-2xl text-center">
                     <div className="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-300 flex items-center justify-center mx-auto mb-2">
                         <FileText size={18} className="text-black" />
                     </div>
@@ -162,23 +162,23 @@ export default function Certificates() {
 
             <div className="grid gap-4">
                 {filtered.map((cert) => (
-                    <div key={cert.id} className={`card p-5 lg:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-md transition-all group ${cert.issued ? '' : 'opacity-60'}`}>
-                        <div className="flex items-center gap-4">
-                            <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-lg ${
+                    <div key={cert.id} className={`card p-4 sm:p-5 lg:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-md transition-all group ${cert.issued ? '' : 'opacity-60'}`}>
+                        <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                            <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-xl sm:text-2xl shadow-lg shrink-0 ${
                                 cert.issued
                                     ? 'bg-black text-white border border-black'
                                     : 'bg-[var(--muted-bg)] border border-[var(--card-border)] text-black'
                             }`}>
                                 {cert.issued ? '🏆' : '🔒'}
                             </div>
-                            <div>
+                            <div className="min-w-0">
                                 <div className="flex items-center gap-2">
-                                    <h3 className="text-lg font-bold text-[var(--foreground)]">{cert.tech || cert.category}</h3>
+                                    <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)] break-words">{cert.tech || cert.category}</h3>
                                     {cert.issued && (
-                                        <CheckCircle2 size={14} className="text-black" />
+                                        <CheckCircle2 size={14} className="text-black shrink-0" />
                                     )}
                                 </div>
-                                <div className="flex items-center gap-3 mt-1">
+                                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1">
                                     <span className="text-xs text-[var(--foreground-muted)]">{cert.issued ? 'Certified' : 'Available Track'}</span>
                                     {cert.issued && (
                                         <>
@@ -192,7 +192,7 @@ export default function Certificates() {
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
                             {cert.issued ? (
                                 <>
                                     <Link

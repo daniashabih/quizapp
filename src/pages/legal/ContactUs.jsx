@@ -88,11 +88,11 @@ export default function ContactUs() {
                 </div>
 
                 {/* Header */}
-                <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 mb-8 shadow-sm text-center">
+                <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-5 sm:p-10 mb-8 shadow-sm text-center">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3E5C5] text-[#193D35] text-xs font-bold border border-[#E2D0A6] mb-4">
                         <Mail size={14} /> Support &amp; Inquiries
                     </div>
-                    <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight mb-2">
+                    <h1 className="text-2xl xs:text-3xl sm:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight mb-2">
                         Get in Touch with the Hangbug Support Team
                     </h1>
                     <p className="text-xs sm:text-sm text-[var(--foreground-muted)] max-w-lg mx-auto">
@@ -150,7 +150,7 @@ export default function ContactUs() {
 
                     {/* Right: Contact Form */}
                     <div className="lg:col-span-7">
-                        <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-6 sm:p-8 shadow-sm">
+                        <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 shadow-sm">
                             {submitted ? (
                                 <div role="status" aria-live="polite" className="py-12 text-center space-y-4">
                                     <div className="w-14 h-14 rounded-full bg-[#193D35] text-white flex items-center justify-center mx-auto">
@@ -158,12 +158,12 @@ export default function ContactUs() {
                                     </div>
                                     <h3 className="text-xl font-display font-bold text-[var(--foreground)]">Message Submitted</h3>
                                     <p className="text-xs sm:text-sm text-[var(--foreground-muted)] max-w-sm mx-auto">
-                                        Thank you for reaching out. Your message was accepted for delivery to Hangbug support, who can reply to <strong>{form.email}</strong>.
+                                        Thank you for reaching out. Your message was accepted for delivery to Hangbug support, who can reply to <strong className="break-all">{form.email}</strong>.
                                     </p>
                                     <button
                                         type="button"
                                         onClick={() => { setSubmitted(false); setErrorMessage(''); setForm({ name: '', email: '', subject: '', message: '', website: '' }); }}
-                                        className="btn-secondary text-xs py-2 px-4 rounded-xl mt-4"
+                                        className="btn-secondary text-xs py-2.5 min-h-10 px-4 rounded-xl mt-4"
                                     >
                                         Send Another Message
                                     </button>
@@ -200,7 +200,7 @@ export default function ContactUs() {
                                                 placeholder="Jane Doe"
                                                 value={form.name}
                                                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                                                className="input-field text-xs py-2.5"
+                                                className="input-field text-base sm:text-xs py-2.5"
                                             />
                                         </div>
                                         <div>
@@ -216,7 +216,7 @@ export default function ContactUs() {
                                                 placeholder="jane@example.com"
                                                 value={form.email}
                                                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                                                className="input-field text-xs py-2.5"
+                                                className="input-field text-base sm:text-xs py-2.5"
                                             />
                                         </div>
                                     </div>
@@ -232,7 +232,7 @@ export default function ContactUs() {
                                             placeholder="Question regarding certificates, quiz session, etc."
                                             value={form.subject}
                                             onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                                            className="input-field text-xs py-2.5"
+                                            className="input-field text-base sm:text-xs py-2.5"
                                         />
                                     </div>
 
@@ -249,7 +249,7 @@ export default function ContactUs() {
                                             placeholder="Write your message here..."
                                             value={form.message}
                                             onChange={(e) => setForm({ ...form, message: e.target.value })}
-                                            className="input-field text-xs py-2.5 resize-none"
+                                            className="input-field text-base sm:text-xs py-2.5 resize-none"
                                         />
                                     </div>
 
@@ -262,7 +262,7 @@ export default function ContactUs() {
                                     <button
                                         type="submit"
                                         disabled={sending}
-                                        className="btn-primary w-full justify-center text-xs py-3 rounded-xl shadow-md cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                                        className="btn-primary w-full justify-center text-xs py-3 min-h-11 rounded-xl shadow-md cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                                     >
                                         <Send size={14} /> {sending ? 'Sending...' : 'Send Message'}
                                     </button>

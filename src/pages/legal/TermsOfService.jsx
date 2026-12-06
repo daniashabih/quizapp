@@ -35,11 +35,11 @@ export default function TermsOfService() {
                 </div>
 
                 {/* Header */}
-                <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 mb-8 shadow-sm">
+                <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-5 sm:p-10 mb-8 shadow-sm">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3E5C5] text-[#193D35] text-xs font-bold border border-[#E2D0A6] mb-4">
                         <Scale size={14} /> Legal Agreement
                     </div>
-                    <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight mb-2">
+                    <h1 className="text-2xl xs:text-3xl sm:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight mb-2">
                         Hangbug Platform Terms and Conditions of Service
                     </h1>
                     <p className="text-xs sm:text-sm text-[var(--foreground-muted)]">
@@ -49,12 +49,12 @@ export default function TermsOfService() {
 
                 {/* Terms Body */}
                 <div className="space-y-8 text-sm leading-relaxed text-[var(--foreground)]">
-                    <section className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-6 sm:p-8 space-y-3">
+                    <section className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 space-y-3">
                         <h2 className="text-lg font-display font-bold flex items-center gap-2 text-[var(--foreground)]">
-                            <FileText size={18} className="text-[#193D35]" /> 1. Agreement to Terms
+                            <FileText size={18} className="text-[#193D35] shrink-0" /> 1. Agreement to Terms
                         </h2>
-                        <p className="text-[var(--foreground-muted)]">
-                            By accessing or using Hangbug (<a href="https://www.hangbug.com/" className="text-[#193D35] font-semibold underline">https://www.hangbug.com/</a>), you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you may not access or use the platform.
+                        <p className="text-[var(--foreground-muted)] break-words">
+                            By accessing or using Hangbug (<a href="https://www.hangbug.com/" className="text-[#193D35] font-semibold underline break-all">https://www.hangbug.com/</a>), you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you may not access or use the platform.
                         </p>
                     </section>
 

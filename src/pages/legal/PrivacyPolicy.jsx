@@ -61,11 +61,11 @@ export default function PrivacyPolicy() {
                 </div>
 
                 {/* Document Header */}
-                <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 mb-8 shadow-sm">
+                <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-5 sm:p-10 mb-8 shadow-sm">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3E5C5] text-[#193D35] text-xs font-bold border border-[#E2D0A6] mb-4">
                         <ShieldCheck size={14} /> Official Policy
                     </div>
-                    <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight mb-2">
+                    <h1 className="text-2xl xs:text-3xl sm:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight mb-2">
                         Hangbug Privacy Policy &amp; Personal Data Protection
                     </h1>
                     <p className="text-xs sm:text-sm text-[var(--foreground-muted)] mb-4">
@@ -510,8 +510,8 @@ export default function PrivacyPolicy() {
                                     <li>Scroll to the <strong>"Delete Account"</strong> danger zone.</li>
                                     <li>Click <strong>"Delete My Account"</strong> and confirm your choice.</li>
                                 </ol>
-                                <p className="text-[11px] text-[var(--foreground-muted)] italic">
-                                    This immediately triggers our automated deletion API endpoint (<code className="px-1 py-0.5 rounded bg-gray-200 dark:bg-gray-800 text-[10px]">DELETE /api/auth/delete-account</code>) and logs you out.
+                                <p className="text-[11px] text-[var(--foreground-muted)] italic break-words">
+                                    This immediately triggers our automated deletion API endpoint (<code className="px-1 py-0.5 rounded bg-gray-200 dark:bg-gray-800 text-[10px] break-all">DELETE /api/auth/delete-account</code>) and logs you out.
                                 </p>
                             </div>
 
