@@ -49,6 +49,9 @@ const CATEGORY_NAME_TO_SLUG = {
     'express.js': 'nodejs',
     'excel': 'excel',
     'power bi': 'power-bi',
+    'c#': 'csharp',
+    'csharp': 'csharp',
+    'c sharp': 'csharp',
     'programming fundamentals': 'programming-fundamentals'
 };
 

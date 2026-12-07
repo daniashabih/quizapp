@@ -1040,16 +1040,91 @@ let memScores = [];
 let memProgress = {}; // key: `${userId}_${gameSlug}`
 let memFavorites = {}; // key: `${userId}_${gameSlug}`
 let memActiveProgress = {}; // key: `${userId}_${gameSlug}`
+let hasSyncedInitialGames = false;
+let initialGamesSyncPromise = null;
+
+function isCSharpGameQuery(query) {
+    const q = String(query || '').toLowerCase().trim();
+    if (!q) return false;
+    return ['c#', 'csharp', 'c sharp', 'c-sharp', 'dotnet', '.net'].some(
+        alias => alias === q || (q.length >= 2 && alias.includes(q))
+    );
+}
+
+/**
+ * Ensure built-in games added after initial DB seeding (such as C# games and
+ * Complete the Code) are synced into MongoDB without overwriting existing rows.
+ */
+async function ensureMissingInitialGames() {
+    if (hasSyncedInitialGames) {
+        return { synced: true, existingSlugs: null };
+    }
+    if (initialGamesSyncPromise) {
+        return initialGamesSyncPromise;
+    }
+
+    initialGamesSyncPromise = (async () => {
+        const existingGames = await prisma.game.findMany({
+            select: { slug: true }
+        });
+        const existingSlugs = new Set(existingGames.map(g => g.slug));
+
+        for (const g of INITIAL_GAMES) {
+            if (!existingSlugs.has(g.slug)) {
+                try {
+                    await prisma.game.upsert({
+                        where: { slug: g.slug },
+                        update: {},
+                        create: {
+                            slug: g.slug,
+                            title: g.title,
+                            category: g.category,
+                            difficulty: g.difficulty || 'All Levels',
+                            badge: g.badge,
+                            cardSize: g.cardSize,
+                            rating: g.rating,
+                            playsCount: g.playsCount,
+                            order: g.order,
+                            isPublished: g.isPublished,
+                            isFeatured: g.isFeatured,
+                            thumbnail: g.thumbnail,
+                            description: g.description,
+                            instructions: g.instructions,
+                            supportedTechnologies: Array.isArray(g.supportedTechnologies) ? g.supportedTechnologies : []
+                        }
+                    });
+                    existingSlugs.add(g.slug);
+                } catch {
+                    // Skip individual write errors so remaining games still sync
+                }
+            }
+        }
+
+        if (existingGames.length > 0 || existingSlugs.size >= INITIAL_GAMES.length) {
+            hasSyncedInitialGames = true;
+        }
+        return { synced: true, existingSlugs };
+    })().finally(() => {
+        initialGamesSyncPromise = null;
+    });
+
+    return initialGamesSyncPromise;
+}
 
 const GameModel = {
     INITIAL_GAMES,
     INITIAL_CHALLENGES,
+    _resetSyncState: () => {
+        hasSyncedInitialGames = false;
+        initialGamesSyncPromise = null;
+    },
 
     /**
      * Get all games with optional filtering
      */
     getAll: async ({ category, search, difficulty, technology, isPublished, isFeatured, userId } = {}) => {
         try {
+            const syncInfo = await ensureMissingInitialGames().catch(() => ({ synced: false, existingSlugs: null }));
             const where = {};
             if (isPublished !== undefined) {
                 where.isPublished = Boolean(isPublished);
@@ -1087,7 +1162,8 @@ const GameModel = {
                             isFeatured: g.isFeatured,
                             thumbnail: g.thumbnail,
                             description: g.description,
-                            instructions: g.instructions
+                            instructions: g.instructions,
+                            supportedTechnologies: Array.isArray(g.supportedTechnologies) ? g.supportedTechnologies : []
                         }))
                     });
                     games = await prisma.game.findMany({
@@ -1100,10 +1176,34 @@ const GameModel = {
             }
 
             if (games && games.length > 0) {
+                const existingSlugs = syncInfo?.existingSlugs;
+                if (existingSlugs) {
+                    const returnedSlugs = new Set(games.map(g => g.slug));
+                    let addedFallback = false;
+                    for (const builtIn of INITIAL_GAMES) {
+                        if (returnedSlugs.has(builtIn.slug) || existingSlugs.has(builtIn.slug)) continue;
+                        if (isPublished !== undefined && Boolean(builtIn.isPublished) !== Boolean(isPublished)) continue;
+                        if (isFeatured !== undefined && Boolean(builtIn.isFeatured) !== Boolean(isFeatured)) continue;
+                        if (category && category !== 'All Games' && category !== 'All') {
+                            const catNorm = category.toLowerCase().replace(' games', '');
+                            if (!builtIn.category.toLowerCase().includes(catNorm)) continue;
+                        }
+                        if (difficulty && difficulty !== 'All Levels') {
+                            if ((builtIn.difficulty || '').toLowerCase() !== difficulty.toLowerCase()) continue;
+                        }
+                        games.push({ ...builtIn });
+                        addedFallback = true;
+                    }
+                    if (addedFallback) {
+                        games.sort((a, b) => (a.order || 0) - (b.order || 0));
+                    }
+                }
+
                 // Technology filter if requested
                 if (technology && technology !== 'all' && technology !== 'All Technologies') {
                     const cleanTech = String(technology).toLowerCase().trim();
-                    const techItem = TechnologyModel.INITIAL_TECHNOLOGIES.find(t => t.slug === cleanTech);
+                    const dbTechItem = await TechnologyModel.getTechnologyBySlug(cleanTech).catch(() => null);
+                    const techItem = dbTechItem || TechnologyModel.INITIAL_TECHNOLOGIES.find(t => t.slug === cleanTech);
                     if (techItem && Array.isArray(techItem.supportedGames) && techItem.supportedGames.length > 0) {
                         games = games.filter(g => techItem.supportedGames.includes(g.slug));
                     }
@@ -1143,7 +1243,7 @@ const GameModel = {
 
                 if (search) {
                     const q = search.toLowerCase().trim();
-                    const isCSharpSearch = q === 'c#' || q === 'csharp' || q === 'c sharp';
+                    const isCSharpSearch = isCSharpGameQuery(q);
                     const csharpSupported = TechnologyModel.INITIAL_TECHNOLOGIES.find(t => t.slug === 'csharp')?.supportedGames || [];
                     games = games.filter(g =>
                         g.title.toLowerCase().includes(q) ||
@@ -1187,7 +1287,7 @@ const GameModel = {
         }
         if (search) {
             const q = search.toLowerCase().trim();
-            const isCSharpSearch = q === 'c#' || q === 'csharp' || q === 'c sharp';
+            const isCSharpSearch = isCSharpGameQuery(q);
             const csharpSupported = TechnologyModel.INITIAL_TECHNOLOGIES.find(t => t.slug === 'csharp')?.supportedGames || [];
             games = games.filter(g =>
                 g.title.toLowerCase().includes(q) ||
@@ -2127,40 +2227,42 @@ const GameModel = {
 
         try {
             for (const g of INITIAL_GAMES) {
-                await prisma.game.upsert({
-                    where: { slug: g.slug },
-                    update: {
-                        title: g.title,
-                        category: g.category,
-                        difficulty: g.difficulty || 'All Levels',
-                        badge: g.badge,
-                        cardSize: g.cardSize,
-                        rating: g.rating,
-                        playsCount: g.playsCount,
-                        order: g.order,
-                        isPublished: g.isPublished,
-                        isFeatured: g.isFeatured,
-                        thumbnail: g.thumbnail,
-                        description: g.description,
-                        instructions: g.instructions
-                    },
-                    create: {
-                        slug: g.slug,
-                        title: g.title,
-                        category: g.category,
-                        difficulty: g.difficulty || 'All Levels',
-                        badge: g.badge,
-                        cardSize: g.cardSize,
-                        rating: g.rating,
-                        playsCount: g.playsCount,
-                        order: g.order,
-                        isPublished: g.isPublished,
-                        isFeatured: g.isFeatured,
-                        thumbnail: g.thumbnail,
-                        description: g.description,
-                        instructions: g.instructions
-                    }
-                });
+                    await prisma.game.upsert({
+                        where: { slug: g.slug },
+                        update: {
+                            title: g.title,
+                            category: g.category,
+                            difficulty: g.difficulty || 'All Levels',
+                            badge: g.badge,
+                            cardSize: g.cardSize,
+                            rating: g.rating,
+                            playsCount: g.playsCount,
+                            order: g.order,
+                            isPublished: g.isPublished,
+                            isFeatured: g.isFeatured,
+                            thumbnail: g.thumbnail,
+                            description: g.description,
+                            instructions: g.instructions,
+                            supportedTechnologies: Array.isArray(g.supportedTechnologies) ? g.supportedTechnologies : []
+                        },
+                        create: {
+                            slug: g.slug,
+                            title: g.title,
+                            category: g.category,
+                            difficulty: g.difficulty || 'All Levels',
+                            badge: g.badge,
+                            cardSize: g.cardSize,
+                            rating: g.rating,
+                            playsCount: g.playsCount,
+                            order: g.order,
+                            isPublished: g.isPublished,
+                            isFeatured: g.isFeatured,
+                            thumbnail: g.thumbnail,
+                            description: g.description,
+                            instructions: g.instructions,
+                            supportedTechnologies: Array.isArray(g.supportedTechnologies) ? g.supportedTechnologies : []
+                        }
+                    });
             }
         } catch {
             // DB fallback
