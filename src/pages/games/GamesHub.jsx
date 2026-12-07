@@ -485,11 +485,11 @@ export const GamesHub = () => {
                                     C# Interactive Coding & Complete the Code Game
                                 </h2>
                                 <p className="text-xs sm:text-sm text-purple-200/90 leading-relaxed">
-                                    Test your C# mastery across 100+ challenges from beginner variables to advanced LINQ, collections, delegates, and modern OOP. Play our flagship Complete the Code game with interactive blanks!
+                                    Test your C# mastery across 140+ challenges from beginner variables to advanced LINQ, collections, delegates, and modern OOP. Play our flagship Complete the Code game with interactive blanks!
                                 </p>
                                 <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
                                     <span className="px-2.5 py-1 rounded-lg bg-white/10 text-purple-200 border border-white/10">
-                                        105+ Unique Challenges
+                                        140+ Unique Challenges
                                     </span>
                                     <span className="px-2.5 py-1 rounded-lg bg-white/10 text-purple-200 border border-white/10">
                                         Beginner • Intermediate • Advanced

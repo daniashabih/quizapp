@@ -1171,7 +1171,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
                                           ),
                                           const SizedBox(height: 10),
                                           const Text(
-                                            'Master C# syntax and OOP through 100+ code completion challenges across Beginner, Intermediate, and Advanced levels.',
+                                            'Master C# syntax and OOP through 140+ code completion challenges across Beginner, Intermediate, and Advanced levels.',
                                             style: TextStyle(color: Color(0xFFE9D5FF), fontSize: 12, height: 1.4),
                                           ),
                                           const SizedBox(height: 12),
