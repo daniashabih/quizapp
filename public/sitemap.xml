@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://www.hangbug.com/technologies</loc>
-    <lastmod>2026-12-02T07:35:13.491Z</lastmod>
+    <lastmod>2026-12-07T11:03:51.309Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://www.hangbug.com/technologies/laravel</loc>
-    <lastmod>2026-11-19T13:59:34.231Z</lastmod>
+    <lastmod>2026-12-07T10:58:22.887Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -116,7 +116,7 @@
   </url>
   <url>
     <loc>https://www.hangbug.com/technologies/python</loc>
-    <lastmod>2026-08-18T11:28:57.074Z</lastmod>
+    <lastmod>2026-12-07T11:03:51.309Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -165,6 +165,96 @@
   <url>
     <loc>https://www.hangbug.com/technologies/power-bi</loc>
     <lastmod>2026-09-28T14:27:15.735Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/css</loc>
+    <lastmod>2026-12-07T10:58:19.025Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/flutter</loc>
+    <lastmod>2026-12-07T10:58:19.920Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/programming-fundamentals</loc>
+    <lastmod>2026-12-07T10:58:22.032Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/typescript</loc>
+    <lastmod>2026-12-07T10:58:21.053Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/nextjs</loc>
+    <lastmod>2026-12-07T10:58:20.932Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/docker</loc>
+    <lastmod>2026-12-07T10:58:19.891Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/sql</loc>
+    <lastmod>2026-12-07T10:58:20.960Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/tailwindcss</loc>
+    <lastmod>2026-12-07T10:58:21.022Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/git</loc>
+    <lastmod>2026-12-07T10:58:19.947Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/github</loc>
+    <lastmod>2026-12-07T10:58:19.975Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/angular</loc>
+    <lastmod>2026-12-07T10:58:18.959Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/vue</loc>
+    <lastmod>2026-12-07T10:58:21.923Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/django</loc>
+    <lastmod>2026-12-07T10:58:19.051Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/bootstrap</loc>
+    <lastmod>2026-12-07T10:58:18.997Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hangbug.com/technologies/wordpress</loc>
+    <lastmod>2026-12-07T10:58:21.973Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

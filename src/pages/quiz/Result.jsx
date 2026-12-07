@@ -205,36 +205,30 @@ export default function Result() {
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-1 xs:grid-cols-2 gap-2.5">
-                                <Link to="/quiz/start" state={{ category, language: category, session }} className="btn-primary min-h-11 justify-center py-2.5 text-xs sm:text-sm">
-                                    <RotateCcw size={14} /> Retry {assessmentLabel}
-                                </Link>
-                                <Link to="/technologies" className="btn-secondary min-h-11 justify-center py-2.5 text-xs sm:text-sm">
-                                    <Home size={14} /> Select Session
-                                </Link>
-                            </div>
-                            {/* Certificate Callout */}
-                            <div className="p-4 rounded-2xl bg-[#F3E5C5]/60 dark:bg-[#D19A45]/15 border border-[#D19A45]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div className="flex items-start gap-2.5">
-                                    <Award size={20} className="text-[#193D35] dark:text-[#F3E5C5] shrink-0 mt-0.5" aria-hidden="true" />
-                                    <div>
-                                        <p className="text-xs font-extrabold text-[var(--foreground)]">Score-Based Certificate Unlocked!</p>
-                                        <p className="text-[11px] text-[var(--foreground-muted)]">View, print PDF, or share your verified credential on LinkedIn.</p>
+                            {/* Certificate Callout or Honest Progress Hint */}
+                            {passed && certificateId ? (
+                                <div className="p-4 rounded-2xl bg-[#F3E5C5]/60 dark:bg-[#D19A45]/15 border border-[#D19A45]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div className="flex items-start gap-2.5">
+                                        <Award size={20} className="text-[#193D35] dark:text-[#F3E5C5] shrink-0 mt-0.5" aria-hidden="true" />
+                                        <div>
+                                            <p className="text-xs font-extrabold text-[var(--foreground)]">Score-Based Certificate Unlocked!</p>
+                                            <p className="text-[11px] text-[var(--foreground-muted)]">View, print PDF, or share your verified credential on LinkedIn.</p>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="flex items-center gap-2 shrink-0">
-                                    <Link
-                                        to={`/certificate/view?id=${encodeURIComponent(certificateId)}`}
-                                        className="btn-primary min-h-[40px] px-3.5 py-2 text-xs rounded-xl"
-                                    >
-                                        <Download size={13} aria-hidden="true" /> View Certificate
-                                    </Link>
-                                    <button
-                                        type="button"
-                                        onClick={handleShareLinkedIn}
-                                        className="btn-secondary min-h-[40px] px-3 py-2 text-xs rounded-xl cursor-pointer"
-                                    >
-                                        <Linkedin size={13} aria-hidden="true" /> Share
+                                    <div className="flex items-center gap-2 shrink-0">
+                                        <Link
+                                            to={`/certificate/view?id=${encodeURIComponent(certificateId)}`}
+                                            className="btn-primary min-h-[40px] px-3.5 py-2 text-xs rounded-xl"
+                                        >
+                                            <Download size={13} aria-hidden="true" /> View Certificate
+                                        </Link>
+                                        <button
+                                            type="button"
+                                            onClick={handleShareLinkedIn}
+                                            className="btn-secondary min-h-[40px] px-3 py-2 text-xs rounded-xl cursor-pointer"
+                                        >
+                                            <Linkedin size={13} aria-hidden="true" /> Share
+                                        </button>
                                     </div>
                                 </div>
                             ) : passed && pointsShortOfCert > 0 ? (

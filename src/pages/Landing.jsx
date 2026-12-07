@@ -211,8 +211,7 @@ export default function Landing() {
                                                     <span className="truncate">{t.name}</span>
                                                     <span className="text-[10px] text-[var(--foreground-muted)] font-normal shrink-0">{t.questionCount || 0} Qs</span>
                                                 </Link>
-                                                );
-                                            })}
+                                            ))}
                                         </div>
                                     ) : (
                                         <p className="text-xs text-[var(--foreground-muted)] p-2 font-medium">No technologies match "{searchQuery}"</p>
@@ -255,7 +254,7 @@ export default function Landing() {
                             <Link to="/games" className="inline-flex min-h-[44px] items-center gap-1.5 px-3 text-xs sm:text-sm font-bold text-[#193D35] dark:text-emerald-400 hover:underline">
                                 <Gamepad2 size={15} aria-hidden="true" /> Play Coding Games
                             </Link>
-                        </div>
+                        </motion.div>
 
                         {/* Non-intrusive Resume Banner for Returning Logged-In Learners */}
                         {savedAttempts.length > 0 && (
@@ -294,6 +293,7 @@ export default function Landing() {
                             animate={{ opacity: 1 }}
                             transition={{ duration: 0.6, delay: 0.4 }}
                             className="pt-4 border-t border-[var(--card-border)] grid grid-cols-3 gap-2 sm:gap-4 max-w-lg"
+                        >
                             <div>
                                 <p className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">{activeTechs.length || 17}+</p>
                                 <p className="text-[11px] text-[var(--foreground-muted)] font-semibold">Active Tech Tracks</p>
@@ -306,7 +306,7 @@ export default function Landing() {
                                 <p className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">100%</p>
                                 <p className="text-[11px] text-[var(--foreground-muted)] font-semibold">Score-Based Evaluation</p>
                             </div>
-                        </div>
+                        </motion.div>
                     </div>
 
                     {/* Right Column: Interactive Showcase Box */}
