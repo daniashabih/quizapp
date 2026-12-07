@@ -158,8 +158,8 @@ export const GamePlayer = () => {
 
     // List of technologies that support this game (or all fallback techs)
     const supportedTechs = useMemo(() => {
-        return FALLBACK_TECHNOLOGIES.filter(t => !slug || t.supportedGames?.includes(slug));
-    }, [slug]);
+        return FALLBACK_TECHNOLOGIES.filter(t => !slug || t.supportedGames?.includes(slug) || (canonicalGameSlug && t.supportedGames?.includes(canonicalGameSlug)));
+    }, [slug, canonicalGameSlug]);
 
     const handleToggleSound = () => {
         const newMuted = gameAudio.toggleMuted();

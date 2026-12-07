@@ -644,9 +644,14 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                     .where((c) {
                       if (q.isEmpty) return true;
                       final name = c.name.toLowerCase();
+                      final slug = (c.slug ?? '').toLowerCase();
                       final isCSharpQuery =
-                          q == 'c#' || q == 'csharp' || q == 'c sharp';
-                      if (isCSharpQuery && name == 'c#') return true;
+                          q == 'c#' ||
+                          q == 'csharp' ||
+                          q == 'c sharp' ||
+                          const ['c#', 'csharp', 'c sharp', 'c-sharp', 'dotnet', '.net']
+                              .any((alias) => alias == q || (q.length >= 2 && alias.contains(q)));
+                      if (isCSharpQuery && (name == 'c#' || slug == 'csharp')) return true;
                       final isReactQuery =
                           q == 'react js' || q == 'reactjs' || q == 'react.js' || q == 'react';
                       if (isReactQuery && (name == 'react.js' || name == 'react')) return true;

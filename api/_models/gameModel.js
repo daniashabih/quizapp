@@ -1051,6 +1051,26 @@ function isCSharpGameQuery(query) {
     );
 }
 
+function buildGameCreatePayload(g) {
+    return {
+        slug: g.slug,
+        title: g.title,
+        category: g.category,
+        difficulty: g.difficulty || 'All Levels',
+        badge: g.badge,
+        cardSize: g.cardSize,
+        rating: g.rating,
+        playsCount: g.playsCount,
+        order: g.order,
+        isPublished: g.isPublished,
+        isFeatured: g.isFeatured,
+        thumbnail: g.thumbnail,
+        description: g.description,
+        instructions: g.instructions,
+        supportedTechnologies: Array.isArray(g.supportedTechnologies) ? g.supportedTechnologies : []
+    };
+}
+
 /**
  * Ensure built-in games added after initial DB seeding (such as C# games and
  * Complete the Code) are synced into MongoDB without overwriting existing rows.
@@ -1075,23 +1095,7 @@ async function ensureMissingInitialGames() {
                     await prisma.game.upsert({
                         where: { slug: g.slug },
                         update: {},
-                        create: {
-                            slug: g.slug,
-                            title: g.title,
-                            category: g.category,
-                            difficulty: g.difficulty || 'All Levels',
-                            badge: g.badge,
-                            cardSize: g.cardSize,
-                            rating: g.rating,
-                            playsCount: g.playsCount,
-                            order: g.order,
-                            isPublished: g.isPublished,
-                            isFeatured: g.isFeatured,
-                            thumbnail: g.thumbnail,
-                            description: g.description,
-                            instructions: g.instructions,
-                            supportedTechnologies: Array.isArray(g.supportedTechnologies) ? g.supportedTechnologies : []
-                        }
+                        create: buildGameCreatePayload(g)
                     });
                     existingSlugs.add(g.slug);
                 } catch {
@@ -1148,23 +1152,7 @@ const GameModel = {
             if (!games || games.length === 0) {
                 try {
                     await prisma.game.createMany({
-                        data: INITIAL_GAMES.map(g => ({
-                            slug: g.slug,
-                            title: g.title,
-                            category: g.category,
-                            difficulty: g.difficulty || 'All Levels',
-                            badge: g.badge,
-                            cardSize: g.cardSize,
-                            rating: g.rating,
-                            playsCount: g.playsCount,
-                            order: g.order,
-                            isPublished: g.isPublished,
-                            isFeatured: g.isFeatured,
-                            thumbnail: g.thumbnail,
-                            description: g.description,
-                            instructions: g.instructions,
-                            supportedTechnologies: Array.isArray(g.supportedTechnologies) ? g.supportedTechnologies : []
-                        }))
+                        data: INITIAL_GAMES.map(buildGameCreatePayload)
                     });
                     games = await prisma.game.findMany({
                         where,
@@ -1302,10 +1290,6 @@ const GameModel = {
         }
 
         if (userId) {
-            const cleanTech = (technology && technology !== 'all' && technology !== 'All Technologies')
-                ? String(technology).toLowerCase().trim()
-                : null;
-
             games = games.map(g => {
                 const progKey = `${userId}_${g.slug}`;
                 const prog = memProgress[progKey];
@@ -2227,42 +2211,13 @@ const GameModel = {
 
         try {
             for (const g of INITIAL_GAMES) {
-                    await prisma.game.upsert({
-                        where: { slug: g.slug },
-                        update: {
-                            title: g.title,
-                            category: g.category,
-                            difficulty: g.difficulty || 'All Levels',
-                            badge: g.badge,
-                            cardSize: g.cardSize,
-                            rating: g.rating,
-                            playsCount: g.playsCount,
-                            order: g.order,
-                            isPublished: g.isPublished,
-                            isFeatured: g.isFeatured,
-                            thumbnail: g.thumbnail,
-                            description: g.description,
-                            instructions: g.instructions,
-                            supportedTechnologies: Array.isArray(g.supportedTechnologies) ? g.supportedTechnologies : []
-                        },
-                        create: {
-                            slug: g.slug,
-                            title: g.title,
-                            category: g.category,
-                            difficulty: g.difficulty || 'All Levels',
-                            badge: g.badge,
-                            cardSize: g.cardSize,
-                            rating: g.rating,
-                            playsCount: g.playsCount,
-                            order: g.order,
-                            isPublished: g.isPublished,
-                            isFeatured: g.isFeatured,
-                            thumbnail: g.thumbnail,
-                            description: g.description,
-                            instructions: g.instructions,
-                            supportedTechnologies: Array.isArray(g.supportedTechnologies) ? g.supportedTechnologies : []
-                        }
-                    });
+                const payload = buildGameCreatePayload(g);
+                const { slug, ...updatePayload } = payload;
+                await prisma.game.upsert({
+                    where: { slug },
+                    update: updatePayload,
+                    create: payload
+                });
             }
         } catch {
             // DB fallback

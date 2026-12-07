@@ -71,7 +71,14 @@ const SUPPORTED_GAME_SLUGS = [
     { slug: 'code-typing', label: 'Code Typing' },
     { slug: 'syntax-typing', label: 'Syntax Typing' },
     { slug: 'error-free-typing', label: 'Error-Free Typing' },
-    { slug: 'sixty-second-challenge', label: '60s Sprint' }
+    { slug: 'sixty-second-challenge', label: '60s Sprint' },
+    { slug: 'word-rain', label: 'Word Rain' },
+    { slug: 'complete-the-code', label: 'Complete the Code' },
+    { slug: 'csharp-oop-challenge', label: 'C# OOP Challenge' },
+    { slug: 'csharp-collections-challenge', label: 'C# Collections Challenge' },
+    { slug: 'csharp-linq-challenge', label: 'C# LINQ Challenge' },
+    { slug: 'csharp-exception-handling', label: 'C# Exception Handling' },
+    { slug: 'csharp-quiz-challenge', label: 'C# Quiz Challenge' }
 ];
 
 export const AdminGamesManagement = ({ embedded = false }) => {
@@ -695,7 +702,15 @@ export const AdminGamesManagement = ({ embedded = false }) => {
 
     const filteredTechnologies = technologies.filter(t => {
         const matchesCat = techCategoryFilter === 'all' || t.categorySlug === techCategoryFilter;
-        const matchesSearch = !techSearch || t.name?.toLowerCase().includes(techSearch.toLowerCase()) || t.slug?.toLowerCase().includes(techSearch.toLowerCase());
+        const q = techSearch.trim().toLowerCase();
+        const isCSharpQuery = ['c#', 'csharp', 'c sharp', 'c-sharp', 'dotnet', '.net'].some(
+            alias => alias === q || (q.length >= 2 && alias.includes(q))
+        );
+        const matchesSearch = !q ||
+            t.name?.toLowerCase().includes(q) ||
+            t.slug?.toLowerCase().includes(q) ||
+            t.badge?.toLowerCase().includes(q) ||
+            (isCSharpQuery && (t.slug?.toLowerCase() === 'csharp' || t.name?.toLowerCase() === 'c#'));
         return matchesCat && matchesSearch;
     });
 

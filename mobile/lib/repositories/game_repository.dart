@@ -361,6 +361,7 @@ class GameRepository {
       categorySlug: 'backend-development',
       name: 'C#',
       slug: 'csharp',
+      description: 'Modern, object-oriented language for high-performance backend APIs, cloud microservices, and enterprise applications.',
       color: '#9B4993',
       icon: 'csharp',
       badge: 'Backend & .NET',
@@ -371,10 +372,38 @@ class GameRepository {
         'code-scramble',
         'missing-code',
         'logic-builder',
+        'code-puzzle',
+        'speed-typing',
+        'code-typing',
+        'syntax-typing',
+        'error-free-typing',
+        'csharp-oop-challenge',
+        'csharp-collections-challenge',
+        'csharp-linq-challenge',
+        'csharp-exception-handling',
         'csharp-quiz-challenge',
       ],
       isEnabled: true,
       order: 12,
+    ),
+    const TechnologyModel(
+      id: 'tech_devops',
+      categorySlug: 'programming-fundamentals',
+      name: 'Agile & DevOps',
+      slug: 'agile-devops',
+      description: 'Software development lifecycle, Agile methodologies (Scrum, XP, ASD, DSDM, FDD, Lean), CI/CD pipelines, automated testing, and DevOps tools.',
+      color: '#007ACC',
+      icon: 'devops',
+      badge: 'Agile & DevOps',
+      supportedGames: [
+        'speed-typing',
+        'syntax-typing',
+        'code-typing',
+        'error-free-typing',
+        'sixty-second-challenge',
+      ],
+      isEnabled: true,
+      order: 25,
     ),
   ];
 
@@ -505,8 +534,18 @@ class GameRepository {
       list = list.where((t) => t.categorySlug == categorySlug).toList();
     }
     if (search != null && search.isNotEmpty) {
-      final q = search.toLowerCase();
-      list = list.where((t) => t.name.toLowerCase().contains(q) || t.slug.toLowerCase().contains(q)).toList();
+      final q = search.toLowerCase().trim();
+      final isCSharp = const ['c#', 'csharp', 'c sharp', 'c-sharp', 'dotnet', '.net']
+          .any((alias) => alias == q || (q.length >= 2 && alias.contains(q)));
+      list = list.where((t) {
+        if (t.name.toLowerCase().contains(q) ||
+            t.slug.toLowerCase().contains(q) ||
+            t.description.toLowerCase().contains(q) ||
+            t.badge.toLowerCase().contains(q)) {
+          return true;
+        }
+        return isCSharp && (t.slug.toLowerCase() == 'csharp' || t.name.toLowerCase() == 'c#');
+      }).toList();
     }
     return list;
   }
@@ -562,7 +601,8 @@ class GameRepository {
     }
     if (search != null && search.isNotEmpty) {
       final q = search.toLowerCase().trim();
-      final isCSharp = q == 'c#' || q == 'csharp' || q == 'c sharp';
+      final isCSharp = const ['c#', 'csharp', 'c sharp', 'c-sharp', 'dotnet', '.net']
+          .any((alias) => alias == q || (q.length >= 2 && alias.contains(q)));
       list = list.where((g) {
         if (g.title.toLowerCase().contains(q) || g.description.toLowerCase().contains(q)) return true;
         if (isCSharp && (g.supportedTechnologies.contains('csharp') || g.slug.contains('csharp'))) return true;

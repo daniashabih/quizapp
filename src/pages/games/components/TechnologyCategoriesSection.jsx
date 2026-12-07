@@ -43,7 +43,8 @@ const TECH_DESCRIPTIONS = {
     'html-css': 'Unified frontend foundations blending semantic HTML structure with modern styling.',
     'full-stack': 'End-to-end engineering connecting frontend client UI, backend APIs, and databases.',
     'web-fundamentals': 'HTTP protocols, DNS, client-server lifecycle, cookies, and web standards.',
-    'csharp': 'C# programming, strong typing, LINQ expressions, OOP, and modern .NET engineering.'
+    'csharp': 'C# programming, strong typing, LINQ expressions, OOP, and modern .NET engineering.',
+    'agile-devops': 'Agile methodologies (Scrum, XP, Kanban), CI/CD pipelines, automated testing, and DevOps delivery.'
 };
 
 export const TechnologyCategoriesSection = ({
@@ -81,7 +82,9 @@ export const TechnologyCategoriesSection = ({
             }
             if (searchQuery.trim()) {
                 const q = searchQuery.toLowerCase().trim();
-                const isCSharpQuery = q === 'c#' || q === 'csharp' || q === 'c sharp';
+                const isCSharpQuery = ['c#', 'csharp', 'c sharp', 'c-sharp', 'dotnet', '.net'].some(
+                    alias => alias === q || (q.length >= 2 && alias.includes(q))
+                );
                 const matchName = (tech.name || '').toLowerCase().includes(q);
                 const matchSlug = (tech.slug || '').toLowerCase().includes(q);
                 const matchDesc = (tech.description || '').toLowerCase().includes(q);
@@ -142,9 +145,10 @@ export const TechnologyCategoriesSection = ({
     };
 
     // Description text for active technology or full catalog
+    const tracksCount = technologies.length || 25;
     const currentDescription = activeTechObj
         ? (activeTechObj.description || TECH_DESCRIPTIONS[activeTechObj.slug] || `Interactive code challenges, bug fixing, and typing practice for ${activeTechObj.name}.`)
-        : 'Explore all 14 interactive coding challenges and typing games spanning 23 frontend, backend, database, mobile, and fundamental tracks.';
+        : `Explore all ${totalGamesCount} interactive coding challenges and typing games spanning ${tracksCount} frontend, backend, database, mobile, and fundamental tracks.`;
 
     // Total available games for active tech or full catalog
     const availableGamesForSelection = activeTechObj
@@ -235,7 +239,7 @@ export const TechnologyCategoriesSection = ({
                                     <input
                                         ref={searchInputRef}
                                         type="text"
-                                        placeholder="Search 23 technologies (React, Python, SQL...)"
+                                        placeholder={`Search ${tracksCount} technologies (React, Python, C#, SQL...)`}
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
                                         className="w-full pl-9 pr-8 py-2 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] text-xs text-[var(--foreground)] placeholder-[var(--foreground-muted)] focus:outline-hidden focus:border-emerald-500 focus:bg-[var(--card-bg)] transition-all"
@@ -314,7 +318,7 @@ export const TechnologyCategoriesSection = ({
                                                         All Technologies
                                                     </div>
                                                     <div className="text-[10px] text-[var(--foreground-muted)] truncate">
-                                                        Browse all 14 coding & typing challenges
+                                                        Browse all {totalGamesCount} coding &amp; typing challenges
                                                     </div>
                                                 </div>
                                             </div>

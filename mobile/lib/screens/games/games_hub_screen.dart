@@ -56,6 +56,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
     'full-stack': 'End-to-end engineering connecting frontend UI, backend APIs, and databases.',
     'web-fundamentals': 'HTTP protocols, DNS, client-server lifecycle, cookies, and standards.',
     'csharp': 'C# programming, strong typing, LINQ expressions, OOP, and modern .NET.',
+    'agile-devops': 'Agile methodologies (Scrum, XP, Kanban), CI/CD pipelines, automated testing, and DevOps.',
   };
 
   @override
@@ -100,6 +101,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
       case 'full-stack': return 'Full';
       case 'web-fundamentals': return 'Net';
       case 'csharp': return 'C#';
+      case 'agile-devops': return '♾️';
       default: return name.isNotEmpty ? name[0] : 'T';
     }
   }
@@ -1024,7 +1026,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
                                                   Text(
                                                     activeTech != null
                                                         ? (_techDescriptions[activeTech.slug] ?? activeTech.description)
-                                                        : 'Explore all 14 coding and typing games across 23 technologies.',
+                                                        : 'Explore all ${games.length} coding and typing games across ${technologies.length} technologies.',
                                                     style: TextStyle(
                                                       fontSize: 11,
                                                       color: isDark ? Colors.white60 : Colors.black54,
@@ -1479,12 +1481,14 @@ class _TechnologyPickerSheetState extends State<_TechnologyPickerSheet> {
         return false;
       }
       if (query.isNotEmpty) {
-        final isCSharp = query == 'c#' || query == 'csharp' || query == 'c sharp';
+        final isCSharp = const ['c#', 'csharp', 'c sharp', 'c-sharp', 'dotnet', '.net']
+            .any((alias) => alias == query || (query.length >= 2 && alias.contains(query)));
         final matchName = tech.name.toLowerCase().contains(query);
         final matchSlug = tech.slug.toLowerCase().contains(query);
         final matchDesc = tech.description.toLowerCase().contains(query);
-        final matchCSharp = isCSharp && (tech.slug == 'csharp' || tech.name.toLowerCase() == 'c#');
-        if (!matchName && !matchSlug && !matchDesc && !matchCSharp) return false;
+        final matchBadge = tech.badge.toLowerCase().contains(query);
+        final matchCSharp = isCSharp && (tech.slug.toLowerCase() == 'csharp' || tech.name.toLowerCase() == 'c#');
+        if (!matchName && !matchSlug && !matchDesc && !matchBadge && !matchCSharp) return false;
       }
       return true;
     }).toList();
@@ -1540,7 +1544,7 @@ class _TechnologyPickerSheetState extends State<_TechnologyPickerSheet> {
               controller: _searchCtrl,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
-                hintText: 'Search 23 technologies (React, Python...)',
+                hintText: 'Search ${widget.technologies.length} technologies (React, Python, C#...)',
                 hintStyle: const TextStyle(fontSize: 12),
                 prefixIcon: const Icon(Icons.search_rounded, size: 20),
                 suffixIcon: _searchCtrl.text.isNotEmpty
@@ -1662,7 +1666,7 @@ class _TechnologyPickerSheetState extends State<_TechnologyPickerSheet> {
                                     style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900),
                                   ),
                                   Text(
-                                    'Browse all 14 games across all tracks',
+                                    'Browse all coding & typing games across all tracks',
                                     style: TextStyle(fontSize: 10, color: Colors.grey),
                                   ),
                                 ],
@@ -1680,6 +1684,11 @@ class _TechnologyPickerSheetState extends State<_TechnologyPickerSheet> {
                 ...filtered.map((tech) {
                   final isSelected = widget.selectedTechSlug == tech.slug;
                   final techColor = widget.parseHexColor(tech.color);
+                  final categoryName = widget.categories
+                          .where((c) => c.slug == tech.categorySlug)
+                          .firstOrNull
+                          ?.name ??
+                      tech.categorySlug;
 
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 6.0),
@@ -1720,7 +1729,7 @@ class _TechnologyPickerSheetState extends State<_TechnologyPickerSheet> {
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                   Text(
-                                    tech.categorySlug,
+                                    categoryName,
                                     style: const TextStyle(fontSize: 9, color: Colors.grey),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,

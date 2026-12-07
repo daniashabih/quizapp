@@ -454,7 +454,7 @@ export const GamesHub = () => {
                     </div>
                 ) : (
                     <div className="mb-8 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-between text-xs text-amber-600 dark:text-amber-400 flex-wrap gap-2">
-                        <span>👋 <strong>Playing in Guest Mode:</strong> All 14 games are freely playable! Sign in to record your personal best score, live WPM, and favorite games.</span>
+                        <span>👋 <strong>Playing in Guest Mode:</strong> All {games.length || FALLBACK_GAMES.length} games are freely playable! Sign in to record your personal best score, live WPM, and favorite games.</span>
                         <Link to="/login" className="px-3 py-1 rounded-lg bg-amber-500 text-stone-950 font-bold hover:bg-amber-600 transition-colors">
                             Sign In
                         </Link>
@@ -565,7 +565,7 @@ export const GamesHub = () => {
                         <input
                             type="search"
                             aria-label="Search coding and typing games"
-                            placeholder="Search 14 games, languages, skills..."
+                            placeholder={`Search ${games.length || FALLBACK_GAMES.length} games, languages, skills...`}
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             className="w-full min-h-[42px] pl-10 pr-9 py-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] text-xs text-[var(--foreground)] placeholder-[var(--foreground-muted)] focus:outline-hidden focus:border-emerald-500 transition-all"
@@ -670,7 +670,7 @@ export const GamesHub = () => {
                                 onClick={() => { setGames(FALLBACK_GAMES); setError(null); setIsOfflineMode(true); }}
                                 className="px-5 py-2.5 rounded-xl bg-[var(--muted-bg)] text-[var(--foreground)] border border-[var(--card-border)] text-xs font-bold hover:bg-[var(--hover-bg)] cursor-pointer"
                             >
-                                Play Offline Catalog (14 Games)
+                                Play Offline Catalog ({FALLBACK_GAMES.length} Games)
                             </button>
                         </div>
                     </div>

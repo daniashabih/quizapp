@@ -457,6 +457,33 @@ function matchesTechnologySearch(tech, searchQuery) {
     return false;
 }
 
+function buildCategoryPayload(cat) {
+    return {
+        name: cat.name,
+        slug: cat.slug,
+        description: cat.description,
+        icon: cat.icon,
+        order: cat.order,
+        isEnabled: cat.isEnabled
+    };
+}
+
+function buildTechnologyPayload(tech, catId) {
+    return {
+        name: tech.name,
+        slug: tech.slug,
+        categoryId: catId,
+        categorySlug: tech.categorySlug,
+        description: tech.description,
+        icon: tech.icon,
+        color: tech.color,
+        badge: tech.badge,
+        supportedGames: tech.supportedGames,
+        isEnabled: tech.isEnabled,
+        order: tech.order
+    };
+}
+
 /**
  * Ensure built-in categories and technologies added after initial DB seeding
  * (such as C# and Agile & DevOps) are synced into MongoDB without overwriting
@@ -487,14 +514,7 @@ async function ensureMissingInitialTechData() {
                 try {
                     const upsertedCat = await prisma.gameTechCategory.upsert({
                         where: { slug: cat.slug },
-                        create: {
-                            name: cat.name,
-                            slug: cat.slug,
-                            description: cat.description,
-                            icon: cat.icon,
-                            order: cat.order,
-                            isEnabled: cat.isEnabled
-                        },
+                        create: buildCategoryPayload(cat),
                         update: {}
                     });
                     catMap[cat.slug] = upsertedCat.id;
@@ -523,19 +543,7 @@ async function ensureMissingInitialTechData() {
                     try {
                         await prisma.gameTechnology.upsert({
                             where: { slug: tech.slug },
-                            create: {
-                                name: tech.name,
-                                slug: tech.slug,
-                                categoryId: catId,
-                                categorySlug: tech.categorySlug,
-                                description: tech.description,
-                                icon: tech.icon,
-                                color: tech.color,
-                                badge: tech.badge,
-                                supportedGames: tech.supportedGames,
-                                isEnabled: tech.isEnabled,
-                                order: tech.order
-                            },
+                            create: buildTechnologyPayload(tech, catId),
                             update: {}
                         });
                         existingTechSlugs.add(tech.slug);
@@ -1391,23 +1399,12 @@ const TechnologyModel = {
     seedInitialData: async () => {
         try {
             for (const cat of INITIAL_TECH_CATEGORIES) {
+                const catPayload = buildCategoryPayload(cat);
+                const { slug, ...catUpdate } = catPayload;
                 await prisma.gameTechCategory.upsert({
-                    where: { slug: cat.slug },
-                    create: {
-                        name: cat.name,
-                        slug: cat.slug,
-                        description: cat.description,
-                        icon: cat.icon,
-                        order: cat.order,
-                        isEnabled: cat.isEnabled
-                    },
-                    update: {
-                        name: cat.name,
-                        description: cat.description,
-                        icon: cat.icon,
-                        order: cat.order,
-                        isEnabled: cat.isEnabled
-                    }
+                    where: { slug },
+                    create: catPayload,
+                    update: catUpdate
                 });
             }
 
@@ -1421,33 +1418,12 @@ const TechnologyModel = {
             for (const tech of INITIAL_TECHNOLOGIES) {
                 const catId = catMap[tech.categorySlug] || (tech.categorySlug === 'programming-languages' ? catMap['programming languages'] : null);
                 if (catId) {
+                    const techPayload = buildTechnologyPayload(tech, catId);
+                    const { slug, ...techUpdate } = techPayload;
                     await prisma.gameTechnology.upsert({
-                        where: { slug: tech.slug },
-                        create: {
-                            name: tech.name,
-                            slug: tech.slug,
-                            categoryId: catId,
-                            categorySlug: tech.categorySlug,
-                            description: tech.description,
-                            icon: tech.icon,
-                            color: tech.color,
-                            badge: tech.badge,
-                            supportedGames: tech.supportedGames,
-                            isEnabled: tech.isEnabled,
-                            order: tech.order
-                        },
-                        update: {
-                            name: tech.name,
-                            categoryId: catId,
-                            categorySlug: tech.categorySlug,
-                            description: tech.description,
-                            icon: tech.icon,
-                            color: tech.color,
-                            badge: tech.badge,
-                            supportedGames: tech.supportedGames,
-                            isEnabled: tech.isEnabled,
-                            order: tech.order
-                        }
+                        where: { slug },
+                        create: techPayload,
+                        update: techUpdate
                     });
                 }
             }

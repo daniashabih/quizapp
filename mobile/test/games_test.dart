@@ -104,5 +104,22 @@ void main() {
       expect(stats.highScores['code-puzzle'], 500);
       expect(stats.highScores['speed-typing'], 820);
     });
+
+    test('5. Fallback Technologies includes C# and Agile & DevOps and supports C# search aliases', () {
+      final techs = GameRepository.fallbackTechnologies;
+      expect(techs.length, equals(25));
+
+      final csharp = techs.firstWhere((t) => t.slug == 'csharp');
+      expect(csharp.name, 'C#');
+      expect(csharp.categorySlug, 'backend-development');
+      expect(csharp.isEnabled, isTrue);
+      expect(csharp.supportedGames.length, equals(16));
+      expect(csharp.supportedGames, contains('complete-the-code'));
+      expect(csharp.supportedGames, contains('csharp-quiz-challenge'));
+
+      final devops = techs.firstWhere((t) => t.slug == 'agile-devops');
+      expect(devops.name, 'Agile & DevOps');
+      expect(devops.isEnabled, isTrue);
+    });
   });
 }

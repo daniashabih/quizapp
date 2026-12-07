@@ -49,26 +49,24 @@ test('1. Technology Categories: Returns all 7 required primary development categ
     });
 });
 
-test('2. Technologies Catalog: Returns all 24 official programming technologies across categories including C#', async () => {
+test('2. Technologies Catalog: Returns all 25 official programming technologies across categories including C#', async () => {
     const technologies = await TechnologyModel.getAllTechnologies();
     assert.ok(Array.isArray(technologies), 'Technologies must be an array');
-    assert.equal(technologies.length, 24, 'Must contain all 24 programming technologies');
+    assert.equal(technologies.length, 25, 'Must contain all 25 programming technologies');
 
     const expectedSlugs = [
         // Frontend Development
         'html', 'css', 'javascript', 'bootstrap', 'jquery', 'react',
         // Backend Development
-        'php', 'laravel', 'nodejs', 'express', 'python',
+        'php', 'laravel', 'nodejs', 'express', 'python', 'csharp',
         // Database
         'mysql', 'mongodb', 'sql',
         // Mobile Development
         'flutter', 'dart', 'android-development',
         // Programming Fundamentals
-        'programming-logic', 'oop', 'dsa',
+        'programming-logic', 'oop', 'dsa', 'agile-devops',
         // Web Development
-        'html-css', 'full-stack', 'web-fundamentals',
-        // Programming Languages
-        'csharp'
+        'html-css', 'full-stack', 'web-fundamentals'
     ];
 
     const actualSlugs = technologies.map(t => t.slug);
@@ -79,9 +77,9 @@ test('2. Technologies Catalog: Returns all 24 official programming technologies 
     const csharpTech = technologies.find(t => t.slug === 'csharp');
     assert.ok(csharpTech, 'C# technology must exist');
     assert.equal(csharpTech.name, 'C#');
-    assert.equal(csharpTech.categorySlug, 'programming-languages');
+    assert.equal(csharpTech.categorySlug, 'backend-development');
     assert.equal(csharpTech.isEnabled, true);
-    assert.equal(csharpTech.supportedGames.length, 14, 'C# must support 14 games');
+    assert.equal(csharpTech.supportedGames.length, 16, 'C# must support 16 games');
 
     technologies.forEach(tech => {
         assert.ok(tech.id, 'Technology must have an id');
@@ -113,7 +111,7 @@ test('3. Game Filtering by Technology: Technology-specific filtering restricts g
     const csharpTech = allTechs.find(t => t.slug === 'csharp');
     assert.ok(csharpTech, 'C# technology must exist');
     const csharpGames = await GameModel.getAll({ technology: 'csharp' });
-    assert.equal(csharpGames.length, 14, 'C# must return all 14 supported games');
+    assert.equal(csharpGames.length, 16, 'C# must return all 16 supported games');
     csharpGames.forEach(g => {
         assert.ok(csharpTech.supportedGames.includes(g.slug), `Game ${g.slug} must support C#`);
     });
@@ -129,7 +127,7 @@ test('3. Game Filtering by Technology: Technology-specific filtering restricts g
 
     // All technologies reset
     const allGames = await GameModel.getAll({ technology: 'all' });
-    assert.equal(allGames.length, 18, 'Technology "all" must return all 18 games');
+    assert.equal(allGames.length, 20, 'Technology "all" must return all 20 games');
 });
 
 test('4. Technology-Specific Content Engine: Returns authentic challenges matching technology and difficulty', async () => {
@@ -290,7 +288,7 @@ test('7. Controller API: GET /api/games/categories and GET /api/games/technologi
     assert.equal(resTech.statusCode, 200);
     assert.equal(resTech.body.success, true);
     assert.ok(Array.isArray(resTech.body.data));
-    assert.equal(resTech.body.data.length, 24, 'Must return 24 technologies including C#');
+    assert.equal(resTech.body.data.length, 25, 'Must return 25 technologies including C# and Agile & DevOps');
 });
 
 test('8. Controller API: GET /api/games/technologies/:slug returns technology details with supported games', async () => {
@@ -313,8 +311,8 @@ test('8. Controller API: GET /api/games/technologies/:slug returns technology de
     assert.equal(resCs.body.success, true);
     assert.equal(resCs.body.data.slug, 'csharp');
     assert.equal(resCs.body.data.name, 'C#');
-    assert.equal(resCs.body.data.categorySlug, 'programming-languages');
-    assert.equal(resCs.body.data.availableGames.length, 14, 'C# must support all 14 coding & typing games');
+    assert.equal(resCs.body.data.categorySlug, 'backend-development');
+    assert.equal(resCs.body.data.availableGames.length, 16, 'C# must support all 16 coding & typing games');
 });
 
 test('9. Admin Management: Full CRUD and activation toggle for Technology Categories & Technologies', async () => {
@@ -420,10 +418,10 @@ test('11. Dedicated C# Games Architecture: All 10 coding & 4 typing games suppor
         assert.ok(game, `Alias ${alias} must resolve to a valid game`);
     }
 
-    // 3. Verify C# Technology supports all 14 game slugs
+    // 3. Verify C# Technology supports all 16 game slugs
     const csharpTech = await TechnologyModel.getTechnologyBySlug('csharp');
     assert.ok(csharpTech, 'C# technology must be found by slug');
-    assert.equal(csharpTech.supportedGames.length, 14, 'Must support exactly 14 games');
+    assert.equal(csharpTech.supportedGames.length, 16, 'Must support all 16 C# coding & typing games');
 
     // 4. Verify C# Exception Handling server-side validation
     const exChallenges = await GameModel.getChallenges('csharp-exception-handling');
@@ -433,4 +431,161 @@ test('11. Dedicated C# Games Architecture: All 10 coding & 4 typing games suppor
     const exRes = await GameModel.verifyChallenge('csharp-exception-handling', exBeg.id, 'Cleanup 10');
     assert.equal(exRes.isCorrect, true, 'Cleanup 10 is the correct answer');
     assert.ok(exRes.points > 0);
+});
+
+test('12. Partial DB Sync: Syncs missing C# & Agile & DevOps technologies and C# games when DB only has legacy 23 technologies and 14 games', async () => {
+    const prisma = require('../api/_config/prisma');
+    const Category = require('../api/_models/categoryModel');
+
+    const originalCatFindMany = prisma.gameTechCategory.findMany;
+    const originalCatUpsert = prisma.gameTechCategory.upsert;
+    const originalTechFindMany = prisma.gameTechnology.findMany;
+    const originalTechUpsert = prisma.gameTechnology.upsert;
+    const originalGameFindMany = prisma.game.findMany;
+    const originalGameUpsert = prisma.game.upsert;
+    const originalUserTechFindMany = prisma.userTechProgress.findMany;
+
+    const legacyCatSlugs = new Set([
+        'frontend-development',
+        'backend-development',
+        'database',
+        'mobile-development',
+        'programming-fundamentals',
+        'web-development'
+    ]);
+    const legacyTechSlugs = new Set(
+        TechnologyModel.INITIAL_TECHNOLOGIES
+            .filter(t => t.slug !== 'csharp' && t.slug !== 'agile-devops')
+            .map(t => t.slug)
+    );
+    const legacyGameSlugs = new Set(
+        GameModel.INITIAL_GAMES
+            .filter(g => !g.slug.includes('csharp') && g.slug !== 'complete-the-code')
+            .map(g => g.slug)
+    );
+
+    const dbCategories = TechnologyModel.INITIAL_TECH_CATEGORIES
+        .filter(c => legacyCatSlugs.has(c.slug))
+        .map(c => ({ ...c }));
+    const dbTechnologies = TechnologyModel.INITIAL_TECHNOLOGIES
+        .filter(t => legacyTechSlugs.has(t.slug))
+        .map(t => ({ ...t, categoryId: `id_${t.categorySlug}` }));
+    const dbGames = GameModel.INITIAL_GAMES
+        .filter(g => legacyGameSlugs.has(g.slug))
+        .map(g => ({ ...g }));
+
+    prisma.gameTechCategory.findMany = async (args = {}) => {
+        let rows = dbCategories.slice();
+        if (args.where?.isEnabled !== undefined) {
+            rows = rows.filter(r => r.isEnabled === args.where.isEnabled);
+        }
+        rows.sort((a, b) => (a.order || 0) - (b.order || 0));
+        if (args.include?.technologies) {
+            return rows.map(c => ({
+                ...c,
+                technologies: dbTechnologies
+                    .filter(t => t.categorySlug === c.slug && (args.include.technologies.where?.isEnabled === undefined || t.isEnabled === args.include.technologies.where.isEnabled))
+                    .sort((a, b) => (a.order || 0) - (b.order || 0))
+            }));
+        }
+        return rows;
+    };
+    prisma.gameTechCategory.upsert = async ({ where, create }) => {
+        let existing = dbCategories.find(c => c.slug === where.slug);
+        if (!existing) {
+            existing = { id: `cat_${dbCategories.length + 1}`, ...create };
+            dbCategories.push(existing);
+        }
+        return existing;
+    };
+    prisma.gameTechnology.findMany = async (args = {}) => {
+        let rows = dbTechnologies.slice();
+        if (args.where?.categorySlug) rows = rows.filter(r => r.categorySlug === args.where.categorySlug);
+        if (args.where?.isEnabled !== undefined) rows = rows.filter(r => r.isEnabled === args.where.isEnabled);
+        return rows.sort((a, b) => (a.order || 0) - (b.order || 0));
+    };
+    prisma.gameTechnology.upsert = async ({ where, create }) => {
+        let existing = dbTechnologies.find(t => t.slug === where.slug);
+        if (!existing) {
+            existing = { id: `tech_${dbTechnologies.length + 1}`, ...create };
+            dbTechnologies.push(existing);
+        }
+        return existing;
+    };
+    prisma.game.findMany = async (args = {}) => {
+        let rows = dbGames.slice();
+        if (args.where?.isPublished !== undefined) rows = rows.filter(g => g.isPublished === args.where.isPublished);
+        return rows.sort((a, b) => (a.order || 0) - (b.order || 0));
+    };
+    prisma.game.upsert = async ({ where, create }) => {
+        let existing = dbGames.find(g => g.slug === where.slug);
+        if (!existing) {
+            existing = { id: `game_${dbGames.length + 1}`, ...create };
+            dbGames.push(existing);
+        }
+        return existing;
+    };
+    prisma.userTechProgress.findMany = async () => [];
+
+    try {
+        TechnologyModel._resetSyncState();
+        GameModel._resetSyncState();
+
+        // 1. Legacy 23 technologies DB automatically syncs C# and Agile & DevOps
+        const techs = await TechnologyModel.getAllTechnologies();
+        assert.equal(techs.length, 25, 'Legacy 23-tech DB must auto-sync missing C# and Agile & DevOps to 25 technologies');
+        const csharp = techs.find(t => t.slug === 'csharp');
+        assert.ok(csharp && csharp.name === 'C#', 'C# must appear in synced technologies list');
+
+        // 2. Search queries ('cs', 'c#', 'csharp', 'c sharp', '.net', 'dotnet') match C#
+        for (const q of ['cs', 'c#', 'csharp', 'c sharp', 'c-sharp', '.net', 'dotnet']) {
+            const matched = await TechnologyModel.getAllTechnologies({ search: q });
+            assert.ok(matched.some(t => t.slug === 'csharp'), `Search "${q}" must include C#`);
+        }
+
+        // 3. Categories include synced C# under Backend Development
+        const cats = await TechnologyModel.getAllCategories();
+        assert.equal(cats.length, 7);
+        const backendCat = cats.find(c => c.slug === 'backend-development');
+        assert.ok(backendCat.technologies.some(t => t.slug === 'csharp'), 'Backend Development category must include C#');
+
+        // 4. Legacy 14 games DB automatically syncs C# games so technology=csharp returns all 16 games
+        const csGames = await GameModel.getAll({ technology: 'csharp' });
+        assert.equal(csGames.length, 16, 'C# games filter must return all 16 supported games including complete-the-code and csharp-quiz-challenge');
+        assert.ok(csGames.some(g => g.slug === 'complete-the-code'));
+        assert.ok(csGames.some(g => g.slug === 'csharp-quiz-challenge'));
+
+        // 5. Respects admin disabling C# (does not overwrite or re-enable existing DB record)
+        const csharpDbRow = dbTechnologies.find(t => t.slug === 'csharp');
+        csharpDbRow.isEnabled = false;
+        TechnologyModel._resetSyncState();
+        const enabledOnlyTechs = await TechnologyModel.getAllTechnologies({ isEnabled: true });
+        assert.ok(!enabledOnlyTechs.some(t => t.slug === 'csharp'), 'Disabled C# in DB must remain disabled');
+
+        // 6. Category.getAll resolves slug 'csharp' for quiz category 'C#'
+        const origCatFind = prisma.category.findMany;
+        const origQGroup = prisma.question.groupBy;
+        const origQFind = prisma.question.findMany;
+        prisma.category.findMany = async () => [{ id: 'cat_cs', name: 'C#', isEnabled: true }];
+        prisma.question.groupBy = async () => [{ category: 'C#', _count: { _all: 713 } }];
+        prisma.question.findMany = async () => [{ category: 'C#', session: 1 }];
+        try {
+            const quizCats = await Category.getAll();
+            assert.equal(quizCats[0].slug, 'csharp', 'C# quiz category must resolve slug "csharp"');
+        } finally {
+            prisma.category.findMany = origCatFind;
+            prisma.question.groupBy = origQGroup;
+            prisma.question.findMany = origQFind;
+        }
+    } finally {
+        prisma.gameTechCategory.findMany = originalCatFindMany;
+        prisma.gameTechCategory.upsert = originalCatUpsert;
+        prisma.gameTechnology.findMany = originalTechFindMany;
+        prisma.gameTechnology.upsert = originalTechUpsert;
+        prisma.game.findMany = originalGameFindMany;
+        prisma.game.upsert = originalGameUpsert;
+        prisma.userTechProgress.findMany = originalUserTechFindMany;
+        TechnologyModel._resetSyncState();
+        GameModel._resetSyncState();
+    }
 });

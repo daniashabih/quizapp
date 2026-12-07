@@ -327,7 +327,10 @@ export default function Technologies() {
             if (!q) return true;
             const name = (c.name || '').toLowerCase();
             const slug = (c.slug || '').toLowerCase();
-            const isCSharpQuery = q === 'c#' || q === 'csharp' || q === 'c sharp';
+            const isCSharpQuery = q === 'c#' || q === 'csharp' || q === 'c sharp' ||
+                ['c-sharp', 'dotnet', '.net', 'c sharp', 'csharp'].some(
+                    alias => alias === q || (q.length >= 2 && alias.includes(q))
+                );
             if (isCSharpQuery && (name === 'c#' || slug === 'csharp')) return true;
             const isReactQuery = q === 'react js' || q === 'reactjs' || q === 'react.js' || q === 'react';
             if (isReactQuery && (name === 'react.js' || name === 'react' || slug === 'react')) return true;

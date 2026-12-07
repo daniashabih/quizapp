@@ -121,7 +121,10 @@ export default function Landing() {
         if (!q) return true;
         const name = (t.name || '').toLowerCase();
         const slug = (t.slug || '').toLowerCase();
-        const isCSharpQuery = q === 'c#' || q === 'csharp' || q === 'c sharp';
+        const isCSharpQuery = q === 'c#' || q === 'csharp' || q === 'c sharp' ||
+            ['c-sharp', 'dotnet', '.net', 'c sharp', 'csharp'].some(
+                alias => alias === q || (q.length >= 2 && alias.includes(q))
+            );
         if (isCSharpQuery && (name === 'c#' || slug === 'csharp')) return true;
         return name.includes(q) || slug.includes(q);
     });
