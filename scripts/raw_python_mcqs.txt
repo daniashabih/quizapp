@@ -1,0 +1,4147 @@
+Session 1 – Basics of Python
+1.	Who developed the Python programming language?
+A.	Bjarne Stroustrup
+B.	Guido van Rossum
+C.	James Gosling
+D.	Dennis Ritchie
+2.	Which of the following best describes Python?
+A.	A compiled, low-level, assembly-style language
+B.	A markup language used only for Web pages
+C.	An interpreted, object-oriented, high-level language
+D.	A database query language
+3.	Python draws influences from which languages?
+A.	Java and C# only
+B.	Pascal and Ada only
+C.	COBOL and Fortran only
+D.	C, C++, and Unix shell
+4.	Python supports which programming paradigms?
+A.	Functional, structured, and object-oriented
+B.	Only object-oriented
+C.	Only procedural
+D.	Only functional
+5.	Which is the default IDE bundled with Python?
+A.	Spyder
+B.	Visual Studio Code
+C.	IDLE
+D.	PyCharm
+6.	Which of the following is NOT a Python IDE mentioned in the session?
+A.	PyCharm
+B.	Eclipse CDT
+C.	Spyder
+D.	IDLE
+7.	Jupyter Notebook is best described as:
+A.	A free, open-source, interactive Web application
+B.	A database server
+C.	A commercial compiler
+D.	A Python keyword
+8.	The single document in Jupyter that combines code, text, and visualizations is called a:
+A.	Script
+B.	Module
+C.	Package
+D.	Notebook
+9.	Which kernel does Jupyter Notebook use for Python?
+A.	IPython kernel
+B.	Julia kernel
+C.	R kernel
+D.	Scala kernel
+10.	Jupyter Notebook documents are made up of units that can be executed individually, called:
+A.	Widgets
+B.	Cells
+C.	Blocks
+D.	Frames
+11.	Which command displays the installed Python version at the command prompt?
+A.	python -installed
+B.	pip version
+C.	python --show
+D.	python --version
+12.	Which command installs Jupyter Notebook using pip?
+A.	install jupyter python
+B.	python install jupyter
+C.	pip install jupyter notebook
+D.	pip get notebook
+13.	Which command opens Jupyter Notebook in the browser?
+A.	open jupyter
+B.	python notebook.exe
+C.	start notebook jupyter
+D.	jupyter notebook
+14.	During Python installation on Windows, which check box should be selected so Python can be run from any folder?
+A.	Add python.exe to PATH
+B.	Disable path length limit only
+C.	Create a project folder
+D.	Install for all printers
+15.	In Jupyter Notebook, which option do you click to create a new Python notebook?
+A.	Run, then Create
+B.	Edit, then Package
+C.	New, then Python 3 (ipykernel)
+D.	File, then Compile
+16.	How do you rename an untitled notebook in Jupyter?
+A.	Delete it and recreate it
+B.	Click Untitled at the top and type the new name
+C.	Edit the file extension in the command prompt
+D.	It cannot be renamed
+17.	Python keywords are:
+A.	Names that programmers can freely redefine
+B.	Only built-in function names
+C.	Names of installed modules
+D.	Reserved words with specific meanings that cannot be used as identifiers
+18.	What happens when a value is assigned to a Python keyword?
+A.	The program ignores the line
+B.	A SyntaxError occurs
+C.	A NameError occurs
+D.	The keyword is overwritten silently
+19.	Which of the following is a Python keyword?
+A.	input
+B.	len
+C.	lambda
+D.	print
+20.	Which group of keywords is used to import modules?
+A.	import, from, as
+B.	if, elif, else
+C.	def, class, with
+D.	try, except, raise
+21.	Which keywords represent single values that can be assigned to variables?
+A.	for, while, break
+B.	and, or, not
+C.	if, else, elif
+D.	True, False, None
+22.	Which keywords are used for asynchronous programming?
+A.	async and await
+B.	yield and return
+C.	global and nonlocal
+D.	try and except
+23.	Which keywords are used to return values from functions and methods?
+A.	break and continue
+B.	pass and del
+C.	return and yield
+D.	raise and assert
+24.	Which of the following is a valid Python identifier?
+A.	321myID
+B.	_myID
+C.	myID@321
+D.	321987
+25.	Which of the following is an INVALID identifier?
+A.	MYID
+B.	myID@321
+C.	myID321
+D.	_myID
+26.	Are the identifiers myid and MYID the same in Python?
+A.	Yes, Python ignores case
+B.	No, but only in classes
+C.	Yes, but only inside functions
+D.	No, identifiers are case-sensitive
+27.	As per PEP-8, the maximum recommended length of an identifier name is:
+A.	10 characters
+B.	255 characters
+C.	79 characters
+D.	32 characters
+28.	By convention, Python class names usually start with:
+A.	An uppercase letter
+B.	A lowercase letter
+C.	A hash symbol
+D.	A digit
+29.	Which statement about declaring variables in Python is true?
+A.	Variables must be declared with their type before use
+B.	A variable is created when a value is assigned to it
+C.	Variables must be declared using the keyword var
+D.	Variables cannot change type after creation
+30.	Which of the following assigns a floating-point value to a variable?
+A.	marks = float(90.5)
+B.	marks = str(90)
+C.	marks = int(90.5)
+D.	marks = bool(0)
+31.	After executing: a, b, c = 90, 75, 85 — what is the value of b?
+A.	165
+B.	85
+C.	75
+D.	90
+32.	After executing: x = y = 5 — which statement is true?
+A.	A SyntaxError occurs
+B.	y holds 0
+C.	Only x holds the value 5
+D.	Both x and y hold the value 5
+33.	A variable that is created inside a function is called a:
+A.	Static keyword
+B.	Constant
+C.	Global variable
+D.	Local variable
+34.	A variable that is declared outside any function and is accessible throughout the program is called a:
+A.	Local variable
+B.	Private keyword
+C.	Global variable
+D.	Temporary variable
+35.	When are the local variables of a function destroyed?
+A.	When the notebook is closed
+B.	When the function finishes executing
+C.	They are never destroyed
+D.	When the program starts
+36.	What type of value does the input function always return?
+A.	A string
+B.	A float
+C.	A Boolean
+D.	An integer
+37.	Which function converts the string entered by the user to a whole number?
+A.	print
+B.	type
+C.	str
+D.	int
+38.	In the syntax input(prompt), what does prompt refer to?
+A.	The data type of the input
+B.	The message displayed to the user
+C.	The value returned
+D.	The file name
+39.	Every statement in Python ends with which token character?
+A.	Colon
+B.	Period
+C.	NEWLINE
+D.	Semicolon
+40.	Which characters can be used as continuation characters to split a statement across multiple lines?
+A.	Parentheses or brackets, and the backslash
+B.	The comma only
+C.	The hash symbol and the dollar sign
+D.	The colon and the semicolon
+41.	Which symbol denotes a single-line comment in Python?
+A.	--
+B.	//
+C.	/*
+D.	#
+42.	How does the Python interpreter treat comments?
+A.	It reports them as errors
+B.	It converts them into strings
+C.	It ignores them while executing the code
+D.	It executes them as code
+43.	Which symbols can be used to write multi-line comments?
+A.	Curly braces
+B.	Triple single quotes or triple double quotes
+C.	Double slashes
+D.	Angle brackets
+44.	Under PEP-8, the maximum recommended length of inline and single-line comments is:
+A.	72 characters
+B.	50 characters
+C.	79 characters
+D.	100 characters
+45.	Python uses which of the following to indicate the start and end of code blocks?
+A.	Semicolons
+B.	Square brackets
+C.	Indentation
+D.	Curly braces
+46.	What is the minimum amount of whitespace required for indentation in Python?
+A.	One whitespace
+B.	Eight whitespaces
+C.	Zero whitespaces
+D.	Four whitespaces
+47.	Which statement is used as a placeholder for an empty block of code?
+A.	skip
+B.	empty
+C.	null
+D.	pass
+48.	Which statement is used to raise an exception to indicate an error?
+A.	except
+B.	raise
+C.	assert_error
+D.	throw
+49.	What is the output of:
+x = "5"
+y = 3
+print(int(x) + y)
+A.	35
+B.	53
+C.	TypeError
+D.	8
+50.	What is the output of:
+a = 10
+a = "ten"
+print(type(a))
+A.	<class 'int'>
+B.	SyntaxError
+C.	<class 'str'>
+D.	<class 'float'>
+Session 1 – Answer Key
+| 1. B   | 11. D   | 21. D   | 31. C   | 41. D   |
+| 2. C   | 12. C   | 22. A   | 32. D   | 42. C   |
+| 3. D   | 13. D   | 23. C   | 33. D   | 43. B   |
+| 4. A   | 14. A   | 24. B   | 34. C   | 44. A   |
+| 5. C   | 15. C   | 25. B   | 35. B   | 45. C   |
+| 6. B   | 16. B   | 26. D   | 36. A   | 46. A   |
+| 7. A   | 17. D   | 27. C   | 37. D   | 47. D   |
+| 8. D   | 18. B   | 28. A   | 38. B   | 48. B   |
+| 9. A   | 19. C   | 29. B   | 39. C   | 49. D   |
+| 10. B   | 20. A   | 30. A   | 40. A   | 50. C   |
+Session 2 – Programming Language Constructs
+1.	Which function is used to determine the data type of a variable?
+A.	datatype()
+B.	type()
+C.	dtype()
+D.	kind()
+2.	Which of the following is NOT a numeric data type in Python?
+A.	float
+B.	complex
+C.	str
+D.	int
+3.	Which data type is used to store whole numbers without decimals?
+A.	int
+B.	str
+C.	complex
+D.	float
+4.	Which of the following is a valid complex number in Python?
+A.	j38
+B.	3+8k
+C.	3-8i
+D.	3-8j
+5.	In the float literal 25.363E2, the letter E indicates:
+A.	An exponent
+B.	An element
+C.	An escape sequence
+D.	An error
+6.	Which keyword is used to declare a string variable type?
+A.	char
+B.	string
+C.	str
+D.	text
+7.	Which of the following sequence types is immutable?
+A.	Dictionary
+B.	Set
+C.	List
+D.	Tuple
+8.	Lists in Python are represented using:
+A.	Curly braces {}
+B.	Square brackets []
+C.	Angle brackets <>
+D.	Parentheses ()
+9.	Tuples in Python are represented using:
+A.	Curly braces {}
+B.	Square brackets []
+C.	Angle brackets <>
+D.	Parentheses ()
+10.	Sets in Python are defined using:
+A.	Curly braces {}
+B.	Square brackets []
+C.	Double quotes
+D.	Parentheses ()
+11.	What is the index of the first element of a list in Python?
+A.	-1
+B.	It depends on the list
+C.	0
+D.	1
+12.	Which data type is typically used for looping with an increasing or decreasing counter?
+A.	bool
+B.	range
+C.	dict
+D.	set
+13.	For range(10), which values can be stored?
+A.	1 to 10
+B.	0 to 9
+C.	1 to 9
+D.	0 to 10
+14.	Which is the only mapping data type supported by Python?
+A.	dict
+B.	list
+C.	tuple
+D.	set
+15.	In a dictionary, which of the following must be unique?
+A.	Neither keys nor values
+B.	Values
+C.	Keys
+D.	Both keys and values
+16.	What is the result of 100 > 200?
+A.	Error
+B.	True
+C.	0 only
+D.	False
+17.	Which of the following collections does NOT allow duplicate values?
+A.	string
+B.	list
+C.	tuple
+D.	set
+18.	In Python, 1 and True are treated in a set as:
+A.	Different values
+B.	Invalid values
+C.	Duplicate values
+D.	Strings
+19.	What is the output of: print(len({1, True, 2}))
+A.	2
+B.	1
+C.	Error
+D.	3
+20.	Which data type is used to create a set from a list, tuple, or string using a keyword?
+A.	collection
+B.	set
+C.	unique
+D.	group
+21.	Which of the following collection types is ordered and allows items to be changed?
+A.	Tuple
+B.	List
+C.	Set
+D.	Range
+22.	What is the output of:
+number = [11, 23, 56]
+number[1] = "integer"
+print(number)
+A.	Error
+B.	['integer', 11, 23, 56]
+C.	[11, 'integer', 56]
+D.	[11, 23, 'integer']
+23.	What is the output of: print(17 // 5)
+A.	3
+B.	3.4
+C.	2
+D.	4
+24.	What is the output of: print(17 % 5)
+A.	0
+B.	3
+C.	3.4
+D.	2
+25.	What is the output of: print(2 ** 3)
+A.	8
+B.	5
+C.	9
+D.	6
+26.	What is the output of: print(7 / 2)
+A.	3
+B.	4
+C.	3.5
+D.	3.0
+27.	Which operator performs floor division?
+A.	**
+B.	%
+C.	/
+D.	//
+28.	Which operator returns the remainder of a division?
+A.	/
+B.	%
+C.	**
+D.	//
+29.	What does the != operator return when two operands are not equal?
+A.	False
+B.	None
+C.	Error
+D.	True
+30.	Which logical operator returns True only if both expressions are True?
+A.	not
+B.	and
+C.	is
+D.	or
+31.	What is the result of: not (True and False)
+A.	True
+B.	Error
+C.	None
+D.	False
+32.	What is the result of 9 & 5 using the bitwise AND operator?
+A.	13
+B.	4
+C.	1
+D.	12
+33.	What is the result of 9 ^ 5 using the bitwise XOR operator?
+A.	13
+B.	12
+C.	1
+D.	4
+34.	What is the result of 9 >> 1 using the bitwise right shift?
+A.	4
+B.	18
+C.	8
+D.	9
+35.	What is the result of 1 << 2 using the bitwise left shift?
+A.	2
+B.	8
+C.	1
+D.	4
+36.	What is the result of ~5 in Python?
+A.	6
+B.	-5
+C.	-6
+D.	5
+37.	After executing: x = 5
+x += 3
+x *= 2 — what is the value of x?
+A.	10
+B.	13
+C.	16
+D.	11
+38.	Which operator checks whether a value exists in a sequence?
+A.	and
+B.	is
+C.	==
+D.	in
+39.	What is the result of: print(3 not in [1, 2, 3])
+A.	Error
+B.	False
+C.	None
+D.	True
+40.	Which operators compare the memory location of two variables?
+A.	is and is not
+B.	== and !=
+C.	in and not in
+D.	and and or
+41.	Given a = [1] and b = [1], what is the result of a is b?
+A.	Error
+B.	None
+C.	True
+D.	False
+42.	Given a = [1] and b = [1], what is the result of a == b?
+A.	False
+B.	None
+C.	True
+D.	Error
+43.	Which control flow statement is used to check multiple conditions in sequence and has a final else block?
+A.	for
+B.	if-elif-else
+C.	pass
+D.	while
+44.	Which statement checks multiple values of a single expression, with case _ as the default?
+A.	match-case
+B.	while-case
+C.	for-else
+D.	switch-default
+45.	Which loop repeats a block for each value in a sequence such as a list or range?
+A.	for
+B.	if
+C.	pass
+D.	match
+46.	A while loop whose condition never becomes false results in:
+A.	An empty output
+B.	A syntax error
+C.	A name error
+D.	An infinite loop
+47.	Which statement terminates a loop and passes control to the line after the loop?
+A.	exit
+B.	continue
+C.	break
+D.	pass
+48.	What is the output of:
+for i in range(5):
+    if i == 3:
+        break
+    print(i, end=' ')
+A.	3 4
+B.	0 1 2
+C.	0 1 2 3
+D.	1 2 3
+49.	What is the output of:
+for i in range(5):
+    if i == 2:
+        continue
+    print(i, end=' ')
+A.	0 1
+B.	2 3 4
+C.	0 1 3 4
+D.	0 1 2 3 4
+50.	What is the output of:
+for num in range(1, 4):
+    print(num * 2, end=' ')
+A.	4 6
+B.	2 4 6 8
+C.	1 2 3
+D.	2 4 6
+Session 2 – Answer Key
+| 1. B   | 11. C   | 21. B   | 31. A   | 41. D   |
+| 2. C   | 12. B   | 22. C   | 32. C   | 42. C   |
+| 3. A   | 13. B   | 23. A   | 33. B   | 43. B   |
+| 4. D   | 14. A   | 24. D   | 34. A   | 44. A   |
+| 5. A   | 15. C   | 25. A   | 35. D   | 45. A   |
+| 6. C   | 16. D   | 26. C   | 36. C   | 46. D   |
+| 7. D   | 17. D   | 27. D   | 37. C   | 47. C   |
+| 8. B   | 18. C   | 28. B   | 38. D   | 48. B   |
+| 9. D   | 19. A   | 29. D   | 39. B   | 49. C   |
+| 10. A   | 20. B   | 30. B   | 40. A   | 50. D   |
+Session 3 – Introduction to Functions
+1.	What is a function in Python?
+A.	A named block of code that performs a specific task
+B.	A file that stores data
+C.	A comment that explains code
+D.	A variable that stores text
+2.	Which of the following is a benefit of using functions?
+A.	Automatic creation of databases
+B.	Increased code reusability and reduced duplication
+C.	Slower program execution always
+D.	Removal of the need for variables
+3.	Python provides which two types of functions?
+A.	Static and dynamic
+B.	Local and global
+C.	Built-in and user-defined
+D.	Public and private
+4.	Which statement is true about built-in functions?
+A.	They can only be used inside classes
+B.	They must be defined with def before use
+C.	They must be installed with pip
+D.	They are readily available without importing external libraries
+5.	What does abs(-3.2) return?
+A.	3.2
+B.	3
+C.	-3
+D.	-3.2
+6.	What does max(1, 3, 6, 0) return?
+A.	10
+B.	0
+C.	1
+D.	6
+7.	What does min(1, 3, 6, 0) return?
+A.	1
+B.	6
+C.	0
+D.	3
+8.	What does int(9.2) return?
+A.	9.2
+B.	9
+C.	Error
+D.	10
+9.	What does the help() built-in function provide?
+A.	Interactive help about classes, functions, and objects
+B.	The Boolean value of an expression
+C.	The maximum value in a list
+D.	The absolute value of a number
+10.	What does the id() built-in function return?
+A.	The sum of an object
+B.	The identity of an object
+C.	The type of an object
+D.	The length of an object
+11.	Which keyword is used to define a user-defined function?
+A.	func
+B.	define
+C.	def
+D.	function
+12.	What character indicates the beginning of the function body in the function header?
+A.	Semicolon (;)
+B.	Curly brace ({)
+C.	Period (.)
+D.	Colon (:)
+13.	The first statement in a function that gives a short description of it is called a:
+A.	Decorator
+B.	Keyword
+C.	Docstring
+D.	Parameter
+14.	Which of the following parts of a function definition is optional?
+A.	The function name
+B.	Parameters
+C.	The def keyword
+D.	The colon
+15.	What does the return statement do in a function?
+A.	Passes a value back to the caller and ends the function
+B.	Imports a module
+C.	Declares a parameter
+D.	Starts the function
+16.	What does a function return if it has no return statement?
+A.	0
+B.	An error is raised
+C.	An empty string
+D.	None
+17.	How are multiple values returned from a function written in a return statement?
+A.	Separated by semicolons
+B.	Inside curly braces only
+C.	They cannot be returned
+D.	Separated by commas
+18.	How is a function without parameters called?
+A.	By the keyword call
+B.	By the keyword run
+C.	By its name followed by parentheses
+D.	By its name followed by a colon
+19.	In a function definition, the variables listed in parentheses are called:
+A.	Keywords
+B.	Parameters
+C.	Arguments
+D.	Modules
+20.	In a function call, the actual values passed to the function are called:
+A.	Arguments
+B.	Docstrings
+C.	Parameters
+D.	Identifiers
+21.	Which statement is true about parameters and arguments?
+A.	Arguments are placeholders inside the function
+B.	Parameters exist only in the function call
+C.	They are the same as global variables
+D.	Parameters are placeholders that take the values of arguments
+22.	Variables declared inside a function are visible:
+A.	Only in other functions
+B.	Only in imported modules
+C.	Only inside that function
+D.	Throughout the entire program
+23.	Variables declared outside any block of code are:
+A.	Docstrings
+B.	Global variables
+C.	Local variables
+D.	Parameters
+24.	When are local variables created?
+A.	When the function is called
+B.	When the module is imported
+C.	When the notebook is opened
+D.	When the program is installed
+25.	What is the output of:
+x = 10
+def f():
+    x = 5
+    print(x)
+f()
+print(x)
+A.	10 then 5
+B.	5 then 10
+C.	5 then 5
+D.	10 then 10
+26.	If a local variable has the same name as a global variable, inside the function:
+A.	The global value is used
+B.	A SyntaxError occurs
+C.	Both values are added
+D.	The local value overrides the global value
+27.	What is the output of:
+def add(a, b):
+    return a + b
+print(add(2, 3))
+A.	None
+B.	23
+C.	5
+D.	Error
+28.	What is the output of:
+def show():
+    print("Hi")
+r = show()
+print(r)
+A.	Hi then None
+B.	Error
+C.	None only
+D.	Hi only
+29.	What is the output of:
+def fun1(age):
+    return age + 5
+fun1(5)
+print(age)
+A.	10
+B.	5
+C.	NameError
+D.	None
+30.	Which is the correct output of:
+def mul(a, b=2):
+    return a * b
+print(mul(3))
+A.	3
+B.	5
+C.	Error
+D.	6
+31.	What is the output of:
+def mul(a, b=2):
+    return a * b
+print(mul(3, 4))
+A.	6
+B.	12
+C.	Error
+D.	7
+32.	What is the output of:
+def mul(a, b=2):
+    return a * b
+print(mul(b=5, a=2))
+A.	10
+B.	Error
+C.	25
+D.	7
+33.	Which type of argument provides a default value when no argument is passed?
+A.	Arbitrary argument
+B.	Positional argument
+C.	Default argument
+D.	Keyword argument
+34.	Python provides which four types of arguments?
+A.	Local, global, static, and dynamic
+B.	Default, keyword, positional, and variable length
+C.	Integer, float, string, and Boolean
+D.	Required, forced, hidden, and open
+35.	Which of the following function definitions is valid?
+A.	def fun1(x=8, y=6, z):
+B.	def fun1(x, y=6, z):
+C.	def fun1(x=2, y, z=4):
+D.	def fun1(x, y, z=4):
+36.	Which rule applies to default arguments?
+A.	All arguments that follow a default argument must also be default arguments
+B.	Only one default argument is allowed
+C.	Default arguments must be placed first
+D.	Default arguments cannot be used with strings
+37.	In positional arguments, what must match?
+A.	The number of lines in the function
+B.	The order of arguments with the order of parameters
+C.	The names of arguments with global variables
+D.	The type of the function with the module
+38.	What is the output of:
+def myFunction(name, age):
+    print(name, age)
+myFunction(32, 'Robert')
+A.	Error
+B.	None
+C.	Robert 32
+D.	32 Robert
+39.	Keyword arguments are also known as:
+A.	Named arguments
+B.	Arbitrary lists
+C.	Global arguments
+D.	Default parameters
+40.	Which statement about keyword arguments is true?
+A.	They must come before positional arguments
+B.	They must always be in the same order as parameters
+C.	They can be in any order but must follow non-keyword arguments
+D.	They cannot be used with default values
+41.	What happens if a keyword argument is placed before a positional (non-keyword) argument in a call?
+A.	The argument is ignored
+B.	The call works normally
+C.	An error occurs
+D.	The values are swapped
+42.	Variable length arguments are used when:
+A.	The function has no parameters
+B.	The number of arguments is not known in advance
+C.	The arguments are all strings
+D.	The function returns no value
+43.	Which symbol precedes a parameter to accept arbitrary positional arguments?
+A.	A single asterisk (*)
+B.	A double asterisk (**)
+C.	An ampersand (&)
+D.	A hash (#)
+44.	Which symbol precedes a parameter to accept arbitrary keyword arguments?
+A.	A percent sign (%)
+B.	A caret (^)
+C.	A single asterisk (*)
+D.	A double asterisk (**)
+45.	Arbitrary positional arguments are stored internally in the form of a:
+A.	List
+B.	String
+C.	Tuple
+D.	Set
+46.	What is the output of:
+def total(*nums):
+    return len(nums)
+print(total(4, 5, 6))
+A.	15
+B.	3
+C.	4
+D.	Error
+47.	What is the output of:
+def show(**kwargs):
+    for i in kwargs:
+        print(i)
+show(name="Alexander", age=20)
+A.	name then age
+B.	Error
+C.	name=Alexander then age=20
+D.	Alexander then 20
+48.	The scope of a variable refers to:
+A.	The number of times it is used
+B.	The data type of the variable
+C.	The size of the variable in memory
+D.	The area of a program where the variable can be accessed
+49.	Why is the use of functions helpful in a banking application's minimum balance check?
+A.	It converts the balance to a string
+B.	It removes the need for a balance variable
+C.	The check code can be written once and reused from any part of the program
+D.	It makes the program run without a main block
+50.	What does an empty return statement do?
+A.	Ends the function and returns nothing to the caller
+B.	Repeats the function
+C.	Raises an exception
+D.	Returns the number 0
+51.	In the example of a function with a return value, multiply(2, 4, 5) returns:
+A.	10
+B.	40
+C.	11
+D.	20
+Session 3 – Answer Key
+| 1. A   | 12. D   | 23. B   | 34. B   | 45. C   |
+| 2. B   | 13. C   | 24. A   | 35. D   | 46. B   |
+| 3. C   | 14. B   | 25. B   | 36. A   | 47. A   |
+| 4. D   | 15. A   | 26. D   | 37. B   | 48. D   |
+| 5. A   | 16. D   | 27. C   | 38. D   | 49. C   |
+| 6. D   | 17. D   | 28. A   | 39. A   | 50. A   |
+| 7. C   | 18. C   | 29. C   | 40. C   | 51. B   |
+| 8. B   | 19. B   | 30. D   | 41. C   |  |
+| 9. A   | 20. A   | 31. B   | 42. B   |  |
+| 10. B   | 21. D   | 32. A   | 43. A   |  |
+| 11. C   | 22. C   | 33. C   | 44. D   |  |
+Session 4 – Functions, Modules, and Packages
+1.	What is a recursive function?
+A.	A function with no parameters
+B.	A function that calls itself until a condition is met
+C.	A function that returns multiple values
+D.	A function that is defined inside a module
+2.	Every recursive function must have:
+A.	A lambda expression
+B.	A global variable
+C.	A base condition that stops the recursion
+D.	An import statement
+3.	What is the output of:
+def f(n):
+    if n == 1:
+        return 1
+    return n * f(n - 1)
+print(f(5))
+A.	120
+B.	5
+C.	25
+D.	15
+4.	What is the output of:
+def s(n):
+    if n == 1:
+        return 1
+    return n + s(n - 1)
+print(s(4))
+A.	1
+B.	4
+C.	24
+D.	10
+5.	What is the output of:
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n-1) + fib(n-2)
+print(fib(6))
+A.	5
+B.	6
+C.	8
+D.	13
+6.	What happens to a recursive function that has no condition to stop?
+A.	It keeps calling itself until an error occurs
+B.	It converts to a loop automatically
+C.	It returns None immediately
+D.	It runs once
+7.	In a recursive solution, a problem is solved by:
+A.	Importing a module
+B.	Converting it to a string
+C.	Using only global variables
+D.	Breaking it into similar smaller subproblems
+8.	A lambda function is also known as:
+A.	A global function
+B.	An anonymous function
+C.	A built-in module
+D.	A recursive function
+9.	How many expressions can a lambda function return?
+A.	One
+B.	None
+C.	Any number
+D.	Two
+10.	What is the syntax of a lambda function?
+A.	def lambda(arguments): expression
+B.	lambda(arguments) { expression }
+C.	lambda: arguments, expression
+D.	lambda arguments: expression
+11.	Which of the following correctly defines a lambda function that multiplies two numbers?
+A.	lambda x, y => x * y
+B.	lambda(x, y): return x * y
+C.	lambda x, y: x * y
+D.	def lambda x, y: x * y
+12.	What is the output of: print((lambda x, y: x * y)(4, 5))
+A.	Error
+B.	20
+C.	45
+D.	9
+13.	Does a lambda function require an explicit return statement?
+A.	Yes, always
+B.	No, the expression value is returned automatically
+C.	Only when assigned to a variable
+D.	Yes, if it has two arguments
+14.	Which statement about lambda functions is true?
+A.	They can contain multiple statements
+B.	They must have a name
+C.	They can only take one argument
+D.	They can take any number of arguments but contain a single expression
+15.	Which function takes a condition and a sequence and returns only the values that satisfy the condition?
+A.	sorted
+B.	map
+C.	filter
+D.	reduce
+16.	What is the output of: print(list(filter(lambda x: x % 3 == 0, [3, 4, 6, 9, 10])))
+A.	[3, 6, 9]
+B.	[4, 10]
+C.	[3, 4, 6]
+D.	[9]
+17.	Which function applies an action to each value of a sequence?
+A.	reload
+B.	map
+C.	filter
+D.	dir
+18.	What is the output of: print(list(map(lambda x: x * 3, [1, 2, 3])))
+A.	[1, 2, 3]
+B.	[1, 4, 9]
+C.	[3, 6, 9]
+D.	[6]
+19.	From which module must the reduce function be imported?
+A.	sys
+B.	math
+C.	random
+D.	functools
+20.	What is the output of:
+from functools import reduce
+print(reduce(lambda x, y: x * y, [1, 2, 3, 4]))
+A.	24
+B.	Error
+C.	10
+D.	1234
+21.	What is the output of:
+from functools import reduce
+print(reduce(lambda x, y: x + y, [1, 2, 3, 4]))
+A.	Error
+B.	4
+C.	24
+D.	10
+22.	Which code correctly keeps only the odd numbers from li = [13, 28, 29, 37, 38, 41]?
+A.	list(map(lambda x: x % 2 != 0, li))
+B.	list(reduce(lambda x: x % 2, li))
+C.	list(filter(lambda x: x % 2 != 0, li))
+D.	list(filter(lambda x: x % 2 == 0, li))
+23.	A module in Python is:
+A.	A file containing functions, variables, and classes that can be reused
+B.	A type of loop
+C.	A single variable
+D.	A kind of comment
+24.	Python modules are stored with which file extension?
+A.	.pkg
+B.	.py
+C.	.txt
+D.	.mod
+25.	Which of the following is a built-in module in Python?
+A.	math
+B.	calpackage
+C.	myfunctions
+D.	flask_app
+26.	Which statement imports all the functions of the math module?
+A.	from math include all
+B.	use math
+C.	import math.*
+D.	import math
+27.	Which statement imports only the gcd function from the math module?
+A.	import gcd from math
+B.	from math import gcd
+C.	math import gcd
+D.	import math.gcd only
+28.	What is the output of:
+from math import gcd
+print(gcd(12, 18))
+A.	36
+B.	2
+C.	6
+D.	3
+29.	What is the output of:
+import math
+print(math.sqrt(16))
+A.	Error
+B.	16
+C.	4.0
+D.	4
+30.	Which statement imports the random module under the name rand?
+A.	from random as rand
+B.	import random as rand
+C.	rename random rand
+D.	import rand as random
+31.	How is a function from a renamed module called after: import random as rand?
+A.	random.randint(1, 10)
+B.	randint.rand(1, 10)
+C.	rand(randint, 1, 10)
+D.	rand.randint(1, 10)
+32.	Which statement imports all functions of the math module so they can be used without the module prefix?
+A.	from math import *
+B.	from math import all
+C.	import math.*
+D.	include math
+33.	After: from math import *, how is the factorial function called?
+A.	import factorial(5)
+B.	math.factorial(5)
+C.	factorial(5)
+D.	math(factorial, 5)
+34.	What is the output of:
+import math
+print(math.factorial(5))
+A.	5
+B.	15
+C.	25
+D.	120
+35.	Which function of the random module picks a random item from a list?
+A.	reload
+B.	choice
+C.	dir
+D.	gcd
+36.	A user-defined module saved as math_calculation.py must be:
+A.	Saved in the same folder as the main program to be imported
+B.	Compiled with the def keyword
+C.	Saved only in the Python installation folder
+D.	Written in a text file with the .txt extension
+37.	How is the user-defined module math_calculation imported into the main program?
+A.	load math_calculation
+B.	import math_calculation
+C.	from .py import math_calculation
+D.	import math_calculation.py
+38.	A module vehiclelist.py contains carlist = ["Ford", "Tesla"]. How do you access the first item after: import vehiclelist?
+A.	vehiclelist.carlist[0]
+B.	vehiclelist(carlist)[0]
+C.	carlist.vehiclelist[0]
+D.	vehiclelist.carlist(0)
+39.	Which function is used to reload an already imported module that has changed?
+A.	refresh
+B.	restart
+C.	import_again
+D.	reload
+40.	The reload function is found in which module?
+A.	random
+B.	math
+C.	importlib
+D.	functools
+41.	What does the dir function list?
+A.	The installed packages
+B.	The files in the current folder
+C.	The attributes and methods of an object
+D.	The values of all variables
+42.	Does the dir function show the values of the attributes?
+A.	Yes, only for numbers
+B.	Only for functions
+C.	Yes, names and values
+D.	No, it lists only the names
+43.	What does dir() return when called without an object name?
+A.	The attributes of the current scope
+B.	An empty list always
+C.	The installed Python version
+D.	An error
+44.	A package in Python is:
+A.	A single function
+B.	A folder that groups related modules
+C.	A comment block
+D.	A type of loop
+45.	Which file must be included in a folder to indicate that it is a Python package?
+A.	__main__.py
+B.	__package__.py
+C.	setup.txt
+D.	__init__.py
+46.	Which statement imports the module Largethree from the package Calpackage?
+A.	from Calpackage import Largethree
+B.	import Calpackage:Largethree
+C.	from Largethree import Calpackage
+D.	import Largethree from Calpackage
+47.	What are packages used for?
+A.	Declaring global variables
+B.	Grouping related modules to improve readability and scalability
+C.	Handling exceptions
+D.	Converting functions to lambda
+48.	Which statement about modules and packages is true?
+A.	A module can contain only functions
+B.	Modules cannot contain variables
+C.	Each module in a package is stored as a file inside the package folder
+D.	A package can contain only one function
+49.	Which of the following is true about the lambda used with the sorted function and a key?
+A.	It can be used as an argument to define the sorting criterion
+B.	It must be named
+C.	It is not allowed as an argument
+D.	It must contain a loop
+50.	Why can a lambda function be used as an argument to another function such as filter?
+A.	Because it is a package
+B.	Because it is a variable
+C.	Because it is a module
+D.	Because it is a function that can be defined inline without a name
+51.	What is the output of: print(list(map(lambda x: x ** 2, [1, 2, 3, 4])))
+A.	[1, 2, 3, 4]
+B.	[2, 4, 6, 8]
+C.	[1, 4, 9, 16]
+D.	[1, 8, 27, 64]
+Session 4 – Answer Key
+| 1. B   | 12. B   | 23. A   | 34. D   | 45. D   |
+| 2. C   | 13. B   | 24. B   | 35. B   | 46. A   |
+| 3. A   | 14. D   | 25. A   | 36. A   | 47. B   |
+| 4. D   | 15. C   | 26. D   | 37. B   | 48. C   |
+| 5. C   | 16. A   | 27. B   | 38. A   | 49. A   |
+| 6. A   | 17. B   | 28. C   | 39. D   | 50. D   |
+| 7. D   | 18. C   | 29. C   | 40. C   | 51. C   |
+| 8. B   | 19. D   | 30. B   | 41. C   |  |
+| 9. A   | 20. A   | 31. D   | 42. D   |  |
+| 10. D   | 21. D   | 32. A   | 43. A   |  |
+| 11. C   | 22. C   | 33. C   | 44. B   |  |
+Session 5 – File Handling and Exception Handling
+1.	Which of the following best defines a file?
+A.	A named area on secondary storage that stores data permanently
+B.	A variable stored in RAM
+C.	A temporary Python object
+D.	A type of loop
+2.	Which are the two main types of data files?
+A.	Python files and Java files
+B.	Local files and global files
+C.	Text files and binary files
+D.	Source files and comment files
+3.	Which file type can store images, videos, and audio?
+A.	Docstring file
+B.	Binary file
+C.	Comment file
+D.	Text file
+4.	Which function is used to open a file in Python?
+A.	file()
+B.	read()
+C.	create()
+D.	open()
+5.	What does the file pointer variable returned by open() represent?
+A.	The size of the file
+B.	The owner of the file
+C.	The extension of the file
+D.	The position of the cursor in the opened file
+6.	Which access mode opens a file in read-only mode?
+A.	r
+B.	a
+C.	w
+D.	x
+7.	Which access mode creates a new file and raises an error if the file already exists?
+A.	w
+B.	x
+C.	a
+D.	r
+8.	Which exception is raised when the x mode is used on an existing file?
+A.	IOError only
+B.	FileNotFoundError
+C.	FileExistsError
+D.	NameError
+9.	What happens when a file is opened in w mode and it already exists?
+A.	It is opened read-only
+B.	An error is raised
+C.	Its contents are erased and overwritten
+D.	New content is added at the end
+10.	Which mode adds new content at the end of an existing file while retaining existing content?
+A.	r
+B.	a
+C.	w
+D.	x
+11.	Which mode opens a file for both reading and writing, with the pointer at the beginning?
+A.	r+
+B.	a
+C.	x
+D.	w
+12.	Which access mode opens a file in binary format for reading?
+A.	ab
+B.	wb
+C.	r
+D.	rb
+13.	Which mode opens a file in binary write-only format?
+A.	ab+
+B.	wb
+C.	r+
+D.	rb
+14.	Which mode opens an existing file to append and read data?
+A.	r
+B.	x
+C.	w
+D.	a+
+15.	Which access mode creates a file in text mode?
+A.	t
+B.	a
+C.	x
+D.	b
+16.	Which method writes a string to a file?
+A.	put()
+B.	add()
+C.	write()
+D.	print_file()
+17.	Which method reads the contents of a file?
+A.	open_text()
+B.	fetch()
+C.	read()
+D.	get()
+18.	Which of the following correctly opens welcomepython.txt in read-only mode?
+A.	fp = open("welcomepython.txt", "w")
+B.	fp = read("welcomepython.txt")
+C.	fp = file("welcomepython.txt", "x")
+D.	fp = open("welcomepython.txt", "r")
+19.	Which statement is the benefit of opening a file with the with statement?
+A.	The file stays open forever
+B.	The file is closed automatically when the block exits
+C.	The file is encrypted
+D.	The file is deleted after use
+20.	What is the correct syntax of the with statement for files?
+A.	with open('file_Path', 'access_mode') as fp:
+B.	open('file_Path') with fp:
+C.	using open('file_Path') as fp
+D.	with fp = open('file_Path'):
+21.	Which method closes an opened file?
+A.	stop()
+B.	end()
+C.	exit()
+D.	close()
+22.	Which method returns each line of a file as an item in a list?
+A.	readlines()
+B.	readline_all()
+C.	tell()
+D.	writelines()
+23.	What is the default value of the hint parameter in readlines()?
+A.	1
+B.	-1
+C.	0
+D.	None of the lines
+24.	Which method writes the strings of a list to a file?
+A.	seek()
+B.	truncate()
+C.	writelines()
+D.	readlines()
+25.	Which method resizes a file to a specified number of bytes?
+A.	seek()
+B.	truncate()
+C.	resize()
+D.	tell()
+26.	Which method returns the current position of the file pointer?
+A.	read()
+B.	position()
+C.	seek()
+D.	tell()
+27.	Which method changes the current position in a file stream?
+A.	seek()
+B.	move()
+C.	tell()
+D.	truncate()
+28.	What is the correct syntax of the seek method?
+A.	file.seek(list)
+B.	file.seek(hint)
+C.	file.seek(offset)
+D.	file.seek(size)
+29.	Which module is used to serialize and de-serialize Python objects?
+A.	functools
+B.	pickle
+C.	random
+D.	math
+30.	What is pickling?
+A.	Converting a Python object structure into a byte stream
+B.	Deleting a file
+C.	Reading text from a file
+D.	Renaming a file
+31.	What is unpickling?
+A.	Writing text into a file
+B.	Splitting a file
+C.	Compressing a file
+D.	Recovering the original Python object from a byte stream
+32.	Which pickle method writes an object to a file?
+A.	save
+B.	load
+C.	dump
+D.	write_object
+33.	Which pickle method reads an object from a file?
+A.	dump
+B.	read_object
+C.	load
+D.	open
+34.	In which mode should a file be opened to pickle an object into it?
+A.	Text append mode (a)
+B.	Binary write mode (wb)
+C.	Read-only mode (r)
+D.	Text read mode (r)
+35.	What are exceptions in Python?
+A.	Objects that represent an error that occurs during execution
+B.	Comments in code
+C.	Types of loops
+D.	Names of modules
+36.	All exception objects derive from which class?
+A.	ExceptionBase
+B.	Main
+C.	ErrorClass
+D.	BaseException
+37.	Which blocks are used to catch and handle exceptions?
+A.	for and while
+B.	try and except
+C.	def and return
+D.	if and else
+38.	Which exception occurs when a number is divided by zero?
+A.	ZeroDivisionError
+B.	ValueError
+C.	KeyError
+D.	IndexError
+39.	Which exception occurs when an index is out of range for a list?
+A.	KeyError
+B.	ImportError
+C.	NameError
+D.	IndexError
+40.	Which exception occurs when a key is not found in a dictionary?
+A.	IndexError
+B.	NameError
+C.	KeyError
+D.	AttributeError
+41.	Which exception occurs when a variable name is not defined?
+A.	NameError
+B.	KeyError
+C.	IndexError
+D.	ValueError
+42.	Which exception occurs when the user presses Ctrl+C to interrupt a program?
+A.	OSError
+B.	KeyboardInterrupt
+C.	MemoryError
+D.	EOFError
+43.	What does an except block with no exception name do?
+A.	It causes a SyntaxError
+B.	It is skipped always
+C.	It handles only ZeroDivisionError
+D.	It handles any exception that occurs
+44.	When multiple except blocks are used and an exception occurs, how many are executed?
+A.	None of them
+B.	Exactly two
+C.	Only one
+D.	All of them
+45.	When is the else block of a try statement executed?
+A.	When no exception occurs in the try block
+B.	When an exception occurs
+C.	Never
+D.	Always
+46.	When is the finally block executed?
+A.	Only when no exception occurs
+B.	Only before the try block
+C.	Only when an exception occurs
+D.	Whether or not an exception occurs
+47.	What is the output of:
+try:
+    print(10 / 0)
+except ZeroDivisionError:
+    print("A")
+finally:
+    print("B")
+A.	B then A
+B.	A then B
+C.	B only
+D.	A only
+48.	Which statement is used to deliberately trigger an exception?
+A.	except
+B.	throw
+C.	raise
+D.	catch
+49.	A user-defined exception class must derive from:
+A.	Exception
+B.	object only
+C.	Error
+D.	BaseException
+50.	Which block is used to deallocate system resources and always runs?
+A.	else
+B.	except
+C.	finally
+D.	try
+Session 5 – Answer Key
+| 1. A   | 11. A   | 21. D   | 31. D   | 41. A   |
+| 2. C   | 12. D   | 22. A   | 32. C   | 42. B   |
+| 3. B   | 13. B   | 23. B   | 33. C   | 43. D   |
+| 4. D   | 14. D   | 24. C   | 34. B   | 44. C   |
+| 5. D   | 15. A   | 25. B   | 35. A   | 45. A   |
+| 6. A   | 16. C   | 26. D   | 36. D   | 46. D   |
+| 7. B   | 17. C   | 27. A   | 37. B   | 47. B   |
+| 8. C   | 18. D   | 28. C   | 38. A   | 48. C   |
+| 9. C   | 19. B   | 29. B   | 39. D   | 49. A   |
+| 10. B   | 20. A   | 30. A   | 40. C   | 50. C   |
+Session 6 – Regular Expressions and Tokenization of Text in Python
+1.	What are regular expressions (regex) used for?
+A.	Connecting to databases
+B.	Defining patterns to search, manipulate, and replace strings
+C.	Creating graphical interfaces
+D.	Plotting graphs
+2.	Which module must be imported to use regular expressions in Python?
+A.	regex_lib
+B.	string
+C.	match
+D.	re
+3.	Why is it recommended to use raw strings (r'...') for regular expression patterns?
+A.	Escape sequences are not processed, so the pattern is interpreted as-is
+B.	They make the pattern run faster
+C.	They are required by every Python version
+D.	They convert the pattern to uppercase
+4.	Which of the following is a valid use of regular expressions?
+A.	Installing packages
+B.	Designing databases
+C.	Validating email addresses and passwords
+D.	Compiling Java programs
+5.	Which metacharacter matches any single character except a newline?
+A.	$
+B.	. (dot)
+C.	^
+D.	*
+6.	Which metacharacter matches the pattern at the start of the string?
+A.	$ (dollar)
+B.	? (question mark)
+C.	^ (caret)
+D.	+ (plus)
+7.	Which metacharacter matches the pattern at the end of the string?
+A.	$ (dollar)
+B.	* (asterisk)
+C.	# (hash)
+D.	^ (caret)
+8.	Which metacharacter matches zero or more repetitions of the preceding pattern?
+A.	. (dot)
+B.	? (question mark)
+C.	+ (plus)
+D.	* (asterisk)
+9.	Which metacharacter matches one or more repetitions of the preceding pattern?
+A.	? (question mark)
+B.	+ (plus)
+C.	$ (dollar)
+D.	* (asterisk)
+10.	Which metacharacter matches zero or one repetition of the preceding pattern?
+A.	? (question mark)
+B.	+ (plus)
+C.	^ (caret)
+D.	* (asterisk)
+11.	What does the pattern [abc] match?
+A.	The exact string abc
+B.	Any three characters
+C.	Only the letter a
+D.	Any single character a, b, or c
+12.	Which special sequence matches any digit?
+A.	\D
+B.	\s
+C.	\d
+D.	\w
+13.	Which special sequence matches any non-digit character?
+A.	\D
+B.	\W
+C.	\S
+D.	\d
+14.	Which special sequence matches any whitespace character?
+A.	\b
+B.	\d
+C.	\w
+D.	\s
+15.	Which special sequence matches any alphanumeric character including underscore?
+A.	\s
+B.	\D
+C.	\w
+D.	\W
+16.	Which special sequence matches any non-alphanumeric character?
+A.	\w
+B.	\W
+C.	\s
+D.	\d
+17.	Which special sequence matches the empty string at the beginning or end of a word?
+A.	\Z
+B.	\B
+C.	\A
+D.	\b
+18.	Which special sequence matches the pattern only at the start of the string?
+A.	\A
+B.	\Z
+C.	\B
+D.	\b
+19.	Which special sequence matches the pattern only at the end of the string?
+A.	\b
+B.	\d
+C.	\Z
+D.	\A
+20.	Which character class matches any lowercase letter from a to z?
+A.	[A-Z]
+B.	[a-z]
+C.	[a-Z]
+D.	[0-9]
+21.	Which character class matches any digit from 0 to 9?
+A.	[0-8]
+B.	[a-z]
+C.	[0-9]
+D.	[A-Z]
+22.	Which character class is equivalent to the \w special sequence?
+A.	[^a-zA-Z0-9_]
+B.	[a-zA-Z0-9_]
+C.	[0-9]
+D.	[a-z]
+23.	Which function returns all matches of a pattern in a string as a list?
+A.	re.findall
+B.	re.compile
+C.	re.finditer
+D.	re.match
+24.	Which function returns an iterator that yields match objects?
+A.	re.sub
+B.	re.findall
+C.	re.split
+D.	re.finditer
+25.	What is the output of:
+import re
+print(re.findall(r"\d+", "a1b22c333"))
+A.	['1', '2', '2', '3', '3', '3']
+B.	['a', 'b', 'c']
+C.	['1', '22', '333']
+D.	['122333']
+26.	What is the output of:
+import re
+print(re.findall(r"[aeiou]", "Python"))
+A.	[]
+B.	['P', 'o']
+C.	['y', 'o']
+D.	['o']
+27.	Which function scans the whole string and returns only the first match as a match object?
+A.	re.split
+B.	re.search
+C.	re.findall
+D.	re.sub
+28.	What does re.search return if the pattern is not found?
+A.	None
+B.	An exception is raised
+C.	0
+D.	An empty string
+29.	Which function checks for a match only at the beginning of the string?
+A.	re.search
+B.	re.match
+C.	re.findall
+D.	re.sub
+30.	What is the output of:
+import re
+print(re.match(r"\d", "a1"))
+A.	None
+B.	Error
+C.	a
+D.	1
+31.	What is the output of:
+import re
+print(re.search(r"cat", "concatenate").group())
+A.	ate
+B.	concat
+C.	None
+D.	cat
+32.	Which method of a match object returns the matched text?
+A.	value()
+B.	string_found()
+C.	group()
+D.	text()
+33.	Which function replaces occurrences of a pattern with a replacement string?
+A.	re.match
+B.	re.compile
+C.	re.split
+D.	re.sub
+34.	What is the output of:
+import re
+print(re.sub(r"\s", "-", "a b c"))
+A.	abc
+B.	-a-b-c-
+C.	a-b-c
+D.	a b c
+35.	What does re.subn return in addition to the new string?
+A.	The compiled pattern
+B.	The number of replacements made
+C.	The list of matches
+D.	The position of the first match
+36.	What is the output of:
+import re
+print(re.subn(r"a", "o", "banana"))
+A.	('bonono', 3)
+B.	('bonono', 2)
+C.	bonono
+D.	('banana', 0)
+37.	What is the default value of the count argument in re.sub, meaning all occurrences are replaced?
+A.	-1
+B.	1
+C.	0
+D.	None
+38.	Which function splits a string wherever a regex pattern matches?
+A.	re.match
+B.	re.split
+C.	re.search
+D.	re.sub
+39.	What is the output of:
+import re
+print(re.split(r"\s+", "a  b c"))
+A.	['a', 'b c']
+B.	['a', '', 'b', 'c']
+C.	['a  b c']
+D.	['a', 'b', 'c']
+40.	What is the output of:
+import re
+print(re.split(r"\D", "30-11-1995"))
+A.	['30', '11', '1995']
+B.	['3', '0']
+C.	['-', '-']
+D.	['30-11-1995']
+41.	What is the output of:
+import re
+print(re.split(r"\D", "30-11-1995", maxsplit=1))
+A.	['30', '1995']
+B.	['30', '11', '1995']
+C.	['30-11-1995']
+D.	['30', '11-1995']
+42.	Which function converts a regex pattern string into a pattern object?
+A.	re.build
+B.	re.convert
+C.	re.compile
+D.	re.pattern
+43.	What is the advantage of re.compile?
+A.	It converts strings to integers
+B.	The same pattern can be reused efficiently on multiple strings
+C.	It makes the pattern case-insensitive automatically
+D.	It removes the need to import re
+44.	Which flag makes pattern matching case-insensitive?
+A.	re.I
+B.	re.U
+C.	re.S
+D.	re.M
+45.	Which flag lets ^ and $ match at the start and end of each line?
+A.	re.M
+B.	re.I
+C.	re.A
+D.	re.S
+46.	Which flag makes the dot (.) match newline characters as well?
+A.	re.I
+B.	re.X
+C.	re.S (re.DOTALL)
+D.	re.M
+47.	Multiple flags can be combined using which operator?
+A.	Addition (+)
+B.	Bitwise OR (the pipe symbol)
+C.	Comma only
+D.	Bitwise AND (&)
+48.	What is tokenization?
+A.	Encrypting text
+B.	Converting text to uppercase
+C.	Compressing text
+D.	Splitting text into smaller units called tokens
+49.	Which regex methods can be used for word tokenization in the session?
+A.	get and post
+B.	dump and load
+C.	split and findall
+D.	connect and execute
+Session 6 – Answer Key
+| 1. B   | 11. D   | 21. C   | 31. D   | 41. D   |
+| 2. D   | 12. C   | 22. B   | 32. C   | 42. C   |
+| 3. A   | 13. A   | 23. A   | 33. D   | 43. B   |
+| 4. C   | 14. D   | 24. D   | 34. C   | 44. A   |
+| 5. B   | 15. C   | 25. C   | 35. B   | 45. A   |
+| 6. C   | 16. B   | 26. D   | 36. A   | 46. C   |
+| 7. A   | 17. D   | 27. B   | 37. C   | 47. B   |
+| 8. D   | 18. A   | 28. A   | 38. B   | 48. D   |
+| 9. B   | 19. C   | 29. B   | 39. D   | 49. C   |
+| 10. A   | 20. B   | 30. A   | 40. A   |  |
+Session 7 – Web Development Using Flask
+1.	What is Flask?
+A.	A Python IDE
+B.	A lightweight Python Web framework
+C.	A data visualization library
+D.	A Python database driver
+2.	What does WSGI stand for?
+A.	World Server Gateway Interface
+B.	Wide Server Gateway Interface
+C.	Web System Gateway Interface
+D.	Web Server Gateway Interface
+3.	What is the purpose of WSGI?
+A.	It stores data in tables
+B.	It encrypts passwords
+C.	It describes how a Web server communicates with Web applications
+D.	It draws charts
+4.	Which of the following is a WSGI toolkit used by Flask?
+A.	Werkzeug
+B.	Matplotlib
+C.	Tkinter
+D.	Pandas
+5.	Which templating engine is generally used with Flask?
+A.	Seaborn
+B.	Jinja2
+C.	Selenium
+D.	Scrapy
+6.	Why is Flask called a micro-framework?
+A.	It does not include built-in support for features like database access and form validation
+B.	It has no routing
+C.	It runs only on mobile devices
+D.	It can only run tiny programs
+7.	How can functionality such as form validation or database connections be added to Flask?
+A.	Using only HTML
+B.	It is impossible
+C.	By editing the Python interpreter
+D.	Using Flask extensions
+8.	Which minimum Python version is required to install Flask as per the session?
+A.	Python 1.5
+B.	Python 2.7
+C.	Python 3.8 or higher
+D.	Python 3.0
+9.	Why are virtual environments created for Flask projects?
+A.	To add more RAM
+B.	To speed up the internet
+C.	To compile Python code
+D.	To isolate projects that use different versions of libraries
+10.	Which tool is used in the session to create a virtual environment?
+A.	virtualenv
+B.	Tkinter
+C.	Selenium
+D.	Jupyter
+11.	Which command installs the virtualenv tool on Windows?
+A.	pip add env
+B.	python virtualenv --get
+C.	pip install virtualenv
+D.	install virtualenv
+12.	What is the syntax of the command to create a virtual environment?
+A.	create virtualenv [virtual directory]
+B.	virtualenv [virtual directory]
+C.	virtual [directory] --new
+D.	python env [virtual directory]
+13.	Which file is run to activate a virtual environment on Windows?
+A.	env.exe
+B.	run.bat
+C.	start.bat
+D.	activate.bat
+14.	In which folder is activate.bat located inside a virtual environment named env?
+A.	env\Scripts
+B.	env\Templates
+C.	env\Flask
+D.	env\Static
+15.	Which command installs Flask?
+A.	pip get flask-web
+B.	install Flask python
+C.	pip install Flask
+D.	python Flask --install
+16.	Which statement imports the Flask class?
+A.	import Flask from flask
+B.	from flask import Flask
+C.	from Flask import flask
+D.	include flask
+17.	What does the statement app = Flask(__name__) do?
+A.	Creates an instance of the Flask application
+B.	Defines a route
+C.	Imports a template
+D.	Starts the server
+18.	What does the @app.route('/') decorator do?
+A.	Creates a database
+B.	Binds the URL / to the function defined below it
+C.	Starts debug mode
+D.	Imports a module
+19.	What does a view function return in Flask?
+A.	A pip command
+B.	An Excel file
+C.	A response that is sent back to the browser
+D.	A virtual environment
+20.	Which method launches the Flask application on the local development server?
+A.	app.serve()
+B.	app.launch()
+C.	app.start()
+D.	app.run()
+21.	What is the default host used by app.run()?
+A.	192.168.1.1
+B.	0.0.0.0
+C.	127.0.0.1 (localhost)
+D.	8.8.8.8
+22.	Which host value makes the Flask server publicly accessible?
+A.	255.255.255.255
+B.	0.0.0.0
+C.	127.0.0.1
+D.	localhost only
+23.	What is the default port number of a Flask application?
+A.	80
+B.	8080
+C.	3306
+D.	5000
+24.	What is the default value of the debug parameter of app.run()?
+A.	False
+B.	True
+C.	1
+D.	None
+25.	What does debug=True do?
+A.	Stops the application
+B.	Disables all routes
+C.	Encrypts the application
+D.	Enables debug mode that displays detailed error messages
+26.	What is the typical URL of a Flask app running on the local machine?
+A.	ftp://127.0.0.1:5000/
+B.	http://127.0.0.1:3306/
+C.	http://127.0.0.1:5000/
+D.	http://localhost:80000/
+27.	How do you stop a running Flask application from the command prompt?
+A.	Press Ctrl+C
+B.	Press the Windows key
+C.	Press Ctrl+Z only
+D.	Close Python
+28.	How is a variable section added to a route rule?
+A.	$variable_name
+B.	<variable_name>
+C.	{variable_name}
+D.	[variable_name]
+29.	What is the default converter type for a variable in a Flask route?
+A.	path
+B.	string
+C.	float
+D.	int
+30.	Which converter accepts positive integers?
+A.	string
+B.	uuid
+C.	path
+D.	int
+31.	Which converter accepts text including slashes?
+A.	string
+B.	float
+C.	path
+D.	int
+32.	In the route @app.route('/welcome/<labname>'), what does the URL /welcome/Python pass to the function?
+A.	The string "Python" as labname
+B.	The string "welcome"
+C.	The number 0
+D.	Nothing
+33.	Which function generates a URL dynamically for a view function?
+A.	url_for
+B.	get_url
+C.	redirect_to
+D.	build_path
+34.	What is the first argument of url_for?
+A.	The host name
+B.	The name of the view function
+C.	The port number
+D.	The HTML file name
+35.	Which Flask function sends the user to another URL or function?
+A.	forward
+B.	goto
+C.	render
+D.	redirect
+36.	Which function is used to render an HTML template in Flask?
+A.	template_view
+B.	show_html
+C.	render_template
+D.	render_html
+37.	In which folder does Flask look for HTML templates by default?
+A.	static
+B.	views
+C.	html
+D.	templates
+38.	In which folder are CSS, JavaScript, and image files stored in a Flask project?
+A.	static
+B.	templates
+C.	assets_root
+D.	pages
+39.	Which of the following is stored in the static folder?
+A.	Virtual environments
+B.	CSS files, JavaScript files, and images
+C.	HTML templates only
+D.	Python scripts only
+40.	Which function is recommended for building URLs to static files?
+A.	open('static')
+B.	static_url()
+C.	url_for('static', filename='...')
+D.	render_template('static')
+41.	How are variables displayed in a Jinja2 HTML template?
+A.	Using percent signs, such as %csession%
+B.	Using dollar signs, such as $csession
+C.	Using angle brackets, such as <csession>
+D.	Using double curly braces, such as {{csession}}
+42.	Which HTTP method does a Flask route respond to by default?
+A.	PUT
+B.	POST
+C.	GET
+D.	DELETE
+43.	How can a route respond to both GET and POST requests?
+A.	By setting debug=True
+B.	By passing methods=['GET', 'POST'] to the route decorator
+C.	By importing request twice
+D.	By using two virtual environments
+44.	Which object must be imported to access form data in Flask?
+A.	request
+B.	post
+C.	response_form
+D.	formdata
+45.	Which statement retrieves the value of an input named cursession from a submitted form?
+A.	flask.input('cursession')
+B.	request.form.get('cursession')
+C.	request.get('cursession')
+D.	form.request('cursession')
+46.	Which HTTP method sends data from an HTML form to the server as per the session?
+A.	PUT
+B.	DELETE
+C.	POST
+D.	HEAD
+47.	Which HTTP method works like GET but does not return a response body?
+A.	DELETE
+B.	PUT
+C.	POST
+D.	HEAD
+48.	Which HTTP method replaces the target content with newly uploaded content?
+A.	PUT
+B.	HEAD
+C.	GET
+D.	POST
+49.	Which attribute of an HTML form specifies the URL that handles the submitted data?
+A.	href
+B.	src
+C.	link
+D.	action
+50.	Which statement checks whether the incoming request is a POST request in Flask?
+A.	request.post == True
+B.	request.method == 'POST'
+C.	method.request = 'POST'
+D.	request.type('POST')
+51.	What does the statement if __name__ == '__main__': app.run(debug=True) ensure?
+A.	The app runs every time it is imported
+B.	The app never runs
+C.	The app runs only when the script is executed directly
+D.	The app deletes templates
+Session 7 – Answer Key
+| 1. B   | 12. B   | 23. D   | 34. B   | 45. B   |
+| 2. D   | 13. D   | 24. A   | 35. D   | 46. C   |
+| 3. C   | 14. A   | 25. D   | 36. C   | 47. D   |
+| 4. A   | 15. C   | 26. C   | 37. D   | 48. A   |
+| 5. B   | 16. B   | 27. A   | 38. A   | 49. D   |
+| 6. A   | 17. A   | 28. B   | 39. B   | 50. B   |
+| 7. D   | 18. B   | 29. B   | 40. C   | 51. C   |
+| 8. C   | 19. C   | 30. D   | 41. D   |  |
+| 9. D   | 20. D   | 31. C   | 42. C   |  |
+| 10. A   | 21. C   | 32. A   | 43. B   |  |
+| 11. C   | 22. B   | 33. A   | 44. A   |  |
+Session 8 – Web Scraping in Python
+1.	What is Web scraping?
+A.	Designing Web pages
+B.	Encrypting Web traffic
+C.	Extracting data from Web pages
+D.	Hosting Web servers
+2.	Web scraping is also known as:
+A.	Web harvesting or Web data mining
+B.	Web designing
+C.	Web hosting
+D.	Web routing
+3.	Which of the following are uses of Web scraping?
+A.	Creating virtual environments
+B.	Market data collection, competitor price monitoring, and research
+C.	Designing GUI windows
+D.	Compiling code
+4.	Extracting data from Websites that do not change frequently is called:
+A.	Dynamic Web scraping
+B.	Real-time hosting
+C.	Dependent scraping
+D.	Static Web scraping
+5.	Extracting data from Websites that change frequently and may use JavaScript is called:
+A.	Static Web scraping
+B.	Dynamic Web scraping
+C.	Fixed scraping
+D.	Passive scraping
+6.	Why is Python the preferred language for Web scraping?
+A.	It does not need libraries
+B.	It cannot make mistakes
+C.	Usability, extensive libraries, and simple syntax
+D.	It is the only language that can access the Web
+7.	Which Python package helps convert scraped data into formats like CSV and JSON?
+A.	Jinja2
+B.	Tkinter
+C.	Flask
+D.	Pandas
+8.	Which factors determine the legality of Web scraping?
+A.	Location of the scraper, the Website's terms of service, and the purpose of scraping
+B.	The color of the Website
+C.	Only the size of the Website
+D.	Only the programming language used
+9.	Before scraping a Website, what should be checked first to ensure scraping is not forbidden?
+A.	The number of images
+B.	The font size
+C.	The page background
+D.	The terms of service
+10.	What does the robots.txt file provide?
+A.	The Website's images
+B.	Instructions about whether and how frequently scraping is allowed
+C.	The server's operating system
+D.	The Website's passwords
+11.	Why can scraping a Website too frequently be a problem?
+A.	It makes the code shorter
+B.	It increases the Website's size
+C.	It may overload the Website's servers
+D.	It deletes the Website
+12.	Which of the following is a guideline for ethical Web scraping?
+A.	Follow copyright regulations and respect the terms of service
+B.	Ignore robots.txt
+C.	Copy all content without permission
+D.	Scrape as often as possible
+13.	Which library is a HTTP library used to send requests and fetch data from Web sources?
+A.	Matplotlib
+B.	Pickle
+C.	Tkinter
+D.	Requests
+14.	Can the Requests library parse the HTML it fetches?
+A.	Yes, but only JSON
+B.	No, a parser such as Beautiful Soup is needed
+C.	Yes, it parses it fully
+D.	Yes, but only XML
+15.	Which library is best suited for scraping static HTML content?
+A.	Flask
+B.	Tkinter
+C.	Beautiful Soup
+D.	Selenium
+16.	Beautiful Soup is used for processing which document types?
+A.	HTML and XML
+B.	EXE and DLL
+C.	MP3 and MP4
+D.	DOCX and PPTX
+17.	Which library works best with Requests and supports XPath and CSS selectors?
+A.	pickle
+B.	joblib
+C.	Tkinter
+D.	lxml
+18.	Which is a framework designed for Web crawling and Web scraping?
+A.	NumPy
+B.	Scrapy
+C.	Jinja2
+D.	Pandas
+19.	Web crawling refers to:
+A.	Bots browsing the World Wide Web to discover and index pages
+B.	Typing code on a Web page
+C.	Deleting Web pages
+D.	Designing a Web page layout
+20.	Which library is best suited for scraping dynamic Websites that use JavaScript or require login?
+A.	Beautiful Soup
+B.	pickle
+C.	Selenium
+D.	math
+21.	Which command installs Beautiful Soup?
+A.	pip install soupy
+B.	pip install beautiful_soup
+C.	pip install bs
+D.	pip install beautifulsoup4
+22.	Which command installs the Requests library?
+A.	pip install requests
+B.	pip install get
+C.	pip install request-http
+D.	pip install webrequests
+23.	What is the first step in the Web scraping process?
+A.	Write the code
+B.	Install Excel
+C.	Identify the URL of the Web page to be scraped
+D.	Store the data in a file
+24.	What is the purpose of inspecting a Web page before scraping?
+A.	To increase the speed of the Internet
+B.	To understand the HTML structure and locate the tags holding the data
+C.	To change the Website
+D.	To delete the HTML
+25.	How can you inspect a Web page in the browser?
+A.	Select Print Preview
+B.	Press Ctrl+P only
+C.	Close the browser
+D.	Right-click the page and select Inspect
+26.	Which method of the Requests library fetches data from a URL?
+A.	requests.scrape()
+B.	requests.read()
+C.	requests.get()
+D.	requests.fetch_all()
+27.	What does the status <Response [200]> indicate?
+A.	The request was successful
+B.	The server had an error
+C.	The page was not found
+D.	The request was forbidden
+28.	What does the status code 404 generally indicate?
+A.	The request was redirected
+B.	The page was not found
+C.	The server is busy
+D.	The request was successful
+29.	Which statement creates a Beautiful Soup object from a response object res_obj?
+A.	soup = BeautifulSoup(res_obj.content, 'html.parser')
+B.	soup = requests.parse(res_obj)
+C.	soup = Soup(res_obj)
+D.	soup = html(res_obj)
+30.	From which module is BeautifulSoup imported?
+A.	html5
+B.	soup_lib
+C.	bs4
+D.	beautiful
+31.	What does the prettify function do?
+A.	Deletes HTML tags
+B.	Encrypts the HTML
+C.	Converts HTML to CSV
+D.	Formats the HTML with proper indentation for readability
+32.	Which method returns all the elements that match a tag?
+A.	search_all()
+B.	find_all()
+C.	get_all_tags()
+D.	find_one()
+33.	Which method returns the first element that matches a tag?
+A.	locate_all()
+B.	find()
+C.	find_all()
+D.	get_first_all()
+34.	Which HTML tag represents a row in an HTML table?
+A.	<tbl>
+B.	<td>
+C.	<tr>
+D.	<th>
+35.	Which HTML tag represents a header cell in a table?
+A.	<td>
+B.	<tr>
+C.	<tb>
+D.	<th>
+36.	Which HTML tag represents a data cell in a table?
+A.	<td>
+B.	<th>
+C.	<cell>
+D.	<tr>
+37.	What does the code result[1:] do when iterating over the rows of a table?
+A.	Reverses the rows
+B.	Includes only the first row
+C.	Skips the first row, which contains the headers
+D.	Skips the last row
+38.	Which method gets only the text of a cell without the tags?
+A.	get_text(strip=True)
+B.	get_tags()
+C.	remove_tags()
+D.	clean_html()
+39.	Which library is used to read from and write to Excel files in the session?
+A.	xlwrite_tk
+B.	excelpandas
+C.	pyexcel_html
+D.	openpyxl
+40.	Which statement creates a new blank Excel workbook with openpyxl?
+A.	openpyxl.Create()
+B.	openpyxl.Workbook()
+C.	openpyxl.sheet()
+D.	openpyxl.new_excel()
+41.	Which statement sets the active sheet of a workbook named excel?
+A.	sheet = excel.open()
+B.	sheet = excel.set()
+C.	sheet = excel.active
+D.	sheet = excel.sheetnow
+42.	Which method adds a row of data to an Excel sheet?
+A.	sheet.insert_row_all()
+B.	sheet.write_text()
+C.	sheet.add_cell_all()
+D.	sheet.append()
+43.	Which statement saves the workbook as thriller.xlsx?
+A.	excel.save("thriller.xlsx")
+B.	excel.close("thriller.xlsx")
+C.	excel.write("thriller.xlsx")
+D.	excel.store("thriller.xlsx")
+44.	Which command is used to find the current working directory where the Excel file is saved?
+A.	os.path.work()
+B.	os.getcwd()
+C.	os.where()
+D.	os.cwd_find()
+45.	Which is the correct order of steps in Web scraping?
+A.	Identify URL, inspect page, write code, extract and store data
+B.	Inspect page, store data, identify URL, write code
+C.	Store data, write code, inspect page, identify URL
+D.	Write code, store data, identify URL, inspect page
+46.	Which of the following is a common data format in which scraped data can be saved?
+A.	EXE
+B.	DLL
+C.	CSV or JSON
+D.	BAT
+47.	What is the content attribute of a response object (res_obj.content) used for?
+A.	It holds the Python version
+B.	It holds the raw HTML content returned by the server
+C.	It holds the HTTP version
+D.	It holds the cookies only
+48.	Which of the following is true about Beautiful Soup and Requests?
+A.	Both only parse JSON
+B.	Beautiful Soup sends HTTP requests and Requests parses HTML
+C.	Both only render GUI windows
+D.	Requests fetches the page and Beautiful Soup parses it
+49.	Which libraries does the session use together to scrape the Thriller page?
+A.	Requests and Beautiful Soup
+B.	Pandas and Matplotlib
+C.	Tkinter and Flask
+D.	Pickle and Jinja2
+50.	Why must the extracted cell data be cleaned?
+A.	To increase the number of rows
+B.	To change the Website
+C.	To remove tags, unwanted spaces, and images
+D.	To convert it to HTML
+51.	Which Web scraping library is best suited for scraping huge databases with structured data and complex documents?
+A.	Flask
+B.	Matplotlib
+C.	Tkinter
+D.	lxml
+52.	Why should Web scraping be performed ethically?
+A.	To make the code slower
+B.	To respect Website owners, laws, and server performance
+C.	To avoid using Python
+D.	To avoid saving data
+Session 8 – Answer Key
+| 1. C   | 12. A   | 23. C   | 34. C   | 45. A   |
+| 2. A   | 13. D   | 24. B   | 35. D   | 46. C   |
+| 3. B   | 14. B   | 25. D   | 36. A   | 47. B   |
+| 4. D   | 15. C   | 26. C   | 37. C   | 48. D   |
+| 5. B   | 16. A   | 27. A   | 38. A   | 49. A   |
+| 6. C   | 17. D   | 28. B   | 39. D   | 50. C   |
+| 7. D   | 18. B   | 29. A   | 40. B   | 51. D   |
+| 8. A   | 19. A   | 30. C   | 41. C   | 52. B   |
+| 9. D   | 20. C   | 31. D   | 42. D   |  |
+| 10. B   | 21. D   | 32. B   | 43. A   |  |
+| 11. C   | 22. A   | 33. B   | 44. B   |  |
+Session 9 – GUI Programming in Tkinter
+1.	What is Tkinter?
+A.	A machine learning library
+B.	A database connector
+C.	A standard GUI toolkit library that comes with Python
+D.	A Web scraping library
+2.	What is Tkinter mainly used to create?
+A.	Web servers
+B.	Spreadsheets
+C.	Database tables
+D.	Desktop GUI applications
+3.	Which statement imports Tkinter with the alias tk?
+A.	import tkinter as tk
+B.	include tkinter as tk
+C.	import Tk as tkinter
+D.	from tk import tkinter
+4.	Which statement creates the main application window?
+A.	root = tk.Window()
+B.	root = tk.Tk()
+C.	root = tk.App()
+D.	root = tk.Main()
+5.	Which method starts the main event loop to display the window until it is closed?
+A.	root.show()
+B.	root.run()
+C.	root.start()
+D.	root.mainloop()
+6.	What are widgets in Tkinter?
+A.	Database tables
+B.	Controls used to build the user interface
+C.	Python keywords
+D.	Exceptions
+7.	Which widget displays text or images as a caption?
+A.	Frame
+B.	Canvas
+C.	Label
+D.	Entry
+8.	Which widget accepts a single line of text input from the user?
+A.	Entry
+B.	Label
+C.	Text
+D.	Frame
+9.	Which widget is a container used to organize other widgets?
+A.	Label
+B.	Entry
+C.	Scale
+D.	Frame
+10.	Which widget allows users to select multiple options from a list?
+A.	Checkbutton
+B.	Entry
+C.	Label
+D.	Radiobutton
+11.	Which widget allows users to select only one option from a group?
+A.	Checkbutton
+B.	Frame
+C.	Radiobutton
+D.	Entry
+12.	Which widget provides space to draw shapes such as lines, ovals, and rectangles?
+A.	Entry
+B.	Canvas
+C.	Label
+D.	Button
+13.	Which widget displays buttons that perform an action when clicked?
+A.	Scrollbar
+B.	Frame
+C.	Button
+D.	Label
+14.	Which widget provides a slider?
+A.	Scale
+B.	Canvas
+C.	Frame
+D.	Spinbox
+15.	Which widget adds scrolling capability to other widgets such as list boxes?
+A.	Message
+B.	Scale
+C.	Canvas
+D.	Scrollbar
+16.	Which widget is a separate window container?
+A.	Menu
+B.	Toplevel
+C.	Frame
+D.	Label
+17.	Which widget displays text in multiple lines?
+A.	Entry
+B.	Text
+C.	Radiobutton
+D.	Label
+18.	What is the general syntax for creating a widget?
+A.	WidgetName.create(container)
+B.	create Widget_name(options)
+C.	Widget_name = WidgetName(container, options)
+D.	new WidgetName(options)
+19.	In tk.Label(root, text="Hello, World!"), what does root represent?
+A.	The font of the label
+B.	The color of the label
+C.	The text of the label
+D.	The container that holds the label
+20.	Which are the three geometry manager methods in Tkinter?
+A.	pack, grid, and place
+B.	row, column, and cell
+C.	pack, push, and pull
+D.	set, get, and put
+21.	Which geometry method positions widgets using row and column numbers?
+A.	pack
+B.	align
+C.	place
+D.	grid
+22.	Which geometry method positions widgets using x and y pixel coordinates?
+A.	pack
+B.	place
+C.	grid
+D.	stack
+23.	Which geometry method places widgets in blocks relative to the container with options like side and fill?
+A.	place
+B.	put
+C.	pack
+D.	grid
+24.	Which option of pack specifies the side of the container such as TOP, BOTTOM, LEFT, or RIGHT?
+A.	side
+B.	fill
+C.	anchor
+D.	expand
+25.	Which option of pack specifies whether a widget should expand to fill extra space?
+A.	relief
+B.	side
+C.	bd
+D.	expand
+26.	In the grid method, row and column indices start from:
+A.	0
+B.	-1
+C.	2
+D.	1
+27.	Which option of grid specifies the direction in which a widget is placed such as N, S, E, or W?
+A.	expand
+B.	columnspan
+C.	sticky
+D.	rowspan
+28.	Which option of grid makes a widget span multiple columns?
+A.	row
+B.	columnspan
+C.	sticky
+D.	rowspan
+29.	Which Label option sets the background color?
+A.	font
+B.	bd
+C.	fg
+D.	bg
+30.	Which Label option sets the color of the text?
+A.	fg
+B.	bd
+C.	bg
+D.	relief
+31.	Which Label option sets the text to display?
+A.	textvariable
+B.	text
+C.	justify
+D.	image
+32.	Which Label option sets the border width?
+A.	bg
+B.	padx
+C.	bd
+D.	fg
+33.	Which Label option allows the text to be updated by changing a variable?
+A.	textvariable
+B.	wraplength
+C.	anchor
+D.	justify
+34.	What is the Frame widget similar to in HTML?
+A.	The img tag
+B.	The a tag
+C.	The table tag
+D.	The div tag
+35.	Which class is used to track the state of a Checkbutton as an integer?
+A.	StringVar
+B.	BooleanLabel
+C.	IntVar
+D.	DoubleBox
+36.	What are the default onvalue and offvalue of a Checkbutton?
+A.	True and False
+B.	1 and 0
+C.	Yes and No
+D.	0 and 1
+37.	Which option of a Checkbutton or Radiobutton links it to a control variable?
+A.	textvariable
+B.	link
+C.	variable
+D.	command_var
+38.	Which Checkbutton method turns the check button on?
+A.	toggle
+B.	flash
+C.	invoke
+D.	select
+39.	Which Checkbutton method switches between on and off states?
+A.	toggle
+B.	deselect
+C.	flash
+D.	select
+40.	Which Radiobutton option sets the value assigned to the control variable when the button is selected?
+A.	onvalue
+B.	value
+C.	offvalue
+D.	variable
+41.	Why do radio buttons in a group share the same control variable?
+A.	So that they cannot be clicked
+B.	So that all options are selected
+C.	So that only one option can be selected at a time
+D.	So that they look different
+42.	Which method retrieves the value stored in an IntVar or StringVar?
+A.	get()
+B.	value()
+C.	read()
+D.	fetch()
+43.	Which method of the Entry widget fetches the current text as a string?
+A.	text()
+B.	fetch()
+C.	read()
+D.	get()
+44.	Which Entry widget option shows masked characters such as * when typing a password?
+A.	hide
+B.	show
+C.	mask
+D.	secret
+45.	Which Entry method deletes characters from the widget?
+A.	delete()
+B.	clear_all()
+C.	remove()
+D.	erase()
+46.	Which Entry method inserts a string at a specified index?
+A.	add()
+B.	put()
+C.	insert()
+D.	append()
+47.	Which method of a Canvas draws a straight line?
+A.	add_line()
+B.	make_line()
+C.	draw_line()
+D.	create_line()
+48.	Which method sets the size of the window, for example "400x250"?
+A.	resize_to()
+B.	geometry()
+C.	size()
+D.	window()
+49.	Which Button option specifies the function to call when the button is clicked?
+A.	command
+B.	callback
+C.	onclick
+D.	action
+50.	Which method returns all the child widgets of a frame so they can be cleared?
+A.	children()
+B.	get_children_all()
+C.	list_widgets()
+D.	winfo_children()
+51.	Which method of a widget removes it from the screen?
+A.	remove_widget()
+B.	destroy()
+C.	kill()
+D.	delete_widget()
+Session 9 – Answer Key
+| 1. C   | 12. B   | 23. C   | 34. D   | 45. A   |
+| 2. D   | 13. C   | 24. A   | 35. C   | 46. C   |
+| 3. A   | 14. A   | 25. D   | 36. B   | 47. D   |
+| 4. B   | 15. D   | 26. A   | 37. C   | 48. B   |
+| 5. D   | 16. B   | 27. C   | 38. D   | 49. A   |
+| 6. B   | 17. B   | 28. B   | 39. A   | 50. D   |
+| 7. C   | 18. C   | 29. D   | 40. B   | 51. B   |
+| 8. A   | 19. D   | 30. A   | 41. C   |  |
+| 9. D   | 20. A   | 31. B   | 42. A   |  |
+| 10. A   | 21. D   | 32. C   | 43. D   |  |
+| 11. C   | 22. B   | 33. A   | 44. B   |  |
+Session 10 – Database Integration with Python
+1.	Which of the following databases can Python connect to?
+A.	Only MySQL
+B.	Only Oracle
+C.	None of them
+D.	MySQL, SQLite, Oracle, and MongoDB
+2.	Which module is used to connect Python to SQLite?
+A.	sqlite3
+B.	pysqlite_tk
+C.	sqlpy
+D.	litedb
+3.	Which driver is used to connect Python to MongoDB?
+A.	PyMySQL_Mongo
+B.	mongo-flask
+C.	PyMongo
+D.	MongoTk
+4.	Which module allows Python to connect to the MySQL database server?
+A.	Matplotlib
+B.	MySQL Connector Python
+C.	Tkinter
+D.	Beautiful Soup
+5.	Which command installs the MySQL connector module?
+A.	pip install mysql-connector-python
+B.	pip install mysql-python-tk
+C.	pip install mysql-connect
+D.	pip install connect-mysql
+6.	What is the prerequisite for connecting Python with MySQL?
+A.	Installing Flask
+B.	Installing Jupyter only
+C.	Installing the MySQL database
+D.	Installing Selenium
+7.	Which statement imports the MySQL connector module?
+A.	import connector.mysql
+B.	import mysql.connector
+C.	import mysqlpy
+D.	from mysql import connect_all
+8.	Which method creates a connection to the MySQL server?
+A.	mysql.connector.join()
+B.	mysql.connector.link()
+C.	mysql.connector.open()
+D.	mysql.connector.connect()
+9.	Which argument of connect() specifies the MySQL user name?
+A.	login_id
+B.	account
+C.	user
+D.	name
+10.	Which argument of connect() specifies the server name or IP address where MySQL is running?
+A.	address_ip
+B.	server_url
+C.	machine
+D.	host
+11.	Which argument of connect() specifies the database to connect to?
+A.	database
+B.	db_path
+C.	schema_file
+D.	table
+12.	Which method creates a cursor object used to interact with the database?
+A.	fetch()
+B.	cursor()
+C.	execute()
+D.	commit()
+13.	Which method of the cursor executes an SQL query?
+A.	query_all()
+B.	send()
+C.	execute()
+D.	run_sql()
+14.	Which statement correctly creates a database named Employee using a cursor named cursor?
+A.	cursor.execute.db("CREATE DATABASE Employee")
+B.	conn.execute("CREATE DATABASE Employee")
+C.	db.cursor.execute("CREATE DATABASE Employee")
+D.	cursor.execute("CREATE DATABASE Employee")
+15.	Which method closes the connection to the database?
+A.	close()
+B.	exit()
+C.	end()
+D.	stop()
+16.	Which method saves the changes made by INSERT, UPDATE, or DELETE statements to the database?
+A.	flush()
+B.	commit()
+C.	apply()
+D.	save()
+17.	Which method undoes changes made in the current transaction when an error occurs?
+A.	cancel()
+B.	rollback()
+C.	revert_all()
+D.	undo()
+18.	Which command connects to the MySQL command-line interface?
+A.	mysql -u root -p
+B.	mysql start root
+C.	sql connect root
+D.	run mysql --root
+19.	Which MySQL command lists all the databases on the server?
+A.	view all;
+B.	display databases;
+C.	list databases;
+D.	show databases;
+20.	Which MySQL command selects a database for use?
+A.	open studentdb
+B.	select studentdb
+C.	use studentdb
+D.	connect studentdb
+21.	Which MySQL command lists the tables in the selected database?
+A.	show tables;
+B.	display tables;
+C.	list tables;
+D.	view tables;
+22.	Which MySQL command displays the structure of the student_info table?
+A.	structure student_info;
+B.	view student_info;
+C.	describe student_info;
+D.	show columns all;
+23.	Which SQL statement is used to create a table?
+A.	NEW TABLE
+B.	CREATE TABLE
+C.	MAKE TABLE
+D.	ADD TABLE
+24.	Which clause in CREATE TABLE IF NOT EXISTS prevents an error if the table already exists?
+A.	IF NULL
+B.	ONLY ONCE
+C.	NO ERROR
+D.	IF NOT EXISTS
+25.	Which SQL statement is used to add new records to a table?
+A.	PUT INTO
+B.	APPEND TO
+C.	INSERT INTO
+D.	ADD INTO
+26.	Which SQL statement is used to modify existing records?
+A.	CHANGE
+B.	UPDATE
+C.	ALTER ROW
+D.	MODIFY
+27.	Which SQL statement is used to remove records from a table?
+A.	ERASE
+B.	DROP ROW
+C.	REMOVE
+D.	DELETE
+28.	Which SQL statement is used to retrieve data from a table?
+A.	SELECT
+B.	FETCH
+C.	GET
+D.	READ
+29.	Which clause restricts an UPDATE or DELETE statement to specific records?
+A.	IF
+B.	WHEN
+C.	ONLY
+D.	WHERE
+30.	Which placeholder is used in parameterized queries with MySQL Connector?
+A.	?
+B.	$1
+C.	%s
+D.	{}
+31.	What is an advantage of using placeholders such as %s with a value tuple?
+A.	Values are passed separately from the SQL query
+B.	The query is converted to Python
+C.	The query runs without a database
+D.	The table is created automatically
+32.	In the student_info example, which column is declared NOT NULL?
+A.	Age
+B.	Stud_id
+C.	City
+D.	Name
+33.	Which cursor method returns a single record from the result of a query?
+A.	getone_all()
+B.	fetchall()
+C.	fetchone()
+D.	fetchlast()
+34.	Which cursor method returns all the rows from the result of a query?
+A.	fetchone()
+B.	fetchall()
+C.	fetchmany_none()
+D.	getall_one()
+35.	Which cursor attribute returns the id of the last inserted row?
+A.	rowid_last
+B.	lastid()
+C.	insertedid
+D.	lastrowid
+36.	Which module provides the Treeview widget used to display tabular data?
+A.	tkinter.ttk
+B.	tkinter.table
+C.	tkinter.colorchooser
+D.	tkinter.simpledialog
+37.	Which Tkinter widget was used to display the records of the student_info table in tabular form?
+A.	Checkbutton
+B.	Treeview
+C.	Spinbox
+D.	Canvas
+38.	Which module is used to show message boxes such as "Student Record inserted successfully"?
+A.	tkinter.canvas
+B.	tkinter.box
+C.	tkinter.alert
+D.	tkinter.messagebox
+39.	Which Tkinter statement clears the content of the Entry widget e1?
+A.	e1.empty()
+B.	e1.clear_all()
+C.	e1.delete(0, END)
+D.	e1.reset()
+40.	Which method of Entry places the keyboard cursor in the widget?
+A.	focus_set()
+B.	cursor_to()
+C.	set_focus_all()
+D.	activate_input()
+41.	Which button on the student application fetches the latest records and displays them in the Treeview?
+A.	Read
+B.	Refresh
+C.	Update
+D.	Add
+42.	Which function in the application fetches a record using the Student ID?
+A.	Delete
+B.	Update
+C.	Read
+D.	Add
+43.	Which function inserts a new record into the student_info table?
+A.	Read
+B.	Delete
+C.	Refresh
+D.	Add
+44.	Which SQL statement does the Delete function use?
+A.	DELETE FROM student_info WHERE Stud_id = %s
+B.	REMOVE student_info WHERE Stud_id = %s
+C.	ERASE student_info Stud_id = %s
+D.	DROP student_info WHERE Stud_id = %s
+45.	Which SQL statement does the Update function use?
+A.	CHANGE student_info Name=%s WHERE Stud_id=%s
+B.	MODIFY student_info SET Name=%s
+C.	UPDATE student_info SET Name=%s, Age=%s, City=%s WHERE Stud_id=%s
+D.	ALTER student_info Name=%s
+46.	What does the CRUD acronym stand for?
+A.	Connect, Retrieve, Use, Disconnect
+B.	Copy, Run, Upload, Download
+C.	Compile, Run, Use, Debug
+D.	Create, Read, Update, Delete
+47.	What is the purpose of the try-except block in the database functions of the application?
+A.	To speed up the query
+B.	To handle errors and roll back the transaction if an operation fails
+C.	To create the database
+D.	To close the window
+48.	In the connect() method, which argument holds the password of the MySQL user?
+A.	password (or passwd)
+B.	key
+C.	secret_code
+D.	pin
+49.	Which statement is true about the database connectivity feature of Python?
+A.	It cannot perform update operations
+B.	It works only for Web pages
+C.	It works only with Excel files
+D.	It lets applications be built that store and retrieve data from databases
+50.	Which of the following operations can be performed after establishing a connection between Python and MySQL?
+A.	Only create tables
+B.	Only delete the database
+C.	Create, read, update, and delete data
+D.	Only read tables
+51.	Which MySQL installer setup type installs all available products such as Server, Workbench, and Connectors?
+A.	Full
+B.	Server only
+C.	Client only
+D.	Custom with no products
+52.	What is the default MySQL user mentioned in the examples for connecting to the server?
+A.	python
+B.	root
+C.	student
+D.	admin_guest
+Session 10 – Answer Key
+| 1. D   | 12. B   | 23. B   | 34. B   | 45. C   |
+| 2. A   | 13. C   | 24. D   | 35. D   | 46. D   |
+| 3. C   | 14. D   | 25. C   | 36. A   | 47. B   |
+| 4. B   | 15. A   | 26. B   | 37. B   | 48. A   |
+| 5. A   | 16. B   | 27. D   | 38. D   | 49. D   |
+| 6. C   | 17. B   | 28. A   | 39. C   | 50. C   |
+| 7. B   | 18. A   | 29. D   | 40. A   | 51. A   |
+| 8. D   | 19. D   | 30. C   | 41. B   | 52. B   |
+| 9. C   | 20. C   | 31. A   | 42. C   |  |
+| 10. D   | 21. A   | 32. B   | 43. D   |  |
+| 11. A   | 22. C   | 33. C   | 44. A   |  |
+Session 11 – Data Handling Using Pandas
+1.	What is Pandas?
+A.	A database server
+B.	A Web framework
+C.	A GUI toolkit
+D.	An open-source Python library for data handling and manipulation
+2.	Which command installs Pandas?
+A.	pip install pandas
+B.	pip get panda
+C.	install pandas python
+D.	pip install pandas-lib-py
+3.	Which statement imports Pandas with the common alias pd?
+A.	include pandas as pd
+B.	import pandas as pd
+C.	import pd as pandas
+D.	from pandas import pd
+4.	Why is an alias such as pd used when importing Pandas?
+A.	To rename the CSV file
+B.	To install Pandas
+C.	To make the code concise and readable
+D.	To make Pandas run faster
+5.	Which data structures does Pandas provide?
+A.	Array and Graph
+B.	List and Tuple
+C.	Series and DataFrame
+D.	Stack and Queue
+6.	A Pandas Series is:
+A.	A three-dimensional matrix
+B.	A one-dimensional labeled array
+C.	A dictionary of lists only
+D.	A two-dimensional table
+7.	A Pandas DataFrame is:
+A.	A two-dimensional structure with rows and columns
+B.	A type of loop
+C.	A one-dimensional array
+D.	A single scalar value
+8.	Which structure can store data of different types in rows and columns like a spreadsheet?
+A.	Set
+B.	Range
+C.	Series
+D.	DataFrame
+9.	Which parameter of pd.Series specifies the labels of the data?
+A.	index
+B.	keys
+C.	columns
+D.	labels_all
+10.	What is the default index of a Series created from a list?
+A.	Letters starting from a
+B.	Integers starting from 0
+C.	None
+D.	Integers starting from 1
+11.	What is the output of:
+import pandas as pd
+s = pd.Series([10, 20, 30])
+print(s[1])
+A.	10
+B.	Error
+C.	20
+D.	30
+12.	When a Series is created from a dictionary, what is the default index?
+A.	The dictionary values
+B.	Integers from 0
+C.	Letters
+D.	The dictionary keys
+13.	What is the output of:
+import pandas as pd
+s = pd.Series(50, index=[1, 2, 3, 4, 5])
+print(len(s))
+A.	Error
+B.	5
+C.	1
+D.	50
+14.	What happens when a scalar value is used to create a Series with an index?
+A.	Only one value is stored
+B.	The scalar becomes the index
+C.	An error occurs
+D.	The scalar is repeated to match the length of the index
+15.	Which parameter of pd.DataFrame specifies the column labels?
+A.	columns
+B.	labels
+C.	header_names
+D.	index
+16.	When a DataFrame is created from a dictionary, the dictionary keys become:
+A.	Data types
+B.	Values
+C.	Column labels
+D.	Row labels
+17.	Which function reads a CSV file into a DataFrame?
+A.	pd.read_csv()
+B.	pd.load_file_csv()
+C.	pd.csv_read_all()
+D.	pd.open_csv()
+18.	What is the output of:
+import pandas as pd
+df = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})
+print(df.shape)
+A.	(3, 3)
+B.	(3, 2)
+C.	(6,)
+D.	(2, 3)
+19.	How many rows does df.head() return by default?
+A.	3
+B.	1
+C.	5
+D.	10
+20.	How many rows does df.tail() return by default?
+A.	3
+B.	1
+C.	10
+D.	5
+21.	Which method returns the first n rows of a DataFrame?
+A.	front(n)
+B.	head(n)
+C.	first_rows(n)
+D.	top(n)
+22.	Which method returns the last n rows of a DataFrame?
+A.	tail(n)
+B.	last_rows(n)
+C.	bottom(n)
+D.	end(n)
+23.	Which method returns statistical summary such as mean, min, max, count, and standard deviation?
+A.	statistics()
+B.	stat()
+C.	describe()
+D.	summary_all()
+24.	Which columns does describe() include by default in a DataFrame?
+A.	All columns equally
+B.	Only text columns
+C.	Only date columns
+D.	Numeric columns
+25.	Which statement adds a new column called Discount to a DataFrame df?
+A.	df.new('Discount')
+B.	df['Discount'] = ...
+C.	df.add_column('Discount')
+D.	df(Discount) = ...
+26.	Which method adds a scalar value to the values of a Series or DataFrame column?
+A.	sum_to()
+B.	plus_all()
+C.	increase()
+D.	add()
+27.	Which Pandas functions perform subtraction, multiplication, and division?
+A.	sub, mul, and div
+B.	subtract_all, mult_all, div_all
+C.	minus, times, and divide
+D.	neg, prod, and quot
+28.	What does df.sort_values('Star ratings') do by default?
+A.	Deletes the column
+B.	Sorts in descending order
+C.	Sorts the rows by that column in ascending order
+D.	Sorts the columns alphabetically
+29.	Which parameter of sort_values controls ascending or descending order?
+A.	ascending
+B.	descend
+C.	order_by_dir
+D.	direction
+30.	What does inplace=True do in sort_values?
+A.	Deletes missing values
+B.	Modifies the original DataFrame instead of returning a new one
+C.	Prevents sorting
+D.	Sorts only the first row
+31.	Which parameter of sort_values determines where NaN values are placed?
+A.	missing_at
+B.	null_pos
+C.	na_position
+D.	nan_place
+32.	What is the default value of na_position in sort_values?
+A.	first
+B.	none
+C.	middle
+D.	last
+33.	Which method removes rows or columns before and after specified index labels?
+A.	trim_labels()
+B.	cut()
+C.	truncate()
+D.	slice_off()
+34.	In df.truncate(before=5, after=9), which rows remain?
+A.	Rows 6 to 8 only
+B.	Rows with index labels 5 to 9
+C.	Rows 0 to 4
+D.	Rows after 9 only
+35.	Which method accesses a group of rows and columns by labels?
+A.	loc
+B.	iloc_label
+C.	labelget
+D.	find
+36.	What does index_col=0 in read_csv do?
+A.	Deletes the first row
+B.	Sorts the first column
+C.	Skips the first column
+D.	Uses the first column as the row labels
+37.	Which values represent missing data in Pandas?
+A.	Empty list
+B.	True and False
+C.	0 and 1
+D.	NaN and None
+38.	Which is the default missing value marker in Pandas?
+A.	NaN
+B.	Null
+C.	0
+D.	None
+39.	Which function returns True for each missing value in a DataFrame?
+A.	fillna()
+B.	dropna()
+C.	isnull()
+D.	notnull()
+40.	Which function returns True for values that are NOT missing?
+A.	isnull()
+B.	notnull()
+C.	isnan_not()
+D.	dropna()
+41.	Which function replaces missing values with another value?
+A.	replace_none_only()
+B.	fillna()
+C.	dropna()
+D.	isnull()
+42.	What does df.fillna(0) do?
+A.	Replaces all missing values with 0
+B.	Sorts the data
+C.	Replaces zeros with NaN
+D.	Removes all rows with missing values
+43.	Which function removes rows or columns that contain missing values?
+A.	fillna()
+B.	isnull()
+C.	notnull()
+D.	dropna()
+44.	What is the effect of df.dropna() on a row where one column is NaN?
+A.	The row is moved to the end
+B.	The column is renamed
+C.	The row is dropped from the returned DataFrame
+D.	The NaN is replaced by 0
+45.	Through which attribute are the string processing methods of Pandas accessed?
+A.	chars
+B.	string_ops
+C.	text
+D.	str
+46.	Which method converts text in a Series to uppercase?
+A.	str.big()
+B.	str.capital_all()
+C.	str.upper()
+D.	str.toUpper()
+47.	Which method converts text in a Series to lowercase?
+A.	str.small()
+B.	str.lower()
+C.	str.toLower()
+D.	str.down()
+48.	Which method replaces a substring in the text of a Series?
+A.	str.replace()
+B.	str.sub_all()
+C.	str.change()
+D.	str.swap()
+49.	Which method removes both leading and trailing whitespace from text?
+A.	str.strip()
+B.	str.clean()
+C.	str.trim_both()
+D.	str.cut()
+50.	Which method removes only leading whitespace?
+A.	str.rstrip()
+B.	str.strip()
+C.	str.lstrip()
+D.	str.trim_end()
+51.	Which of the following tasks can be performed using Pandas?
+A.	Compiling C programs
+B.	Creating GUI windows
+C.	Hosting Web sites
+D.	Loading, cleaning, merging, grouping, and summarizing data
+52.	Which data sources can Pandas load data from?
+A.	Only Excel
+B.	Excel, CSV, SQL, HTML, and JSON
+C.	Only CSV
+D.	Only SQL
+53.	Which parameter of str.replace makes the replacement not case-sensitive when set to False?
+A.	ignore
+B.	upper
+C.	case
+D.	strict
+Session 11 – Answer Key
+| 1. D   | 12. D   | 23. C   | 34. B   | 45. D   |
+| 2. A   | 13. B   | 24. D   | 35. A   | 46. C   |
+| 3. B   | 14. D   | 25. B   | 36. D   | 47. B   |
+| 4. C   | 15. A   | 26. D   | 37. D   | 48. A   |
+| 5. C   | 16. C   | 27. A   | 38. A   | 49. A   |
+| 6. B   | 17. A   | 28. C   | 39. C   | 50. C   |
+| 7. A   | 18. B   | 29. A   | 40. B   | 51. D   |
+| 8. D   | 19. C   | 30. B   | 41. B   | 52. B   |
+| 9. A   | 20. D   | 31. C   | 42. A   | 53. C   |
+| 10. B   | 21. B   | 32. D   | 43. D   |  |
+| 11. C   | 22. A   | 33. C   | 44. C   |  |
+Session 12 – Data Visualization in Python
+1.	What is data visualization?
+A.	Encrypting data
+B.	Transforming raw data into visual representations such as graphs and charts
+C.	Storing data in a database
+D.	Cleaning missing values
+2.	Why is data visualization useful?
+A.	It deletes duplicates
+B.	It speeds up the processor
+C.	It reduces the file size
+D.	It helps identify patterns, trends, and relationships quickly
+3.	When is data visualization most useful?
+A.	When dealing with large datasets that are impractical to examine manually
+B.	Only for text files
+C.	Only for images
+D.	Only for tiny datasets
+4.	Which are two prominent Python libraries for data visualization?
+A.	Flask and Jinja2
+B.	Tkinter and Pickle
+C.	Matplotlib and Seaborn
+D.	Requests and lxml
+5.	Matplotlib can generate which types of plots?
+A.	Only text
+B.	2D and 3D plots
+C.	Only 3D plots
+D.	Only database tables
+6.	Matplotlib leverages the capabilities of which library?
+A.	Pickle
+B.	Flask
+C.	NumPy
+D.	Scrapy
+7.	Which component of Matplotlib simplifies plot creation and manages line styles, fonts, and axes?
+A.	Pyplot
+B.	Jinja
+C.	Seaborn
+D.	Pandas
+8.	Which of the following is a plot style offered by Pyplot?
+A.	Package
+B.	Dictionary
+C.	Tuple
+D.	Histogram
+9.	Which library builds on Matplotlib to create enhanced statistical plots with attractive color palettes?
+A.	Seaborn
+B.	Flask
+C.	Requests
+D.	joblib
+10.	Seaborn integrates seamlessly with which data structures?
+A.	Flask routes
+B.	MySQL tables
+C.	Tkinter widgets
+D.	Pandas data structures
+11.	Which command installs Matplotlib?
+A.	pip install plt
+B.	pip install matplotlib
+C.	pip install pyplot-lib
+D.	pip install matplot
+12.	Which statement imports Pyplot with the usual alias?
+A.	from plt import matplotlib
+B.	import plt.pyplot as matplotlib
+C.	import matplotlib.pyplot as plt
+D.	import pyplot as matplotlib
+13.	Which function draws a basic line plot?
+A.	plt.draw_line()
+B.	plt.graph()
+C.	plt.line_only()
+D.	plt.plot()
+14.	Which function displays the plot on the screen?
+A.	plt.show()
+B.	plt.open()
+C.	plt.render()
+D.	plt.display_all()
+15.	In plot([x], y, [fmt], **kwargs), which parameter defines basic formatting such as marker, line style, and color?
+A.	kwargs only
+B.	y
+C.	fmt
+D.	x
+16.	If the x-values are not provided in plt.plot(y), what does Matplotlib use for x?
+A.	All zeros
+B.	The indices of the y-values
+C.	Random numbers
+D.	The y-values sorted
+17.	Which argument sets the marker style in plt.plot()?
+A.	mark
+B.	point_style
+C.	marker
+D.	symbol_all
+18.	Which marker symbol draws a circle?
+A.	o
+B.	+
+C.	x
+D.	*
+19.	Which marker symbol draws a star (asterisk)?
+A.	o
+B.	*
+C.	.
+D.	+
+20.	Which marker symbol draws a plus sign?
+A.	*
+B.	x
+C.	o
+D.	+
+21.	In the fmt string 'o:g', what does 'o' represent?
+A.	A solid line
+B.	The color orange
+C.	A circle marker
+D.	A grid
+22.	In the fmt string 'o:g', what does ':' represent?
+A.	A dotted line
+B.	A dashed line
+C.	A star marker
+D.	A solid line
+23.	In the fmt string 'o:g', what does 'g' represent?
+A.	A gap
+B.	The color green
+C.	A graph
+D.	A grid
+24.	Which line style symbol represents a dashed line?
+A.	-.
+B.	:
+C.	-
+D.	--
+25.	Which line style symbol represents a solid line?
+A.	-.
+B.	-
+C.	:
+D.	--
+26.	Which line style symbol represents a dashed/dotted line?
+A.	-.
+B.	:
+C.	--
+D.	-
+27.	Which color code represents red?
+A.	g
+B.	b
+C.	r
+D.	y
+28.	Which color code represents black?
+A.	b
+B.	c
+C.	w
+D.	k
+29.	Which color code represents cyan?
+A.	c
+B.	y
+C.	m
+D.	k
+30.	Which color code represents magenta?
+A.	c
+B.	y
+C.	m
+D.	k
+31.	Which fmt string draws green asterisk markers connected by a dotted line?
+A.	'+-.k'
+B.	'*:g'
+C.	'D-b'
+D.	'o--r'
+32.	Which keyword argument sets the marker size?
+A.	msz_only
+B.	size_marker
+C.	mc
+D.	ms (markersize)
+33.	Which keyword argument sets the marker edge color?
+A.	mfc_only
+B.	edge
+C.	mec (markeredgecolor)
+D.	mcolor_edge
+34.	Which function assigns a label to the x-axis?
+A.	plt.axisx()
+B.	plt.x_title()
+C.	plt.xname()
+D.	plt.xlabel()
+35.	Which function assigns a title to the plot?
+A.	plt.title()
+B.	plt.caption_all()
+C.	plt.name()
+D.	plt.header()
+36.	Which function adds grid lines to the plot?
+A.	plt.gridlines_all()
+B.	plt.grid()
+C.	plt.mesh()
+D.	plt.lines_on()
+37.	Which function adds a legend to the plot?
+A.	plt.legend()
+B.	plt.key()
+C.	plt.labels_show()
+D.	plt.index()
+38.	Which argument of plt.plot() provides the text that appears in the legend?
+A.	legend_text
+B.	title
+C.	label
+D.	name_only
+39.	Line charts are used to:
+A.	Show proportions as slices
+B.	Draw maps
+C.	Show frequency of text
+D.	Represent the relationship between two datasets on different axes
+40.	Which function draws a horizontal bar chart?
+A.	plt.bar_h_only()
+B.	plt.barh()
+C.	plt.rows()
+D.	plt.hbars()
+41.	A bar chart is used primarily to illustrate:
+A.	The distribution of a single continuous variable only
+B.	The relationship between three variables
+C.	Only time series
+D.	The relationship between numeric and categorical values
+42.	In a bar chart, the lengths or heights of the bars are:
+A.	Random
+B.	Always equal
+C.	Proportional to the values they represent
+D.	Always 1
+43.	Which chart uses dots to show the relationship between two numeric variables?
+A.	Scatter plot
+B.	Bar chart
+C.	Histogram
+D.	Pie chart
+44.	Which function draws a scatter plot?
+A.	plt.points_only()
+B.	plt.scatter()
+C.	plt.plotdots()
+D.	plt.dots()
+45.	Which chart shows the distribution pattern of numerical data using bins?
+A.	Scatter plot
+B.	Line chart
+C.	Histogram
+D.	Bar chart
+46.	Which function draws a histogram?
+A.	plt.bins()
+B.	plt.dist()
+C.	plt.histogram_only()
+D.	plt.hist()
+47.	In a histogram, bins are:
+A.	Colors used in the plot
+B.	Consecutive, non-overlapping ranges of a variable
+C.	Names of the axes
+D.	Markers of the plot
+48.	What type of chart does this code create?
+plt.barh(['Math', 'Science'], [78, 92])
+A.	A horizontal bar chart
+B.	A scatter plot
+C.	A line chart
+D.	A histogram
+49.	Which fmt string specifies circle markers with a dash-dot line in blue?
+A.	'o-.B'
+B.	'o-.b'
+C.	'c-:b'
+D.	'b-.o_'
+50.	Which chart type is best to visualize the temperature trend over months?
+A.	A scatter plot of names
+B.	A table of strings
+C.	A line chart
+D.	A histogram
+51.	Which chart type is best to show the age distribution of marathon participants?
+A.	A line chart of names
+B.	A bar of text
+C.	A table
+D.	A histogram
+52.	Which chart type is best to show the correlation between age and height?
+A.	A scatter plot
+B.	A histogram of names
+C.	A line of strings
+D.	A bar chart of text
+Session 12 – Answer Key
+| 1. B   | 12. C   | 23. B   | 34. D   | 45. C   |
+| 2. D   | 13. D   | 24. D   | 35. A   | 46. D   |
+| 3. A   | 14. A   | 25. B   | 36. B   | 47. B   |
+| 4. C   | 15. C   | 26. A   | 37. A   | 48. A   |
+| 5. B   | 16. B   | 27. C   | 38. C   | 49. B   |
+| 6. C   | 17. C   | 28. D   | 39. D   | 50. C   |
+| 7. A   | 18. A   | 29. A   | 40. B   | 51. D   |
+| 8. D   | 19. B   | 30. C   | 41. D   | 52. A   |
+| 9. A   | 20. D   | 31. B   | 42. C   |  |
+| 10. D   | 21. C   | 32. D   | 43. A   |  |
+| 11. B   | 22. A   | 33. C   | 44. B   |  |
+Session 13 – Data Processing Techniques in Machine Learning
+1.	What is machine learning (ML)?
+A.	A Web design technique
+B.	A type of database
+C.	A branch of AI in which computers learn from data using algorithms
+D.	Writing programs with fixed rules only
+2.	Why is data processing important in ML?
+A.	It makes raw data suitable for analysis and model training
+B.	It makes the data more complex
+C.	It creates visualizations only
+D.	It deletes the dataset
+3.	Which of the following is NOT a typical issue with raw real-world data?
+A.	Missing values
+B.	Overfitting
+C.	Inconsistent formats
+D.	Duplicate values
+4.	Which property returns the number of rows and columns of a DataFrame?
+A.	dimensions()
+B.	size_all
+C.	rowcol
+D.	shape
+5.	Which method prints a concise summary of a DataFrame including non-null counts and data types?
+A.	describe_all()
+B.	about()
+C.	info()
+D.	summary()
+6.	Which code displays the number of missing values in each column?
+A.	df.missing()
+B.	df.count_nan_only()
+C.	df.null_all()
+D.	df.isnull().sum()
+7.	Which method returns a Boolean Series indicating duplicate rows?
+A.	is_dup_all()
+B.	duplicated()
+C.	dupe_rows()
+D.	repeated()
+8.	By default, duplicated() marks which occurrence of a duplicate set as False?
+A.	The first occurrence
+B.	None of them
+C.	The last occurrence
+D.	All occurrences
+9.	Which method removes duplicate rows from a DataFrame?
+A.	remove_dupes()
+B.	delete_duplicates()
+C.	drop_duplicates()
+D.	clean_rows()
+10.	What is the default Pandas data type of text (categorical) columns?
+A.	text
+B.	object
+C.	string_type_only
+D.	char
+11.	Why must categorical data be encoded?
+A.	ML models need numerical values to perform mathematical operations
+B.	To reduce the file size
+C.	To display charts
+D.	To remove outliers
+12.	Which method returns the count of unique values in each column?
+A.	distinct()
+B.	count_unique_all()
+C.	unique_count_only()
+D.	nunique()
+13.	What are outliers?
+A.	Duplicate rows
+B.	Text columns
+C.	Missing values
+D.	Extreme values that differ greatly from other data points
+14.	Which method is commonly used to identify outliers in numerical columns in the session?
+A.	The pickle method
+B.	The Interquartile Range (IQR) method
+C.	The seek method
+D.	The truncate method
+15.	How is the interquartile range (IQR) calculated?
+A.	Q2 - Q1
+B.	Q3 + Q1
+C.	Q3 - Q1
+D.	Q1 - Q3
+16.	What does the first quartile Q1 represent?
+A.	The 25th percentile
+B.	The 75th percentile
+C.	The 50th percentile
+D.	The 100th percentile
+17.	What does the second quartile Q2 represent?
+A.	The 25th percentile
+B.	The mean
+C.	The maximum
+D.	The median (50th percentile)
+18.	What does the third quartile Q3 represent?
+A.	The 25th percentile
+B.	The 75th percentile
+C.	The median
+D.	The minimum
+19.	Which formula gives the lower bound for outliers?
+A.	Q1 - IQR
+B.	Q3 - 1.5 x IQR
+C.	Q1 - 1.5 x IQR
+D.	Q1 + 1.5 x IQR
+20.	Which formula gives the upper bound for outliers?
+A.	Q3 + 1.5 x IQR
+B.	Q3 + IQR
+C.	Q1 + 1.5 x IQR
+D.	Q3 - 1.5 x IQR
+21.	If Q1 = 10 and Q3 = 20, what is the IQR?
+A.	5
+B.	10
+C.	15
+D.	30
+22.	If Q1 = 10 and Q3 = 20, what is the upper bound for outliers?
+A.	30
+B.	45
+C.	25
+D.	35
+23.	If Q1 = 10 and Q3 = 20, what is the lower bound for outliers?
+A.	-5
+B.	0
+C.	5
+D.	-15
+24.	Using the bounds -5 and 35, which value is an outlier?
+A.	20
+B.	0
+C.	40
+D.	35
+25.	Which Series method calculates the value at a given quantile?
+A.	quartile_only()
+B.	percent_value()
+C.	rank_all()
+D.	quantile()
+26.	Which method replaces missing values with the mean of a column?
+A.	df['col'].fillna(df['col'].mean())
+B.	df['col'].mean_fill()
+C.	df['col'].dropna(mean)
+D.	df['col'].replace_nan_only()
+27.	Which variables are the input variables of an ML model?
+A.	Output variables
+B.	Independent variables
+C.	Target variables
+D.	Dependent variables
+28.	Which variable is the target (output) of an ML model?
+A.	Predictor variable
+B.	Independent variable
+C.	Dependent variable
+D.	Input variable
+29.	What is encoding in ML?
+A.	Converting categorical data into numerical form
+B.	Removing missing values
+C.	Plotting data
+D.	Splitting data
+30.	Which two encoding methods are most commonly used in the session?
+A.	Left encoding and right encoding
+B.	Pickle encoding and joblib encoding
+C.	One-hot encoding and label encoding
+D.	Binary and decimal encoding
+31.	In one-hot encoding, each unique category is converted into:
+A.	A string
+B.	A separate binary column
+C.	A single integer
+D.	A tuple
+32.	How many columns are created when one-hot encoding a column that has three unique categories?
+A.	1
+B.	2
+C.	6
+D.	3
+33.	In label encoding, each unique category is assigned:
+A.	A decimal fraction
+B.	A binary column
+C.	A string
+D.	An integer value
+34.	What is a disadvantage of label encoding?
+A.	It deletes data
+B.	It cannot be used with numbers
+C.	Algorithms may misinterpret the integers as having an order
+D.	It creates too many columns
+35.	Which encoding is recommended for a column with more than two unique values?
+A.	One-hot encoding
+B.	Label encoding
+C.	Truncation
+D.	No encoding
+36.	Which encoding can be used for a column with only two unique values such as Male and Female?
+A.	Only one-hot encoding
+B.	Label encoding
+C.	Neither encoding works
+D.	Outlier removal
+37.	Which command installs the scikit-learn library?
+A.	pip install learn-sci
+B.	pip install sklearn-ml-lib
+C.	pip install scikit-learn
+D.	pip install scikit
+38.	From which module are LabelEncoder and OneHotEncoder imported?
+A.	sklearn.cluster
+B.	sklearn.preprocessing
+C.	sklearn.linear_model
+D.	sklearn.metrics
+39.	Why is a dataset split into training and test sets?
+A.	To evaluate how well the model generalizes to new data
+B.	To increase the dataset size
+C.	To remove duplicates
+D.	To encode categories
+40.	Which function splits data into training and test sets?
+A.	test_train_cut
+B.	split_data_all
+C.	divide()
+D.	train_test_split
+41.	In train_test_split, what does test_size=0.2 mean?
+A.	2 rows are used for testing
+B.	80% of the data is used for testing
+C.	20% of the data is deleted
+D.	20% of the data is used for testing
+42.	If a dataset has 100 rows and test_size=0.2, how many rows are in the training set?
+A.	100
+B.	60
+C.	80
+D.	20
+43.	What is the purpose of random_state in train_test_split?
+A.	It selects the largest rows
+B.	It makes the shuffling reproducible across runs
+C.	It sets the test size
+D.	It encodes the data
+44.	What is feature scaling?
+A.	Tuning the values of independent variables to a similar range
+B.	Removing duplicates
+C.	Converting text to numbers
+D.	Splitting data
+45.	Why is feature scaling needed for many ML models?
+A.	It makes the data smaller on disk
+B.	It removes categories
+C.	Many models are based on Euclidean distance, which is affected by different scales
+D.	It creates new columns
+46.	Which class is used for standardization in the session?
+A.	OneHotEncoder
+B.	MinMaxScaler only
+C.	LabelEncoder
+D.	StandardScaler
+47.	Which method should be applied to x_test after the scaler is fit on x_train?
+A.	transform
+B.	fit_transform
+C.	fit_predict
+D.	dump
+48.	Why is only transform (not fit_transform) used on the test set?
+A.	To save memory
+B.	To use the same mean and standard deviation calculated from the training set
+C.	Because the test set has no data
+D.	Because it cannot be scaled
+49.	Which library is used to save the training and test sets in the session?
+A.	tkinter
+B.	math
+C.	requests
+D.	joblib
+50.	Which function saves an object to a file using joblib?
+A.	joblib.dump()
+B.	joblib.save_all()
+C.	joblib.store()
+D.	joblib.write()
+51.	Which function loads a saved object using joblib?
+A.	joblib.open_all()
+B.	joblib.load()
+C.	joblib.fetch()
+D.	joblib.read()
+52.	What does the .pkl extension denote?
+A.	A packet capture
+B.	A package list
+C.	A pickle file used to store Python objects
+D.	A picture file
+Session 13 – Answer Key
+| 1. C   | 12. D   | 23. A   | 34. C   | 45. C   |
+| 2. A   | 13. D   | 24. C   | 35. A   | 46. D   |
+| 3. B   | 14. B   | 25. D   | 36. B   | 47. A   |
+| 4. D   | 15. C   | 26. A   | 37. C   | 48. B   |
+| 5. C   | 16. A   | 27. B   | 38. B   | 49. D   |
+| 6. D   | 17. D   | 28. C   | 39. A   | 50. A   |
+| 7. B   | 18. B   | 29. A   | 40. D   | 51. B   |
+| 8. A   | 19. C   | 30. C   | 41. D   | 52. C   |
+| 9. C   | 20. A   | 31. B   | 42. C   |  |
+| 10. B   | 21. B   | 32. D   | 43. B   |  |
+| 11. A   | 22. D   | 33. D   | 44. A   |  |
+Session 14 – Introduction to Different Types of Machine Learning in Python
+1.	What are the three broad types of machine learning?
+A.	Binary, decimal, and hexadecimal learning
+B.	Linear, polynomial, and logistic learning
+C.	Supervised, unsupervised, and reinforcement learning
+D.	Static, dynamic, and hybrid learning
+2.	In supervised learning, the "instructor" corresponds to:
+A.	A reward signal only
+B.	Proven (labeled) datasets
+C.	Random data
+D.	The programmer's comments
+3.	The effectiveness of supervised learning depends on:
+A.	The number of print statements
+B.	The computer brand
+C.	The color of the charts
+D.	The volume and accuracy of the datasets provided
+4.	Which are the two types of supervised learning?
+A.	Regression and classification
+B.	Clustering and association
+C.	Positive and negative
+D.	Binary and decimal
+5.	Which supervised learning type predicts a continuous outcome from independent variables?
+A.	Association
+B.	Classification learning
+C.	Clustering
+D.	Regression learning
+6.	Predicting sales from advertising spend is an example of:
+A.	Reinforcement learning
+B.	Classification learning
+C.	Regression learning
+D.	Clustering
+7.	Which supervised learning type assigns the input to a category or class?
+A.	Association
+B.	Classification learning
+C.	Clustering
+D.	Regression learning
+8.	Binary classification always has how many classes?
+A.	Two
+B.	Three
+C.	One
+D.	Any number above two
+9.	Multiclass classification has:
+A.	More than two output classes
+B.	Only one output class
+C.	Exactly two output classes
+D.	No output classes
+10.	Which of the following is a classification algorithm?
+A.	K-means
+B.	Q-Learning
+C.	Logistic Regression
+D.	SARSA
+11.	Logistic regression is a:
+A.	Data cleaning method
+B.	Reinforcement algorithm
+C.	Clustering algorithm
+D.	Binary classification model
+12.	What does the logistic regression algorithm return instead of directly returning 0 or 1?
+A.	A text label
+B.	A probability between 0 and 1
+C.	A negative number
+D.	A matrix of zeros
+13.	The graph of logistic regression output resembles which shape?
+A.	An S-shaped curve
+B.	A triangle
+C.	A straight line
+D.	A circle
+14.	Which class from sklearn.linear_model is used to build a logistic regression model?
+A.	LogReg
+B.	LogisticRegression
+C.	LogitModel
+D.	LinearClassifier
+15.	Which method trains the model with training data?
+A.	build()
+B.	learn_only()
+C.	train_all()
+D.	fit()
+16.	Which method is used to predict the dependent variable for the test data?
+A.	infer_only()
+B.	guess()
+C.	predict()
+D.	forecast_all()
+17.	In the session, y_pred refers to:
+A.	The independent variables
+B.	The predicted values of the dependent variable
+C.	The training data
+D.	The actual values of the dependent variable
+18.	In the session, y_test refers to:
+A.	The scaled training data
+B.	The predicted values
+C.	The actual values of the dependent variable in the test set
+D.	The independent variables
+19.	Which two ways are used to determine the accuracy of the logistic regression model?
+A.	Confusion matrix and accuracy score
+B.	Truncate and seek
+C.	Pickle and joblib
+D.	Elbow method and centroid
+20.	What is a confusion matrix?
+A.	A type of loop
+B.	A list of missing values
+C.	A set of centroids
+D.	A representation of actual versus predicted values
+21.	In a confusion matrix, a True Positive means:
+A.	Actual is 1 and predicted is 0
+B.	Actual is 0 and predicted is 1
+C.	Both actual and predicted values are 0
+D.	Both actual and predicted values are 1
+22.	In a confusion matrix, a True Negative means:
+A.	Both actual and predicted values are 0
+B.	Both actual and predicted values are 1
+C.	Actual is 0 and predicted is 1
+D.	Actual is 1 and predicted is 0
+23.	In a confusion matrix, a False Positive means:
+A.	Both actual and predicted are 0
+B.	Both actual and predicted are 1
+C.	Actual is 0 and predicted is 1
+D.	Actual is 1 and predicted is 0
+24.	In a confusion matrix, a False Negative means:
+A.	Both actual and predicted are 1
+B.	Actual is 1 and predicted is 0
+C.	Both actual and predicted are 0
+D.	Actual is 0 and predicted is 1
+25.	Which function generates the confusion matrix?
+A.	matrix_confuse
+B.	error_matrix
+C.	conf_table
+D.	confusion_matrix
+26.	Accuracy from a confusion matrix is calculated by dividing which sum by the total predictions?
+A.	True Positives plus True Negatives
+B.	Only False Negatives
+C.	True Positives minus True Negatives
+D.	False Positives plus False Negatives
+27.	A model has TP = 2, TN = 2, FP = 0, FN = 0. What is its accuracy?
+A.	75%
+B.	0%
+C.	100%
+D.	50%
+28.	A model has TP = 2, TN = 0, FP = 1, FN = 1. What is its accuracy?
+A.	25%
+B.	50%
+C.	100%
+D.	75%
+29.	Which function from sklearn.metrics returns the correctness fraction of predictions?
+A.	accuracy_score
+B.	correct_rate
+C.	match_percent
+D.	score_acc
+30.	In unsupervised learning, the input data is:
+A.	Always text
+B.	Unlabeled or unclassified
+C.	Always numeric
+D.	Always labeled
+31.	What does unsupervised learning aim to create?
+A.	Test sets
+B.	Labels given by an instructor
+C.	Rewards and penalties
+D.	Clusters or subgroups of similar data
+32.	Which are the two types of unsupervised learning in the session?
+A.	Binary and multiclass
+B.	Positive and negative
+C.	Clustering and association
+D.	Regression and classification
+33.	Clustering involves:
+A.	Splitting into train and test sets
+B.	Predicting continuous values
+C.	Learning from rewards
+D.	Grouping data into subgroups based on similarities
+34.	Associative learning is about:
+A.	Removing outliers
+B.	Learning by trial and error
+C.	Learning the behavior of clusters to infer preferences of similar clusters
+D.	Predicting a single number
+35.	Which of the following is an unsupervised learning algorithm?
+A.	K-means clustering
+B.	Q-Learning
+C.	Linear regression
+D.	Logistic regression
+36.	In the K-means algorithm, what does K represent?
+A.	The number of outliers
+B.	The number of clusters
+C.	The number of columns
+D.	The number of rows
+37.	Which method is used to find the optimal number of clusters for K-means?
+A.	The seek method
+B.	The IQR method
+C.	The pickle method
+D.	The elbow method
+38.	The elbow method plots the number of clusters against:
+A.	The mean absolute error
+B.	The accuracy score
+C.	The sum of squared distances (inertia)
+D.	The confusion matrix
+39.	Which attribute of a KMeans model stores the sum of squared distances used in the elbow method?
+A.	elbow_value
+B.	inertia_
+C.	accuracy_
+D.	cluster_sum
+40.	In the elbow method, the optimal K is the point where:
+A.	The plot bends and forms an elbow
+B.	The plot is a straight line
+C.	The plot is highest
+D.	The plot is at zero
+41.	Which class is used for min-max normalization in the session?
+A.	MinMaxScaler
+B.	StandardScaler only
+C.	LabelEncoder
+D.	OneHotEncoder
+42.	Min-max scaling transforms values into which common range?
+A.	[1, 10]
+B.	[-100, 100]
+C.	[0, 1]
+D.	[0, 1000]
+43.	Which method fits the K-means model and returns the cluster label for each data point?
+A.	label_all()
+B.	fit_predict()
+C.	fit_cluster_only()
+D.	predict_all()
+44.	What does kmeans.cluster_centers_ hold?
+A.	The accuracy of the model
+B.	The training data
+C.	The error values
+D.	The coordinates of the centroids
+45.	In K-means clustering plots, the central point of each cluster is called the:
+A.	Leaf node
+B.	Root node
+C.	Centroid
+D.	Hyperplane
+46.	Reinforcement learning is a method in which the system learns by:
+A.	Reading labeled data
+B.	Trial and error using rewards and penalties
+C.	Splitting data
+D.	Scaling features
+47.	Which of the following is an application of reinforcement learning?
+A.	Reading a CSV file
+B.	Writing text files
+C.	Sorting a list
+D.	Self-driving cars, game playing, and robotics
+48.	Which are commonly used reinforcement learning algorithms?
+A.	Q-Learning, SARSA, and Deep Q Neural Network
+B.	Naive Bayes, SVM, and KNN
+C.	Linear, Polynomial, and Ridge
+D.	K-means, Apriori, and Elbow
+49.	In reinforcement learning, a positive step toward the goal is:
+A.	Ignored
+B.	Penalized
+C.	Deleted
+D.	Rewarded
+50.	Which type of reinforcement learning strengthens behavior by studying positive outcomes?
+A.	Positive reinforcement learning
+B.	Association
+C.	Clustering
+D.	Negative reinforcement learning
+51.	Leaving home early to avoid traffic is an example of:
+A.	Clustering
+B.	Positive reinforcement
+C.	Negative reinforcement
+D.	Supervised classification
+52.	A data scientist builds a system to detect fake payments using past data in which fake and real payments are labeled. Which learning type fits?
+A.	Association learning
+B.	Supervised learning
+C.	Reinforcement learning
+D.	Unsupervised learning
+Session 14 – Answer Key
+| 1. C   | 12. B   | 23. C   | 34. C   | 45. C   |
+| 2. B   | 13. A   | 24. B   | 35. A   | 46. B   |
+| 3. D   | 14. B   | 25. D   | 36. B   | 47. D   |
+| 4. A   | 15. D   | 26. A   | 37. D   | 48. A   |
+| 5. D   | 16. C   | 27. C   | 38. C   | 49. D   |
+| 6. C   | 17. B   | 28. B   | 39. B   | 50. A   |
+| 7. B   | 18. C   | 29. A   | 40. A   | 51. C   |
+| 8. A   | 19. A   | 30. B   | 41. A   | 52. B   |
+| 9. A   | 20. D   | 31. D   | 42. C   |  |
+| 10. C   | 21. D   | 32. C   | 43. B   |  |
+| 11. D   | 22. A   | 33. D   | 44. D   |  |
+Session 15 – Regression Techniques for Machine Learning Using Python
+1.	What is regression?
+A.	A method of grouping unlabeled data
+B.	A method of installing libraries
+C.	A method of encoding text
+D.	A method of finding the relationship between two or more factors that affect an outcome
+2.	Regression is commonly used in ML for:
+A.	Scraping Websites
+B.	Creating databases
+C.	Forecasting and prediction
+D.	Drawing GUI windows
+3.	Which Python libraries are used to implement regression in the session?
+A.	Selenium and Scrapy
+B.	sklearn and pandas
+C.	Requests and lxml
+D.	Tkinter and Flask
+4.	Linear regression comes under which type of learning?
+A.	Supervised learning
+B.	Reinforcement learning
+C.	Association learning
+D.	Unsupervised learning
+5.	In linear regression, data points are plotted with the independent variable on:
+A.	The X axis
+B.	Neither axis
+C.	The Y axis
+D.	The Z axis only
+6.	In linear regression, the dependent variable is plotted on:
+A.	Neither axis
+B.	The Z axis only
+C.	The Y axis
+D.	The X axis
+7.	What is the aim of linear regression?
+A.	To remove all data points
+B.	To draw a line so that the data points are as close to the line as possible
+C.	To split data into clusters
+D.	To maximize the distance between points and the line
+8.	In y = a0 + a1x + E, what does a0 represent?
+A.	The coefficient
+B.	The input
+C.	The error
+D.	The intercept
+9.	In y = a0 + a1x + E, what does a1 represent?
+A.	The intercept
+B.	The error factor
+C.	The output
+D.	The linear regression coefficient
+10.	In y = a0 + a1x + E, what does E represent?
+A.	The error factor
+B.	The extreme value
+C.	The estimate
+D.	The exponent
+11.	What does the cost function help determine in linear regression?
+A.	The number of rows
+B.	The best-fit line by minimizing the error
+C.	The number of clusters
+D.	The file name
+12.	Which type of linear regression uses a single independent variable to predict a numerical dependent variable?
+A.	Multiple linear regression
+B.	Polynomial regression
+C.	Simple linear regression
+D.	Logistic regression
+13.	Which type of linear regression uses more than one independent variable?
+A.	Binary classification
+B.	Clustering
+C.	Simple linear regression
+D.	Multiple linear regression
+14.	Predicting used-car prices using age, mileage, brand, and number of owners requires:
+A.	Reinforcement learning
+B.	Clustering
+C.	Multiple linear regression
+D.	Simple linear regression
+15.	When is polynomial regression used?
+A.	When data is text
+B.	When the relationship between variables is not linear but curved
+C.	When data has no numbers
+D.	When there is only one data point
+16.	What is the mathematical form of polynomial regression?
+A.	y = b0 + b1x + b2x^2 + ... + bnx^n
+B.	y = a0 + a1x + E only
+C.	y = mx
+D.	y = x/n
+17.	In polynomial regression, n denotes:
+A.	The degree of the polynomial
+B.	The learning rate
+C.	The number of clusters
+D.	The number of files
+18.	What is a risk of using a very high-degree polynomial?
+A.	Faster execution
+B.	Overfitting
+C.	Fewer coefficients
+D.	Underfitting always
+19.	Which metric measures the proportion of variance in the dependent variable explained by the independent variables?
+A.	Confusion matrix
+B.	Elbow method
+C.	R-squared (R2) score
+D.	Mean Absolute Error
+20.	Which metric should be low for an accurate regression model, with 0 being a perfect predictor?
+A.	R-squared
+B.	Inertia only
+C.	Accuracy score
+D.	Mean Absolute Error
+21.	What does Mean Absolute Error (MAE) indicate?
+A.	The proportion of missing values
+B.	The number of features
+C.	The number of clusters
+D.	The average difference between predicted and actual values
+22.	Which evaluation metrics are used for regression in the session?
+A.	MAE, MSE, RMSE, and R-squared
+B.	Elbow value only
+C.	Confusion matrix only
+D.	Gini only
+23.	What does a decision tree represent?
+A.	A list of columns
+B.	A type of loop
+C.	A graphical representation of all possible solutions to a decision based on conditions
+D.	A table of missing values
+24.	In a decision tree, which node is the starting node?
+A.	Child node
+B.	Root node
+C.	Leaf node
+D.	End node
+25.	In a decision tree, which nodes are the end nodes that hold the outcomes?
+A.	Root nodes
+B.	Leaf nodes
+C.	Parent nodes only
+D.	Child nodes only
+26.	In a decision tree, what do branches or child nodes stem from?
+A.	Only the leaf nodes
+B.	The Python interpreter
+C.	The dataset file
+D.	The root or parent node based on the decision taken
+27.	Which algorithm is used to implement decision trees in the session?
+A.	CART (Classification and Regression Tree)
+B.	SARSA
+C.	Q-Learning
+D.	K-means
+28.	What is splitting in a decision tree?
+A.	Scaling the data
+B.	Encoding categories
+C.	Dividing the root node into child nodes and further sub-nodes
+D.	Removing unwanted branches
+29.	What is pruning in a decision tree?
+A.	Dividing the root node
+B.	Removing unwanted branches or nodes
+C.	Encoding data
+D.	Training the model
+30.	Which of the following is an Attribute Selection Measure (ASM) in decision trees?
+A.	Information gain
+B.	Random selection
+C.	Confusion matrix
+D.	Mean absolute error
+31.	Which of the following is an Attribute Selection Measure (ASM) used to pick attributes at nodes?
+A.	R-squared
+B.	Accuracy score
+C.	Gini index
+D.	Elbow method
+32.	Which attribute is placed at the root node of the tree using ASM values?
+A.	A random attribute
+B.	The attribute with the lowest value
+C.	The last attribute
+D.	The attribute with the highest value
+33.	How does random-forest regression make predictions?
+A.	By using a single decision tree
+B.	By using a straight line
+C.	By clustering the data
+D.	By combining the outputs of multiple decision trees
+34.	In random-forest regression, how is the final prediction obtained?
+A.	By choosing the first tree
+B.	By adding all rows
+C.	By averaging the outcomes of the individual trees
+D.	By deleting trees
+35.	In a random forest, each decision tree is:
+A.	Dependent on the previous tree
+B.	Independent of the others
+C.	Removed after training
+D.	Identical to the others
+36.	What are the two phases of random-forest regression?
+A.	Combining decision trees to create the forest and combining their results
+B.	Encoding and pickling
+C.	Splitting and scaling
+D.	Clustering and labeling
+37.	What is an advantage of increasing the number of trees in a random forest?
+A.	More accurate predictions without a high risk of overfitting
+B.	Slower convergence always
+C.	No change at all
+D.	Less accurate predictions
+38.	What does SVM stand for?
+A.	Supervised Variable Model
+B.	Support-Vector Machine
+C.	Simple Vector Method
+D.	Statistical Vector Mapping
+39.	SVM creates a best-fit boundary between classes called a:
+A.	Root node
+B.	Centroid
+C.	Leaf node
+D.	Hyperplane
+40.	In SVM, the distance between the hyperplane and the nearest support vectors is called the:
+A.	Intercept
+B.	Centroid
+C.	Margin
+D.	Gradient
+41.	What is the aim of the SVM algorithm?
+A.	To reduce the data to one column
+B.	To minimize the number of classes
+C.	To create clusters
+D.	To maximize the margin between the hyperplane and the support vectors
+42.	Which class from sklearn.linear_model is used to implement linear regression?
+A.	LinearRegression
+B.	LinReg
+C.	LineFit
+D.	RegressionLine
+43.	Which method trains the linear regression model with training data?
+A.	train_line()
+B.	fit()
+C.	apply()
+D.	build_line()
+44.	Which attribute returns the intercept of a trained LinearRegression model?
+A.	bias_all
+B.	a0_value
+C.	intercept_
+D.	intercept()
+45.	Which attribute returns the coefficient of a trained LinearRegression model?
+A.	slope_all
+B.	coef_
+C.	a1_value
+D.	coefficient()
+46.	Which method predicts values using the test data in a linear regression model?
+A.	forecast()
+B.	guess_all()
+C.	predict()
+D.	apply_test()
+47.	In the ice-cream example, which is the independent variable?
+A.	Temperature (Celsius)
+B.	Day of the month
+C.	Ice-cream Sales (kg)
+D.	Shop name
+48.	In the ice-cream example, which is the dependent variable?
+A.	Day of the month
+B.	Temperature (Celsius)
+C.	Shop name
+D.	Ice-cream Sales (kg)
+49.	What data split ratio is generally used in the linear regression example?
+A.	50:50
+B.	70:30
+C.	10:90
+D.	99:1
+50.	What does test_size=0.3 in train_test_split mean?
+A.	70% is used for testing
+B.	30 rows are used for testing
+C.	30% of the data is used for testing
+D.	30% is deleted
+51.	In the linear regression plot, what is the blue line called?
+A.	The centroid
+B.	The root
+C.	The hyperplane
+D.	The line of regression (line of best fit)
+52.	An R-squared value of 87.30 in the example indicates that:
+A.	The predicted values are about 87% accurate in explaining the variation
+B.	The model has 87 errors
+C.	The model failed
+D.	The model has 87 features
+Session 15 – Answer Key
+| 1. D   | 12. C   | 23. C   | 34. C   | 45. B   |
+| 2. C   | 13. D   | 24. B   | 35. B   | 46. C   |
+| 3. B   | 14. C   | 25. B   | 36. A   | 47. A   |
+| 4. A   | 15. B   | 26. D   | 37. A   | 48. D   |
+| 5. A   | 16. A   | 27. A   | 38. B   | 49. B   |
+| 6. C   | 17. A   | 28. C   | 39. D   | 50. C   |
+| 7. B   | 18. B   | 29. B   | 40. C   | 51. D   |
+| 8. D   | 19. C   | 30. A   | 41. D   | 52. A   |
+| 9. D   | 20. D   | 31. C   | 42. A   |  |
+| 10. A   | 21. D   | 32. D   | 43. B   |  |
+| 11. B   | 22. A   | 33. D   | 44. C   |  |

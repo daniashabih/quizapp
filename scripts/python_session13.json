@@ -1,0 +1,678 @@
+[
+  {
+    "question": "What is machine learning (ML)?",
+    "options": [
+      "A Web design technique",
+      "A type of database",
+      "A branch of AI in which computers learn from data using algorithms",
+      "Writing programs with fixed rules only"
+    ],
+    "correctAnswer": "A branch of AI in which computers learn from data using algorithms",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why is data processing important in ML?",
+    "options": [
+      "It makes raw data suitable for analysis and model training",
+      "It makes the data more complex",
+      "It creates visualizations only",
+      "It deletes the dataset"
+    ],
+    "correctAnswer": "It makes raw data suitable for analysis and model training",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is NOT a typical issue with raw real-world data?",
+    "options": [
+      "Missing values",
+      "Overfitting",
+      "Inconsistent formats",
+      "Duplicate values"
+    ],
+    "correctAnswer": "Overfitting",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which property returns the number of rows and columns of a DataFrame?",
+    "options": [
+      "dimensions()",
+      "size_all",
+      "rowcol",
+      "shape"
+    ],
+    "correctAnswer": "shape",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method prints a concise summary of a DataFrame including non-null counts and data types?",
+    "options": [
+      "describe_all()",
+      "about()",
+      "info()",
+      "summary()"
+    ],
+    "correctAnswer": "info()",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which code displays the number of missing values in each column?",
+    "options": [
+      "df.missing()",
+      "df.count_nan_only()",
+      "df.null_all()",
+      "df.isnull().sum()"
+    ],
+    "correctAnswer": "df.isnull().sum()",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method returns a Boolean Series indicating duplicate rows?",
+    "options": [
+      "is_dup_all()",
+      "duplicated()",
+      "dupe_rows()",
+      "repeated()"
+    ],
+    "correctAnswer": "duplicated()",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "By default, duplicated() marks which occurrence of a duplicate set as False?",
+    "options": [
+      "The first occurrence",
+      "None of them",
+      "The last occurrence",
+      "All occurrences"
+    ],
+    "correctAnswer": "The first occurrence",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method removes duplicate rows from a DataFrame?",
+    "options": [
+      "remove_dupes()",
+      "delete_duplicates()",
+      "drop_duplicates()",
+      "clean_rows()"
+    ],
+    "correctAnswer": "drop_duplicates()",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the default Pandas data type of text (categorical) columns?",
+    "options": [
+      "text",
+      "object",
+      "string_type_only",
+      "char"
+    ],
+    "correctAnswer": "object",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why must categorical data be encoded?",
+    "options": [
+      "ML models need numerical values to perform mathematical operations",
+      "To reduce the file size",
+      "To display charts",
+      "To remove outliers"
+    ],
+    "correctAnswer": "ML models need numerical values to perform mathematical operations",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method returns the count of unique values in each column?",
+    "options": [
+      "distinct()",
+      "count_unique_all()",
+      "unique_count_only()",
+      "nunique()"
+    ],
+    "correctAnswer": "nunique()",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What are outliers?",
+    "options": [
+      "Duplicate rows",
+      "Text columns",
+      "Missing values",
+      "Extreme values that differ greatly from other data points"
+    ],
+    "correctAnswer": "Extreme values that differ greatly from other data points",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method is commonly used to identify outliers in numerical columns in the session?",
+    "options": [
+      "The pickle method",
+      "The Interquartile Range (IQR) method",
+      "The seek method",
+      "The truncate method"
+    ],
+    "correctAnswer": "The Interquartile Range (IQR) method",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How is the interquartile range (IQR) calculated?",
+    "options": [
+      "Q2 - Q1",
+      "Q3 + Q1",
+      "Q3 - Q1",
+      "Q1 - Q3"
+    ],
+    "correctAnswer": "Q3 - Q1",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the first quartile Q1 represent?",
+    "options": [
+      "The 25th percentile",
+      "The 75th percentile",
+      "The 50th percentile",
+      "The 100th percentile"
+    ],
+    "correctAnswer": "The 25th percentile",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the second quartile Q2 represent?",
+    "options": [
+      "The 25th percentile",
+      "The mean",
+      "The maximum",
+      "The median (50th percentile)"
+    ],
+    "correctAnswer": "The median (50th percentile)",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the third quartile Q3 represent?",
+    "options": [
+      "The 25th percentile",
+      "The 75th percentile",
+      "The median",
+      "The minimum"
+    ],
+    "correctAnswer": "The 75th percentile",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which formula gives the lower bound for outliers?",
+    "options": [
+      "Q1 - IQR",
+      "Q3 - 1.5 x IQR",
+      "Q1 - 1.5 x IQR",
+      "Q1 + 1.5 x IQR"
+    ],
+    "correctAnswer": "Q1 - 1.5 x IQR",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which formula gives the upper bound for outliers?",
+    "options": [
+      "Q3 + 1.5 x IQR",
+      "Q3 + IQR",
+      "Q1 + 1.5 x IQR",
+      "Q3 - 1.5 x IQR"
+    ],
+    "correctAnswer": "Q3 + 1.5 x IQR",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "If Q1 = 10 and Q3 = 20, what is the IQR?",
+    "options": [
+      "5",
+      "10",
+      "15",
+      "30"
+    ],
+    "correctAnswer": "10",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "If Q1 = 10 and Q3 = 20, what is the upper bound for outliers?",
+    "options": [
+      "30",
+      "45",
+      "25",
+      "35"
+    ],
+    "correctAnswer": "35",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "If Q1 = 10 and Q3 = 20, what is the lower bound for outliers?",
+    "options": [
+      "-5",
+      "0",
+      "5",
+      "-15"
+    ],
+    "correctAnswer": "-5",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Using the bounds -5 and 35, which value is an outlier?",
+    "options": [
+      "20",
+      "0",
+      "40",
+      "35"
+    ],
+    "correctAnswer": "40",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Series method calculates the value at a given quantile?",
+    "options": [
+      "quartile_only()",
+      "percent_value()",
+      "rank_all()",
+      "quantile()"
+    ],
+    "correctAnswer": "quantile()",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method replaces missing values with the mean of a column?",
+    "options": [
+      "df['col'].fillna(df['col'].mean())",
+      "df['col'].mean_fill()",
+      "df['col'].dropna(mean)",
+      "df['col'].replace_nan_only()"
+    ],
+    "correctAnswer": "df['col'].fillna(df['col'].mean())",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which variables are the input variables of an ML model?",
+    "options": [
+      "Output variables",
+      "Independent variables",
+      "Target variables",
+      "Dependent variables"
+    ],
+    "correctAnswer": "Independent variables",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which variable is the target (output) of an ML model?",
+    "options": [
+      "Predictor variable",
+      "Independent variable",
+      "Dependent variable",
+      "Input variable"
+    ],
+    "correctAnswer": "Dependent variable",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is encoding in ML?",
+    "options": [
+      "Converting categorical data into numerical form",
+      "Removing missing values",
+      "Plotting data",
+      "Splitting data"
+    ],
+    "correctAnswer": "Converting categorical data into numerical form",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which two encoding methods are most commonly used in the session?",
+    "options": [
+      "Left encoding and right encoding",
+      "Pickle encoding and joblib encoding",
+      "One-hot encoding and label encoding",
+      "Binary and decimal encoding"
+    ],
+    "correctAnswer": "One-hot encoding and label encoding",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In one-hot encoding, each unique category is converted into:",
+    "options": [
+      "A string",
+      "A separate binary column",
+      "A single integer",
+      "A tuple"
+    ],
+    "correctAnswer": "A separate binary column",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How many columns are created when one-hot encoding a column that has three unique categories?",
+    "options": [
+      "1",
+      "2",
+      "6",
+      "3"
+    ],
+    "correctAnswer": "3",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In label encoding, each unique category is assigned:",
+    "options": [
+      "A decimal fraction",
+      "A binary column",
+      "A string",
+      "An integer value"
+    ],
+    "correctAnswer": "An integer value",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is a disadvantage of label encoding?",
+    "options": [
+      "It deletes data",
+      "It cannot be used with numbers",
+      "Algorithms may misinterpret the integers as having an order",
+      "It creates too many columns"
+    ],
+    "correctAnswer": "Algorithms may misinterpret the integers as having an order",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which encoding is recommended for a column with more than two unique values?",
+    "options": [
+      "One-hot encoding",
+      "Label encoding",
+      "Truncation",
+      "No encoding"
+    ],
+    "correctAnswer": "One-hot encoding",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which encoding can be used for a column with only two unique values such as Male and Female?",
+    "options": [
+      "Only one-hot encoding",
+      "Label encoding",
+      "Neither encoding works",
+      "Outlier removal"
+    ],
+    "correctAnswer": "Label encoding",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which command installs the scikit-learn library?",
+    "options": [
+      "pip install learn-sci",
+      "pip install sklearn-ml-lib",
+      "pip install scikit-learn",
+      "pip install scikit"
+    ],
+    "correctAnswer": "pip install scikit-learn",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "From which module are LabelEncoder and OneHotEncoder imported?",
+    "options": [
+      "sklearn.cluster",
+      "sklearn.preprocessing",
+      "sklearn.linear_model",
+      "sklearn.metrics"
+    ],
+    "correctAnswer": "sklearn.preprocessing",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why is a dataset split into training and test sets?",
+    "options": [
+      "To evaluate how well the model generalizes to new data",
+      "To increase the dataset size",
+      "To remove duplicates",
+      "To encode categories"
+    ],
+    "correctAnswer": "To evaluate how well the model generalizes to new data",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function splits data into training and test sets?",
+    "options": [
+      "test_train_cut",
+      "split_data_all",
+      "divide()",
+      "train_test_split"
+    ],
+    "correctAnswer": "train_test_split",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In train_test_split, what does test_size=0.2 mean?",
+    "options": [
+      "2 rows are used for testing",
+      "80% of the data is used for testing",
+      "20% of the data is deleted",
+      "20% of the data is used for testing"
+    ],
+    "correctAnswer": "20% of the data is used for testing",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "If a dataset has 100 rows and test_size=0.2, how many rows are in the training set?",
+    "options": [
+      "100",
+      "60",
+      "80",
+      "20"
+    ],
+    "correctAnswer": "80",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the purpose of random_state in train_test_split?",
+    "options": [
+      "It selects the largest rows",
+      "It makes the shuffling reproducible across runs",
+      "It sets the test size",
+      "It encodes the data"
+    ],
+    "correctAnswer": "It makes the shuffling reproducible across runs",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is feature scaling?",
+    "options": [
+      "Tuning the values of independent variables to a similar range",
+      "Removing duplicates",
+      "Converting text to numbers",
+      "Splitting data"
+    ],
+    "correctAnswer": "Tuning the values of independent variables to a similar range",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why is feature scaling needed for many ML models?",
+    "options": [
+      "It makes the data smaller on disk",
+      "It removes categories",
+      "Many models are based on Euclidean distance, which is affected by different scales",
+      "It creates new columns"
+    ],
+    "correctAnswer": "Many models are based on Euclidean distance, which is affected by different scales",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which class is used for standardization in the session?",
+    "options": [
+      "OneHotEncoder",
+      "MinMaxScaler only",
+      "LabelEncoder",
+      "StandardScaler"
+    ],
+    "correctAnswer": "StandardScaler",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method should be applied to x_test after the scaler is fit on x_train?",
+    "options": [
+      "transform",
+      "fit_transform",
+      "fit_predict",
+      "dump"
+    ],
+    "correctAnswer": "transform",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why is only transform (not fit_transform) used on the test set?",
+    "options": [
+      "To save memory",
+      "To use the same mean and standard deviation calculated from the training set",
+      "Because the test set has no data",
+      "Because it cannot be scaled"
+    ],
+    "correctAnswer": "To use the same mean and standard deviation calculated from the training set",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which library is used to save the training and test sets in the session?",
+    "options": [
+      "tkinter",
+      "math",
+      "requests",
+      "joblib"
+    ],
+    "correctAnswer": "joblib",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function saves an object to a file using joblib?",
+    "options": [
+      "joblib.dump()",
+      "joblib.save_all()",
+      "joblib.store()",
+      "joblib.write()"
+    ],
+    "correctAnswer": "joblib.dump()",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function loads a saved object using joblib?",
+    "options": [
+      "joblib.open_all()",
+      "joblib.load()",
+      "joblib.fetch()",
+      "joblib.read()"
+    ],
+    "correctAnswer": "joblib.load()",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the .pkl extension denote?",
+    "options": [
+      "A packet capture",
+      "A package list",
+      "A pickle file used to store Python objects",
+      "A picture file"
+    ],
+    "correctAnswer": "A pickle file used to store Python objects",
+    "category": "Python",
+    "session": 13,
+    "difficulty": "medium"
+  }
+]

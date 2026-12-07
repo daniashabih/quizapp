@@ -1,0 +1,652 @@
+[
+  {
+    "question": "Which function is used to determine the data type of a variable?",
+    "options": [
+      "datatype()",
+      "type()",
+      "dtype()",
+      "kind()"
+    ],
+    "correctAnswer": "type()",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is NOT a numeric data type in Python?",
+    "options": [
+      "float",
+      "complex",
+      "str",
+      "int"
+    ],
+    "correctAnswer": "str",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which data type is used to store whole numbers without decimals?",
+    "options": [
+      "int",
+      "str",
+      "complex",
+      "float"
+    ],
+    "correctAnswer": "int",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is a valid complex number in Python?",
+    "options": [
+      "j38",
+      "3+8k",
+      "3-8i",
+      "3-8j"
+    ],
+    "correctAnswer": "3-8j",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the float literal 25.363E2, the letter E indicates:",
+    "options": [
+      "An exponent",
+      "An element",
+      "An escape sequence",
+      "An error"
+    ],
+    "correctAnswer": "An exponent",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which keyword is used to declare a string variable type?",
+    "options": [
+      "char",
+      "string",
+      "str",
+      "text"
+    ],
+    "correctAnswer": "str",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following sequence types is immutable?",
+    "options": [
+      "Dictionary",
+      "Set",
+      "List",
+      "Tuple"
+    ],
+    "correctAnswer": "Tuple",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Lists in Python are represented using:",
+    "options": [
+      "Curly braces {}",
+      "Square brackets []",
+      "Angle brackets <>",
+      "Parentheses ()"
+    ],
+    "correctAnswer": "Square brackets []",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Tuples in Python are represented using:",
+    "options": [
+      "Curly braces {}",
+      "Square brackets []",
+      "Angle brackets <>",
+      "Parentheses ()"
+    ],
+    "correctAnswer": "Parentheses ()",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Sets in Python are defined using:",
+    "options": [
+      "Curly braces {}",
+      "Square brackets []",
+      "Double quotes",
+      "Parentheses ()"
+    ],
+    "correctAnswer": "Curly braces {}",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the index of the first element of a list in Python?",
+    "options": [
+      "-1",
+      "It depends on the list",
+      "0",
+      "1"
+    ],
+    "correctAnswer": "0",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which data type is typically used for looping with an increasing or decreasing counter?",
+    "options": [
+      "bool",
+      "range",
+      "dict",
+      "set"
+    ],
+    "correctAnswer": "range",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "For range(10), which values can be stored?",
+    "options": [
+      "1 to 10",
+      "0 to 9",
+      "1 to 9",
+      "0 to 10"
+    ],
+    "correctAnswer": "0 to 9",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which is the only mapping data type supported by Python?",
+    "options": [
+      "dict",
+      "list",
+      "tuple",
+      "set"
+    ],
+    "correctAnswer": "dict",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a dictionary, which of the following must be unique?",
+    "options": [
+      "Neither keys nor values",
+      "Values",
+      "Keys",
+      "Both keys and values"
+    ],
+    "correctAnswer": "Keys",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the result of 100 > 200?",
+    "options": [
+      "Error",
+      "True",
+      "0 only",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following collections does NOT allow duplicate values?",
+    "options": [
+      "string",
+      "list",
+      "tuple",
+      "set"
+    ],
+    "correctAnswer": "set",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In Python, 1 and True are treated in a set as:",
+    "options": [
+      "Different values",
+      "Invalid values",
+      "Duplicate values",
+      "Strings"
+    ],
+    "correctAnswer": "Duplicate values",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of: print(len({1, True, 2}))",
+    "options": [
+      "2",
+      "1",
+      "Error",
+      "3"
+    ],
+    "correctAnswer": "2",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which data type is used to create a set from a list, tuple, or string using a keyword?",
+    "options": [
+      "collection",
+      "set",
+      "unique",
+      "group"
+    ],
+    "correctAnswer": "set",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following collection types is ordered and allows items to be changed?",
+    "options": [
+      "Tuple",
+      "List",
+      "Set",
+      "Range"
+    ],
+    "correctAnswer": "List",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nnumber = [11, 23, 56]\nnumber[1] = \"integer\"\nprint(number)",
+    "options": [
+      "Error",
+      "['integer', 11, 23, 56]",
+      "[11, 'integer', 56]",
+      "[11, 23, 'integer']"
+    ],
+    "correctAnswer": "[11, 'integer', 56]",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of: print(17 // 5)",
+    "options": [
+      "3",
+      "3.4",
+      "2",
+      "4"
+    ],
+    "correctAnswer": "3",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of: print(17 % 5)",
+    "options": [
+      "0",
+      "3",
+      "3.4",
+      "2"
+    ],
+    "correctAnswer": "2",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of: print(2 ** 3)",
+    "options": [
+      "8",
+      "5",
+      "9",
+      "6"
+    ],
+    "correctAnswer": "8",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of: print(7 / 2)",
+    "options": [
+      "3",
+      "4",
+      "3.5",
+      "3.0"
+    ],
+    "correctAnswer": "3.5",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which operator performs floor division?",
+    "options": [
+      "**",
+      "%",
+      "/",
+      "//"
+    ],
+    "correctAnswer": "//",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which operator returns the remainder of a division?",
+    "options": [
+      "/",
+      "%",
+      "**",
+      "//"
+    ],
+    "correctAnswer": "%",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the != operator return when two operands are not equal?",
+    "options": [
+      "False",
+      "None",
+      "Error",
+      "True"
+    ],
+    "correctAnswer": "True",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which logical operator returns True only if both expressions are True?",
+    "options": [
+      "not",
+      "and",
+      "is",
+      "or"
+    ],
+    "correctAnswer": "and",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the result of: not (True and False)",
+    "options": [
+      "True",
+      "Error",
+      "None",
+      "False"
+    ],
+    "correctAnswer": "True",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the result of 9 & 5 using the bitwise AND operator?",
+    "options": [
+      "13",
+      "4",
+      "1",
+      "12"
+    ],
+    "correctAnswer": "1",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the result of 9 ^ 5 using the bitwise XOR operator?",
+    "options": [
+      "13",
+      "12",
+      "1",
+      "4"
+    ],
+    "correctAnswer": "12",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the result of 9 >> 1 using the bitwise right shift?",
+    "options": [
+      "4",
+      "18",
+      "8",
+      "9"
+    ],
+    "correctAnswer": "4",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the result of 1 << 2 using the bitwise left shift?",
+    "options": [
+      "2",
+      "8",
+      "1",
+      "4"
+    ],
+    "correctAnswer": "4",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the result of ~5 in Python?",
+    "options": [
+      "6",
+      "-5",
+      "-6",
+      "5"
+    ],
+    "correctAnswer": "-6",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "After executing: x = 5\nx += 3\nx *= 2 — what is the value of x?",
+    "options": [
+      "10",
+      "13",
+      "16",
+      "11"
+    ],
+    "correctAnswer": "16",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which operator checks whether a value exists in a sequence?",
+    "options": [
+      "and",
+      "is",
+      "==",
+      "in"
+    ],
+    "correctAnswer": "in",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the result of: print(3 not in [1, 2, 3])",
+    "options": [
+      "Error",
+      "False",
+      "None",
+      "True"
+    ],
+    "correctAnswer": "False",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which operators compare the memory location of two variables?",
+    "options": [
+      "is and is not",
+      "== and !=",
+      "in and not in",
+      "and and or"
+    ],
+    "correctAnswer": "is and is not",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Given a = [1] and b = [1], what is the result of a is b?",
+    "options": [
+      "Error",
+      "None",
+      "True",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Given a = [1] and b = [1], what is the result of a == b?",
+    "options": [
+      "False",
+      "None",
+      "True",
+      "Error"
+    ],
+    "correctAnswer": "True",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which control flow statement is used to check multiple conditions in sequence and has a final else block?",
+    "options": [
+      "for",
+      "if-elif-else",
+      "pass",
+      "while"
+    ],
+    "correctAnswer": "if-elif-else",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement checks multiple values of a single expression, with case _ as the default?",
+    "options": [
+      "match-case",
+      "while-case",
+      "for-else",
+      "switch-default"
+    ],
+    "correctAnswer": "match-case",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which loop repeats a block for each value in a sequence such as a list or range?",
+    "options": [
+      "for",
+      "if",
+      "pass",
+      "match"
+    ],
+    "correctAnswer": "for",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A while loop whose condition never becomes false results in:",
+    "options": [
+      "An empty output",
+      "A syntax error",
+      "A name error",
+      "An infinite loop"
+    ],
+    "correctAnswer": "An infinite loop",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement terminates a loop and passes control to the line after the loop?",
+    "options": [
+      "exit",
+      "continue",
+      "break",
+      "pass"
+    ],
+    "correctAnswer": "break",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nfor i in range(5):\n    if i == 3:\n        break\n    print(i, end=' ')",
+    "options": [
+      "3 4",
+      "0 1 2",
+      "0 1 2 3",
+      "1 2 3"
+    ],
+    "correctAnswer": "0 1 2",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nfor i in range(5):\n    if i == 2:\n        continue\n    print(i, end=' ')",
+    "options": [
+      "0 1",
+      "2 3 4",
+      "0 1 3 4",
+      "0 1 2 3 4"
+    ],
+    "correctAnswer": "0 1 3 4",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nfor num in range(1, 4):\n    print(num * 2, end=' ')",
+    "options": [
+      "4 6",
+      "2 4 6 8",
+      "1 2 3",
+      "2 4 6"
+    ],
+    "correctAnswer": "2 4 6",
+    "category": "Python",
+    "session": 2,
+    "difficulty": "medium"
+  }
+]

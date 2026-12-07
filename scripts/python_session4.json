@@ -1,0 +1,665 @@
+[
+  {
+    "question": "What is a recursive function?",
+    "options": [
+      "A function with no parameters",
+      "A function that calls itself until a condition is met",
+      "A function that returns multiple values",
+      "A function that is defined inside a module"
+    ],
+    "correctAnswer": "A function that calls itself until a condition is met",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Every recursive function must have:",
+    "options": [
+      "A lambda expression",
+      "A global variable",
+      "A base condition that stops the recursion",
+      "An import statement"
+    ],
+    "correctAnswer": "A base condition that stops the recursion",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\ndef f(n):\n    if n == 1:\n        return 1\n    return n * f(n - 1)\nprint(f(5))",
+    "options": [
+      "120",
+      "5",
+      "25",
+      "15"
+    ],
+    "correctAnswer": "120",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\ndef s(n):\n    if n == 1:\n        return 1\n    return n + s(n - 1)\nprint(s(4))",
+    "options": [
+      "1",
+      "4",
+      "24",
+      "10"
+    ],
+    "correctAnswer": "10",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\ndef fib(n):\n    if n <= 1:\n        return n\n    return fib(n-1) + fib(n-2)\nprint(fib(6))",
+    "options": [
+      "5",
+      "6",
+      "8",
+      "13"
+    ],
+    "correctAnswer": "8",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What happens to a recursive function that has no condition to stop?",
+    "options": [
+      "It keeps calling itself until an error occurs",
+      "It converts to a loop automatically",
+      "It returns None immediately",
+      "It runs once"
+    ],
+    "correctAnswer": "It keeps calling itself until an error occurs",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a recursive solution, a problem is solved by:",
+    "options": [
+      "Importing a module",
+      "Converting it to a string",
+      "Using only global variables",
+      "Breaking it into similar smaller subproblems"
+    ],
+    "correctAnswer": "Breaking it into similar smaller subproblems",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A lambda function is also known as:",
+    "options": [
+      "A global function",
+      "An anonymous function",
+      "A built-in module",
+      "A recursive function"
+    ],
+    "correctAnswer": "An anonymous function",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How many expressions can a lambda function return?",
+    "options": [
+      "One",
+      "None",
+      "Any number",
+      "Two"
+    ],
+    "correctAnswer": "One",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the syntax of a lambda function?",
+    "options": [
+      "def lambda(arguments): expression",
+      "lambda(arguments) { expression }",
+      "lambda: arguments, expression",
+      "lambda arguments: expression"
+    ],
+    "correctAnswer": "lambda arguments: expression",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following correctly defines a lambda function that multiplies two numbers?",
+    "options": [
+      "lambda x, y => x * y",
+      "lambda(x, y): return x * y",
+      "lambda x, y: x * y",
+      "def lambda x, y: x * y"
+    ],
+    "correctAnswer": "lambda x, y: x * y",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of: print((lambda x, y: x * y)(4, 5))",
+    "options": [
+      "Error",
+      "20",
+      "45",
+      "9"
+    ],
+    "correctAnswer": "20",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Does a lambda function require an explicit return statement?",
+    "options": [
+      "Yes, always",
+      "No, the expression value is returned automatically",
+      "Only when assigned to a variable",
+      "Yes, if it has two arguments"
+    ],
+    "correctAnswer": "No, the expression value is returned automatically",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement about lambda functions is true?",
+    "options": [
+      "They can contain multiple statements",
+      "They must have a name",
+      "They can only take one argument",
+      "They can take any number of arguments but contain a single expression"
+    ],
+    "correctAnswer": "They can take any number of arguments but contain a single expression",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function takes a condition and a sequence and returns only the values that satisfy the condition?",
+    "options": [
+      "sorted",
+      "map",
+      "filter",
+      "reduce"
+    ],
+    "correctAnswer": "filter",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of: print(list(filter(lambda x: x % 3 == 0, [3, 4, 6, 9, 10])))",
+    "options": [
+      "[3, 6, 9]",
+      "[4, 10]",
+      "[3, 4, 6]",
+      "[9]"
+    ],
+    "correctAnswer": "[3, 6, 9]",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function applies an action to each value of a sequence?",
+    "options": [
+      "reload",
+      "map",
+      "filter",
+      "dir"
+    ],
+    "correctAnswer": "map",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of: print(list(map(lambda x: x * 3, [1, 2, 3])))",
+    "options": [
+      "[1, 2, 3]",
+      "[1, 4, 9]",
+      "[3, 6, 9]",
+      "[6]"
+    ],
+    "correctAnswer": "[3, 6, 9]",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "From which module must the reduce function be imported?",
+    "options": [
+      "sys",
+      "math",
+      "random",
+      "functools"
+    ],
+    "correctAnswer": "functools",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nfrom functools import reduce\nprint(reduce(lambda x, y: x * y, [1, 2, 3, 4]))",
+    "options": [
+      "24",
+      "Error",
+      "10",
+      "1234"
+    ],
+    "correctAnswer": "24",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nfrom functools import reduce\nprint(reduce(lambda x, y: x + y, [1, 2, 3, 4]))",
+    "options": [
+      "Error",
+      "4",
+      "24",
+      "10"
+    ],
+    "correctAnswer": "10",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which code correctly keeps only the odd numbers from li = [13, 28, 29, 37, 38, 41]?",
+    "options": [
+      "list(map(lambda x: x % 2 != 0, li))",
+      "list(reduce(lambda x: x % 2, li))",
+      "list(filter(lambda x: x % 2 != 0, li))",
+      "list(filter(lambda x: x % 2 == 0, li))"
+    ],
+    "correctAnswer": "list(filter(lambda x: x % 2 != 0, li))",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A module in Python is:",
+    "options": [
+      "A file containing functions, variables, and classes that can be reused",
+      "A type of loop",
+      "A single variable",
+      "A kind of comment"
+    ],
+    "correctAnswer": "A file containing functions, variables, and classes that can be reused",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Python modules are stored with which file extension?",
+    "options": [
+      ".pkg",
+      ".py",
+      ".txt",
+      ".mod"
+    ],
+    "correctAnswer": ".py",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is a built-in module in Python?",
+    "options": [
+      "math",
+      "calpackage",
+      "myfunctions",
+      "flask_app"
+    ],
+    "correctAnswer": "math",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement imports all the functions of the math module?",
+    "options": [
+      "from math include all",
+      "use math",
+      "import math.*",
+      "import math"
+    ],
+    "correctAnswer": "import math",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement imports only the gcd function from the math module?",
+    "options": [
+      "import gcd from math",
+      "from math import gcd",
+      "math import gcd",
+      "import math.gcd only"
+    ],
+    "correctAnswer": "from math import gcd",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nfrom math import gcd\nprint(gcd(12, 18))",
+    "options": [
+      "36",
+      "2",
+      "6",
+      "3"
+    ],
+    "correctAnswer": "6",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport math\nprint(math.sqrt(16))",
+    "options": [
+      "Error",
+      "16",
+      "4.0",
+      "4"
+    ],
+    "correctAnswer": "4.0",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement imports the random module under the name rand?",
+    "options": [
+      "from random as rand",
+      "import random as rand",
+      "rename random rand",
+      "import rand as random"
+    ],
+    "correctAnswer": "import random as rand",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How is a function from a renamed module called after: import random as rand?",
+    "options": [
+      "random.randint(1, 10)",
+      "randint.rand(1, 10)",
+      "rand(randint, 1, 10)",
+      "rand.randint(1, 10)"
+    ],
+    "correctAnswer": "rand.randint(1, 10)",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement imports all functions of the math module so they can be used without the module prefix?",
+    "options": [
+      "from math import *",
+      "from math import all",
+      "import math.*",
+      "include math"
+    ],
+    "correctAnswer": "from math import *",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "After: from math import *, how is the factorial function called?",
+    "options": [
+      "import factorial(5)",
+      "math.factorial(5)",
+      "factorial(5)",
+      "math(factorial, 5)"
+    ],
+    "correctAnswer": "factorial(5)",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport math\nprint(math.factorial(5))",
+    "options": [
+      "5",
+      "15",
+      "25",
+      "120"
+    ],
+    "correctAnswer": "120",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function of the random module picks a random item from a list?",
+    "options": [
+      "reload",
+      "choice",
+      "dir",
+      "gcd"
+    ],
+    "correctAnswer": "choice",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A user-defined module saved as math_calculation.py must be:",
+    "options": [
+      "Saved in the same folder as the main program to be imported",
+      "Compiled with the def keyword",
+      "Saved only in the Python installation folder",
+      "Written in a text file with the .txt extension"
+    ],
+    "correctAnswer": "Saved in the same folder as the main program to be imported",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How is the user-defined module math_calculation imported into the main program?",
+    "options": [
+      "load math_calculation",
+      "import math_calculation",
+      "from .py import math_calculation",
+      "import math_calculation.py"
+    ],
+    "correctAnswer": "import math_calculation",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A module vehiclelist.py contains carlist = [\"Ford\", \"Tesla\"]. How do you access the first item after: import vehiclelist?",
+    "options": [
+      "vehiclelist.carlist[0]",
+      "vehiclelist(carlist)[0]",
+      "carlist.vehiclelist[0]",
+      "vehiclelist.carlist(0)"
+    ],
+    "correctAnswer": "vehiclelist.carlist[0]",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function is used to reload an already imported module that has changed?",
+    "options": [
+      "refresh",
+      "restart",
+      "import_again",
+      "reload"
+    ],
+    "correctAnswer": "reload",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "The reload function is found in which module?",
+    "options": [
+      "random",
+      "math",
+      "importlib",
+      "functools"
+    ],
+    "correctAnswer": "importlib",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the dir function list?",
+    "options": [
+      "The installed packages",
+      "The files in the current folder",
+      "The attributes and methods of an object",
+      "The values of all variables"
+    ],
+    "correctAnswer": "The attributes and methods of an object",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Does the dir function show the values of the attributes?",
+    "options": [
+      "Yes, only for numbers",
+      "Only for functions",
+      "Yes, names and values",
+      "No, it lists only the names"
+    ],
+    "correctAnswer": "No, it lists only the names",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does dir() return when called without an object name?",
+    "options": [
+      "The attributes of the current scope",
+      "An empty list always",
+      "The installed Python version",
+      "An error"
+    ],
+    "correctAnswer": "The attributes of the current scope",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A package in Python is:",
+    "options": [
+      "A single function",
+      "A folder that groups related modules",
+      "A comment block",
+      "A type of loop"
+    ],
+    "correctAnswer": "A folder that groups related modules",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which file must be included in a folder to indicate that it is a Python package?",
+    "options": [
+      "__main__.py",
+      "__package__.py",
+      "setup.txt",
+      "__init__.py"
+    ],
+    "correctAnswer": "__init__.py",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement imports the module Largethree from the package Calpackage?",
+    "options": [
+      "from Calpackage import Largethree",
+      "import Calpackage:Largethree",
+      "from Largethree import Calpackage",
+      "import Largethree from Calpackage"
+    ],
+    "correctAnswer": "from Calpackage import Largethree",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What are packages used for?",
+    "options": [
+      "Declaring global variables",
+      "Grouping related modules to improve readability and scalability",
+      "Handling exceptions",
+      "Converting functions to lambda"
+    ],
+    "correctAnswer": "Grouping related modules to improve readability and scalability",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement about modules and packages is true?",
+    "options": [
+      "A module can contain only functions",
+      "Modules cannot contain variables",
+      "Each module in a package is stored as a file inside the package folder",
+      "A package can contain only one function"
+    ],
+    "correctAnswer": "Each module in a package is stored as a file inside the package folder",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is true about the lambda used with the sorted function and a key?",
+    "options": [
+      "It can be used as an argument to define the sorting criterion",
+      "It must be named",
+      "It is not allowed as an argument",
+      "It must contain a loop"
+    ],
+    "correctAnswer": "It can be used as an argument to define the sorting criterion",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why can a lambda function be used as an argument to another function such as filter?",
+    "options": [
+      "Because it is a package",
+      "Because it is a variable",
+      "Because it is a module",
+      "Because it is a function that can be defined inline without a name"
+    ],
+    "correctAnswer": "Because it is a function that can be defined inline without a name",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of: print(list(map(lambda x: x ** 2, [1, 2, 3, 4])))",
+    "options": [
+      "[1, 2, 3, 4]",
+      "[2, 4, 6, 8]",
+      "[1, 4, 9, 16]",
+      "[1, 8, 27, 64]"
+    ],
+    "correctAnswer": "[1, 4, 9, 16]",
+    "category": "Python",
+    "session": 4,
+    "difficulty": "medium"
+  }
+]

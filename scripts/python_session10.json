@@ -1,0 +1,678 @@
+[
+  {
+    "question": "Which of the following databases can Python connect to?",
+    "options": [
+      "Only MySQL",
+      "Only Oracle",
+      "None of them",
+      "MySQL, SQLite, Oracle, and MongoDB"
+    ],
+    "correctAnswer": "MySQL, SQLite, Oracle, and MongoDB",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which module is used to connect Python to SQLite?",
+    "options": [
+      "sqlite3",
+      "pysqlite_tk",
+      "sqlpy",
+      "litedb"
+    ],
+    "correctAnswer": "sqlite3",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which driver is used to connect Python to MongoDB?",
+    "options": [
+      "PyMySQL_Mongo",
+      "mongo-flask",
+      "PyMongo",
+      "MongoTk"
+    ],
+    "correctAnswer": "PyMongo",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which module allows Python to connect to the MySQL database server?",
+    "options": [
+      "Matplotlib",
+      "MySQL Connector Python",
+      "Tkinter",
+      "Beautiful Soup"
+    ],
+    "correctAnswer": "MySQL Connector Python",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which command installs the MySQL connector module?",
+    "options": [
+      "pip install mysql-connector-python",
+      "pip install mysql-python-tk",
+      "pip install mysql-connect",
+      "pip install connect-mysql"
+    ],
+    "correctAnswer": "pip install mysql-connector-python",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the prerequisite for connecting Python with MySQL?",
+    "options": [
+      "Installing Flask",
+      "Installing Jupyter only",
+      "Installing the MySQL database",
+      "Installing Selenium"
+    ],
+    "correctAnswer": "Installing the MySQL database",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement imports the MySQL connector module?",
+    "options": [
+      "import connector.mysql",
+      "import mysql.connector",
+      "import mysqlpy",
+      "from mysql import connect_all"
+    ],
+    "correctAnswer": "import mysql.connector",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method creates a connection to the MySQL server?",
+    "options": [
+      "mysql.connector.join()",
+      "mysql.connector.link()",
+      "mysql.connector.open()",
+      "mysql.connector.connect()"
+    ],
+    "correctAnswer": "mysql.connector.connect()",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which argument of connect() specifies the MySQL user name?",
+    "options": [
+      "login_id",
+      "account",
+      "user",
+      "name"
+    ],
+    "correctAnswer": "user",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which argument of connect() specifies the server name or IP address where MySQL is running?",
+    "options": [
+      "address_ip",
+      "server_url",
+      "machine",
+      "host"
+    ],
+    "correctAnswer": "host",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which argument of connect() specifies the database to connect to?",
+    "options": [
+      "database",
+      "db_path",
+      "schema_file",
+      "table"
+    ],
+    "correctAnswer": "database",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method creates a cursor object used to interact with the database?",
+    "options": [
+      "fetch()",
+      "cursor()",
+      "execute()",
+      "commit()"
+    ],
+    "correctAnswer": "cursor()",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method of the cursor executes an SQL query?",
+    "options": [
+      "query_all()",
+      "send()",
+      "execute()",
+      "run_sql()"
+    ],
+    "correctAnswer": "execute()",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement correctly creates a database named Employee using a cursor named cursor?",
+    "options": [
+      "cursor.execute.db(\"CREATE DATABASE Employee\")",
+      "conn.execute(\"CREATE DATABASE Employee\")",
+      "db.cursor.execute(\"CREATE DATABASE Employee\")",
+      "cursor.execute(\"CREATE DATABASE Employee\")"
+    ],
+    "correctAnswer": "cursor.execute(\"CREATE DATABASE Employee\")",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method closes the connection to the database?",
+    "options": [
+      "close()",
+      "exit()",
+      "end()",
+      "stop()"
+    ],
+    "correctAnswer": "close()",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method saves the changes made by INSERT, UPDATE, or DELETE statements to the database?",
+    "options": [
+      "flush()",
+      "commit()",
+      "apply()",
+      "save()"
+    ],
+    "correctAnswer": "commit()",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method undoes changes made in the current transaction when an error occurs?",
+    "options": [
+      "cancel()",
+      "rollback()",
+      "revert_all()",
+      "undo()"
+    ],
+    "correctAnswer": "rollback()",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which command connects to the MySQL command-line interface?",
+    "options": [
+      "mysql -u root -p",
+      "mysql start root",
+      "sql connect root",
+      "run mysql --root"
+    ],
+    "correctAnswer": "mysql -u root -p",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which MySQL command lists all the databases on the server?",
+    "options": [
+      "view all;",
+      "display databases;",
+      "list databases;",
+      "show databases;"
+    ],
+    "correctAnswer": "show databases;",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which MySQL command selects a database for use?",
+    "options": [
+      "open studentdb",
+      "select studentdb",
+      "use studentdb",
+      "connect studentdb"
+    ],
+    "correctAnswer": "use studentdb",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which MySQL command lists the tables in the selected database?",
+    "options": [
+      "show tables;",
+      "display tables;",
+      "list tables;",
+      "view tables;"
+    ],
+    "correctAnswer": "show tables;",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which MySQL command displays the structure of the student_info table?",
+    "options": [
+      "structure student_info;",
+      "view student_info;",
+      "describe student_info;",
+      "show columns all;"
+    ],
+    "correctAnswer": "describe student_info;",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which SQL statement is used to create a table?",
+    "options": [
+      "NEW TABLE",
+      "CREATE TABLE",
+      "MAKE TABLE",
+      "ADD TABLE"
+    ],
+    "correctAnswer": "CREATE TABLE",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which clause in CREATE TABLE IF NOT EXISTS prevents an error if the table already exists?",
+    "options": [
+      "IF NULL",
+      "ONLY ONCE",
+      "NO ERROR",
+      "IF NOT EXISTS"
+    ],
+    "correctAnswer": "IF NOT EXISTS",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which SQL statement is used to add new records to a table?",
+    "options": [
+      "PUT INTO",
+      "APPEND TO",
+      "INSERT INTO",
+      "ADD INTO"
+    ],
+    "correctAnswer": "INSERT INTO",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which SQL statement is used to modify existing records?",
+    "options": [
+      "CHANGE",
+      "UPDATE",
+      "ALTER ROW",
+      "MODIFY"
+    ],
+    "correctAnswer": "UPDATE",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which SQL statement is used to remove records from a table?",
+    "options": [
+      "ERASE",
+      "DROP ROW",
+      "REMOVE",
+      "DELETE"
+    ],
+    "correctAnswer": "DELETE",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which SQL statement is used to retrieve data from a table?",
+    "options": [
+      "SELECT",
+      "FETCH",
+      "GET",
+      "READ"
+    ],
+    "correctAnswer": "SELECT",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which clause restricts an UPDATE or DELETE statement to specific records?",
+    "options": [
+      "IF",
+      "WHEN",
+      "ONLY",
+      "WHERE"
+    ],
+    "correctAnswer": "WHERE",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which placeholder is used in parameterized queries with MySQL Connector?",
+    "options": [
+      "?",
+      "$1",
+      "%s",
+      "{}"
+    ],
+    "correctAnswer": "%s",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is an advantage of using placeholders such as %s with a value tuple?",
+    "options": [
+      "Values are passed separately from the SQL query",
+      "The query is converted to Python",
+      "The query runs without a database",
+      "The table is created automatically"
+    ],
+    "correctAnswer": "Values are passed separately from the SQL query",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the student_info example, which column is declared NOT NULL?",
+    "options": [
+      "Age",
+      "Stud_id",
+      "City",
+      "Name"
+    ],
+    "correctAnswer": "Stud_id",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which cursor method returns a single record from the result of a query?",
+    "options": [
+      "getone_all()",
+      "fetchall()",
+      "fetchone()",
+      "fetchlast()"
+    ],
+    "correctAnswer": "fetchone()",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which cursor method returns all the rows from the result of a query?",
+    "options": [
+      "fetchone()",
+      "fetchall()",
+      "fetchmany_none()",
+      "getall_one()"
+    ],
+    "correctAnswer": "fetchall()",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which cursor attribute returns the id of the last inserted row?",
+    "options": [
+      "rowid_last",
+      "lastid()",
+      "insertedid",
+      "lastrowid"
+    ],
+    "correctAnswer": "lastrowid",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which module provides the Treeview widget used to display tabular data?",
+    "options": [
+      "tkinter.ttk",
+      "tkinter.table",
+      "tkinter.colorchooser",
+      "tkinter.simpledialog"
+    ],
+    "correctAnswer": "tkinter.ttk",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Tkinter widget was used to display the records of the student_info table in tabular form?",
+    "options": [
+      "Checkbutton",
+      "Treeview",
+      "Spinbox",
+      "Canvas"
+    ],
+    "correctAnswer": "Treeview",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which module is used to show message boxes such as \"Student Record inserted successfully\"?",
+    "options": [
+      "tkinter.canvas",
+      "tkinter.box",
+      "tkinter.alert",
+      "tkinter.messagebox"
+    ],
+    "correctAnswer": "tkinter.messagebox",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Tkinter statement clears the content of the Entry widget e1?",
+    "options": [
+      "e1.empty()",
+      "e1.clear_all()",
+      "e1.delete(0, END)",
+      "e1.reset()"
+    ],
+    "correctAnswer": "e1.delete(0, END)",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method of Entry places the keyboard cursor in the widget?",
+    "options": [
+      "focus_set()",
+      "cursor_to()",
+      "set_focus_all()",
+      "activate_input()"
+    ],
+    "correctAnswer": "focus_set()",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which button on the student application fetches the latest records and displays them in the Treeview?",
+    "options": [
+      "Read",
+      "Refresh",
+      "Update",
+      "Add"
+    ],
+    "correctAnswer": "Refresh",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function in the application fetches a record using the Student ID?",
+    "options": [
+      "Delete",
+      "Update",
+      "Read",
+      "Add"
+    ],
+    "correctAnswer": "Read",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function inserts a new record into the student_info table?",
+    "options": [
+      "Read",
+      "Delete",
+      "Refresh",
+      "Add"
+    ],
+    "correctAnswer": "Add",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which SQL statement does the Delete function use?",
+    "options": [
+      "DELETE FROM student_info WHERE Stud_id = %s",
+      "REMOVE student_info WHERE Stud_id = %s",
+      "ERASE student_info Stud_id = %s",
+      "DROP student_info WHERE Stud_id = %s"
+    ],
+    "correctAnswer": "DELETE FROM student_info WHERE Stud_id = %s",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which SQL statement does the Update function use?",
+    "options": [
+      "CHANGE student_info Name=%s WHERE Stud_id=%s",
+      "MODIFY student_info SET Name=%s",
+      "UPDATE student_info SET Name=%s, Age=%s, City=%s WHERE Stud_id=%s",
+      "ALTER student_info Name=%s"
+    ],
+    "correctAnswer": "UPDATE student_info SET Name=%s, Age=%s, City=%s WHERE Stud_id=%s",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the CRUD acronym stand for?",
+    "options": [
+      "Connect, Retrieve, Use, Disconnect",
+      "Copy, Run, Upload, Download",
+      "Compile, Run, Use, Debug",
+      "Create, Read, Update, Delete"
+    ],
+    "correctAnswer": "Create, Read, Update, Delete",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the purpose of the try-except block in the database functions of the application?",
+    "options": [
+      "To speed up the query",
+      "To handle errors and roll back the transaction if an operation fails",
+      "To create the database",
+      "To close the window"
+    ],
+    "correctAnswer": "To handle errors and roll back the transaction if an operation fails",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the connect() method, which argument holds the password of the MySQL user?",
+    "options": [
+      "password (or passwd)",
+      "key",
+      "secret_code",
+      "pin"
+    ],
+    "correctAnswer": "password (or passwd)",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement is true about the database connectivity feature of Python?",
+    "options": [
+      "It cannot perform update operations",
+      "It works only for Web pages",
+      "It works only with Excel files",
+      "It lets applications be built that store and retrieve data from databases"
+    ],
+    "correctAnswer": "It lets applications be built that store and retrieve data from databases",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following operations can be performed after establishing a connection between Python and MySQL?",
+    "options": [
+      "Only create tables",
+      "Only delete the database",
+      "Create, read, update, and delete data",
+      "Only read tables"
+    ],
+    "correctAnswer": "Create, read, update, and delete data",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which MySQL installer setup type installs all available products such as Server, Workbench, and Connectors?",
+    "options": [
+      "Full",
+      "Server only",
+      "Client only",
+      "Custom with no products"
+    ],
+    "correctAnswer": "Full",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the default MySQL user mentioned in the examples for connecting to the server?",
+    "options": [
+      "python",
+      "root",
+      "student",
+      "admin_guest"
+    ],
+    "correctAnswer": "root",
+    "category": "Python",
+    "session": 10,
+    "difficulty": "medium"
+  }
+]

@@ -1,0 +1,639 @@
+[
+  {
+    "question": "What are regular expressions (regex) used for?",
+    "options": [
+      "Connecting to databases",
+      "Defining patterns to search, manipulate, and replace strings",
+      "Creating graphical interfaces",
+      "Plotting graphs"
+    ],
+    "correctAnswer": "Defining patterns to search, manipulate, and replace strings",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which module must be imported to use regular expressions in Python?",
+    "options": [
+      "regex_lib",
+      "string",
+      "match",
+      "re"
+    ],
+    "correctAnswer": "re",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why is it recommended to use raw strings (r'...') for regular expression patterns?",
+    "options": [
+      "Escape sequences are not processed, so the pattern is interpreted as-is",
+      "They make the pattern run faster",
+      "They are required by every Python version",
+      "They convert the pattern to uppercase"
+    ],
+    "correctAnswer": "Escape sequences are not processed, so the pattern is interpreted as-is",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is a valid use of regular expressions?",
+    "options": [
+      "Installing packages",
+      "Designing databases",
+      "Validating email addresses and passwords",
+      "Compiling Java programs"
+    ],
+    "correctAnswer": "Validating email addresses and passwords",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which metacharacter matches any single character except a newline?",
+    "options": [
+      "$",
+      ". (dot)",
+      "^",
+      "*"
+    ],
+    "correctAnswer": ". (dot)",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which metacharacter matches the pattern at the start of the string?",
+    "options": [
+      "$ (dollar)",
+      "? (question mark)",
+      "^ (caret)",
+      "+ (plus)"
+    ],
+    "correctAnswer": "^ (caret)",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which metacharacter matches the pattern at the end of the string?",
+    "options": [
+      "$ (dollar)",
+      "* (asterisk)",
+      "# (hash)",
+      "^ (caret)"
+    ],
+    "correctAnswer": "$ (dollar)",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which metacharacter matches zero or more repetitions of the preceding pattern?",
+    "options": [
+      ". (dot)",
+      "? (question mark)",
+      "+ (plus)",
+      "* (asterisk)"
+    ],
+    "correctAnswer": "* (asterisk)",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which metacharacter matches one or more repetitions of the preceding pattern?",
+    "options": [
+      "? (question mark)",
+      "+ (plus)",
+      "$ (dollar)",
+      "* (asterisk)"
+    ],
+    "correctAnswer": "+ (plus)",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which metacharacter matches zero or one repetition of the preceding pattern?",
+    "options": [
+      "? (question mark)",
+      "+ (plus)",
+      "^ (caret)",
+      "* (asterisk)"
+    ],
+    "correctAnswer": "? (question mark)",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the pattern [abc] match?",
+    "options": [
+      "The exact string abc",
+      "Any three characters",
+      "Only the letter a",
+      "Any single character a, b, or c"
+    ],
+    "correctAnswer": "Any single character a, b, or c",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which special sequence matches any digit?",
+    "options": [
+      "\\D",
+      "\\s",
+      "\\d",
+      "\\w"
+    ],
+    "correctAnswer": "\\d",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which special sequence matches any non-digit character?",
+    "options": [
+      "\\D",
+      "\\W",
+      "\\S",
+      "\\d"
+    ],
+    "correctAnswer": "\\D",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which special sequence matches any whitespace character?",
+    "options": [
+      "\\b",
+      "\\d",
+      "\\w",
+      "\\s"
+    ],
+    "correctAnswer": "\\s",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which special sequence matches any alphanumeric character including underscore?",
+    "options": [
+      "\\s",
+      "\\D",
+      "\\w",
+      "\\W"
+    ],
+    "correctAnswer": "\\w",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which special sequence matches any non-alphanumeric character?",
+    "options": [
+      "\\w",
+      "\\W",
+      "\\s",
+      "\\d"
+    ],
+    "correctAnswer": "\\W",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which special sequence matches the empty string at the beginning or end of a word?",
+    "options": [
+      "\\Z",
+      "\\B",
+      "\\A",
+      "\\b"
+    ],
+    "correctAnswer": "\\b",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which special sequence matches the pattern only at the start of the string?",
+    "options": [
+      "\\A",
+      "\\Z",
+      "\\B",
+      "\\b"
+    ],
+    "correctAnswer": "\\A",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which special sequence matches the pattern only at the end of the string?",
+    "options": [
+      "\\b",
+      "\\d",
+      "\\Z",
+      "\\A"
+    ],
+    "correctAnswer": "\\Z",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which character class matches any lowercase letter from a to z?",
+    "options": [
+      "[A-Z]",
+      "[a-z]",
+      "[a-Z]",
+      "[0-9]"
+    ],
+    "correctAnswer": "[a-z]",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which character class matches any digit from 0 to 9?",
+    "options": [
+      "[0-8]",
+      "[a-z]",
+      "[0-9]",
+      "[A-Z]"
+    ],
+    "correctAnswer": "[0-9]",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which character class is equivalent to the \\w special sequence?",
+    "options": [
+      "[^a-zA-Z0-9_]",
+      "[a-zA-Z0-9_]",
+      "[0-9]",
+      "[a-z]"
+    ],
+    "correctAnswer": "[a-zA-Z0-9_]",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function returns all matches of a pattern in a string as a list?",
+    "options": [
+      "re.findall",
+      "re.compile",
+      "re.finditer",
+      "re.match"
+    ],
+    "correctAnswer": "re.findall",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function returns an iterator that yields match objects?",
+    "options": [
+      "re.sub",
+      "re.findall",
+      "re.split",
+      "re.finditer"
+    ],
+    "correctAnswer": "re.finditer",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport re\nprint(re.findall(r\"\\d+\", \"a1b22c333\"))",
+    "options": [
+      "['1', '2', '2', '3', '3', '3']",
+      "['a', 'b', 'c']",
+      "['1', '22', '333']",
+      "['122333']"
+    ],
+    "correctAnswer": "['1', '22', '333']",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport re\nprint(re.findall(r\"[aeiou]\", \"Python\"))",
+    "options": [
+      "[]",
+      "['P', 'o']",
+      "['y', 'o']",
+      "['o']"
+    ],
+    "correctAnswer": "['o']",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function scans the whole string and returns only the first match as a match object?",
+    "options": [
+      "re.split",
+      "re.search",
+      "re.findall",
+      "re.sub"
+    ],
+    "correctAnswer": "re.search",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does re.search return if the pattern is not found?",
+    "options": [
+      "None",
+      "An exception is raised",
+      "0",
+      "An empty string"
+    ],
+    "correctAnswer": "None",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function checks for a match only at the beginning of the string?",
+    "options": [
+      "re.search",
+      "re.match",
+      "re.findall",
+      "re.sub"
+    ],
+    "correctAnswer": "re.match",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport re\nprint(re.match(r\"\\d\", \"a1\"))",
+    "options": [
+      "None",
+      "Error",
+      "a",
+      "1"
+    ],
+    "correctAnswer": "None",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport re\nprint(re.search(r\"cat\", \"concatenate\").group())",
+    "options": [
+      "ate",
+      "concat",
+      "None",
+      "cat"
+    ],
+    "correctAnswer": "cat",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method of a match object returns the matched text?",
+    "options": [
+      "value()",
+      "string_found()",
+      "group()",
+      "text()"
+    ],
+    "correctAnswer": "group()",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function replaces occurrences of a pattern with a replacement string?",
+    "options": [
+      "re.match",
+      "re.compile",
+      "re.split",
+      "re.sub"
+    ],
+    "correctAnswer": "re.sub",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport re\nprint(re.sub(r\"\\s\", \"-\", \"a b c\"))",
+    "options": [
+      "abc",
+      "-a-b-c-",
+      "a-b-c",
+      "a b c"
+    ],
+    "correctAnswer": "a-b-c",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does re.subn return in addition to the new string?",
+    "options": [
+      "The compiled pattern",
+      "The number of replacements made",
+      "The list of matches",
+      "The position of the first match"
+    ],
+    "correctAnswer": "The number of replacements made",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport re\nprint(re.subn(r\"a\", \"o\", \"banana\"))",
+    "options": [
+      "('bonono', 3)",
+      "('bonono', 2)",
+      "bonono",
+      "('banana', 0)"
+    ],
+    "correctAnswer": "('bonono', 3)",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the default value of the count argument in re.sub, meaning all occurrences are replaced?",
+    "options": [
+      "-1",
+      "1",
+      "0",
+      "None"
+    ],
+    "correctAnswer": "0",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function splits a string wherever a regex pattern matches?",
+    "options": [
+      "re.match",
+      "re.split",
+      "re.search",
+      "re.sub"
+    ],
+    "correctAnswer": "re.split",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport re\nprint(re.split(r\"\\s+\", \"a  b c\"))",
+    "options": [
+      "['a', 'b c']",
+      "['a', '', 'b', 'c']",
+      "['a  b c']",
+      "['a', 'b', 'c']"
+    ],
+    "correctAnswer": "['a', 'b', 'c']",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport re\nprint(re.split(r\"\\D\", \"30-11-1995\"))",
+    "options": [
+      "['30', '11', '1995']",
+      "['3', '0']",
+      "['-', '-']",
+      "['30-11-1995']"
+    ],
+    "correctAnswer": "['30', '11', '1995']",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport re\nprint(re.split(r\"\\D\", \"30-11-1995\", maxsplit=1))",
+    "options": [
+      "['30', '1995']",
+      "['30', '11', '1995']",
+      "['30-11-1995']",
+      "['30', '11-1995']"
+    ],
+    "correctAnswer": "['30', '11-1995']",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function converts a regex pattern string into a pattern object?",
+    "options": [
+      "re.build",
+      "re.convert",
+      "re.compile",
+      "re.pattern"
+    ],
+    "correctAnswer": "re.compile",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the advantage of re.compile?",
+    "options": [
+      "It converts strings to integers",
+      "The same pattern can be reused efficiently on multiple strings",
+      "It makes the pattern case-insensitive automatically",
+      "It removes the need to import re"
+    ],
+    "correctAnswer": "The same pattern can be reused efficiently on multiple strings",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which flag makes pattern matching case-insensitive?",
+    "options": [
+      "re.I",
+      "re.U",
+      "re.S",
+      "re.M"
+    ],
+    "correctAnswer": "re.I",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which flag lets ^ and $ match at the start and end of each line?",
+    "options": [
+      "re.M",
+      "re.I",
+      "re.A",
+      "re.S"
+    ],
+    "correctAnswer": "re.M",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which flag makes the dot (.) match newline characters as well?",
+    "options": [
+      "re.I",
+      "re.X",
+      "re.S (re.DOTALL)",
+      "re.M"
+    ],
+    "correctAnswer": "re.S (re.DOTALL)",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Multiple flags can be combined using which operator?",
+    "options": [
+      "Addition (+)",
+      "Bitwise OR (the pipe symbol)",
+      "Comma only",
+      "Bitwise AND (&)"
+    ],
+    "correctAnswer": "Bitwise OR (the pipe symbol)",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is tokenization?",
+    "options": [
+      "Encrypting text",
+      "Converting text to uppercase",
+      "Compressing text",
+      "Splitting text into smaller units called tokens"
+    ],
+    "correctAnswer": "Splitting text into smaller units called tokens",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which regex methods can be used for word tokenization in the session?",
+    "options": [
+      "get and post",
+      "dump and load",
+      "split and findall",
+      "connect and execute"
+    ],
+    "correctAnswer": "split and findall",
+    "category": "Python",
+    "session": 6,
+    "difficulty": "medium"
+  }
+]

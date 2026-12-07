@@ -1,0 +1,691 @@
+[
+  {
+    "question": "What is Pandas?",
+    "options": [
+      "A database server",
+      "A Web framework",
+      "A GUI toolkit",
+      "An open-source Python library for data handling and manipulation"
+    ],
+    "correctAnswer": "An open-source Python library for data handling and manipulation",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which command installs Pandas?",
+    "options": [
+      "pip install pandas",
+      "pip get panda",
+      "install pandas python",
+      "pip install pandas-lib-py"
+    ],
+    "correctAnswer": "pip install pandas",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement imports Pandas with the common alias pd?",
+    "options": [
+      "include pandas as pd",
+      "import pandas as pd",
+      "import pd as pandas",
+      "from pandas import pd"
+    ],
+    "correctAnswer": "import pandas as pd",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why is an alias such as pd used when importing Pandas?",
+    "options": [
+      "To rename the CSV file",
+      "To install Pandas",
+      "To make the code concise and readable",
+      "To make Pandas run faster"
+    ],
+    "correctAnswer": "To make the code concise and readable",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which data structures does Pandas provide?",
+    "options": [
+      "Array and Graph",
+      "List and Tuple",
+      "Series and DataFrame",
+      "Stack and Queue"
+    ],
+    "correctAnswer": "Series and DataFrame",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A Pandas Series is:",
+    "options": [
+      "A three-dimensional matrix",
+      "A one-dimensional labeled array",
+      "A dictionary of lists only",
+      "A two-dimensional table"
+    ],
+    "correctAnswer": "A one-dimensional labeled array",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A Pandas DataFrame is:",
+    "options": [
+      "A two-dimensional structure with rows and columns",
+      "A type of loop",
+      "A one-dimensional array",
+      "A single scalar value"
+    ],
+    "correctAnswer": "A two-dimensional structure with rows and columns",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which structure can store data of different types in rows and columns like a spreadsheet?",
+    "options": [
+      "Set",
+      "Range",
+      "Series",
+      "DataFrame"
+    ],
+    "correctAnswer": "DataFrame",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which parameter of pd.Series specifies the labels of the data?",
+    "options": [
+      "index",
+      "keys",
+      "columns",
+      "labels_all"
+    ],
+    "correctAnswer": "index",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the default index of a Series created from a list?",
+    "options": [
+      "Letters starting from a",
+      "Integers starting from 0",
+      "None",
+      "Integers starting from 1"
+    ],
+    "correctAnswer": "Integers starting from 0",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport pandas as pd\ns = pd.Series([10, 20, 30])\nprint(s[1])",
+    "options": [
+      "10",
+      "Error",
+      "20",
+      "30"
+    ],
+    "correctAnswer": "20",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "When a Series is created from a dictionary, what is the default index?",
+    "options": [
+      "The dictionary values",
+      "Integers from 0",
+      "Letters",
+      "The dictionary keys"
+    ],
+    "correctAnswer": "The dictionary keys",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport pandas as pd\ns = pd.Series(50, index=[1, 2, 3, 4, 5])\nprint(len(s))",
+    "options": [
+      "Error",
+      "5",
+      "1",
+      "50"
+    ],
+    "correctAnswer": "5",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What happens when a scalar value is used to create a Series with an index?",
+    "options": [
+      "Only one value is stored",
+      "The scalar becomes the index",
+      "An error occurs",
+      "The scalar is repeated to match the length of the index"
+    ],
+    "correctAnswer": "The scalar is repeated to match the length of the index",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which parameter of pd.DataFrame specifies the column labels?",
+    "options": [
+      "columns",
+      "labels",
+      "header_names",
+      "index"
+    ],
+    "correctAnswer": "columns",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "When a DataFrame is created from a dictionary, the dictionary keys become:",
+    "options": [
+      "Data types",
+      "Values",
+      "Column labels",
+      "Row labels"
+    ],
+    "correctAnswer": "Column labels",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function reads a CSV file into a DataFrame?",
+    "options": [
+      "pd.read_csv()",
+      "pd.load_file_csv()",
+      "pd.csv_read_all()",
+      "pd.open_csv()"
+    ],
+    "correctAnswer": "pd.read_csv()",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nimport pandas as pd\ndf = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})\nprint(df.shape)",
+    "options": [
+      "(3, 3)",
+      "(3, 2)",
+      "(6,)",
+      "(2, 3)"
+    ],
+    "correctAnswer": "(3, 2)",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How many rows does df.head() return by default?",
+    "options": [
+      "3",
+      "1",
+      "5",
+      "10"
+    ],
+    "correctAnswer": "5",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How many rows does df.tail() return by default?",
+    "options": [
+      "3",
+      "1",
+      "10",
+      "5"
+    ],
+    "correctAnswer": "5",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method returns the first n rows of a DataFrame?",
+    "options": [
+      "front(n)",
+      "head(n)",
+      "first_rows(n)",
+      "top(n)"
+    ],
+    "correctAnswer": "head(n)",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method returns the last n rows of a DataFrame?",
+    "options": [
+      "tail(n)",
+      "last_rows(n)",
+      "bottom(n)",
+      "end(n)"
+    ],
+    "correctAnswer": "tail(n)",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method returns statistical summary such as mean, min, max, count, and standard deviation?",
+    "options": [
+      "statistics()",
+      "stat()",
+      "describe()",
+      "summary_all()"
+    ],
+    "correctAnswer": "describe()",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which columns does describe() include by default in a DataFrame?",
+    "options": [
+      "All columns equally",
+      "Only text columns",
+      "Only date columns",
+      "Numeric columns"
+    ],
+    "correctAnswer": "Numeric columns",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement adds a new column called Discount to a DataFrame df?",
+    "options": [
+      "df.new('Discount')",
+      "df['Discount'] = ...",
+      "df.add_column('Discount')",
+      "df(Discount) = ..."
+    ],
+    "correctAnswer": "df['Discount'] = ...",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method adds a scalar value to the values of a Series or DataFrame column?",
+    "options": [
+      "sum_to()",
+      "plus_all()",
+      "increase()",
+      "add()"
+    ],
+    "correctAnswer": "add()",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Pandas functions perform subtraction, multiplication, and division?",
+    "options": [
+      "sub, mul, and div",
+      "subtract_all, mult_all, div_all",
+      "minus, times, and divide",
+      "neg, prod, and quot"
+    ],
+    "correctAnswer": "sub, mul, and div",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does df.sort_values('Star ratings') do by default?",
+    "options": [
+      "Deletes the column",
+      "Sorts in descending order",
+      "Sorts the rows by that column in ascending order",
+      "Sorts the columns alphabetically"
+    ],
+    "correctAnswer": "Sorts the rows by that column in ascending order",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which parameter of sort_values controls ascending or descending order?",
+    "options": [
+      "ascending",
+      "descend",
+      "order_by_dir",
+      "direction"
+    ],
+    "correctAnswer": "ascending",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does inplace=True do in sort_values?",
+    "options": [
+      "Deletes missing values",
+      "Modifies the original DataFrame instead of returning a new one",
+      "Prevents sorting",
+      "Sorts only the first row"
+    ],
+    "correctAnswer": "Modifies the original DataFrame instead of returning a new one",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which parameter of sort_values determines where NaN values are placed?",
+    "options": [
+      "missing_at",
+      "null_pos",
+      "na_position",
+      "nan_place"
+    ],
+    "correctAnswer": "na_position",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the default value of na_position in sort_values?",
+    "options": [
+      "first",
+      "none",
+      "middle",
+      "last"
+    ],
+    "correctAnswer": "last",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method removes rows or columns before and after specified index labels?",
+    "options": [
+      "trim_labels()",
+      "cut()",
+      "truncate()",
+      "slice_off()"
+    ],
+    "correctAnswer": "truncate()",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In df.truncate(before=5, after=9), which rows remain?",
+    "options": [
+      "Rows 6 to 8 only",
+      "Rows with index labels 5 to 9",
+      "Rows 0 to 4",
+      "Rows after 9 only"
+    ],
+    "correctAnswer": "Rows with index labels 5 to 9",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method accesses a group of rows and columns by labels?",
+    "options": [
+      "loc",
+      "iloc_label",
+      "labelget",
+      "find"
+    ],
+    "correctAnswer": "loc",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does index_col=0 in read_csv do?",
+    "options": [
+      "Deletes the first row",
+      "Sorts the first column",
+      "Skips the first column",
+      "Uses the first column as the row labels"
+    ],
+    "correctAnswer": "Uses the first column as the row labels",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which values represent missing data in Pandas?",
+    "options": [
+      "Empty list",
+      "True and False",
+      "0 and 1",
+      "NaN and None"
+    ],
+    "correctAnswer": "NaN and None",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which is the default missing value marker in Pandas?",
+    "options": [
+      "NaN",
+      "Null",
+      "0",
+      "None"
+    ],
+    "correctAnswer": "NaN",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function returns True for each missing value in a DataFrame?",
+    "options": [
+      "fillna()",
+      "dropna()",
+      "isnull()",
+      "notnull()"
+    ],
+    "correctAnswer": "isnull()",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function returns True for values that are NOT missing?",
+    "options": [
+      "isnull()",
+      "notnull()",
+      "isnan_not()",
+      "dropna()"
+    ],
+    "correctAnswer": "notnull()",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function replaces missing values with another value?",
+    "options": [
+      "replace_none_only()",
+      "fillna()",
+      "dropna()",
+      "isnull()"
+    ],
+    "correctAnswer": "fillna()",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does df.fillna(0) do?",
+    "options": [
+      "Replaces all missing values with 0",
+      "Sorts the data",
+      "Replaces zeros with NaN",
+      "Removes all rows with missing values"
+    ],
+    "correctAnswer": "Replaces all missing values with 0",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function removes rows or columns that contain missing values?",
+    "options": [
+      "fillna()",
+      "isnull()",
+      "notnull()",
+      "dropna()"
+    ],
+    "correctAnswer": "dropna()",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the effect of df.dropna() on a row where one column is NaN?",
+    "options": [
+      "The row is moved to the end",
+      "The column is renamed",
+      "The row is dropped from the returned DataFrame",
+      "The NaN is replaced by 0"
+    ],
+    "correctAnswer": "The row is dropped from the returned DataFrame",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Through which attribute are the string processing methods of Pandas accessed?",
+    "options": [
+      "chars",
+      "string_ops",
+      "text",
+      "str"
+    ],
+    "correctAnswer": "str",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method converts text in a Series to uppercase?",
+    "options": [
+      "str.big()",
+      "str.capital_all()",
+      "str.upper()",
+      "str.toUpper()"
+    ],
+    "correctAnswer": "str.upper()",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method converts text in a Series to lowercase?",
+    "options": [
+      "str.small()",
+      "str.lower()",
+      "str.toLower()",
+      "str.down()"
+    ],
+    "correctAnswer": "str.lower()",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method replaces a substring in the text of a Series?",
+    "options": [
+      "str.replace()",
+      "str.sub_all()",
+      "str.change()",
+      "str.swap()"
+    ],
+    "correctAnswer": "str.replace()",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method removes both leading and trailing whitespace from text?",
+    "options": [
+      "str.strip()",
+      "str.clean()",
+      "str.trim_both()",
+      "str.cut()"
+    ],
+    "correctAnswer": "str.strip()",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method removes only leading whitespace?",
+    "options": [
+      "str.rstrip()",
+      "str.strip()",
+      "str.lstrip()",
+      "str.trim_end()"
+    ],
+    "correctAnswer": "str.lstrip()",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following tasks can be performed using Pandas?",
+    "options": [
+      "Compiling C programs",
+      "Creating GUI windows",
+      "Hosting Web sites",
+      "Loading, cleaning, merging, grouping, and summarizing data"
+    ],
+    "correctAnswer": "Loading, cleaning, merging, grouping, and summarizing data",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which data sources can Pandas load data from?",
+    "options": [
+      "Only Excel",
+      "Excel, CSV, SQL, HTML, and JSON",
+      "Only CSV",
+      "Only SQL"
+    ],
+    "correctAnswer": "Excel, CSV, SQL, HTML, and JSON",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which parameter of str.replace makes the replacement not case-sensitive when set to False?",
+    "options": [
+      "ignore",
+      "upper",
+      "case",
+      "strict"
+    ],
+    "correctAnswer": "case",
+    "category": "Python",
+    "session": 11,
+    "difficulty": "medium"
+  }
+]

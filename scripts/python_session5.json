@@ -1,0 +1,652 @@
+[
+  {
+    "question": "Which of the following best defines a file?",
+    "options": [
+      "A named area on secondary storage that stores data permanently",
+      "A variable stored in RAM",
+      "A temporary Python object",
+      "A type of loop"
+    ],
+    "correctAnswer": "A named area on secondary storage that stores data permanently",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which are the two main types of data files?",
+    "options": [
+      "Python files and Java files",
+      "Local files and global files",
+      "Text files and binary files",
+      "Source files and comment files"
+    ],
+    "correctAnswer": "Text files and binary files",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which file type can store images, videos, and audio?",
+    "options": [
+      "Docstring file",
+      "Binary file",
+      "Comment file",
+      "Text file"
+    ],
+    "correctAnswer": "Binary file",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function is used to open a file in Python?",
+    "options": [
+      "file()",
+      "read()",
+      "create()",
+      "open()"
+    ],
+    "correctAnswer": "open()",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the file pointer variable returned by open() represent?",
+    "options": [
+      "The size of the file",
+      "The owner of the file",
+      "The extension of the file",
+      "The position of the cursor in the opened file"
+    ],
+    "correctAnswer": "The position of the cursor in the opened file",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which access mode opens a file in read-only mode?",
+    "options": [
+      "r",
+      "a",
+      "w",
+      "x"
+    ],
+    "correctAnswer": "r",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which access mode creates a new file and raises an error if the file already exists?",
+    "options": [
+      "w",
+      "x",
+      "a",
+      "r"
+    ],
+    "correctAnswer": "x",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which exception is raised when the x mode is used on an existing file?",
+    "options": [
+      "IOError only",
+      "FileNotFoundError",
+      "FileExistsError",
+      "NameError"
+    ],
+    "correctAnswer": "FileExistsError",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What happens when a file is opened in w mode and it already exists?",
+    "options": [
+      "It is opened read-only",
+      "An error is raised",
+      "Its contents are erased and overwritten",
+      "New content is added at the end"
+    ],
+    "correctAnswer": "Its contents are erased and overwritten",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which mode adds new content at the end of an existing file while retaining existing content?",
+    "options": [
+      "r",
+      "a",
+      "w",
+      "x"
+    ],
+    "correctAnswer": "a",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which mode opens a file for both reading and writing, with the pointer at the beginning?",
+    "options": [
+      "r+",
+      "a",
+      "x",
+      "w"
+    ],
+    "correctAnswer": "r+",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which access mode opens a file in binary format for reading?",
+    "options": [
+      "ab",
+      "wb",
+      "r",
+      "rb"
+    ],
+    "correctAnswer": "rb",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which mode opens a file in binary write-only format?",
+    "options": [
+      "ab+",
+      "wb",
+      "r+",
+      "rb"
+    ],
+    "correctAnswer": "wb",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which mode opens an existing file to append and read data?",
+    "options": [
+      "r",
+      "x",
+      "w",
+      "a+"
+    ],
+    "correctAnswer": "a+",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which access mode creates a file in text mode?",
+    "options": [
+      "t",
+      "a",
+      "x",
+      "b"
+    ],
+    "correctAnswer": "t",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method writes a string to a file?",
+    "options": [
+      "put()",
+      "add()",
+      "write()",
+      "print_file()"
+    ],
+    "correctAnswer": "write()",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method reads the contents of a file?",
+    "options": [
+      "open_text()",
+      "fetch()",
+      "read()",
+      "get()"
+    ],
+    "correctAnswer": "read()",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following correctly opens welcomepython.txt in read-only mode?",
+    "options": [
+      "fp = open(\"welcomepython.txt\", \"w\")",
+      "fp = read(\"welcomepython.txt\")",
+      "fp = file(\"welcomepython.txt\", \"x\")",
+      "fp = open(\"welcomepython.txt\", \"r\")"
+    ],
+    "correctAnswer": "fp = open(\"welcomepython.txt\", \"r\")",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement is the benefit of opening a file with the with statement?",
+    "options": [
+      "The file stays open forever",
+      "The file is closed automatically when the block exits",
+      "The file is encrypted",
+      "The file is deleted after use"
+    ],
+    "correctAnswer": "The file is closed automatically when the block exits",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the correct syntax of the with statement for files?",
+    "options": [
+      "with open('file_Path', 'access_mode') as fp:",
+      "open('file_Path') with fp:",
+      "using open('file_Path') as fp",
+      "with fp = open('file_Path'):"
+    ],
+    "correctAnswer": "with open('file_Path', 'access_mode') as fp:",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method closes an opened file?",
+    "options": [
+      "stop()",
+      "end()",
+      "exit()",
+      "close()"
+    ],
+    "correctAnswer": "close()",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method returns each line of a file as an item in a list?",
+    "options": [
+      "readlines()",
+      "readline_all()",
+      "tell()",
+      "writelines()"
+    ],
+    "correctAnswer": "readlines()",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the default value of the hint parameter in readlines()?",
+    "options": [
+      "1",
+      "-1",
+      "0",
+      "None of the lines"
+    ],
+    "correctAnswer": "-1",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method writes the strings of a list to a file?",
+    "options": [
+      "seek()",
+      "truncate()",
+      "writelines()",
+      "readlines()"
+    ],
+    "correctAnswer": "writelines()",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method resizes a file to a specified number of bytes?",
+    "options": [
+      "seek()",
+      "truncate()",
+      "resize()",
+      "tell()"
+    ],
+    "correctAnswer": "truncate()",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method returns the current position of the file pointer?",
+    "options": [
+      "read()",
+      "position()",
+      "seek()",
+      "tell()"
+    ],
+    "correctAnswer": "tell()",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method changes the current position in a file stream?",
+    "options": [
+      "seek()",
+      "move()",
+      "tell()",
+      "truncate()"
+    ],
+    "correctAnswer": "seek()",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the correct syntax of the seek method?",
+    "options": [
+      "file.seek(list)",
+      "file.seek(hint)",
+      "file.seek(offset)",
+      "file.seek(size)"
+    ],
+    "correctAnswer": "file.seek(offset)",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which module is used to serialize and de-serialize Python objects?",
+    "options": [
+      "functools",
+      "pickle",
+      "random",
+      "math"
+    ],
+    "correctAnswer": "pickle",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is pickling?",
+    "options": [
+      "Converting a Python object structure into a byte stream",
+      "Deleting a file",
+      "Reading text from a file",
+      "Renaming a file"
+    ],
+    "correctAnswer": "Converting a Python object structure into a byte stream",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is unpickling?",
+    "options": [
+      "Writing text into a file",
+      "Splitting a file",
+      "Compressing a file",
+      "Recovering the original Python object from a byte stream"
+    ],
+    "correctAnswer": "Recovering the original Python object from a byte stream",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which pickle method writes an object to a file?",
+    "options": [
+      "save",
+      "load",
+      "dump",
+      "write_object"
+    ],
+    "correctAnswer": "dump",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which pickle method reads an object from a file?",
+    "options": [
+      "dump",
+      "read_object",
+      "load",
+      "open"
+    ],
+    "correctAnswer": "load",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In which mode should a file be opened to pickle an object into it?",
+    "options": [
+      "Text append mode (a)",
+      "Binary write mode (wb)",
+      "Read-only mode (r)",
+      "Text read mode (r)"
+    ],
+    "correctAnswer": "Binary write mode (wb)",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What are exceptions in Python?",
+    "options": [
+      "Objects that represent an error that occurs during execution",
+      "Comments in code",
+      "Types of loops",
+      "Names of modules"
+    ],
+    "correctAnswer": "Objects that represent an error that occurs during execution",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "All exception objects derive from which class?",
+    "options": [
+      "ExceptionBase",
+      "Main",
+      "ErrorClass",
+      "BaseException"
+    ],
+    "correctAnswer": "BaseException",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which blocks are used to catch and handle exceptions?",
+    "options": [
+      "for and while",
+      "try and except",
+      "def and return",
+      "if and else"
+    ],
+    "correctAnswer": "try and except",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which exception occurs when a number is divided by zero?",
+    "options": [
+      "ZeroDivisionError",
+      "ValueError",
+      "KeyError",
+      "IndexError"
+    ],
+    "correctAnswer": "ZeroDivisionError",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which exception occurs when an index is out of range for a list?",
+    "options": [
+      "KeyError",
+      "ImportError",
+      "NameError",
+      "IndexError"
+    ],
+    "correctAnswer": "IndexError",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which exception occurs when a key is not found in a dictionary?",
+    "options": [
+      "IndexError",
+      "NameError",
+      "KeyError",
+      "AttributeError"
+    ],
+    "correctAnswer": "KeyError",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which exception occurs when a variable name is not defined?",
+    "options": [
+      "NameError",
+      "KeyError",
+      "IndexError",
+      "ValueError"
+    ],
+    "correctAnswer": "NameError",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which exception occurs when the user presses Ctrl+C to interrupt a program?",
+    "options": [
+      "OSError",
+      "KeyboardInterrupt",
+      "MemoryError",
+      "EOFError"
+    ],
+    "correctAnswer": "KeyboardInterrupt",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does an except block with no exception name do?",
+    "options": [
+      "It causes a SyntaxError",
+      "It is skipped always",
+      "It handles only ZeroDivisionError",
+      "It handles any exception that occurs"
+    ],
+    "correctAnswer": "It handles any exception that occurs",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "When multiple except blocks are used and an exception occurs, how many are executed?",
+    "options": [
+      "None of them",
+      "Exactly two",
+      "Only one",
+      "All of them"
+    ],
+    "correctAnswer": "Only one",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "When is the else block of a try statement executed?",
+    "options": [
+      "When no exception occurs in the try block",
+      "When an exception occurs",
+      "Never",
+      "Always"
+    ],
+    "correctAnswer": "When no exception occurs in the try block",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "When is the finally block executed?",
+    "options": [
+      "Only when no exception occurs",
+      "Only before the try block",
+      "Only when an exception occurs",
+      "Whether or not an exception occurs"
+    ],
+    "correctAnswer": "Whether or not an exception occurs",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\ntry:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"A\")\nfinally:\n    print(\"B\")",
+    "options": [
+      "B then A",
+      "A then B",
+      "B only",
+      "A only"
+    ],
+    "correctAnswer": "A then B",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement is used to deliberately trigger an exception?",
+    "options": [
+      "except",
+      "throw",
+      "raise",
+      "catch"
+    ],
+    "correctAnswer": "raise",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A user-defined exception class must derive from:",
+    "options": [
+      "Exception",
+      "object only",
+      "Error",
+      "BaseException"
+    ],
+    "correctAnswer": "Exception",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which block is used to deallocate system resources and always runs?",
+    "options": [
+      "else",
+      "except",
+      "finally",
+      "try"
+    ],
+    "correctAnswer": "finally",
+    "category": "Python",
+    "session": 5,
+    "difficulty": "medium"
+  }
+]

@@ -1,0 +1,678 @@
+[
+  {
+    "question": "What are the three broad types of machine learning?",
+    "options": [
+      "Binary, decimal, and hexadecimal learning",
+      "Linear, polynomial, and logistic learning",
+      "Supervised, unsupervised, and reinforcement learning",
+      "Static, dynamic, and hybrid learning"
+    ],
+    "correctAnswer": "Supervised, unsupervised, and reinforcement learning",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In supervised learning, the \"instructor\" corresponds to:",
+    "options": [
+      "A reward signal only",
+      "Proven (labeled) datasets",
+      "Random data",
+      "The programmer's comments"
+    ],
+    "correctAnswer": "Proven (labeled) datasets",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "The effectiveness of supervised learning depends on:",
+    "options": [
+      "The number of print statements",
+      "The computer brand",
+      "The color of the charts",
+      "The volume and accuracy of the datasets provided"
+    ],
+    "correctAnswer": "The volume and accuracy of the datasets provided",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which are the two types of supervised learning?",
+    "options": [
+      "Regression and classification",
+      "Clustering and association",
+      "Positive and negative",
+      "Binary and decimal"
+    ],
+    "correctAnswer": "Regression and classification",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which supervised learning type predicts a continuous outcome from independent variables?",
+    "options": [
+      "Association",
+      "Classification learning",
+      "Clustering",
+      "Regression learning"
+    ],
+    "correctAnswer": "Regression learning",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Predicting sales from advertising spend is an example of:",
+    "options": [
+      "Reinforcement learning",
+      "Classification learning",
+      "Regression learning",
+      "Clustering"
+    ],
+    "correctAnswer": "Regression learning",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which supervised learning type assigns the input to a category or class?",
+    "options": [
+      "Association",
+      "Classification learning",
+      "Clustering",
+      "Regression learning"
+    ],
+    "correctAnswer": "Classification learning",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Binary classification always has how many classes?",
+    "options": [
+      "Two",
+      "Three",
+      "One",
+      "Any number above two"
+    ],
+    "correctAnswer": "Two",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Multiclass classification has:",
+    "options": [
+      "More than two output classes",
+      "Only one output class",
+      "Exactly two output classes",
+      "No output classes"
+    ],
+    "correctAnswer": "More than two output classes",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is a classification algorithm?",
+    "options": [
+      "K-means",
+      "Q-Learning",
+      "Logistic Regression",
+      "SARSA"
+    ],
+    "correctAnswer": "Logistic Regression",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Logistic regression is a:",
+    "options": [
+      "Data cleaning method",
+      "Reinforcement algorithm",
+      "Clustering algorithm",
+      "Binary classification model"
+    ],
+    "correctAnswer": "Binary classification model",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the logistic regression algorithm return instead of directly returning 0 or 1?",
+    "options": [
+      "A text label",
+      "A probability between 0 and 1",
+      "A negative number",
+      "A matrix of zeros"
+    ],
+    "correctAnswer": "A probability between 0 and 1",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "The graph of logistic regression output resembles which shape?",
+    "options": [
+      "An S-shaped curve",
+      "A triangle",
+      "A straight line",
+      "A circle"
+    ],
+    "correctAnswer": "An S-shaped curve",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which class from sklearn.linear_model is used to build a logistic regression model?",
+    "options": [
+      "LogReg",
+      "LogisticRegression",
+      "LogitModel",
+      "LinearClassifier"
+    ],
+    "correctAnswer": "LogisticRegression",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method trains the model with training data?",
+    "options": [
+      "build()",
+      "learn_only()",
+      "train_all()",
+      "fit()"
+    ],
+    "correctAnswer": "fit()",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method is used to predict the dependent variable for the test data?",
+    "options": [
+      "infer_only()",
+      "guess()",
+      "predict()",
+      "forecast_all()"
+    ],
+    "correctAnswer": "predict()",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the session, y_pred refers to:",
+    "options": [
+      "The independent variables",
+      "The predicted values of the dependent variable",
+      "The training data",
+      "The actual values of the dependent variable"
+    ],
+    "correctAnswer": "The predicted values of the dependent variable",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the session, y_test refers to:",
+    "options": [
+      "The scaled training data",
+      "The predicted values",
+      "The actual values of the dependent variable in the test set",
+      "The independent variables"
+    ],
+    "correctAnswer": "The actual values of the dependent variable in the test set",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which two ways are used to determine the accuracy of the logistic regression model?",
+    "options": [
+      "Confusion matrix and accuracy score",
+      "Truncate and seek",
+      "Pickle and joblib",
+      "Elbow method and centroid"
+    ],
+    "correctAnswer": "Confusion matrix and accuracy score",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is a confusion matrix?",
+    "options": [
+      "A type of loop",
+      "A list of missing values",
+      "A set of centroids",
+      "A representation of actual versus predicted values"
+    ],
+    "correctAnswer": "A representation of actual versus predicted values",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a confusion matrix, a True Positive means:",
+    "options": [
+      "Actual is 1 and predicted is 0",
+      "Actual is 0 and predicted is 1",
+      "Both actual and predicted values are 0",
+      "Both actual and predicted values are 1"
+    ],
+    "correctAnswer": "Both actual and predicted values are 1",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a confusion matrix, a True Negative means:",
+    "options": [
+      "Both actual and predicted values are 0",
+      "Both actual and predicted values are 1",
+      "Actual is 0 and predicted is 1",
+      "Actual is 1 and predicted is 0"
+    ],
+    "correctAnswer": "Both actual and predicted values are 0",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a confusion matrix, a False Positive means:",
+    "options": [
+      "Both actual and predicted are 0",
+      "Both actual and predicted are 1",
+      "Actual is 0 and predicted is 1",
+      "Actual is 1 and predicted is 0"
+    ],
+    "correctAnswer": "Actual is 0 and predicted is 1",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a confusion matrix, a False Negative means:",
+    "options": [
+      "Both actual and predicted are 1",
+      "Actual is 1 and predicted is 0",
+      "Both actual and predicted are 0",
+      "Actual is 0 and predicted is 1"
+    ],
+    "correctAnswer": "Actual is 1 and predicted is 0",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function generates the confusion matrix?",
+    "options": [
+      "matrix_confuse",
+      "error_matrix",
+      "conf_table",
+      "confusion_matrix"
+    ],
+    "correctAnswer": "confusion_matrix",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Accuracy from a confusion matrix is calculated by dividing which sum by the total predictions?",
+    "options": [
+      "True Positives plus True Negatives",
+      "Only False Negatives",
+      "True Positives minus True Negatives",
+      "False Positives plus False Negatives"
+    ],
+    "correctAnswer": "True Positives plus True Negatives",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A model has TP = 2, TN = 2, FP = 0, FN = 0. What is its accuracy?",
+    "options": [
+      "75%",
+      "0%",
+      "100%",
+      "50%"
+    ],
+    "correctAnswer": "100%",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A model has TP = 2, TN = 0, FP = 1, FN = 1. What is its accuracy?",
+    "options": [
+      "25%",
+      "50%",
+      "100%",
+      "75%"
+    ],
+    "correctAnswer": "50%",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function from sklearn.metrics returns the correctness fraction of predictions?",
+    "options": [
+      "accuracy_score",
+      "correct_rate",
+      "match_percent",
+      "score_acc"
+    ],
+    "correctAnswer": "accuracy_score",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In unsupervised learning, the input data is:",
+    "options": [
+      "Always text",
+      "Unlabeled or unclassified",
+      "Always numeric",
+      "Always labeled"
+    ],
+    "correctAnswer": "Unlabeled or unclassified",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does unsupervised learning aim to create?",
+    "options": [
+      "Test sets",
+      "Labels given by an instructor",
+      "Rewards and penalties",
+      "Clusters or subgroups of similar data"
+    ],
+    "correctAnswer": "Clusters or subgroups of similar data",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which are the two types of unsupervised learning in the session?",
+    "options": [
+      "Binary and multiclass",
+      "Positive and negative",
+      "Clustering and association",
+      "Regression and classification"
+    ],
+    "correctAnswer": "Clustering and association",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Clustering involves:",
+    "options": [
+      "Splitting into train and test sets",
+      "Predicting continuous values",
+      "Learning from rewards",
+      "Grouping data into subgroups based on similarities"
+    ],
+    "correctAnswer": "Grouping data into subgroups based on similarities",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Associative learning is about:",
+    "options": [
+      "Removing outliers",
+      "Learning by trial and error",
+      "Learning the behavior of clusters to infer preferences of similar clusters",
+      "Predicting a single number"
+    ],
+    "correctAnswer": "Learning the behavior of clusters to infer preferences of similar clusters",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is an unsupervised learning algorithm?",
+    "options": [
+      "K-means clustering",
+      "Q-Learning",
+      "Linear regression",
+      "Logistic regression"
+    ],
+    "correctAnswer": "K-means clustering",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the K-means algorithm, what does K represent?",
+    "options": [
+      "The number of outliers",
+      "The number of clusters",
+      "The number of columns",
+      "The number of rows"
+    ],
+    "correctAnswer": "The number of clusters",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method is used to find the optimal number of clusters for K-means?",
+    "options": [
+      "The seek method",
+      "The IQR method",
+      "The pickle method",
+      "The elbow method"
+    ],
+    "correctAnswer": "The elbow method",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "The elbow method plots the number of clusters against:",
+    "options": [
+      "The mean absolute error",
+      "The accuracy score",
+      "The sum of squared distances (inertia)",
+      "The confusion matrix"
+    ],
+    "correctAnswer": "The sum of squared distances (inertia)",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which attribute of a KMeans model stores the sum of squared distances used in the elbow method?",
+    "options": [
+      "elbow_value",
+      "inertia_",
+      "accuracy_",
+      "cluster_sum"
+    ],
+    "correctAnswer": "inertia_",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the elbow method, the optimal K is the point where:",
+    "options": [
+      "The plot bends and forms an elbow",
+      "The plot is a straight line",
+      "The plot is highest",
+      "The plot is at zero"
+    ],
+    "correctAnswer": "The plot bends and forms an elbow",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which class is used for min-max normalization in the session?",
+    "options": [
+      "MinMaxScaler",
+      "StandardScaler only",
+      "LabelEncoder",
+      "OneHotEncoder"
+    ],
+    "correctAnswer": "MinMaxScaler",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Min-max scaling transforms values into which common range?",
+    "options": [
+      "[1, 10]",
+      "[-100, 100]",
+      "[0, 1]",
+      "[0, 1000]"
+    ],
+    "correctAnswer": "[0, 1]",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method fits the K-means model and returns the cluster label for each data point?",
+    "options": [
+      "label_all()",
+      "fit_predict()",
+      "fit_cluster_only()",
+      "predict_all()"
+    ],
+    "correctAnswer": "fit_predict()",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does kmeans.cluster_centers_ hold?",
+    "options": [
+      "The accuracy of the model",
+      "The training data",
+      "The error values",
+      "The coordinates of the centroids"
+    ],
+    "correctAnswer": "The coordinates of the centroids",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In K-means clustering plots, the central point of each cluster is called the:",
+    "options": [
+      "Leaf node",
+      "Root node",
+      "Centroid",
+      "Hyperplane"
+    ],
+    "correctAnswer": "Centroid",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Reinforcement learning is a method in which the system learns by:",
+    "options": [
+      "Reading labeled data",
+      "Trial and error using rewards and penalties",
+      "Splitting data",
+      "Scaling features"
+    ],
+    "correctAnswer": "Trial and error using rewards and penalties",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is an application of reinforcement learning?",
+    "options": [
+      "Reading a CSV file",
+      "Writing text files",
+      "Sorting a list",
+      "Self-driving cars, game playing, and robotics"
+    ],
+    "correctAnswer": "Self-driving cars, game playing, and robotics",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which are commonly used reinforcement learning algorithms?",
+    "options": [
+      "Q-Learning, SARSA, and Deep Q Neural Network",
+      "Naive Bayes, SVM, and KNN",
+      "Linear, Polynomial, and Ridge",
+      "K-means, Apriori, and Elbow"
+    ],
+    "correctAnswer": "Q-Learning, SARSA, and Deep Q Neural Network",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In reinforcement learning, a positive step toward the goal is:",
+    "options": [
+      "Ignored",
+      "Penalized",
+      "Deleted",
+      "Rewarded"
+    ],
+    "correctAnswer": "Rewarded",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which type of reinforcement learning strengthens behavior by studying positive outcomes?",
+    "options": [
+      "Positive reinforcement learning",
+      "Association",
+      "Clustering",
+      "Negative reinforcement learning"
+    ],
+    "correctAnswer": "Positive reinforcement learning",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Leaving home early to avoid traffic is an example of:",
+    "options": [
+      "Clustering",
+      "Positive reinforcement",
+      "Negative reinforcement",
+      "Supervised classification"
+    ],
+    "correctAnswer": "Negative reinforcement",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A data scientist builds a system to detect fake payments using past data in which fake and real payments are labeled. Which learning type fits?",
+    "options": [
+      "Association learning",
+      "Supervised learning",
+      "Reinforcement learning",
+      "Unsupervised learning"
+    ],
+    "correctAnswer": "Supervised learning",
+    "category": "Python",
+    "session": 14,
+    "difficulty": "medium"
+  }
+]

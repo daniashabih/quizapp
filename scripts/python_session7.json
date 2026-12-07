@@ -1,0 +1,665 @@
+[
+  {
+    "question": "What is Flask?",
+    "options": [
+      "A Python IDE",
+      "A lightweight Python Web framework",
+      "A data visualization library",
+      "A Python database driver"
+    ],
+    "correctAnswer": "A lightweight Python Web framework",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does WSGI stand for?",
+    "options": [
+      "World Server Gateway Interface",
+      "Wide Server Gateway Interface",
+      "Web System Gateway Interface",
+      "Web Server Gateway Interface"
+    ],
+    "correctAnswer": "Web Server Gateway Interface",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the purpose of WSGI?",
+    "options": [
+      "It stores data in tables",
+      "It encrypts passwords",
+      "It describes how a Web server communicates with Web applications",
+      "It draws charts"
+    ],
+    "correctAnswer": "It describes how a Web server communicates with Web applications",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is a WSGI toolkit used by Flask?",
+    "options": [
+      "Werkzeug",
+      "Matplotlib",
+      "Tkinter",
+      "Pandas"
+    ],
+    "correctAnswer": "Werkzeug",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which templating engine is generally used with Flask?",
+    "options": [
+      "Seaborn",
+      "Jinja2",
+      "Selenium",
+      "Scrapy"
+    ],
+    "correctAnswer": "Jinja2",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why is Flask called a micro-framework?",
+    "options": [
+      "It does not include built-in support for features like database access and form validation",
+      "It has no routing",
+      "It runs only on mobile devices",
+      "It can only run tiny programs"
+    ],
+    "correctAnswer": "It does not include built-in support for features like database access and form validation",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How can functionality such as form validation or database connections be added to Flask?",
+    "options": [
+      "Using only HTML",
+      "It is impossible",
+      "By editing the Python interpreter",
+      "Using Flask extensions"
+    ],
+    "correctAnswer": "Using Flask extensions",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which minimum Python version is required to install Flask as per the session?",
+    "options": [
+      "Python 1.5",
+      "Python 2.7",
+      "Python 3.8 or higher",
+      "Python 3.0"
+    ],
+    "correctAnswer": "Python 3.8 or higher",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why are virtual environments created for Flask projects?",
+    "options": [
+      "To add more RAM",
+      "To speed up the internet",
+      "To compile Python code",
+      "To isolate projects that use different versions of libraries"
+    ],
+    "correctAnswer": "To isolate projects that use different versions of libraries",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which tool is used in the session to create a virtual environment?",
+    "options": [
+      "virtualenv",
+      "Tkinter",
+      "Selenium",
+      "Jupyter"
+    ],
+    "correctAnswer": "virtualenv",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which command installs the virtualenv tool on Windows?",
+    "options": [
+      "pip add env",
+      "python virtualenv --get",
+      "pip install virtualenv",
+      "install virtualenv"
+    ],
+    "correctAnswer": "pip install virtualenv",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the syntax of the command to create a virtual environment?",
+    "options": [
+      "create virtualenv [virtual directory]",
+      "virtualenv [virtual directory]",
+      "virtual [directory] --new",
+      "python env [virtual directory]"
+    ],
+    "correctAnswer": "virtualenv [virtual directory]",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which file is run to activate a virtual environment on Windows?",
+    "options": [
+      "env.exe",
+      "run.bat",
+      "start.bat",
+      "activate.bat"
+    ],
+    "correctAnswer": "activate.bat",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In which folder is activate.bat located inside a virtual environment named env?",
+    "options": [
+      "env\\Scripts",
+      "env\\Templates",
+      "env\\Flask",
+      "env\\Static"
+    ],
+    "correctAnswer": "env\\Scripts",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which command installs Flask?",
+    "options": [
+      "pip get flask-web",
+      "install Flask python",
+      "pip install Flask",
+      "python Flask --install"
+    ],
+    "correctAnswer": "pip install Flask",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement imports the Flask class?",
+    "options": [
+      "import Flask from flask",
+      "from flask import Flask",
+      "from Flask import flask",
+      "include flask"
+    ],
+    "correctAnswer": "from flask import Flask",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the statement app = Flask(__name__) do?",
+    "options": [
+      "Creates an instance of the Flask application",
+      "Defines a route",
+      "Imports a template",
+      "Starts the server"
+    ],
+    "correctAnswer": "Creates an instance of the Flask application",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the @app.route('/') decorator do?",
+    "options": [
+      "Creates a database",
+      "Binds the URL / to the function defined below it",
+      "Starts debug mode",
+      "Imports a module"
+    ],
+    "correctAnswer": "Binds the URL / to the function defined below it",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does a view function return in Flask?",
+    "options": [
+      "A pip command",
+      "An Excel file",
+      "A response that is sent back to the browser",
+      "A virtual environment"
+    ],
+    "correctAnswer": "A response that is sent back to the browser",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method launches the Flask application on the local development server?",
+    "options": [
+      "app.serve()",
+      "app.launch()",
+      "app.start()",
+      "app.run()"
+    ],
+    "correctAnswer": "app.run()",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the default host used by app.run()?",
+    "options": [
+      "192.168.1.1",
+      "0.0.0.0",
+      "127.0.0.1 (localhost)",
+      "8.8.8.8"
+    ],
+    "correctAnswer": "127.0.0.1 (localhost)",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which host value makes the Flask server publicly accessible?",
+    "options": [
+      "255.255.255.255",
+      "0.0.0.0",
+      "127.0.0.1",
+      "localhost only"
+    ],
+    "correctAnswer": "0.0.0.0",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the default port number of a Flask application?",
+    "options": [
+      "80",
+      "8080",
+      "3306",
+      "5000"
+    ],
+    "correctAnswer": "5000",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the default value of the debug parameter of app.run()?",
+    "options": [
+      "False",
+      "True",
+      "1",
+      "None"
+    ],
+    "correctAnswer": "False",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does debug=True do?",
+    "options": [
+      "Stops the application",
+      "Disables all routes",
+      "Encrypts the application",
+      "Enables debug mode that displays detailed error messages"
+    ],
+    "correctAnswer": "Enables debug mode that displays detailed error messages",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the typical URL of a Flask app running on the local machine?",
+    "options": [
+      "ftp://127.0.0.1:5000/",
+      "http://127.0.0.1:3306/",
+      "http://127.0.0.1:5000/",
+      "http://localhost:80000/"
+    ],
+    "correctAnswer": "http://127.0.0.1:5000/",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How do you stop a running Flask application from the command prompt?",
+    "options": [
+      "Press Ctrl+C",
+      "Press the Windows key",
+      "Press Ctrl+Z only",
+      "Close Python"
+    ],
+    "correctAnswer": "Press Ctrl+C",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How is a variable section added to a route rule?",
+    "options": [
+      "$variable_name",
+      "<variable_name>",
+      "{variable_name}",
+      "[variable_name]"
+    ],
+    "correctAnswer": "<variable_name>",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the default converter type for a variable in a Flask route?",
+    "options": [
+      "path",
+      "string",
+      "float",
+      "int"
+    ],
+    "correctAnswer": "string",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which converter accepts positive integers?",
+    "options": [
+      "string",
+      "uuid",
+      "path",
+      "int"
+    ],
+    "correctAnswer": "int",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which converter accepts text including slashes?",
+    "options": [
+      "string",
+      "float",
+      "path",
+      "int"
+    ],
+    "correctAnswer": "path",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the route @app.route('/welcome/<labname>'), what does the URL /welcome/Python pass to the function?",
+    "options": [
+      "The string \"Python\" as labname",
+      "The string \"welcome\"",
+      "The number 0",
+      "Nothing"
+    ],
+    "correctAnswer": "The string \"Python\" as labname",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function generates a URL dynamically for a view function?",
+    "options": [
+      "url_for",
+      "get_url",
+      "redirect_to",
+      "build_path"
+    ],
+    "correctAnswer": "url_for",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the first argument of url_for?",
+    "options": [
+      "The host name",
+      "The name of the view function",
+      "The port number",
+      "The HTML file name"
+    ],
+    "correctAnswer": "The name of the view function",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Flask function sends the user to another URL or function?",
+    "options": [
+      "forward",
+      "goto",
+      "render",
+      "redirect"
+    ],
+    "correctAnswer": "redirect",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function is used to render an HTML template in Flask?",
+    "options": [
+      "template_view",
+      "show_html",
+      "render_template",
+      "render_html"
+    ],
+    "correctAnswer": "render_template",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In which folder does Flask look for HTML templates by default?",
+    "options": [
+      "static",
+      "views",
+      "html",
+      "templates"
+    ],
+    "correctAnswer": "templates",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In which folder are CSS, JavaScript, and image files stored in a Flask project?",
+    "options": [
+      "static",
+      "templates",
+      "assets_root",
+      "pages"
+    ],
+    "correctAnswer": "static",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is stored in the static folder?",
+    "options": [
+      "Virtual environments",
+      "CSS files, JavaScript files, and images",
+      "HTML templates only",
+      "Python scripts only"
+    ],
+    "correctAnswer": "CSS files, JavaScript files, and images",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function is recommended for building URLs to static files?",
+    "options": [
+      "open('static')",
+      "static_url()",
+      "url_for('static', filename='...')",
+      "render_template('static')"
+    ],
+    "correctAnswer": "url_for('static', filename='...')",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How are variables displayed in a Jinja2 HTML template?",
+    "options": [
+      "Using percent signs, such as %csession%",
+      "Using dollar signs, such as $csession",
+      "Using angle brackets, such as <csession>",
+      "Using double curly braces, such as {{csession}}"
+    ],
+    "correctAnswer": "Using double curly braces, such as {{csession}}",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which HTTP method does a Flask route respond to by default?",
+    "options": [
+      "PUT",
+      "POST",
+      "GET",
+      "DELETE"
+    ],
+    "correctAnswer": "GET",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How can a route respond to both GET and POST requests?",
+    "options": [
+      "By setting debug=True",
+      "By passing methods=['GET', 'POST'] to the route decorator",
+      "By importing request twice",
+      "By using two virtual environments"
+    ],
+    "correctAnswer": "By passing methods=['GET', 'POST'] to the route decorator",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which object must be imported to access form data in Flask?",
+    "options": [
+      "request",
+      "post",
+      "response_form",
+      "formdata"
+    ],
+    "correctAnswer": "request",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement retrieves the value of an input named cursession from a submitted form?",
+    "options": [
+      "flask.input('cursession')",
+      "request.form.get('cursession')",
+      "request.get('cursession')",
+      "form.request('cursession')"
+    ],
+    "correctAnswer": "request.form.get('cursession')",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which HTTP method sends data from an HTML form to the server as per the session?",
+    "options": [
+      "PUT",
+      "DELETE",
+      "POST",
+      "HEAD"
+    ],
+    "correctAnswer": "POST",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which HTTP method works like GET but does not return a response body?",
+    "options": [
+      "DELETE",
+      "PUT",
+      "POST",
+      "HEAD"
+    ],
+    "correctAnswer": "HEAD",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which HTTP method replaces the target content with newly uploaded content?",
+    "options": [
+      "PUT",
+      "HEAD",
+      "GET",
+      "POST"
+    ],
+    "correctAnswer": "PUT",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which attribute of an HTML form specifies the URL that handles the submitted data?",
+    "options": [
+      "href",
+      "src",
+      "link",
+      "action"
+    ],
+    "correctAnswer": "action",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement checks whether the incoming request is a POST request in Flask?",
+    "options": [
+      "request.post == True",
+      "request.method == 'POST'",
+      "method.request = 'POST'",
+      "request.type('POST')"
+    ],
+    "correctAnswer": "request.method == 'POST'",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the statement if __name__ == '__main__': app.run(debug=True) ensure?",
+    "options": [
+      "The app runs every time it is imported",
+      "The app never runs",
+      "The app runs only when the script is executed directly",
+      "The app deletes templates"
+    ],
+    "correctAnswer": "The app runs only when the script is executed directly",
+    "category": "Python",
+    "session": 7,
+    "difficulty": "medium"
+  }
+]

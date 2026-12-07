@@ -1,0 +1,665 @@
+[
+  {
+    "question": "What is a function in Python?",
+    "options": [
+      "A named block of code that performs a specific task",
+      "A file that stores data",
+      "A comment that explains code",
+      "A variable that stores text"
+    ],
+    "correctAnswer": "A named block of code that performs a specific task",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is a benefit of using functions?",
+    "options": [
+      "Automatic creation of databases",
+      "Increased code reusability and reduced duplication",
+      "Slower program execution always",
+      "Removal of the need for variables"
+    ],
+    "correctAnswer": "Increased code reusability and reduced duplication",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Python provides which two types of functions?",
+    "options": [
+      "Static and dynamic",
+      "Local and global",
+      "Built-in and user-defined",
+      "Public and private"
+    ],
+    "correctAnswer": "Built-in and user-defined",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement is true about built-in functions?",
+    "options": [
+      "They can only be used inside classes",
+      "They must be defined with def before use",
+      "They must be installed with pip",
+      "They are readily available without importing external libraries"
+    ],
+    "correctAnswer": "They are readily available without importing external libraries",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does abs(-3.2) return?",
+    "options": [
+      "3.2",
+      "3",
+      "-3",
+      "-3.2"
+    ],
+    "correctAnswer": "3.2",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does max(1, 3, 6, 0) return?",
+    "options": [
+      "10",
+      "0",
+      "1",
+      "6"
+    ],
+    "correctAnswer": "6",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does min(1, 3, 6, 0) return?",
+    "options": [
+      "1",
+      "6",
+      "0",
+      "3"
+    ],
+    "correctAnswer": "0",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does int(9.2) return?",
+    "options": [
+      "9.2",
+      "9",
+      "Error",
+      "10"
+    ],
+    "correctAnswer": "9",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the help() built-in function provide?",
+    "options": [
+      "Interactive help about classes, functions, and objects",
+      "The Boolean value of an expression",
+      "The maximum value in a list",
+      "The absolute value of a number"
+    ],
+    "correctAnswer": "Interactive help about classes, functions, and objects",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the id() built-in function return?",
+    "options": [
+      "The sum of an object",
+      "The identity of an object",
+      "The type of an object",
+      "The length of an object"
+    ],
+    "correctAnswer": "The identity of an object",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which keyword is used to define a user-defined function?",
+    "options": [
+      "func",
+      "define",
+      "def",
+      "function"
+    ],
+    "correctAnswer": "def",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What character indicates the beginning of the function body in the function header?",
+    "options": [
+      "Semicolon (;)",
+      "Curly brace ({)",
+      "Period (.)",
+      "Colon (:)"
+    ],
+    "correctAnswer": "Colon (:)",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "The first statement in a function that gives a short description of it is called a:",
+    "options": [
+      "Decorator",
+      "Keyword",
+      "Docstring",
+      "Parameter"
+    ],
+    "correctAnswer": "Docstring",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following parts of a function definition is optional?",
+    "options": [
+      "The function name",
+      "Parameters",
+      "The def keyword",
+      "The colon"
+    ],
+    "correctAnswer": "Parameters",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the return statement do in a function?",
+    "options": [
+      "Passes a value back to the caller and ends the function",
+      "Imports a module",
+      "Declares a parameter",
+      "Starts the function"
+    ],
+    "correctAnswer": "Passes a value back to the caller and ends the function",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does a function return if it has no return statement?",
+    "options": [
+      "0",
+      "An error is raised",
+      "An empty string",
+      "None"
+    ],
+    "correctAnswer": "None",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How are multiple values returned from a function written in a return statement?",
+    "options": [
+      "Separated by semicolons",
+      "Inside curly braces only",
+      "They cannot be returned",
+      "Separated by commas"
+    ],
+    "correctAnswer": "Separated by commas",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How is a function without parameters called?",
+    "options": [
+      "By the keyword call",
+      "By the keyword run",
+      "By its name followed by parentheses",
+      "By its name followed by a colon"
+    ],
+    "correctAnswer": "By its name followed by parentheses",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a function definition, the variables listed in parentheses are called:",
+    "options": [
+      "Keywords",
+      "Parameters",
+      "Arguments",
+      "Modules"
+    ],
+    "correctAnswer": "Parameters",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a function call, the actual values passed to the function are called:",
+    "options": [
+      "Arguments",
+      "Docstrings",
+      "Parameters",
+      "Identifiers"
+    ],
+    "correctAnswer": "Arguments",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement is true about parameters and arguments?",
+    "options": [
+      "Arguments are placeholders inside the function",
+      "Parameters exist only in the function call",
+      "They are the same as global variables",
+      "Parameters are placeholders that take the values of arguments"
+    ],
+    "correctAnswer": "Parameters are placeholders that take the values of arguments",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Variables declared inside a function are visible:",
+    "options": [
+      "Only in other functions",
+      "Only in imported modules",
+      "Only inside that function",
+      "Throughout the entire program"
+    ],
+    "correctAnswer": "Only inside that function",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Variables declared outside any block of code are:",
+    "options": [
+      "Docstrings",
+      "Global variables",
+      "Local variables",
+      "Parameters"
+    ],
+    "correctAnswer": "Global variables",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "When are local variables created?",
+    "options": [
+      "When the function is called",
+      "When the module is imported",
+      "When the notebook is opened",
+      "When the program is installed"
+    ],
+    "correctAnswer": "When the function is called",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nx = 10\ndef f():\n    x = 5\n    print(x)\nf()\nprint(x)",
+    "options": [
+      "10 then 5",
+      "5 then 10",
+      "5 then 5",
+      "10 then 10"
+    ],
+    "correctAnswer": "5 then 10",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "If a local variable has the same name as a global variable, inside the function:",
+    "options": [
+      "The global value is used",
+      "A SyntaxError occurs",
+      "Both values are added",
+      "The local value overrides the global value"
+    ],
+    "correctAnswer": "The local value overrides the global value",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\ndef add(a, b):\n    return a + b\nprint(add(2, 3))",
+    "options": [
+      "None",
+      "23",
+      "5",
+      "Error"
+    ],
+    "correctAnswer": "5",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\ndef show():\n    print(\"Hi\")\nr = show()\nprint(r)",
+    "options": [
+      "Hi then None",
+      "Error",
+      "None only",
+      "Hi only"
+    ],
+    "correctAnswer": "Hi then None",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\ndef fun1(age):\n    return age + 5\nfun1(5)\nprint(age)",
+    "options": [
+      "10",
+      "5",
+      "NameError",
+      "None"
+    ],
+    "correctAnswer": "NameError",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which is the correct output of:\ndef mul(a, b=2):\n    return a * b\nprint(mul(3))",
+    "options": [
+      "3",
+      "5",
+      "Error",
+      "6"
+    ],
+    "correctAnswer": "6",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\ndef mul(a, b=2):\n    return a * b\nprint(mul(3, 4))",
+    "options": [
+      "6",
+      "12",
+      "Error",
+      "7"
+    ],
+    "correctAnswer": "12",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\ndef mul(a, b=2):\n    return a * b\nprint(mul(b=5, a=2))",
+    "options": [
+      "10",
+      "Error",
+      "25",
+      "7"
+    ],
+    "correctAnswer": "10",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which type of argument provides a default value when no argument is passed?",
+    "options": [
+      "Arbitrary argument",
+      "Positional argument",
+      "Default argument",
+      "Keyword argument"
+    ],
+    "correctAnswer": "Default argument",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Python provides which four types of arguments?",
+    "options": [
+      "Local, global, static, and dynamic",
+      "Default, keyword, positional, and variable length",
+      "Integer, float, string, and Boolean",
+      "Required, forced, hidden, and open"
+    ],
+    "correctAnswer": "Default, keyword, positional, and variable length",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following function definitions is valid?",
+    "options": [
+      "def fun1(x=8, y=6, z):",
+      "def fun1(x, y=6, z):",
+      "def fun1(x=2, y, z=4):",
+      "def fun1(x, y, z=4):"
+    ],
+    "correctAnswer": "def fun1(x, y, z=4):",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which rule applies to default arguments?",
+    "options": [
+      "All arguments that follow a default argument must also be default arguments",
+      "Only one default argument is allowed",
+      "Default arguments must be placed first",
+      "Default arguments cannot be used with strings"
+    ],
+    "correctAnswer": "All arguments that follow a default argument must also be default arguments",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In positional arguments, what must match?",
+    "options": [
+      "The number of lines in the function",
+      "The order of arguments with the order of parameters",
+      "The names of arguments with global variables",
+      "The type of the function with the module"
+    ],
+    "correctAnswer": "The order of arguments with the order of parameters",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\ndef myFunction(name, age):\n    print(name, age)\nmyFunction(32, 'Robert')",
+    "options": [
+      "Error",
+      "None",
+      "Robert 32",
+      "32 Robert"
+    ],
+    "correctAnswer": "32 Robert",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Keyword arguments are also known as:",
+    "options": [
+      "Named arguments",
+      "Arbitrary lists",
+      "Global arguments",
+      "Default parameters"
+    ],
+    "correctAnswer": "Named arguments",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement about keyword arguments is true?",
+    "options": [
+      "They must come before positional arguments",
+      "They must always be in the same order as parameters",
+      "They can be in any order but must follow non-keyword arguments",
+      "They cannot be used with default values"
+    ],
+    "correctAnswer": "They can be in any order but must follow non-keyword arguments",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What happens if a keyword argument is placed before a positional (non-keyword) argument in a call?",
+    "options": [
+      "The argument is ignored",
+      "The call works normally",
+      "An error occurs",
+      "The values are swapped"
+    ],
+    "correctAnswer": "An error occurs",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Variable length arguments are used when:",
+    "options": [
+      "The function has no parameters",
+      "The number of arguments is not known in advance",
+      "The arguments are all strings",
+      "The function returns no value"
+    ],
+    "correctAnswer": "The number of arguments is not known in advance",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which symbol precedes a parameter to accept arbitrary positional arguments?",
+    "options": [
+      "A single asterisk (*)",
+      "A double asterisk (**)",
+      "An ampersand (&)",
+      "A hash (#)"
+    ],
+    "correctAnswer": "A single asterisk (*)",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which symbol precedes a parameter to accept arbitrary keyword arguments?",
+    "options": [
+      "A percent sign (%)",
+      "A caret (^)",
+      "A single asterisk (*)",
+      "A double asterisk (**)"
+    ],
+    "correctAnswer": "A double asterisk (**)",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Arbitrary positional arguments are stored internally in the form of a:",
+    "options": [
+      "List",
+      "String",
+      "Tuple",
+      "Set"
+    ],
+    "correctAnswer": "Tuple",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\ndef total(*nums):\n    return len(nums)\nprint(total(4, 5, 6))",
+    "options": [
+      "15",
+      "3",
+      "4",
+      "Error"
+    ],
+    "correctAnswer": "3",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\ndef show(**kwargs):\n    for i in kwargs:\n        print(i)\nshow(name=\"Alexander\", age=20)",
+    "options": [
+      "name then age",
+      "Error",
+      "name=Alexander then age=20",
+      "Alexander then 20"
+    ],
+    "correctAnswer": "name then age",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "The scope of a variable refers to:",
+    "options": [
+      "The number of times it is used",
+      "The data type of the variable",
+      "The size of the variable in memory",
+      "The area of a program where the variable can be accessed"
+    ],
+    "correctAnswer": "The area of a program where the variable can be accessed",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why is the use of functions helpful in a banking application's minimum balance check?",
+    "options": [
+      "It converts the balance to a string",
+      "It removes the need for a balance variable",
+      "The check code can be written once and reused from any part of the program",
+      "It makes the program run without a main block"
+    ],
+    "correctAnswer": "The check code can be written once and reused from any part of the program",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does an empty return statement do?",
+    "options": [
+      "Ends the function and returns nothing to the caller",
+      "Repeats the function",
+      "Raises an exception",
+      "Returns the number 0"
+    ],
+    "correctAnswer": "Ends the function and returns nothing to the caller",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the example of a function with a return value, multiply(2, 4, 5) returns:",
+    "options": [
+      "10",
+      "40",
+      "11",
+      "20"
+    ],
+    "correctAnswer": "40",
+    "category": "Python",
+    "session": 3,
+    "difficulty": "medium"
+  }
+]

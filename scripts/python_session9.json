@@ -1,0 +1,665 @@
+[
+  {
+    "question": "What is Tkinter?",
+    "options": [
+      "A machine learning library",
+      "A database connector",
+      "A standard GUI toolkit library that comes with Python",
+      "A Web scraping library"
+    ],
+    "correctAnswer": "A standard GUI toolkit library that comes with Python",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is Tkinter mainly used to create?",
+    "options": [
+      "Web servers",
+      "Spreadsheets",
+      "Database tables",
+      "Desktop GUI applications"
+    ],
+    "correctAnswer": "Desktop GUI applications",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement imports Tkinter with the alias tk?",
+    "options": [
+      "import tkinter as tk",
+      "include tkinter as tk",
+      "import Tk as tkinter",
+      "from tk import tkinter"
+    ],
+    "correctAnswer": "import tkinter as tk",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement creates the main application window?",
+    "options": [
+      "root = tk.Window()",
+      "root = tk.Tk()",
+      "root = tk.App()",
+      "root = tk.Main()"
+    ],
+    "correctAnswer": "root = tk.Tk()",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method starts the main event loop to display the window until it is closed?",
+    "options": [
+      "root.show()",
+      "root.run()",
+      "root.start()",
+      "root.mainloop()"
+    ],
+    "correctAnswer": "root.mainloop()",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What are widgets in Tkinter?",
+    "options": [
+      "Database tables",
+      "Controls used to build the user interface",
+      "Python keywords",
+      "Exceptions"
+    ],
+    "correctAnswer": "Controls used to build the user interface",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which widget displays text or images as a caption?",
+    "options": [
+      "Frame",
+      "Canvas",
+      "Label",
+      "Entry"
+    ],
+    "correctAnswer": "Label",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which widget accepts a single line of text input from the user?",
+    "options": [
+      "Entry",
+      "Label",
+      "Text",
+      "Frame"
+    ],
+    "correctAnswer": "Entry",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which widget is a container used to organize other widgets?",
+    "options": [
+      "Label",
+      "Entry",
+      "Scale",
+      "Frame"
+    ],
+    "correctAnswer": "Frame",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which widget allows users to select multiple options from a list?",
+    "options": [
+      "Checkbutton",
+      "Entry",
+      "Label",
+      "Radiobutton"
+    ],
+    "correctAnswer": "Checkbutton",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which widget allows users to select only one option from a group?",
+    "options": [
+      "Checkbutton",
+      "Frame",
+      "Radiobutton",
+      "Entry"
+    ],
+    "correctAnswer": "Radiobutton",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which widget provides space to draw shapes such as lines, ovals, and rectangles?",
+    "options": [
+      "Entry",
+      "Canvas",
+      "Label",
+      "Button"
+    ],
+    "correctAnswer": "Canvas",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which widget displays buttons that perform an action when clicked?",
+    "options": [
+      "Scrollbar",
+      "Frame",
+      "Button",
+      "Label"
+    ],
+    "correctAnswer": "Button",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which widget provides a slider?",
+    "options": [
+      "Scale",
+      "Canvas",
+      "Frame",
+      "Spinbox"
+    ],
+    "correctAnswer": "Scale",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which widget adds scrolling capability to other widgets such as list boxes?",
+    "options": [
+      "Message",
+      "Scale",
+      "Canvas",
+      "Scrollbar"
+    ],
+    "correctAnswer": "Scrollbar",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which widget is a separate window container?",
+    "options": [
+      "Menu",
+      "Toplevel",
+      "Frame",
+      "Label"
+    ],
+    "correctAnswer": "Toplevel",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which widget displays text in multiple lines?",
+    "options": [
+      "Entry",
+      "Text",
+      "Radiobutton",
+      "Label"
+    ],
+    "correctAnswer": "Text",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the general syntax for creating a widget?",
+    "options": [
+      "WidgetName.create(container)",
+      "create Widget_name(options)",
+      "Widget_name = WidgetName(container, options)",
+      "new WidgetName(options)"
+    ],
+    "correctAnswer": "Widget_name = WidgetName(container, options)",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In tk.Label(root, text=\"Hello, World!\"), what does root represent?",
+    "options": [
+      "The font of the label",
+      "The color of the label",
+      "The text of the label",
+      "The container that holds the label"
+    ],
+    "correctAnswer": "The container that holds the label",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which are the three geometry manager methods in Tkinter?",
+    "options": [
+      "pack, grid, and place",
+      "row, column, and cell",
+      "pack, push, and pull",
+      "set, get, and put"
+    ],
+    "correctAnswer": "pack, grid, and place",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which geometry method positions widgets using row and column numbers?",
+    "options": [
+      "pack",
+      "align",
+      "place",
+      "grid"
+    ],
+    "correctAnswer": "grid",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which geometry method positions widgets using x and y pixel coordinates?",
+    "options": [
+      "pack",
+      "place",
+      "grid",
+      "stack"
+    ],
+    "correctAnswer": "place",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which geometry method places widgets in blocks relative to the container with options like side and fill?",
+    "options": [
+      "place",
+      "put",
+      "pack",
+      "grid"
+    ],
+    "correctAnswer": "pack",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which option of pack specifies the side of the container such as TOP, BOTTOM, LEFT, or RIGHT?",
+    "options": [
+      "side",
+      "fill",
+      "anchor",
+      "expand"
+    ],
+    "correctAnswer": "side",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which option of pack specifies whether a widget should expand to fill extra space?",
+    "options": [
+      "relief",
+      "side",
+      "bd",
+      "expand"
+    ],
+    "correctAnswer": "expand",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the grid method, row and column indices start from:",
+    "options": [
+      "0",
+      "-1",
+      "2",
+      "1"
+    ],
+    "correctAnswer": "0",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which option of grid specifies the direction in which a widget is placed such as N, S, E, or W?",
+    "options": [
+      "expand",
+      "columnspan",
+      "sticky",
+      "rowspan"
+    ],
+    "correctAnswer": "sticky",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which option of grid makes a widget span multiple columns?",
+    "options": [
+      "row",
+      "columnspan",
+      "sticky",
+      "rowspan"
+    ],
+    "correctAnswer": "columnspan",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Label option sets the background color?",
+    "options": [
+      "font",
+      "bd",
+      "fg",
+      "bg"
+    ],
+    "correctAnswer": "bg",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Label option sets the color of the text?",
+    "options": [
+      "fg",
+      "bd",
+      "bg",
+      "relief"
+    ],
+    "correctAnswer": "fg",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Label option sets the text to display?",
+    "options": [
+      "textvariable",
+      "text",
+      "justify",
+      "image"
+    ],
+    "correctAnswer": "text",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Label option sets the border width?",
+    "options": [
+      "bg",
+      "padx",
+      "bd",
+      "fg"
+    ],
+    "correctAnswer": "bd",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Label option allows the text to be updated by changing a variable?",
+    "options": [
+      "textvariable",
+      "wraplength",
+      "anchor",
+      "justify"
+    ],
+    "correctAnswer": "textvariable",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the Frame widget similar to in HTML?",
+    "options": [
+      "The img tag",
+      "The a tag",
+      "The table tag",
+      "The div tag"
+    ],
+    "correctAnswer": "The div tag",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which class is used to track the state of a Checkbutton as an integer?",
+    "options": [
+      "StringVar",
+      "BooleanLabel",
+      "IntVar",
+      "DoubleBox"
+    ],
+    "correctAnswer": "IntVar",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What are the default onvalue and offvalue of a Checkbutton?",
+    "options": [
+      "True and False",
+      "1 and 0",
+      "Yes and No",
+      "0 and 1"
+    ],
+    "correctAnswer": "1 and 0",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which option of a Checkbutton or Radiobutton links it to a control variable?",
+    "options": [
+      "textvariable",
+      "link",
+      "variable",
+      "command_var"
+    ],
+    "correctAnswer": "variable",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Checkbutton method turns the check button on?",
+    "options": [
+      "toggle",
+      "flash",
+      "invoke",
+      "select"
+    ],
+    "correctAnswer": "select",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Checkbutton method switches between on and off states?",
+    "options": [
+      "toggle",
+      "deselect",
+      "flash",
+      "select"
+    ],
+    "correctAnswer": "toggle",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Radiobutton option sets the value assigned to the control variable when the button is selected?",
+    "options": [
+      "onvalue",
+      "value",
+      "offvalue",
+      "variable"
+    ],
+    "correctAnswer": "value",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why do radio buttons in a group share the same control variable?",
+    "options": [
+      "So that they cannot be clicked",
+      "So that all options are selected",
+      "So that only one option can be selected at a time",
+      "So that they look different"
+    ],
+    "correctAnswer": "So that only one option can be selected at a time",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method retrieves the value stored in an IntVar or StringVar?",
+    "options": [
+      "get()",
+      "value()",
+      "read()",
+      "fetch()"
+    ],
+    "correctAnswer": "get()",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method of the Entry widget fetches the current text as a string?",
+    "options": [
+      "text()",
+      "fetch()",
+      "read()",
+      "get()"
+    ],
+    "correctAnswer": "get()",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Entry widget option shows masked characters such as * when typing a password?",
+    "options": [
+      "hide",
+      "show",
+      "mask",
+      "secret"
+    ],
+    "correctAnswer": "show",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Entry method deletes characters from the widget?",
+    "options": [
+      "delete()",
+      "clear_all()",
+      "remove()",
+      "erase()"
+    ],
+    "correctAnswer": "delete()",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Entry method inserts a string at a specified index?",
+    "options": [
+      "add()",
+      "put()",
+      "insert()",
+      "append()"
+    ],
+    "correctAnswer": "insert()",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method of a Canvas draws a straight line?",
+    "options": [
+      "add_line()",
+      "make_line()",
+      "draw_line()",
+      "create_line()"
+    ],
+    "correctAnswer": "create_line()",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method sets the size of the window, for example \"400x250\"?",
+    "options": [
+      "resize_to()",
+      "geometry()",
+      "size()",
+      "window()"
+    ],
+    "correctAnswer": "geometry()",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Button option specifies the function to call when the button is clicked?",
+    "options": [
+      "command",
+      "callback",
+      "onclick",
+      "action"
+    ],
+    "correctAnswer": "command",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method returns all the child widgets of a frame so they can be cleared?",
+    "options": [
+      "children()",
+      "get_children_all()",
+      "list_widgets()",
+      "winfo_children()"
+    ],
+    "correctAnswer": "winfo_children()",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method of a widget removes it from the screen?",
+    "options": [
+      "remove_widget()",
+      "destroy()",
+      "kill()",
+      "delete_widget()"
+    ],
+    "correctAnswer": "destroy()",
+    "category": "Python",
+    "session": 9,
+    "difficulty": "medium"
+  }
+]

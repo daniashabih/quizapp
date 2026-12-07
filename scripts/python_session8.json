@@ -1,0 +1,678 @@
+[
+  {
+    "question": "What is Web scraping?",
+    "options": [
+      "Designing Web pages",
+      "Encrypting Web traffic",
+      "Extracting data from Web pages",
+      "Hosting Web servers"
+    ],
+    "correctAnswer": "Extracting data from Web pages",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Web scraping is also known as:",
+    "options": [
+      "Web harvesting or Web data mining",
+      "Web designing",
+      "Web hosting",
+      "Web routing"
+    ],
+    "correctAnswer": "Web harvesting or Web data mining",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following are uses of Web scraping?",
+    "options": [
+      "Creating virtual environments",
+      "Market data collection, competitor price monitoring, and research",
+      "Designing GUI windows",
+      "Compiling code"
+    ],
+    "correctAnswer": "Market data collection, competitor price monitoring, and research",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Extracting data from Websites that do not change frequently is called:",
+    "options": [
+      "Dynamic Web scraping",
+      "Real-time hosting",
+      "Dependent scraping",
+      "Static Web scraping"
+    ],
+    "correctAnswer": "Static Web scraping",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Extracting data from Websites that change frequently and may use JavaScript is called:",
+    "options": [
+      "Static Web scraping",
+      "Dynamic Web scraping",
+      "Fixed scraping",
+      "Passive scraping"
+    ],
+    "correctAnswer": "Dynamic Web scraping",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why is Python the preferred language for Web scraping?",
+    "options": [
+      "It does not need libraries",
+      "It cannot make mistakes",
+      "Usability, extensive libraries, and simple syntax",
+      "It is the only language that can access the Web"
+    ],
+    "correctAnswer": "Usability, extensive libraries, and simple syntax",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Python package helps convert scraped data into formats like CSV and JSON?",
+    "options": [
+      "Jinja2",
+      "Tkinter",
+      "Flask",
+      "Pandas"
+    ],
+    "correctAnswer": "Pandas",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which factors determine the legality of Web scraping?",
+    "options": [
+      "Location of the scraper, the Website's terms of service, and the purpose of scraping",
+      "The color of the Website",
+      "Only the size of the Website",
+      "Only the programming language used"
+    ],
+    "correctAnswer": "Location of the scraper, the Website's terms of service, and the purpose of scraping",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Before scraping a Website, what should be checked first to ensure scraping is not forbidden?",
+    "options": [
+      "The number of images",
+      "The font size",
+      "The page background",
+      "The terms of service"
+    ],
+    "correctAnswer": "The terms of service",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the robots.txt file provide?",
+    "options": [
+      "The Website's images",
+      "Instructions about whether and how frequently scraping is allowed",
+      "The server's operating system",
+      "The Website's passwords"
+    ],
+    "correctAnswer": "Instructions about whether and how frequently scraping is allowed",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why can scraping a Website too frequently be a problem?",
+    "options": [
+      "It makes the code shorter",
+      "It increases the Website's size",
+      "It may overload the Website's servers",
+      "It deletes the Website"
+    ],
+    "correctAnswer": "It may overload the Website's servers",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is a guideline for ethical Web scraping?",
+    "options": [
+      "Follow copyright regulations and respect the terms of service",
+      "Ignore robots.txt",
+      "Copy all content without permission",
+      "Scrape as often as possible"
+    ],
+    "correctAnswer": "Follow copyright regulations and respect the terms of service",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which library is a HTTP library used to send requests and fetch data from Web sources?",
+    "options": [
+      "Matplotlib",
+      "Pickle",
+      "Tkinter",
+      "Requests"
+    ],
+    "correctAnswer": "Requests",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Can the Requests library parse the HTML it fetches?",
+    "options": [
+      "Yes, but only JSON",
+      "No, a parser such as Beautiful Soup is needed",
+      "Yes, it parses it fully",
+      "Yes, but only XML"
+    ],
+    "correctAnswer": "No, a parser such as Beautiful Soup is needed",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which library is best suited for scraping static HTML content?",
+    "options": [
+      "Flask",
+      "Tkinter",
+      "Beautiful Soup",
+      "Selenium"
+    ],
+    "correctAnswer": "Beautiful Soup",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Beautiful Soup is used for processing which document types?",
+    "options": [
+      "HTML and XML",
+      "EXE and DLL",
+      "MP3 and MP4",
+      "DOCX and PPTX"
+    ],
+    "correctAnswer": "HTML and XML",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which library works best with Requests and supports XPath and CSS selectors?",
+    "options": [
+      "pickle",
+      "joblib",
+      "Tkinter",
+      "lxml"
+    ],
+    "correctAnswer": "lxml",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which is a framework designed for Web crawling and Web scraping?",
+    "options": [
+      "NumPy",
+      "Scrapy",
+      "Jinja2",
+      "Pandas"
+    ],
+    "correctAnswer": "Scrapy",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Web crawling refers to:",
+    "options": [
+      "Bots browsing the World Wide Web to discover and index pages",
+      "Typing code on a Web page",
+      "Deleting Web pages",
+      "Designing a Web page layout"
+    ],
+    "correctAnswer": "Bots browsing the World Wide Web to discover and index pages",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which library is best suited for scraping dynamic Websites that use JavaScript or require login?",
+    "options": [
+      "Beautiful Soup",
+      "pickle",
+      "Selenium",
+      "math"
+    ],
+    "correctAnswer": "Selenium",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which command installs Beautiful Soup?",
+    "options": [
+      "pip install soupy",
+      "pip install beautiful_soup",
+      "pip install bs",
+      "pip install beautifulsoup4"
+    ],
+    "correctAnswer": "pip install beautifulsoup4",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which command installs the Requests library?",
+    "options": [
+      "pip install requests",
+      "pip install get",
+      "pip install request-http",
+      "pip install webrequests"
+    ],
+    "correctAnswer": "pip install requests",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the first step in the Web scraping process?",
+    "options": [
+      "Write the code",
+      "Install Excel",
+      "Identify the URL of the Web page to be scraped",
+      "Store the data in a file"
+    ],
+    "correctAnswer": "Identify the URL of the Web page to be scraped",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the purpose of inspecting a Web page before scraping?",
+    "options": [
+      "To increase the speed of the Internet",
+      "To understand the HTML structure and locate the tags holding the data",
+      "To change the Website",
+      "To delete the HTML"
+    ],
+    "correctAnswer": "To understand the HTML structure and locate the tags holding the data",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How can you inspect a Web page in the browser?",
+    "options": [
+      "Select Print Preview",
+      "Press Ctrl+P only",
+      "Close the browser",
+      "Right-click the page and select Inspect"
+    ],
+    "correctAnswer": "Right-click the page and select Inspect",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method of the Requests library fetches data from a URL?",
+    "options": [
+      "requests.scrape()",
+      "requests.read()",
+      "requests.get()",
+      "requests.fetch_all()"
+    ],
+    "correctAnswer": "requests.get()",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the status <Response [200]> indicate?",
+    "options": [
+      "The request was successful",
+      "The server had an error",
+      "The page was not found",
+      "The request was forbidden"
+    ],
+    "correctAnswer": "The request was successful",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the status code 404 generally indicate?",
+    "options": [
+      "The request was redirected",
+      "The page was not found",
+      "The server is busy",
+      "The request was successful"
+    ],
+    "correctAnswer": "The page was not found",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement creates a Beautiful Soup object from a response object res_obj?",
+    "options": [
+      "soup = BeautifulSoup(res_obj.content, 'html.parser')",
+      "soup = requests.parse(res_obj)",
+      "soup = Soup(res_obj)",
+      "soup = html(res_obj)"
+    ],
+    "correctAnswer": "soup = BeautifulSoup(res_obj.content, 'html.parser')",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "From which module is BeautifulSoup imported?",
+    "options": [
+      "html5",
+      "soup_lib",
+      "bs4",
+      "beautiful"
+    ],
+    "correctAnswer": "bs4",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the prettify function do?",
+    "options": [
+      "Deletes HTML tags",
+      "Encrypts the HTML",
+      "Converts HTML to CSV",
+      "Formats the HTML with proper indentation for readability"
+    ],
+    "correctAnswer": "Formats the HTML with proper indentation for readability",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method returns all the elements that match a tag?",
+    "options": [
+      "search_all()",
+      "find_all()",
+      "get_all_tags()",
+      "find_one()"
+    ],
+    "correctAnswer": "find_all()",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method returns the first element that matches a tag?",
+    "options": [
+      "locate_all()",
+      "find()",
+      "find_all()",
+      "get_first_all()"
+    ],
+    "correctAnswer": "find()",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which HTML tag represents a row in an HTML table?",
+    "options": [
+      "<tbl>",
+      "<td>",
+      "<tr>",
+      "<th>"
+    ],
+    "correctAnswer": "<tr>",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which HTML tag represents a header cell in a table?",
+    "options": [
+      "<td>",
+      "<tr>",
+      "<tb>",
+      "<th>"
+    ],
+    "correctAnswer": "<th>",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which HTML tag represents a data cell in a table?",
+    "options": [
+      "<td>",
+      "<th>",
+      "<cell>",
+      "<tr>"
+    ],
+    "correctAnswer": "<td>",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the code result[1:] do when iterating over the rows of a table?",
+    "options": [
+      "Reverses the rows",
+      "Includes only the first row",
+      "Skips the first row, which contains the headers",
+      "Skips the last row"
+    ],
+    "correctAnswer": "Skips the first row, which contains the headers",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method gets only the text of a cell without the tags?",
+    "options": [
+      "get_text(strip=True)",
+      "get_tags()",
+      "remove_tags()",
+      "clean_html()"
+    ],
+    "correctAnswer": "get_text(strip=True)",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which library is used to read from and write to Excel files in the session?",
+    "options": [
+      "xlwrite_tk",
+      "excelpandas",
+      "pyexcel_html",
+      "openpyxl"
+    ],
+    "correctAnswer": "openpyxl",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement creates a new blank Excel workbook with openpyxl?",
+    "options": [
+      "openpyxl.Create()",
+      "openpyxl.Workbook()",
+      "openpyxl.sheet()",
+      "openpyxl.new_excel()"
+    ],
+    "correctAnswer": "openpyxl.Workbook()",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement sets the active sheet of a workbook named excel?",
+    "options": [
+      "sheet = excel.open()",
+      "sheet = excel.set()",
+      "sheet = excel.active",
+      "sheet = excel.sheetnow"
+    ],
+    "correctAnswer": "sheet = excel.active",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method adds a row of data to an Excel sheet?",
+    "options": [
+      "sheet.insert_row_all()",
+      "sheet.write_text()",
+      "sheet.add_cell_all()",
+      "sheet.append()"
+    ],
+    "correctAnswer": "sheet.append()",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement saves the workbook as thriller.xlsx?",
+    "options": [
+      "excel.save(\"thriller.xlsx\")",
+      "excel.close(\"thriller.xlsx\")",
+      "excel.write(\"thriller.xlsx\")",
+      "excel.store(\"thriller.xlsx\")"
+    ],
+    "correctAnswer": "excel.save(\"thriller.xlsx\")",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which command is used to find the current working directory where the Excel file is saved?",
+    "options": [
+      "os.path.work()",
+      "os.getcwd()",
+      "os.where()",
+      "os.cwd_find()"
+    ],
+    "correctAnswer": "os.getcwd()",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which is the correct order of steps in Web scraping?",
+    "options": [
+      "Identify URL, inspect page, write code, extract and store data",
+      "Inspect page, store data, identify URL, write code",
+      "Store data, write code, inspect page, identify URL",
+      "Write code, store data, identify URL, inspect page"
+    ],
+    "correctAnswer": "Identify URL, inspect page, write code, extract and store data",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is a common data format in which scraped data can be saved?",
+    "options": [
+      "EXE",
+      "DLL",
+      "CSV or JSON",
+      "BAT"
+    ],
+    "correctAnswer": "CSV or JSON",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the content attribute of a response object (res_obj.content) used for?",
+    "options": [
+      "It holds the Python version",
+      "It holds the raw HTML content returned by the server",
+      "It holds the HTTP version",
+      "It holds the cookies only"
+    ],
+    "correctAnswer": "It holds the raw HTML content returned by the server",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is true about Beautiful Soup and Requests?",
+    "options": [
+      "Both only parse JSON",
+      "Beautiful Soup sends HTTP requests and Requests parses HTML",
+      "Both only render GUI windows",
+      "Requests fetches the page and Beautiful Soup parses it"
+    ],
+    "correctAnswer": "Requests fetches the page and Beautiful Soup parses it",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which libraries does the session use together to scrape the Thriller page?",
+    "options": [
+      "Requests and Beautiful Soup",
+      "Pandas and Matplotlib",
+      "Tkinter and Flask",
+      "Pickle and Jinja2"
+    ],
+    "correctAnswer": "Requests and Beautiful Soup",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why must the extracted cell data be cleaned?",
+    "options": [
+      "To increase the number of rows",
+      "To change the Website",
+      "To remove tags, unwanted spaces, and images",
+      "To convert it to HTML"
+    ],
+    "correctAnswer": "To remove tags, unwanted spaces, and images",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Web scraping library is best suited for scraping huge databases with structured data and complex documents?",
+    "options": [
+      "Flask",
+      "Matplotlib",
+      "Tkinter",
+      "lxml"
+    ],
+    "correctAnswer": "lxml",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why should Web scraping be performed ethically?",
+    "options": [
+      "To make the code slower",
+      "To respect Website owners, laws, and server performance",
+      "To avoid using Python",
+      "To avoid saving data"
+    ],
+    "correctAnswer": "To respect Website owners, laws, and server performance",
+    "category": "Python",
+    "session": 8,
+    "difficulty": "medium"
+  }
+]

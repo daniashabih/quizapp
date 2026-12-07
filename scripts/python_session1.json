@@ -1,0 +1,652 @@
+[
+  {
+    "question": "Who developed the Python programming language?",
+    "options": [
+      "Bjarne Stroustrup",
+      "Guido van Rossum",
+      "James Gosling",
+      "Dennis Ritchie"
+    ],
+    "correctAnswer": "Guido van Rossum",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following best describes Python?",
+    "options": [
+      "A compiled, low-level, assembly-style language",
+      "A markup language used only for Web pages",
+      "An interpreted, object-oriented, high-level language",
+      "A database query language"
+    ],
+    "correctAnswer": "An interpreted, object-oriented, high-level language",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Python draws influences from which languages?",
+    "options": [
+      "Java and C# only",
+      "Pascal and Ada only",
+      "COBOL and Fortran only",
+      "C, C++, and Unix shell"
+    ],
+    "correctAnswer": "C, C++, and Unix shell",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Python supports which programming paradigms?",
+    "options": [
+      "Functional, structured, and object-oriented",
+      "Only object-oriented",
+      "Only procedural",
+      "Only functional"
+    ],
+    "correctAnswer": "Functional, structured, and object-oriented",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which is the default IDE bundled with Python?",
+    "options": [
+      "Spyder",
+      "Visual Studio Code",
+      "IDLE",
+      "PyCharm"
+    ],
+    "correctAnswer": "IDLE",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is NOT a Python IDE mentioned in the session?",
+    "options": [
+      "PyCharm",
+      "Eclipse CDT",
+      "Spyder",
+      "IDLE"
+    ],
+    "correctAnswer": "Eclipse CDT",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Jupyter Notebook is best described as:",
+    "options": [
+      "A free, open-source, interactive Web application",
+      "A database server",
+      "A commercial compiler",
+      "A Python keyword"
+    ],
+    "correctAnswer": "A free, open-source, interactive Web application",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "The single document in Jupyter that combines code, text, and visualizations is called a:",
+    "options": [
+      "Script",
+      "Module",
+      "Package",
+      "Notebook"
+    ],
+    "correctAnswer": "Notebook",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which kernel does Jupyter Notebook use for Python?",
+    "options": [
+      "IPython kernel",
+      "Julia kernel",
+      "R kernel",
+      "Scala kernel"
+    ],
+    "correctAnswer": "IPython kernel",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Jupyter Notebook documents are made up of units that can be executed individually, called:",
+    "options": [
+      "Widgets",
+      "Cells",
+      "Blocks",
+      "Frames"
+    ],
+    "correctAnswer": "Cells",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which command displays the installed Python version at the command prompt?",
+    "options": [
+      "python -installed",
+      "pip version",
+      "python --show",
+      "python --version"
+    ],
+    "correctAnswer": "python --version",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which command installs Jupyter Notebook using pip?",
+    "options": [
+      "install jupyter python",
+      "python install jupyter",
+      "pip install jupyter notebook",
+      "pip get notebook"
+    ],
+    "correctAnswer": "pip install jupyter notebook",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which command opens Jupyter Notebook in the browser?",
+    "options": [
+      "open jupyter",
+      "python notebook.exe",
+      "start notebook jupyter",
+      "jupyter notebook"
+    ],
+    "correctAnswer": "jupyter notebook",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "During Python installation on Windows, which check box should be selected so Python can be run from any folder?",
+    "options": [
+      "Add python.exe to PATH",
+      "Disable path length limit only",
+      "Create a project folder",
+      "Install for all printers"
+    ],
+    "correctAnswer": "Add python.exe to PATH",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In Jupyter Notebook, which option do you click to create a new Python notebook?",
+    "options": [
+      "Run, then Create",
+      "Edit, then Package",
+      "New, then Python 3 (ipykernel)",
+      "File, then Compile"
+    ],
+    "correctAnswer": "New, then Python 3 (ipykernel)",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How do you rename an untitled notebook in Jupyter?",
+    "options": [
+      "Delete it and recreate it",
+      "Click Untitled at the top and type the new name",
+      "Edit the file extension in the command prompt",
+      "It cannot be renamed"
+    ],
+    "correctAnswer": "Click Untitled at the top and type the new name",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Python keywords are:",
+    "options": [
+      "Names that programmers can freely redefine",
+      "Only built-in function names",
+      "Names of installed modules",
+      "Reserved words with specific meanings that cannot be used as identifiers"
+    ],
+    "correctAnswer": "Reserved words with specific meanings that cannot be used as identifiers",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What happens when a value is assigned to a Python keyword?",
+    "options": [
+      "The program ignores the line",
+      "A SyntaxError occurs",
+      "A NameError occurs",
+      "The keyword is overwritten silently"
+    ],
+    "correctAnswer": "A SyntaxError occurs",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is a Python keyword?",
+    "options": [
+      "input",
+      "len",
+      "lambda",
+      "print"
+    ],
+    "correctAnswer": "lambda",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which group of keywords is used to import modules?",
+    "options": [
+      "import, from, as",
+      "if, elif, else",
+      "def, class, with",
+      "try, except, raise"
+    ],
+    "correctAnswer": "import, from, as",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which keywords represent single values that can be assigned to variables?",
+    "options": [
+      "for, while, break",
+      "and, or, not",
+      "if, else, elif",
+      "True, False, None"
+    ],
+    "correctAnswer": "True, False, None",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which keywords are used for asynchronous programming?",
+    "options": [
+      "async and await",
+      "yield and return",
+      "global and nonlocal",
+      "try and except"
+    ],
+    "correctAnswer": "async and await",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which keywords are used to return values from functions and methods?",
+    "options": [
+      "break and continue",
+      "pass and del",
+      "return and yield",
+      "raise and assert"
+    ],
+    "correctAnswer": "return and yield",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is a valid Python identifier?",
+    "options": [
+      "321myID",
+      "_myID",
+      "myID@321",
+      "321987"
+    ],
+    "correctAnswer": "_myID",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is an INVALID identifier?",
+    "options": [
+      "MYID",
+      "myID@321",
+      "myID321",
+      "_myID"
+    ],
+    "correctAnswer": "myID@321",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Are the identifiers myid and MYID the same in Python?",
+    "options": [
+      "Yes, Python ignores case",
+      "No, but only in classes",
+      "Yes, but only inside functions",
+      "No, identifiers are case-sensitive"
+    ],
+    "correctAnswer": "No, identifiers are case-sensitive",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "As per PEP-8, the maximum recommended length of an identifier name is:",
+    "options": [
+      "10 characters",
+      "255 characters",
+      "79 characters",
+      "32 characters"
+    ],
+    "correctAnswer": "79 characters",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "By convention, Python class names usually start with:",
+    "options": [
+      "An uppercase letter",
+      "A lowercase letter",
+      "A hash symbol",
+      "A digit"
+    ],
+    "correctAnswer": "An uppercase letter",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement about declaring variables in Python is true?",
+    "options": [
+      "Variables must be declared with their type before use",
+      "A variable is created when a value is assigned to it",
+      "Variables must be declared using the keyword var",
+      "Variables cannot change type after creation"
+    ],
+    "correctAnswer": "A variable is created when a value is assigned to it",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following assigns a floating-point value to a variable?",
+    "options": [
+      "marks = float(90.5)",
+      "marks = str(90)",
+      "marks = int(90.5)",
+      "marks = bool(0)"
+    ],
+    "correctAnswer": "marks = float(90.5)",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "After executing: a, b, c = 90, 75, 85 — what is the value of b?",
+    "options": [
+      "165",
+      "85",
+      "75",
+      "90"
+    ],
+    "correctAnswer": "75",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "After executing: x = y = 5 — which statement is true?",
+    "options": [
+      "A SyntaxError occurs",
+      "y holds 0",
+      "Only x holds the value 5",
+      "Both x and y hold the value 5"
+    ],
+    "correctAnswer": "Both x and y hold the value 5",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A variable that is created inside a function is called a:",
+    "options": [
+      "Static keyword",
+      "Constant",
+      "Global variable",
+      "Local variable"
+    ],
+    "correctAnswer": "Local variable",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A variable that is declared outside any function and is accessible throughout the program is called a:",
+    "options": [
+      "Local variable",
+      "Private keyword",
+      "Global variable",
+      "Temporary variable"
+    ],
+    "correctAnswer": "Global variable",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "When are the local variables of a function destroyed?",
+    "options": [
+      "When the notebook is closed",
+      "When the function finishes executing",
+      "They are never destroyed",
+      "When the program starts"
+    ],
+    "correctAnswer": "When the function finishes executing",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What type of value does the input function always return?",
+    "options": [
+      "A string",
+      "A float",
+      "A Boolean",
+      "An integer"
+    ],
+    "correctAnswer": "A string",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function converts the string entered by the user to a whole number?",
+    "options": [
+      "print",
+      "type",
+      "str",
+      "int"
+    ],
+    "correctAnswer": "int",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the syntax input(prompt), what does prompt refer to?",
+    "options": [
+      "The data type of the input",
+      "The message displayed to the user",
+      "The value returned",
+      "The file name"
+    ],
+    "correctAnswer": "The message displayed to the user",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Every statement in Python ends with which token character?",
+    "options": [
+      "Colon",
+      "Period",
+      "NEWLINE",
+      "Semicolon"
+    ],
+    "correctAnswer": "NEWLINE",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which characters can be used as continuation characters to split a statement across multiple lines?",
+    "options": [
+      "Parentheses or brackets, and the backslash",
+      "The comma only",
+      "The hash symbol and the dollar sign",
+      "The colon and the semicolon"
+    ],
+    "correctAnswer": "Parentheses or brackets, and the backslash",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which symbol denotes a single-line comment in Python?",
+    "options": [
+      "--",
+      "//",
+      "/*",
+      "#"
+    ],
+    "correctAnswer": "#",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How does the Python interpreter treat comments?",
+    "options": [
+      "It reports them as errors",
+      "It converts them into strings",
+      "It ignores them while executing the code",
+      "It executes them as code"
+    ],
+    "correctAnswer": "It ignores them while executing the code",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which symbols can be used to write multi-line comments?",
+    "options": [
+      "Curly braces",
+      "Triple single quotes or triple double quotes",
+      "Double slashes",
+      "Angle brackets"
+    ],
+    "correctAnswer": "Triple single quotes or triple double quotes",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Under PEP-8, the maximum recommended length of inline and single-line comments is:",
+    "options": [
+      "72 characters",
+      "50 characters",
+      "79 characters",
+      "100 characters"
+    ],
+    "correctAnswer": "72 characters",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Python uses which of the following to indicate the start and end of code blocks?",
+    "options": [
+      "Semicolons",
+      "Square brackets",
+      "Indentation",
+      "Curly braces"
+    ],
+    "correctAnswer": "Indentation",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the minimum amount of whitespace required for indentation in Python?",
+    "options": [
+      "One whitespace",
+      "Eight whitespaces",
+      "Zero whitespaces",
+      "Four whitespaces"
+    ],
+    "correctAnswer": "One whitespace",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement is used as a placeholder for an empty block of code?",
+    "options": [
+      "skip",
+      "empty",
+      "null",
+      "pass"
+    ],
+    "correctAnswer": "pass",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement is used to raise an exception to indicate an error?",
+    "options": [
+      "except",
+      "raise",
+      "assert_error",
+      "throw"
+    ],
+    "correctAnswer": "raise",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\nx = \"5\"\ny = 3\nprint(int(x) + y)",
+    "options": [
+      "35",
+      "53",
+      "TypeError",
+      "8"
+    ],
+    "correctAnswer": "8",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the output of:\na = 10\na = \"ten\"\nprint(type(a))",
+    "options": [
+      "<class 'int'>",
+      "SyntaxError",
+      "<class 'str'>",
+      "<class 'float'>"
+    ],
+    "correctAnswer": "<class 'str'>",
+    "category": "Python",
+    "session": 1,
+    "difficulty": "medium"
+  }
+]

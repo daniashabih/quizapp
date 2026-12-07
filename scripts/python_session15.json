@@ -1,0 +1,678 @@
+[
+  {
+    "question": "What is regression?",
+    "options": [
+      "A method of grouping unlabeled data",
+      "A method of installing libraries",
+      "A method of encoding text",
+      "A method of finding the relationship between two or more factors that affect an outcome"
+    ],
+    "correctAnswer": "A method of finding the relationship between two or more factors that affect an outcome",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Regression is commonly used in ML for:",
+    "options": [
+      "Scraping Websites",
+      "Creating databases",
+      "Forecasting and prediction",
+      "Drawing GUI windows"
+    ],
+    "correctAnswer": "Forecasting and prediction",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which Python libraries are used to implement regression in the session?",
+    "options": [
+      "Selenium and Scrapy",
+      "sklearn and pandas",
+      "Requests and lxml",
+      "Tkinter and Flask"
+    ],
+    "correctAnswer": "sklearn and pandas",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Linear regression comes under which type of learning?",
+    "options": [
+      "Supervised learning",
+      "Reinforcement learning",
+      "Association learning",
+      "Unsupervised learning"
+    ],
+    "correctAnswer": "Supervised learning",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In linear regression, data points are plotted with the independent variable on:",
+    "options": [
+      "The X axis",
+      "Neither axis",
+      "The Y axis",
+      "The Z axis only"
+    ],
+    "correctAnswer": "The X axis",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In linear regression, the dependent variable is plotted on:",
+    "options": [
+      "Neither axis",
+      "The Z axis only",
+      "The Y axis",
+      "The X axis"
+    ],
+    "correctAnswer": "The Y axis",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the aim of linear regression?",
+    "options": [
+      "To remove all data points",
+      "To draw a line so that the data points are as close to the line as possible",
+      "To split data into clusters",
+      "To maximize the distance between points and the line"
+    ],
+    "correctAnswer": "To draw a line so that the data points are as close to the line as possible",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In y = a0 + a1x + E, what does a0 represent?",
+    "options": [
+      "The coefficient",
+      "The input",
+      "The error",
+      "The intercept"
+    ],
+    "correctAnswer": "The intercept",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In y = a0 + a1x + E, what does a1 represent?",
+    "options": [
+      "The intercept",
+      "The error factor",
+      "The output",
+      "The linear regression coefficient"
+    ],
+    "correctAnswer": "The linear regression coefficient",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In y = a0 + a1x + E, what does E represent?",
+    "options": [
+      "The error factor",
+      "The extreme value",
+      "The estimate",
+      "The exponent"
+    ],
+    "correctAnswer": "The error factor",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does the cost function help determine in linear regression?",
+    "options": [
+      "The number of rows",
+      "The best-fit line by minimizing the error",
+      "The number of clusters",
+      "The file name"
+    ],
+    "correctAnswer": "The best-fit line by minimizing the error",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which type of linear regression uses a single independent variable to predict a numerical dependent variable?",
+    "options": [
+      "Multiple linear regression",
+      "Polynomial regression",
+      "Simple linear regression",
+      "Logistic regression"
+    ],
+    "correctAnswer": "Simple linear regression",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which type of linear regression uses more than one independent variable?",
+    "options": [
+      "Binary classification",
+      "Clustering",
+      "Simple linear regression",
+      "Multiple linear regression"
+    ],
+    "correctAnswer": "Multiple linear regression",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Predicting used-car prices using age, mileage, brand, and number of owners requires:",
+    "options": [
+      "Reinforcement learning",
+      "Clustering",
+      "Multiple linear regression",
+      "Simple linear regression"
+    ],
+    "correctAnswer": "Multiple linear regression",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "When is polynomial regression used?",
+    "options": [
+      "When data is text",
+      "When the relationship between variables is not linear but curved",
+      "When data has no numbers",
+      "When there is only one data point"
+    ],
+    "correctAnswer": "When the relationship between variables is not linear but curved",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the mathematical form of polynomial regression?",
+    "options": [
+      "y = b0 + b1x + b2x^2 + ... + bnx^n",
+      "y = a0 + a1x + E only",
+      "y = mx",
+      "y = x/n"
+    ],
+    "correctAnswer": "y = b0 + b1x + b2x^2 + ... + bnx^n",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In polynomial regression, n denotes:",
+    "options": [
+      "The degree of the polynomial",
+      "The learning rate",
+      "The number of clusters",
+      "The number of files"
+    ],
+    "correctAnswer": "The degree of the polynomial",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is a risk of using a very high-degree polynomial?",
+    "options": [
+      "Faster execution",
+      "Overfitting",
+      "Fewer coefficients",
+      "Underfitting always"
+    ],
+    "correctAnswer": "Overfitting",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which metric measures the proportion of variance in the dependent variable explained by the independent variables?",
+    "options": [
+      "Confusion matrix",
+      "Elbow method",
+      "R-squared (R2) score",
+      "Mean Absolute Error"
+    ],
+    "correctAnswer": "R-squared (R2) score",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which metric should be low for an accurate regression model, with 0 being a perfect predictor?",
+    "options": [
+      "R-squared",
+      "Inertia only",
+      "Accuracy score",
+      "Mean Absolute Error"
+    ],
+    "correctAnswer": "Mean Absolute Error",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does Mean Absolute Error (MAE) indicate?",
+    "options": [
+      "The proportion of missing values",
+      "The number of features",
+      "The number of clusters",
+      "The average difference between predicted and actual values"
+    ],
+    "correctAnswer": "The average difference between predicted and actual values",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which evaluation metrics are used for regression in the session?",
+    "options": [
+      "MAE, MSE, RMSE, and R-squared",
+      "Elbow value only",
+      "Confusion matrix only",
+      "Gini only"
+    ],
+    "correctAnswer": "MAE, MSE, RMSE, and R-squared",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does a decision tree represent?",
+    "options": [
+      "A list of columns",
+      "A type of loop",
+      "A graphical representation of all possible solutions to a decision based on conditions",
+      "A table of missing values"
+    ],
+    "correctAnswer": "A graphical representation of all possible solutions to a decision based on conditions",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a decision tree, which node is the starting node?",
+    "options": [
+      "Child node",
+      "Root node",
+      "Leaf node",
+      "End node"
+    ],
+    "correctAnswer": "Root node",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a decision tree, which nodes are the end nodes that hold the outcomes?",
+    "options": [
+      "Root nodes",
+      "Leaf nodes",
+      "Parent nodes only",
+      "Child nodes only"
+    ],
+    "correctAnswer": "Leaf nodes",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a decision tree, what do branches or child nodes stem from?",
+    "options": [
+      "Only the leaf nodes",
+      "The Python interpreter",
+      "The dataset file",
+      "The root or parent node based on the decision taken"
+    ],
+    "correctAnswer": "The root or parent node based on the decision taken",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which algorithm is used to implement decision trees in the session?",
+    "options": [
+      "CART (Classification and Regression Tree)",
+      "SARSA",
+      "Q-Learning",
+      "K-means"
+    ],
+    "correctAnswer": "CART (Classification and Regression Tree)",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is splitting in a decision tree?",
+    "options": [
+      "Scaling the data",
+      "Encoding categories",
+      "Dividing the root node into child nodes and further sub-nodes",
+      "Removing unwanted branches"
+    ],
+    "correctAnswer": "Dividing the root node into child nodes and further sub-nodes",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is pruning in a decision tree?",
+    "options": [
+      "Dividing the root node",
+      "Removing unwanted branches or nodes",
+      "Encoding data",
+      "Training the model"
+    ],
+    "correctAnswer": "Removing unwanted branches or nodes",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is an Attribute Selection Measure (ASM) in decision trees?",
+    "options": [
+      "Information gain",
+      "Random selection",
+      "Confusion matrix",
+      "Mean absolute error"
+    ],
+    "correctAnswer": "Information gain",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is an Attribute Selection Measure (ASM) used to pick attributes at nodes?",
+    "options": [
+      "R-squared",
+      "Accuracy score",
+      "Gini index",
+      "Elbow method"
+    ],
+    "correctAnswer": "Gini index",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which attribute is placed at the root node of the tree using ASM values?",
+    "options": [
+      "A random attribute",
+      "The attribute with the lowest value",
+      "The last attribute",
+      "The attribute with the highest value"
+    ],
+    "correctAnswer": "The attribute with the highest value",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "How does random-forest regression make predictions?",
+    "options": [
+      "By using a single decision tree",
+      "By using a straight line",
+      "By clustering the data",
+      "By combining the outputs of multiple decision trees"
+    ],
+    "correctAnswer": "By combining the outputs of multiple decision trees",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In random-forest regression, how is the final prediction obtained?",
+    "options": [
+      "By choosing the first tree",
+      "By adding all rows",
+      "By averaging the outcomes of the individual trees",
+      "By deleting trees"
+    ],
+    "correctAnswer": "By averaging the outcomes of the individual trees",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a random forest, each decision tree is:",
+    "options": [
+      "Dependent on the previous tree",
+      "Independent of the others",
+      "Removed after training",
+      "Identical to the others"
+    ],
+    "correctAnswer": "Independent of the others",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What are the two phases of random-forest regression?",
+    "options": [
+      "Combining decision trees to create the forest and combining their results",
+      "Encoding and pickling",
+      "Splitting and scaling",
+      "Clustering and labeling"
+    ],
+    "correctAnswer": "Combining decision trees to create the forest and combining their results",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is an advantage of increasing the number of trees in a random forest?",
+    "options": [
+      "More accurate predictions without a high risk of overfitting",
+      "Slower convergence always",
+      "No change at all",
+      "Less accurate predictions"
+    ],
+    "correctAnswer": "More accurate predictions without a high risk of overfitting",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does SVM stand for?",
+    "options": [
+      "Supervised Variable Model",
+      "Support-Vector Machine",
+      "Simple Vector Method",
+      "Statistical Vector Mapping"
+    ],
+    "correctAnswer": "Support-Vector Machine",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "SVM creates a best-fit boundary between classes called a:",
+    "options": [
+      "Root node",
+      "Centroid",
+      "Leaf node",
+      "Hyperplane"
+    ],
+    "correctAnswer": "Hyperplane",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In SVM, the distance between the hyperplane and the nearest support vectors is called the:",
+    "options": [
+      "Intercept",
+      "Centroid",
+      "Margin",
+      "Gradient"
+    ],
+    "correctAnswer": "Margin",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the aim of the SVM algorithm?",
+    "options": [
+      "To reduce the data to one column",
+      "To minimize the number of classes",
+      "To create clusters",
+      "To maximize the margin between the hyperplane and the support vectors"
+    ],
+    "correctAnswer": "To maximize the margin between the hyperplane and the support vectors",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which class from sklearn.linear_model is used to implement linear regression?",
+    "options": [
+      "LinearRegression",
+      "LinReg",
+      "LineFit",
+      "RegressionLine"
+    ],
+    "correctAnswer": "LinearRegression",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method trains the linear regression model with training data?",
+    "options": [
+      "train_line()",
+      "fit()",
+      "apply()",
+      "build_line()"
+    ],
+    "correctAnswer": "fit()",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which attribute returns the intercept of a trained LinearRegression model?",
+    "options": [
+      "bias_all",
+      "a0_value",
+      "intercept_",
+      "intercept()"
+    ],
+    "correctAnswer": "intercept_",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which attribute returns the coefficient of a trained LinearRegression model?",
+    "options": [
+      "slope_all",
+      "coef_",
+      "a1_value",
+      "coefficient()"
+    ],
+    "correctAnswer": "coef_",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which method predicts values using the test data in a linear regression model?",
+    "options": [
+      "forecast()",
+      "guess_all()",
+      "predict()",
+      "apply_test()"
+    ],
+    "correctAnswer": "predict()",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the ice-cream example, which is the independent variable?",
+    "options": [
+      "Temperature (Celsius)",
+      "Day of the month",
+      "Ice-cream Sales (kg)",
+      "Shop name"
+    ],
+    "correctAnswer": "Temperature (Celsius)",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the ice-cream example, which is the dependent variable?",
+    "options": [
+      "Day of the month",
+      "Temperature (Celsius)",
+      "Shop name",
+      "Ice-cream Sales (kg)"
+    ],
+    "correctAnswer": "Ice-cream Sales (kg)",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What data split ratio is generally used in the linear regression example?",
+    "options": [
+      "50:50",
+      "70:30",
+      "10:90",
+      "99:1"
+    ],
+    "correctAnswer": "70:30",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What does test_size=0.3 in train_test_split mean?",
+    "options": [
+      "70% is used for testing",
+      "30 rows are used for testing",
+      "30% of the data is used for testing",
+      "30% is deleted"
+    ],
+    "correctAnswer": "30% of the data is used for testing",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the linear regression plot, what is the blue line called?",
+    "options": [
+      "The centroid",
+      "The root",
+      "The hyperplane",
+      "The line of regression (line of best fit)"
+    ],
+    "correctAnswer": "The line of regression (line of best fit)",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  },
+  {
+    "question": "An R-squared value of 87.30 in the example indicates that:",
+    "options": [
+      "The predicted values are about 87% accurate in explaining the variation",
+      "The model has 87 errors",
+      "The model failed",
+      "The model has 87 features"
+    ],
+    "correctAnswer": "The predicted values are about 87% accurate in explaining the variation",
+    "category": "Python",
+    "session": 15,
+    "difficulty": "medium"
+  }
+]

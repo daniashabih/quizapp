@@ -1,0 +1,678 @@
+[
+  {
+    "question": "What is data visualization?",
+    "options": [
+      "Encrypting data",
+      "Transforming raw data into visual representations such as graphs and charts",
+      "Storing data in a database",
+      "Cleaning missing values"
+    ],
+    "correctAnswer": "Transforming raw data into visual representations such as graphs and charts",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Why is data visualization useful?",
+    "options": [
+      "It deletes duplicates",
+      "It speeds up the processor",
+      "It reduces the file size",
+      "It helps identify patterns, trends, and relationships quickly"
+    ],
+    "correctAnswer": "It helps identify patterns, trends, and relationships quickly",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "When is data visualization most useful?",
+    "options": [
+      "When dealing with large datasets that are impractical to examine manually",
+      "Only for text files",
+      "Only for images",
+      "Only for tiny datasets"
+    ],
+    "correctAnswer": "When dealing with large datasets that are impractical to examine manually",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which are two prominent Python libraries for data visualization?",
+    "options": [
+      "Flask and Jinja2",
+      "Tkinter and Pickle",
+      "Matplotlib and Seaborn",
+      "Requests and lxml"
+    ],
+    "correctAnswer": "Matplotlib and Seaborn",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Matplotlib can generate which types of plots?",
+    "options": [
+      "Only text",
+      "2D and 3D plots",
+      "Only 3D plots",
+      "Only database tables"
+    ],
+    "correctAnswer": "2D and 3D plots",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Matplotlib leverages the capabilities of which library?",
+    "options": [
+      "Pickle",
+      "Flask",
+      "NumPy",
+      "Scrapy"
+    ],
+    "correctAnswer": "NumPy",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which component of Matplotlib simplifies plot creation and manages line styles, fonts, and axes?",
+    "options": [
+      "Pyplot",
+      "Jinja",
+      "Seaborn",
+      "Pandas"
+    ],
+    "correctAnswer": "Pyplot",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which of the following is a plot style offered by Pyplot?",
+    "options": [
+      "Package",
+      "Dictionary",
+      "Tuple",
+      "Histogram"
+    ],
+    "correctAnswer": "Histogram",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which library builds on Matplotlib to create enhanced statistical plots with attractive color palettes?",
+    "options": [
+      "Seaborn",
+      "Flask",
+      "Requests",
+      "joblib"
+    ],
+    "correctAnswer": "Seaborn",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Seaborn integrates seamlessly with which data structures?",
+    "options": [
+      "Flask routes",
+      "MySQL tables",
+      "Tkinter widgets",
+      "Pandas data structures"
+    ],
+    "correctAnswer": "Pandas data structures",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which command installs Matplotlib?",
+    "options": [
+      "pip install plt",
+      "pip install matplotlib",
+      "pip install pyplot-lib",
+      "pip install matplot"
+    ],
+    "correctAnswer": "pip install matplotlib",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which statement imports Pyplot with the usual alias?",
+    "options": [
+      "from plt import matplotlib",
+      "import plt.pyplot as matplotlib",
+      "import matplotlib.pyplot as plt",
+      "import pyplot as matplotlib"
+    ],
+    "correctAnswer": "import matplotlib.pyplot as plt",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function draws a basic line plot?",
+    "options": [
+      "plt.draw_line()",
+      "plt.graph()",
+      "plt.line_only()",
+      "plt.plot()"
+    ],
+    "correctAnswer": "plt.plot()",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function displays the plot on the screen?",
+    "options": [
+      "plt.show()",
+      "plt.open()",
+      "plt.render()",
+      "plt.display_all()"
+    ],
+    "correctAnswer": "plt.show()",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In plot([x], y, [fmt], **kwargs), which parameter defines basic formatting such as marker, line style, and color?",
+    "options": [
+      "kwargs only",
+      "y",
+      "fmt",
+      "x"
+    ],
+    "correctAnswer": "fmt",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "If the x-values are not provided in plt.plot(y), what does Matplotlib use for x?",
+    "options": [
+      "All zeros",
+      "The indices of the y-values",
+      "Random numbers",
+      "The y-values sorted"
+    ],
+    "correctAnswer": "The indices of the y-values",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which argument sets the marker style in plt.plot()?",
+    "options": [
+      "mark",
+      "point_style",
+      "marker",
+      "symbol_all"
+    ],
+    "correctAnswer": "marker",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which marker symbol draws a circle?",
+    "options": [
+      "o",
+      "+",
+      "x",
+      "*"
+    ],
+    "correctAnswer": "o",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which marker symbol draws a star (asterisk)?",
+    "options": [
+      "o",
+      "*",
+      ".",
+      "+"
+    ],
+    "correctAnswer": "*",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which marker symbol draws a plus sign?",
+    "options": [
+      "*",
+      "x",
+      "o",
+      "+"
+    ],
+    "correctAnswer": "+",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the fmt string 'o:g', what does 'o' represent?",
+    "options": [
+      "A solid line",
+      "The color orange",
+      "A circle marker",
+      "A grid"
+    ],
+    "correctAnswer": "A circle marker",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the fmt string 'o:g', what does ':' represent?",
+    "options": [
+      "A dotted line",
+      "A dashed line",
+      "A star marker",
+      "A solid line"
+    ],
+    "correctAnswer": "A dotted line",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In the fmt string 'o:g', what does 'g' represent?",
+    "options": [
+      "A gap",
+      "The color green",
+      "A graph",
+      "A grid"
+    ],
+    "correctAnswer": "The color green",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which line style symbol represents a dashed line?",
+    "options": [
+      "-.",
+      ":",
+      "-",
+      "--"
+    ],
+    "correctAnswer": "--",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which line style symbol represents a solid line?",
+    "options": [
+      "-.",
+      "-",
+      ":",
+      "--"
+    ],
+    "correctAnswer": "-",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which line style symbol represents a dashed/dotted line?",
+    "options": [
+      "-.",
+      ":",
+      "--",
+      "-"
+    ],
+    "correctAnswer": "-.",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which color code represents red?",
+    "options": [
+      "g",
+      "b",
+      "r",
+      "y"
+    ],
+    "correctAnswer": "r",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which color code represents black?",
+    "options": [
+      "b",
+      "c",
+      "w",
+      "k"
+    ],
+    "correctAnswer": "k",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which color code represents cyan?",
+    "options": [
+      "c",
+      "y",
+      "m",
+      "k"
+    ],
+    "correctAnswer": "c",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which color code represents magenta?",
+    "options": [
+      "c",
+      "y",
+      "m",
+      "k"
+    ],
+    "correctAnswer": "m",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which fmt string draws green asterisk markers connected by a dotted line?",
+    "options": [
+      "'+-.k'",
+      "'*:g'",
+      "'D-b'",
+      "'o--r'"
+    ],
+    "correctAnswer": "'*:g'",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which keyword argument sets the marker size?",
+    "options": [
+      "msz_only",
+      "size_marker",
+      "mc",
+      "ms (markersize)"
+    ],
+    "correctAnswer": "ms (markersize)",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which keyword argument sets the marker edge color?",
+    "options": [
+      "mfc_only",
+      "edge",
+      "mec (markeredgecolor)",
+      "mcolor_edge"
+    ],
+    "correctAnswer": "mec (markeredgecolor)",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function assigns a label to the x-axis?",
+    "options": [
+      "plt.axisx()",
+      "plt.x_title()",
+      "plt.xname()",
+      "plt.xlabel()"
+    ],
+    "correctAnswer": "plt.xlabel()",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function assigns a title to the plot?",
+    "options": [
+      "plt.title()",
+      "plt.caption_all()",
+      "plt.name()",
+      "plt.header()"
+    ],
+    "correctAnswer": "plt.title()",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function adds grid lines to the plot?",
+    "options": [
+      "plt.gridlines_all()",
+      "plt.grid()",
+      "plt.mesh()",
+      "plt.lines_on()"
+    ],
+    "correctAnswer": "plt.grid()",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function adds a legend to the plot?",
+    "options": [
+      "plt.legend()",
+      "plt.key()",
+      "plt.labels_show()",
+      "plt.index()"
+    ],
+    "correctAnswer": "plt.legend()",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which argument of plt.plot() provides the text that appears in the legend?",
+    "options": [
+      "legend_text",
+      "title",
+      "label",
+      "name_only"
+    ],
+    "correctAnswer": "label",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Line charts are used to:",
+    "options": [
+      "Show proportions as slices",
+      "Draw maps",
+      "Show frequency of text",
+      "Represent the relationship between two datasets on different axes"
+    ],
+    "correctAnswer": "Represent the relationship between two datasets on different axes",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function draws a horizontal bar chart?",
+    "options": [
+      "plt.bar_h_only()",
+      "plt.barh()",
+      "plt.rows()",
+      "plt.hbars()"
+    ],
+    "correctAnswer": "plt.barh()",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "A bar chart is used primarily to illustrate:",
+    "options": [
+      "The distribution of a single continuous variable only",
+      "The relationship between three variables",
+      "Only time series",
+      "The relationship between numeric and categorical values"
+    ],
+    "correctAnswer": "The relationship between numeric and categorical values",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a bar chart, the lengths or heights of the bars are:",
+    "options": [
+      "Random",
+      "Always equal",
+      "Proportional to the values they represent",
+      "Always 1"
+    ],
+    "correctAnswer": "Proportional to the values they represent",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which chart uses dots to show the relationship between two numeric variables?",
+    "options": [
+      "Scatter plot",
+      "Bar chart",
+      "Histogram",
+      "Pie chart"
+    ],
+    "correctAnswer": "Scatter plot",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function draws a scatter plot?",
+    "options": [
+      "plt.points_only()",
+      "plt.scatter()",
+      "plt.plotdots()",
+      "plt.dots()"
+    ],
+    "correctAnswer": "plt.scatter()",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which chart shows the distribution pattern of numerical data using bins?",
+    "options": [
+      "Scatter plot",
+      "Line chart",
+      "Histogram",
+      "Bar chart"
+    ],
+    "correctAnswer": "Histogram",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which function draws a histogram?",
+    "options": [
+      "plt.bins()",
+      "plt.dist()",
+      "plt.histogram_only()",
+      "plt.hist()"
+    ],
+    "correctAnswer": "plt.hist()",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "In a histogram, bins are:",
+    "options": [
+      "Colors used in the plot",
+      "Consecutive, non-overlapping ranges of a variable",
+      "Names of the axes",
+      "Markers of the plot"
+    ],
+    "correctAnswer": "Consecutive, non-overlapping ranges of a variable",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "What type of chart does this code create?\nplt.barh(['Math', 'Science'], [78, 92])",
+    "options": [
+      "A horizontal bar chart",
+      "A scatter plot",
+      "A line chart",
+      "A histogram"
+    ],
+    "correctAnswer": "A horizontal bar chart",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which fmt string specifies circle markers with a dash-dot line in blue?",
+    "options": [
+      "'o-.B'",
+      "'o-.b'",
+      "'c-:b'",
+      "'b-.o_'"
+    ],
+    "correctAnswer": "'o-.b'",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which chart type is best to visualize the temperature trend over months?",
+    "options": [
+      "A scatter plot of names",
+      "A table of strings",
+      "A line chart",
+      "A histogram"
+    ],
+    "correctAnswer": "A line chart",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which chart type is best to show the age distribution of marathon participants?",
+    "options": [
+      "A line chart of names",
+      "A bar of text",
+      "A table",
+      "A histogram"
+    ],
+    "correctAnswer": "A histogram",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which chart type is best to show the correlation between age and height?",
+    "options": [
+      "A scatter plot",
+      "A histogram of names",
+      "A line of strings",
+      "A bar chart of text"
+    ],
+    "correctAnswer": "A scatter plot",
+    "category": "Python",
+    "session": 12,
+    "difficulty": "medium"
+  }
+]
