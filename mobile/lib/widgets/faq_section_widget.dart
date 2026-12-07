@@ -10,6 +10,7 @@ class FaqSectionWidget extends ConsumerWidget {
   final String title;
   final String? subtitle;
   final bool showQuestionsHubAction;
+  final bool mintStyle;
 
   const FaqSectionWidget({
     super.key,
@@ -17,6 +18,7 @@ class FaqSectionWidget extends ConsumerWidget {
     this.title = 'Frequently Asked Questions',
     this.subtitle,
     this.showQuestionsHubAction = true,
+    this.mintStyle = false,
   });
 
   @override
@@ -28,14 +30,26 @@ class FaqSectionWidget extends ConsumerWidget {
         if (faqs.isEmpty) return const SizedBox.shrink();
         final isDark = context.isDark;
         final accentColor = isDark ? AppColors.darkPrimaryAccent : AppColors.primary;
+        final containerColor = mintStyle
+            ? (isDark ? const Color(0xFF122620) : const Color(0xFFECF7F2))
+            : context.cardBgColor;
+        final containerBorder = mintStyle
+            ? accentColor.withValues(alpha: isDark ? 0.28 : 0.14)
+            : context.borderColor;
+        const mintIcons = [
+          Icons.auto_awesome_rounded,
+          Icons.code_rounded,
+          Icons.check_circle_outline_rounded,
+          Icons.help_outline_rounded,
+        ];
 
         return Container(
           width: double.infinity,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: context.cardBgColor,
+            color: containerColor,
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: context.borderColor),
+            border: Border.all(color: containerBorder),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,30 +86,59 @@ class FaqSectionWidget extends ConsumerWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: context.mutedBgColor.withValues(alpha: 0.65),
+                    color: mintStyle
+                        ? (isDark ? context.cardBgColor : Colors.white)
+                        : context.mutedBgColor.withValues(alpha: 0.65),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: context.borderColor.withValues(alpha: 0.7),
+                      color: mintStyle
+                          ? accentColor.withValues(alpha: 0.15)
+                          : context.borderColor.withValues(alpha: 0.7),
                     ),
                   ),
-                  child: Column(
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        faqs[i].question,
-                        style: AppTextStyles.bodySmall.copyWith(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 13,
-                          color: context.textPrimaryColor,
+                      if (mintStyle) ...[
+                        Container(
+                          width: 30,
+                          height: 30,
+                          margin: const EdgeInsets.only(right: 10, top: 1),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? accentColor.withValues(alpha: 0.15)
+                                : const Color(0xFFE4F4EC),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Icon(
+                            mintIcons[i % mintIcons.length],
+                            size: 16,
+                            color: accentColor,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 5),
-                      Text(
-                        faqs[i].answer,
-                        style: AppTextStyles.bodySmall.copyWith(
-                          fontSize: 12,
-                          height: 1.5,
-                          color: context.textSecondaryColor,
+                      ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              faqs[i].question,
+                              style: AppTextStyles.bodySmall.copyWith(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                                color: context.textPrimaryColor,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              faqs[i].answer,
+                              style: AppTextStyles.bodySmall.copyWith(
+                                fontSize: 12,
+                                height: 1.5,
+                                color: context.textSecondaryColor,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],

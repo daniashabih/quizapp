@@ -8,12 +8,14 @@ import '../../../models/game_model.dart';
 import '../../../providers/game_provider.dart';
 import '../../../services/analytics_service.dart';
 import '../../../services/notification_service.dart';
+import '../../../widgets/faq_section_widget.dart';
 
 // Engines
 import 'engines/flutter_code_puzzle.dart';
 import 'engines/flutter_find_the_bug.dart';
 import 'engines/flutter_output_predictor.dart';
 import 'engines/flutter_complete_the_code.dart';
+import 'engines/flutter_missing_code.dart';
 import 'engines/flutter_speed_typing.dart';
 import 'engines/flutter_word_rain.dart';
 import 'engines/flutter_memory_match.dart';
@@ -333,11 +335,13 @@ class _GamePlayerScreenState extends ConsumerState<GamePlayerScreen> {
             difficulty: _selectedDifficulty,
           );
         }
-        return FlutterOutputPredictor(
+        return FlutterMissingCode(
           key: key,
           onGameOver: commonProps.onGameOver,
           onScoreUpdate: commonProps.onScoreUpdate,
           isPaused: commonProps.isPaused,
+          technology: _selectedTechnology,
+          difficulty: _selectedDifficulty,
         );
       case 'memory-match':
         return FlutterMemoryMatch(
@@ -426,11 +430,611 @@ class _GamePlayerScreenState extends ConsumerState<GamePlayerScreen> {
     );
   }
 
+  Widget _buildMissingCodeHeroButton({
+    required IconData icon,
+    required String tooltip,
+    required VoidCallback onPressed,
+    Color? color,
+    bool active = false,
+  }) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: active
+            ? Colors.white.withValues(alpha: 0.24)
+            : Colors.white.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(11),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(11),
+          onTap: onPressed,
+          child: Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(11),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: active ? 0.45 : 0.18),
+              ),
+            ),
+            child: Icon(icon, size: 17, color: color ?? Colors.white),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMissingCodeScaffold(
+    BuildContext context,
+    AsyncValue<GameModel?> gameAsync,
+    AsyncValue<List<TechnologyModel>> technologiesAsync,
+    bool isDark,
+  ) {
+    final game = gameAsync.valueOrNull;
+    final title = game?.title ?? 'Missing Code';
+    final badge = (game?.badge.isNotEmpty ?? false) ? game!.badge : 'Featured';
+    final description = (game?.description.isNotEmpty ?? false)
+        ? game!.description
+        : 'Fill in missing keywords, operators, and tokens to complete working code.';
+
+    Future<void> handleToggleFavorite() async {
+      final newFav = await ref
+          .read(gameRepositoryProvider)
+          .toggleFavorite(widget.slug);
+      if (mounted) {
+        setState(() => _isFavorite = newFav);
+        if (newFav) {
+          AppNotificationService.success(
+            title: 'Added to favorites',
+            message: 'Saved to your favorite games list.',
+          );
+        } else {
+          AppNotificationService.info(
+            title: 'Removed from favorites',
+            message: 'Game removed from your favorites list.',
+          );
+        }
+      }
+    }
+
+    return Scaffold(
+      backgroundColor: isDark ? context.scaffoldBgColor : const Color(0xFFF5FAF7),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Dark Teal Gradient Hero Section
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            AppColors.primary,
+                            Color(0xFF13332C),
+                            Color(0xFF0D2520),
+                          ],
+                        ),
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(
+                          color: const Color(0xFF34D399).withValues(alpha: 0.25),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.primary.withValues(alpha: 0.2),
+                            blurRadius: 18,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Top row: Back to All Games + Action HUD
+                          Row(
+                            children: [
+                              Material(
+                                color: Colors.white.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(12),
+                                child: InkWell(
+                                  borderRadius: BorderRadius.circular(12),
+                                  onTap: () => context.pop(),
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 7,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(
+                                        color: Colors.white.withValues(alpha: 0.18),
+                                      ),
+                                    ),
+                                    child: const Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(Icons.arrow_back_rounded, size: 15, color: Colors.white),
+                                        SizedBox(width: 5),
+                                        Text(
+                                          'All Games',
+                                          style: TextStyle(
+                                            fontSize: 11.5,
+                                            fontWeight: FontWeight.w800,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const Spacer(),
+                              Wrap(
+                                spacing: 6,
+                                children: [
+                                  _buildMissingCodeHeroButton(
+                                    icon: _isPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+                                    tooltip: _isPaused ? 'Resume Game' : 'Pause Game',
+                                    color: _isPaused ? const Color(0xFF34D399) : Colors.white,
+                                    active: _isPaused,
+                                    onPressed: () => setState(() => _isPaused = !_isPaused),
+                                  ),
+                                  _buildMissingCodeHeroButton(
+                                    icon: Icons.refresh_rounded,
+                                    tooltip: 'Restart Game',
+                                    onPressed: _restartGame,
+                                  ),
+                                  if (game != null)
+                                    _buildMissingCodeHeroButton(
+                                      icon: Icons.info_outline_rounded,
+                                      tooltip: 'How to Play',
+                                      onPressed: () => _showInstructions(game),
+                                    ),
+                                  _buildMissingCodeHeroButton(
+                                    icon: _isMuted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+                                    tooltip: _isMuted ? 'Unmute Sound' : 'Mute Sound',
+                                    color: _isMuted ? const Color(0xFFFBBF24) : Colors.white,
+                                    active: _isMuted,
+                                    onPressed: _toggleSound,
+                                  ),
+                                  _buildMissingCodeHeroButton(
+                                    icon: _isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                                    tooltip: 'Favorite',
+                                    color: _isFavorite ? const Color(0xFFFB7185) : Colors.white,
+                                    active: _isFavorite,
+                                    onPressed: handleToggleFavorite,
+                                  ),
+                                  _buildMissingCodeHeroButton(
+                                    icon: _isFullscreen ? Icons.fullscreen_exit_rounded : Icons.fullscreen_rounded,
+                                    tooltip: _isFullscreen ? 'Exit Fullscreen' : 'Fullscreen',
+                                    onPressed: _toggleFullscreen,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 14),
+
+                          // Brand Mark + Title + Badge + Description
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 44,
+                                height: 44,
+                                padding: const EdgeInsets.all(6),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.96),
+                                  borderRadius: BorderRadius.circular(14),
+                                  border: Border.all(
+                                    color: Colors.white.withValues(alpha: 0.35),
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  'assets/images/branding/hangbug-icon.png',
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Wrap(
+                                      spacing: 8,
+                                      runSpacing: 4,
+                                      crossAxisAlignment: WrapCrossAlignment.center,
+                                      children: [
+                                        Text(
+                                          title,
+                                          style: const TextStyle(
+                                            fontSize: 19,
+                                            fontWeight: FontWeight.w900,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFF34D399).withValues(alpha: 0.22),
+                                            borderRadius: BorderRadius.circular(99),
+                                            border: Border.all(
+                                              color: const Color(0xFF6EE7B7).withValues(alpha: 0.4),
+                                            ),
+                                          ),
+                                          child: Text(
+                                            badge.toUpperCase(),
+                                            style: const TextStyle(
+                                              fontSize: 9.5,
+                                              fontWeight: FontWeight.w900,
+                                              letterSpacing: 0.6,
+                                              color: Color(0xFFA7F3D0),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      description,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        height: 1.35,
+                                        color: const Color(0xFFD1FAE5).withValues(alpha: 0.85),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+
+                          // Separate Frosted SCORE & BEST Panels
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.11),
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(color: Colors.white.withValues(alpha: 0.16)),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        'SCORE',
+                                        style: TextStyle(
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w800,
+                                          letterSpacing: 0.6,
+                                          color: const Color(0xFFA7F3D0).withValues(alpha: 0.85),
+                                        ),
+                                      ),
+                                      Text(
+                                        '$_currentScore',
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w900,
+                                          fontFamily: 'monospace',
+                                          color: Color(0xFF6EE7B7),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.11),
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(color: Colors.white.withValues(alpha: 0.16)),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        'BEST',
+                                        style: TextStyle(
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w800,
+                                          letterSpacing: 0.6,
+                                          color: const Color(0xFFFDE68A).withValues(alpha: 0.85),
+                                        ),
+                                      ),
+                                      Text(
+                                        '$_personalBest',
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w900,
+                                          fontFamily: 'monospace',
+                                          color: Color(0xFFFCD34D),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+
+                    // Technology & Difficulty Filter Bar
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: isDark ? context.cardBgColor : Colors.white,
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(
+                          color: isDark ? context.borderColor : AppColors.primary.withValues(alpha: 0.10),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          technologiesAsync.when(
+                            data: (techs) {
+                              final activeTechName = techs
+                                      .where((t) => t.slug == _selectedTechnology)
+                                      .firstOrNull
+                                      ?.name ??
+                                  (_selectedTechnology == 'all'
+                                      ? 'All Technologies'
+                                      : _selectedTechnology.toUpperCase());
+                              return Row(
+                                children: [
+                                  Icon(Icons.layers_rounded, size: 15, color: context.brandAccentColor),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    'Technology:',
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w800,
+                                      color: context.textSecondaryColor,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: PopupMenuButton<String>(
+                                      initialValue: _selectedTechnology,
+                                      onSelected: (val) {
+                                        setState(() {
+                                          _selectedTechnology = val;
+                                          _currentScore = 0;
+                                          _engineKey = UniqueKey();
+                                        });
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+                                        decoration: BoxDecoration(
+                                          color: isDark ? context.mutedBgColor : const Color(0xFFF4FAF7),
+                                          borderRadius: BorderRadius.circular(11),
+                                          border: Border.all(color: context.borderColor),
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                activeTechName,
+                                                style: TextStyle(
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.w800,
+                                                  color: context.textPrimaryColor,
+                                                ),
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                            Icon(
+                                              Icons.keyboard_arrow_down_rounded,
+                                              size: 17,
+                                              color: context.textSecondaryColor,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      itemBuilder: (ctx) => [
+                                        const PopupMenuItem(
+                                          value: 'all',
+                                          child: Text('All Technologies'),
+                                        ),
+                                        ...techs.map((t) => PopupMenuItem(
+                                              value: t.slug,
+                                              child: Text(t.name),
+                                            )),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
+                            loading: () => const SizedBox(
+                              height: 2,
+                              child: LinearProgressIndicator(),
+                            ),
+                            error: (_, _) => const SizedBox.shrink(),
+                          ),
+                          const SizedBox(height: 10),
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: _difficulties.map((diff) {
+                                final isSelected = _selectedDifficulty == diff;
+                                return Padding(
+                                  padding: const EdgeInsets.only(right: 6),
+                                  child: InkWell(
+                                    borderRadius: BorderRadius.circular(11),
+                                    onTap: () {
+                                      setState(() {
+                                        _selectedDifficulty = diff;
+                                        _currentScore = 0;
+                                        _engineKey = UniqueKey();
+                                      });
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                      decoration: BoxDecoration(
+                                        color: isSelected
+                                            ? AppColors.primary
+                                            : (isDark ? context.mutedBgColor : const Color(0xFFF4FAF7)),
+                                        borderRadius: BorderRadius.circular(11),
+                                        border: Border.all(
+                                          color: isSelected ? AppColors.primary : context.borderColor,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        diff,
+                                        style: TextStyle(
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w800,
+                                          color: isSelected ? Colors.white : context.textSecondaryColor,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    if (_isPaused) ...[
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                        decoration: BoxDecoration(
+                          color: Colors.amber.withValues(alpha: 0.15),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: Colors.amber.withValues(alpha: 0.4)),
+                        ),
+                        child: Row(
+                          children: [
+                            const Expanded(
+                              child: Text(
+                                'Game Paused — Tap Resume to continue.',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: Colors.amber,
+                                ),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () => setState(() => _isPaused = false),
+                              child: const Text('Resume'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+
+                    const SizedBox(height: 14),
+                    _buildEngine(),
+                    const SizedBox(height: 14),
+
+                    if (!_isFullscreen) ...[
+                      // Compact Related Tracks Section
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: isDark ? context.cardBgColor : Colors.white,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: isDark ? context.borderColor : AppColors.primary.withValues(alpha: 0.10),
+                          ),
+                        ),
+                        child: Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              'Related Tracks:',
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                                color: context.textSecondaryColor,
+                              ),
+                            ),
+                            OutlinedButton.icon(
+                              onPressed: () => context.go('/explore'),
+                              icon: const Icon(Icons.quiz_outlined, size: 14),
+                              label: const Text('All Tech Quizzes'),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: context.textPrimaryColor,
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                textStyle: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                              ),
+                            ),
+                            OutlinedButton.icon(
+                              onPressed: () => context.push('/questions'),
+                              icon: const Icon(Icons.menu_book_rounded, size: 14),
+                              label: const Text('Developer Guides'),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: context.textPrimaryColor,
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                textStyle: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                              ),
+                            ),
+                            TextButton.icon(
+                              onPressed: () => context.push('/leaderboard'),
+                              icon: const Icon(Icons.emoji_events_outlined, size: 15),
+                              label: const Text('Global Leaderboard →'),
+                              style: TextButton.styleFrom(
+                                foregroundColor: isDark ? AppColors.darkPrimaryAccent : AppColors.primary,
+                                textStyle: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+
+                      FaqSectionWidget(
+                        pageKey: 'missing-code',
+                        title: '$title — Quick Answers & Practice Guide',
+                        mintStyle: true,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final gameAsync = ref.watch(gameDetailProvider(widget.slug));
     final technologiesAsync = ref.watch(gameTechnologiesProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bool isMissingCode =
+        widget.slug == 'missing-code' || widget.slug == 'csharp-missing-code';
+
+    if (isMissingCode) {
+      return _buildMissingCodeScaffold(context, gameAsync, technologiesAsync, isDark);
+    }
 
     return Scaffold(
       backgroundColor: context.scaffoldBgColor,

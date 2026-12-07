@@ -19,7 +19,8 @@ import {
     Code2,
     Keyboard,
     Layers,
-    ChevronDown
+    ChevronDown,
+    BookOpen
 } from 'lucide-react';
 import { toast } from '../../services/notificationService';
 import { useAuth } from '../../context/AuthContext';
@@ -31,6 +32,7 @@ import gameAudio from '../../utils/gameAudio';
 import { trackGameStart, trackGameComplete } from '../../utils/analytics';
 import NotFound from '../NotFound';
 import FaqSection from '../../components/FaqSection';
+import BrandLogo from '../../components/BrandLogo';
 import { getGameFaqs } from '../../services/aeoContent';
 
 // Coding Games Engines (Lazy-loaded per game)
@@ -457,138 +459,283 @@ export const GamePlayer = () => {
     if (!activeGame) return <NotFound />;
 
     const isTyping = activeGame.category === 'Typing Games';
+    const isMissingCodePage =
+        canonicalGameSlug === 'missing-code' ||
+        cleanSlug === 'missing-code' ||
+        cleanSlug === 'csharp-missing-code' ||
+        cleanSlug === 'missing-code-csharp';
 
     return (
         <div
             ref={playerContainerRef}
-            className={`min-h-screen bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col ${
+            className={`min-h-screen text-[var(--foreground)] flex flex-col relative overflow-x-clip ${
+                isMissingCodePage
+                    ? 'bg-[#F5FAF7] dark:bg-[var(--page-bg)]'
+                    : 'bg-[var(--page-bg)]'
+            } ${
                 isFullscreen ? 'fixed inset-0 z-50 p-4 sm:p-6 overflow-y-auto' : 'pt-20 pb-12 px-4 sm:px-6'
             }`}
         >
-            <main className="max-w-4xl mx-auto w-full flex-1 flex flex-col">
+            {isMissingCodePage && !isFullscreen && (
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+                    <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-400/12 blur-3xl dark:bg-emerald-500/10" />
+                    <div className="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-teal-300/15 blur-3xl dark:bg-teal-500/10" />
+                </div>
+            )}
+
+            <main className="max-w-4xl mx-auto w-full flex-1 flex flex-col relative z-10">
                 {/* Game Player Header */}
-                <header className="w-full flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-3 sm:p-4 mb-3.5 shadow-sm">
-                    {/* Left: Exit & Title */}
-                    <div className="flex min-w-0 flex-1 items-center gap-3">
-                        <Link
-                            to="/games"
-                            className="px-3 py-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground)] transition-colors flex items-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0"
-                            title="Back to Games Hub"
-                        >
-                            <ArrowLeft size={15} className="shrink-0" />
-                            <span className="hidden sm:inline">All Games</span>
-                        </Link>
-                        <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2 min-w-0">
-                                <h1 className="text-base sm:text-lg font-black tracking-tight text-[var(--foreground)] truncate">
-                                    {activeGame.title}
-                                </h1>
-                                {activeGame.badge && (
-                                    <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-                                        {activeGame.badge}
-                                    </span>
-                                )}
+                {isMissingCodePage ? (
+                    <header className="w-full bg-gradient-to-br from-[#193D35] via-[#13332C] to-[#0D2520] text-white border border-emerald-400/20 rounded-3xl p-4 sm:p-6 mb-4 shadow-xl shadow-emerald-950/15 relative overflow-hidden">
+                        <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-emerald-400/15 blur-2xl" />
+                        <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            {/* Left: Back link, Brand Mark, Title, Description */}
+                            <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 min-w-0 flex-1">
+                                <div className="flex items-center gap-3 shrink-0">
+                                    <Link
+                                        to="/games"
+                                        className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all flex items-center gap-1.5 text-xs font-bold whitespace-nowrap"
+                                        title="Back to Games Hub"
+                                    >
+                                        <ArrowLeft size={15} className="shrink-0" />
+                                        <span>All Games</span>
+                                    </Link>
+                                    <BrandLogo
+                                        variant="mark"
+                                        size="lg"
+                                        className="bg-white/95 dark:bg-white/95 border-white/30 shadow-md"
+                                    />
+                                </div>
+
+                                <div className="min-w-0 flex-1">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <h1 className="text-xl sm:text-2xl font-display font-black tracking-tight text-white truncate">
+                                            {activeGame.title}
+                                        </h1>
+                                        <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/35">
+                                            {activeGame.badge || 'Featured'}
+                                        </span>
+                                    </div>
+                                    <p className="text-xs text-emerald-100/85 mt-1 line-clamp-2 leading-relaxed">
+                                        {activeGame.description || `${activeGame.category} • Interactive Coding Challenge • ${selectedDifficulty || activeGame.difficulty || 'All Levels'}`}
+                                    </p>
+                                </div>
                             </div>
-                            <p className="text-[11px] text-[var(--foreground-muted)] hidden sm:flex items-center gap-1.5 mt-0.5 truncate">
-                                {isTyping ? <Keyboard size={12} className="shrink-0 text-emerald-600 dark:text-emerald-400" /> : <Code2 size={12} className="shrink-0 text-emerald-600 dark:text-emerald-400" />}
-                                <span>{activeGame.category}</span>
-                                <span aria-hidden="true">&bull;</span>
-                                <span>{activeGame.category === 'Typing Games' ? 'Developer Typing Practice' : 'Interactive Coding Challenge'}</span>
-                                <span aria-hidden="true">&bull;</span>
-                                <span className="font-semibold text-[var(--foreground-secondary)]">{selectedDifficulty || activeGame.difficulty || 'All Levels'}</span>
-                            </p>
+
+                            {/* Right: Score Panels & Controls HUD */}
+                            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-3 shrink-0">
+                                <div className="flex items-center gap-2 shrink-0">
+                                    <div className="text-center px-3.5 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs min-w-[74px]">
+                                        <span className="text-[9px] uppercase tracking-wider font-bold text-emerald-200/80 block leading-tight">Score</span>
+                                        <span className="text-base sm:text-lg font-mono font-black text-emerald-300 leading-tight">{currentScore}</span>
+                                    </div>
+                                    <div className="text-center px-3.5 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs min-w-[74px]">
+                                        <span className="text-[9px] uppercase tracking-wider font-bold text-amber-200/80 block leading-tight">Best</span>
+                                        <span className="text-base sm:text-lg font-mono font-black text-amber-300 leading-tight">{personalBest}</span>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-center gap-1.5 shrink-0">
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsPaused(!isPaused)}
+                                        className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
+                                        title={isPaused ? 'Resume Game' : 'Pause Game'}
+                                        aria-label={isPaused ? 'Resume Game' : 'Pause Game'}
+                                    >
+                                        {isPaused ? <Play size={16} className="text-emerald-300 fill-emerald-300" /> : <Pause size={16} />}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={handleRestart}
+                                        className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
+                                        title="Restart Game"
+                                        aria-label="Restart Game"
+                                    >
+                                        <RotateCcw size={16} />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowInstructions(true)}
+                                        className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
+                                        title="Instructions & Rules"
+                                        aria-label="Game Instructions"
+                                    >
+                                        <Info size={16} />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={handleToggleSound}
+                                        className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
+                                            isMuted
+                                                ? 'bg-amber-400/20 text-amber-200 border-amber-300/40'
+                                                : 'bg-white/10 hover:bg-white/20 border-white/15 text-white'
+                                        }`}
+                                        title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
+                                        aria-label={isMuted ? 'Unmute Sound' : 'Mute Sound'}
+                                    >
+                                        {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={handleToggleFavorite}
+                                        className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
+                                            isFavorite
+                                                ? 'bg-rose-500/25 text-rose-200 border-rose-300/40'
+                                                : 'bg-white/10 hover:bg-white/20 border-white/15 text-white hover:text-rose-200'
+                                        }`}
+                                        title={isFavorite ? 'Favorited' : 'Add to favorites'}
+                                        aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                                    >
+                                        <Heart size={16} className={isFavorite ? 'fill-rose-400 text-rose-400' : ''} />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={toggleFullscreen}
+                                        className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white hidden sm:flex items-center justify-center transition-colors cursor-pointer"
+                                        title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+                                        aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+                                    >
+                                        {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-
-                    {/* Middle: Scores */}
-                    <div className="ml-auto flex items-center gap-2 shrink-0">
-                        <div className="text-center px-3 py-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] min-w-[60px]">
-                            <span className="text-[9px] uppercase font-bold text-[var(--foreground-muted)] block leading-tight">Score</span>
-                            <span className="text-sm sm:text-base font-mono font-black text-emerald-600 dark:text-emerald-400 leading-tight">{currentScore}</span>
+                    </header>
+                ) : (
+                    <header className="w-full flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-3 sm:p-4 mb-3.5 shadow-sm">
+                        {/* Left: Exit & Title */}
+                        <div className="flex min-w-0 flex-1 items-center gap-3">
+                            <Link
+                                to="/games"
+                                className="px-3 py-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground)] transition-colors flex items-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0"
+                                title="Back to Games Hub"
+                            >
+                                <ArrowLeft size={15} className="shrink-0" />
+                                <span className="hidden sm:inline">All Games</span>
+                            </Link>
+                            <div className="min-w-0 flex-1">
+                                <div className="flex items-center gap-2 min-w-0">
+                                    <h1 className="text-base sm:text-lg font-black tracking-tight text-[var(--foreground)] truncate">
+                                        {activeGame.title}
+                                    </h1>
+                                    {activeGame.badge && (
+                                        <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                                            {activeGame.badge}
+                                        </span>
+                                    )}
+                                </div>
+                                <p className="text-[11px] text-[var(--foreground-muted)] hidden sm:flex items-center gap-1.5 mt-0.5 truncate">
+                                    {isTyping ? <Keyboard size={12} className="shrink-0 text-emerald-600 dark:text-emerald-400" /> : <Code2 size={12} className="shrink-0 text-emerald-600 dark:text-emerald-400" />}
+                                    <span>{activeGame.category}</span>
+                                    <span aria-hidden="true">&bull;</span>
+                                    <span>{activeGame.category === 'Typing Games' ? 'Developer Typing Practice' : 'Interactive Coding Challenge'}</span>
+                                    <span aria-hidden="true">&bull;</span>
+                                    <span className="font-semibold text-[var(--foreground-secondary)]">{selectedDifficulty || activeGame.difficulty || 'All Levels'}</span>
+                                </p>
+                            </div>
                         </div>
-                        <div className="text-center px-3 py-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] min-w-[60px]">
-                            <span className="text-[9px] uppercase font-bold text-[var(--foreground-muted)] block leading-tight">Best</span>
-                            <span className="text-sm sm:text-base font-mono font-black text-amber-600 dark:text-amber-400 leading-tight">{personalBest}</span>
+
+                        {/* Middle: Scores */}
+                        <div className="ml-auto flex items-center gap-2 shrink-0">
+                            <div className="text-center px-3 py-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] min-w-[60px]">
+                                <span className="text-[9px] uppercase font-bold text-[var(--foreground-muted)] block leading-tight">Score</span>
+                                <span className="text-sm sm:text-base font-mono font-black text-emerald-600 dark:text-emerald-400 leading-tight">{currentScore}</span>
+                            </div>
+                            <div className="text-center px-3 py-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] min-w-[60px]">
+                                <span className="text-[9px] uppercase font-bold text-[var(--foreground-muted)] block leading-tight">Best</span>
+                                <span className="text-sm sm:text-base font-mono font-black text-amber-600 dark:text-amber-400 leading-tight">{personalBest}</span>
+                            </div>
                         </div>
-                    </div>
 
-                    {/* Right: Controls HUD */}
-                    <div className="flex w-full lg:w-auto items-center justify-end gap-1.5 shrink-0">
-                        {/* Pause / Resume */}
-                        <button
-                            onClick={() => setIsPaused(!isPaused)}
-                            className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
-                            title={isPaused ? "Resume Game" : "Pause Game"}
-                        >
-                            {isPaused ? <Play size={16} className="text-emerald-500 fill-emerald-500" /> : <Pause size={16} />}
-                        </button>
+                        {/* Right: Controls HUD */}
+                        <div className="flex w-full lg:w-auto items-center justify-end gap-1.5 shrink-0">
+                            {/* Pause / Resume */}
+                            <button
+                                onClick={() => setIsPaused(!isPaused)}
+                                className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+                                title={isPaused ? "Resume Game" : "Pause Game"}
+                            >
+                                {isPaused ? <Play size={16} className="text-emerald-500 fill-emerald-500" /> : <Pause size={16} />}
+                            </button>
 
-                        {/* Restart */}
-                        <button
-                            onClick={handleRestart}
-                            className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
-                            title="Restart Game"
-                        >
-                            <RotateCcw size={16} />
-                        </button>
+                            {/* Restart */}
+                            <button
+                                onClick={handleRestart}
+                                className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+                                title="Restart Game"
+                            >
+                                <RotateCcw size={16} />
+                            </button>
 
-                        {/* Instructions */}
-                        <button
-                            onClick={() => setShowInstructions(true)}
-                            className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
-                            title="Instructions & Rules"
-                        >
-                            <Info size={16} />
-                        </button>
+                            {/* Instructions */}
+                            <button
+                                onClick={() => setShowInstructions(true)}
+                                className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+                                title="Instructions & Rules"
+                            >
+                                <Info size={16} />
+                            </button>
 
-                        {/* Sound Toggle */}
-                        <button
-                            onClick={handleToggleSound}
-                            className={`p-2 rounded-xl transition-colors cursor-pointer ${
-                                isMuted
-                                    ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
-                                    : 'bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
-                            }`}
-                            title={isMuted ? "Unmute Sound" : "Mute Sound"}
-                        >
-                            {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-                        </button>
+                            {/* Sound Toggle */}
+                            <button
+                                onClick={handleToggleSound}
+                                className={`p-2 rounded-xl transition-colors cursor-pointer ${
+                                    isMuted
+                                        ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
+                                        : 'bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
+                                }`}
+                                title={isMuted ? "Unmute Sound" : "Mute Sound"}
+                            >
+                                {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+                            </button>
 
-                        {/* Favorite */}
-                        <button
-                            onClick={handleToggleFavorite}
-                            className={`p-2 rounded-xl transition-colors cursor-pointer ${
-                                isFavorite
-                                    ? 'bg-rose-500/20 text-rose-500 border border-rose-500/30'
-                                    : 'bg-[var(--muted-bg)] text-[var(--foreground-muted)] hover:text-rose-500'
-                            }`}
-                            title={isFavorite ? "Favorited" : "Add to favorites"}
-                        >
-                            <Heart size={16} className={isFavorite ? "fill-rose-500" : ""} />
-                        </button>
+                            {/* Favorite */}
+                            <button
+                                onClick={handleToggleFavorite}
+                                className={`p-2 rounded-xl transition-colors cursor-pointer ${
+                                    isFavorite
+                                        ? 'bg-rose-500/20 text-rose-500 border border-rose-500/30'
+                                        : 'bg-[var(--muted-bg)] text-[var(--foreground-muted)] hover:text-rose-500'
+                                }`}
+                                title={isFavorite ? "Favorited" : "Add to favorites"}
+                            >
+                                <Heart size={16} className={isFavorite ? "fill-rose-500" : ""} />
+                            </button>
 
-                        {/* Fullscreen */}
-                        <button
-                            onClick={toggleFullscreen}
-                            className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer hidden sm:block"
-                            title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
-                        >
-                            {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-                        </button>
-                    </div>
-                </header>
+                            {/* Fullscreen */}
+                            <button
+                                onClick={toggleFullscreen}
+                                className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer hidden sm:block"
+                                title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+                            >
+                                {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+                            </button>
+                        </div>
+                    </header>
+                )}
 
                 {/* Technology & Difficulty Selector Bar */}
-                <div className="w-full flex flex-wrap items-center justify-between gap-3 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl px-3.5 py-2.5 mb-4 shadow-xs">
+                <div
+                    className={`w-full flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 mb-5 ${
+                        isMissingCodePage
+                            ? 'bg-white dark:bg-[var(--card-bg)] border border-emerald-950/10 dark:border-[var(--card-border)] shadow-sm'
+                            : 'bg-[var(--card-bg)] border border-[var(--card-border)] px-3.5 py-2.5 mb-4 shadow-xs'
+                    }`}
+                >
                     {/* Technology Selector */}
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                         <span className="text-[11px] font-bold text-[var(--foreground-muted)] flex items-center gap-1.5 whitespace-nowrap">
-                            <Layers size={13} className="text-emerald-600 dark:text-emerald-400" /> Technology
+                            <Layers size={13} className="text-[#193D35] dark:text-emerald-400" /> Technology
                         </span>
                         <select
                             value={selectedTechnology}
                             onChange={(e) => handleTechChange(e.target.value)}
-                            className="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] text-[var(--foreground)] focus:outline-hidden focus:border-emerald-500 cursor-pointer"
+                            className={`text-xs font-bold px-3 py-1.5 rounded-xl border text-[var(--foreground)] focus:outline-hidden focus:border-emerald-600 cursor-pointer ${
+                                isMissingCodePage
+                                    ? 'bg-[#F4FAF7] dark:bg-[var(--muted-bg)] border-emerald-950/10 dark:border-[var(--card-border)]'
+                                    : 'bg-[var(--muted-bg)] border-[var(--card-border)]'
+                            }`}
                         >
                             <option value="all">All Technologies</option>
                             {supportedTechs.map(t => (
@@ -612,9 +759,11 @@ export const GamePlayer = () => {
                             <button
                                 key={diff}
                                 onClick={() => handleDifficultyChange(diff)}
-                                className={`px-3 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
+                                className={`px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
                                     selectedDifficulty === diff
                                         ? 'bg-[#193D35] dark:bg-emerald-500 text-white dark:text-stone-950 shadow-xs'
+                                        : isMissingCodePage
+                                        ? 'bg-[#F4FAF7] dark:bg-[var(--muted-bg)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:bg-emerald-950/5'
                                         : 'bg-[var(--muted-bg)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
                                 }`}
                             >
@@ -647,7 +796,14 @@ export const GamePlayer = () => {
 
                 {/* Contextual Links: Bridge Game with Tech Tracks & Guides */}
                 {!isFullscreen && (
-                    <aside aria-label="Related Practice & Guides" className="w-full mt-6 pt-5 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <aside
+                        aria-label="Related Practice & Guides"
+                        className={
+                            isMissingCodePage
+                                ? 'w-full mt-6 px-4 py-3 rounded-2xl bg-white dark:bg-[var(--card-bg)] border border-emerald-950/10 dark:border-[var(--card-border)] shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs'
+                                : 'w-full mt-6 pt-5 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-3 text-xs'
+                        }
+                    >
                         <div className="flex flex-wrap items-center gap-2">
                             <span className="text-[var(--foreground-muted)] font-semibold">Related Tracks:</span>
                             {(() => {
@@ -657,17 +813,30 @@ export const GamePlayer = () => {
                                     <>
                                         <Link
                                             to={guide.to}
-                                            className="px-2.5 py-1 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-emerald-500 font-bold text-[var(--foreground)] transition-colors inline-flex items-center gap-1"
+                                            className={`px-3 py-1.5 rounded-xl border font-bold text-[var(--foreground)] transition-all inline-flex items-center gap-1.5 ${
+                                                isMissingCodePage
+                                                    ? 'bg-[#F4FAF7] dark:bg-[var(--muted-bg)] border-emerald-900/10 dark:border-[var(--card-border)] hover:border-emerald-600/40 hover:-translate-y-0.5'
+                                                    : 'bg-[var(--card-bg)] border-[var(--card-border)] hover:border-emerald-500'
+                                            }`}
                                         >
-                                            {selectedTechnology && selectedTechnology !== 'all' && <TechIcon slug={selectedTechnology} className="w-3.5 h-3.5" />}
+                                            {selectedTechnology && selectedTechnology !== 'all' ? (
+                                                <TechIcon slug={selectedTechnology} className="w-3.5 h-3.5" />
+                                            ) : (
+                                                <Layers size={13} className="text-[#193D35] dark:text-emerald-400" />
+                                            )}
                                             <span>{guide.label}</span>
                                         </Link>
                                         {guide.blogTo !== '/blog' && (
                                             <Link
                                                 to={guide.blogTo}
-                                                className="px-2.5 py-1 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] font-semibold text-[var(--foreground)] transition-colors"
+                                                className={`px-3 py-1.5 rounded-xl border font-semibold text-[var(--foreground)] transition-all inline-flex items-center gap-1.5 ${
+                                                    isMissingCodePage
+                                                        ? 'bg-[#F4FAF7] dark:bg-[var(--muted-bg)] border-emerald-900/10 dark:border-[var(--card-border)] hover:border-[#193D35]/40 hover:-translate-y-0.5'
+                                                        : 'bg-[var(--card-bg)] border-[var(--card-border)] hover:border-[#193D35]'
+                                                }`}
                                             >
-                                                Read: {guide.blogLabel}
+                                                <BookOpen size={13} className="text-[#193D35] dark:text-emerald-400" />
+                                                <span>Read: {guide.blogLabel}</span>
                                             </Link>
                                         )}
                                     </>
@@ -675,14 +844,23 @@ export const GamePlayer = () => {
                             })()}
                             <Link
                                 to="/blog"
-                                className="px-2.5 py-1 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-emerald-500 text-[var(--foreground)] font-semibold transition-colors"
+                                className={`px-3 py-1.5 rounded-xl border text-[var(--foreground)] font-semibold transition-all inline-flex items-center gap-1.5 ${
+                                    isMissingCodePage
+                                        ? 'bg-[#F4FAF7] dark:bg-[var(--muted-bg)] border-emerald-900/10 dark:border-[var(--card-border)] hover:border-emerald-600/40 hover:-translate-y-0.5'
+                                        : 'bg-[var(--card-bg)] border-[var(--card-border)] hover:border-emerald-500'
+                                }`}
                             >
-                                Developer Tutorials
+                                <BookOpen size={13} className="text-[#193D35] dark:text-emerald-400" />
+                                <span>Developer Tutorials</span>
                             </Link>
                         </div>
                         <Link
                             to="/leaderboard"
-                            className="text-emerald-500 dark:text-emerald-400 font-bold hover:underline inline-flex items-center gap-1"
+                            className={`font-bold inline-flex items-center gap-1.5 transition-all ${
+                                isMissingCodePage
+                                    ? 'px-3 py-1.5 rounded-xl bg-[#ECF7F2] dark:bg-emerald-500/15 text-[#193D35] dark:text-emerald-300 border border-emerald-900/10 dark:border-emerald-500/25 hover:bg-[#DFEFE7]'
+                                    : 'text-emerald-500 dark:text-emerald-400 hover:underline'
+                            }`}
                         >
                             <Trophy size={13} /> Global Leaderboard →
                         </Link>
@@ -696,6 +874,7 @@ export const GamePlayer = () => {
                             title={`${activeGame.title} — Quick Answers & Practice Guide`}
                             faqs={getGameFaqs(activeGame)}
                             footerLink={{ label: 'Browse Programming Q&A', to: '/questions' }}
+                            variant={isMissingCodePage ? 'mint' : 'default'}
                         />
                     </div>
                 )}

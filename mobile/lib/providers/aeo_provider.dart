@@ -67,6 +67,19 @@ List<AeoFaqItemModel> _fallbackFaqsForPage(String pageKey) {
               'Coding games train bug detection, mental output tracing, algorithmic block ordering, SQL query writing, and developer syntax typing speed.',
         ),
       ];
+    case 'missing-code':
+      return const [
+        AeoFaqItemModel(
+          question: 'How does Missing Code improve syntax recall?',
+          answer:
+              'By masking critical keywords, operators, and method tokens, Missing Code forces active syntax recall rather than passive recognition.',
+        ),
+        AeoFaqItemModel(
+          question: 'What happens when I pick the wrong token in Missing Code?',
+          answer:
+              'You get immediate verification feedback so you see why the correct keyword or operator is required to compile and run cleanly.',
+        ),
+      ];
     default:
       return const [];
   }
