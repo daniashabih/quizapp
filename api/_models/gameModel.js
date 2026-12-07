@@ -1363,8 +1363,7 @@ const GameModel = {
             });
 
             if (dbChallenges && dbChallenges.length > 0) {
-                // Sanitize: do not send raw solution to client
-                return dbChallenges.map(c => {
+                const mappedDb = dbChallenges.map(c => {
                     let parsedContent = {};
                     try {
                         parsedContent = typeof c.content === 'string' ? JSON.parse(c.content) : (c.content || {});
@@ -1377,6 +1376,7 @@ const GameModel = {
                         gameSlug: c.gameSlug,
                         technology: c.technology || 'general',
                         technologyName: c.technologyName || '',
+                        topic: c.topic || parsedContent.topic || '',
                         title: c.title,
                         difficulty: c.difficulty,
                         language: c.language,
@@ -1399,6 +1399,50 @@ const GameModel = {
                         order: c.order
                     };
                 });
+
+                // Merge built-in C# Complete the Code challenges if any new ones (e.g. workbook) are not yet in DB
+                const isCsharpCompleteCode = targetGameSlug === 'complete-the-code'
+                    || gameSlug === 'complete-the-code'
+                    || gameSlug === 'csharp-complete-the-code'
+                    || (resolvedTech === 'csharp' && (targetGameSlug === 'missing-code' || gameSlug === 'missing-code'));
+
+                if (isCsharpCompleteCode && (!resolvedTech || resolvedTech === 'csharp')) {
+                    const existingIds = new Set(mappedDb.map(item => item.id));
+                    const missingBuiltIn = CSHARP_COMPLETE_THE_CODE_QUESTIONS
+                        .filter(c => !existingIds.has(c.id))
+                        .filter(c => !difficulty || difficulty === 'All Levels' || c.difficulty.toLowerCase() === difficulty.toLowerCase())
+                        .map(c => ({
+                            id: c.id,
+                            gameSlug: c.gameSlug,
+                            technology: c.technology || 'csharp',
+                            technologyName: c.technologyName || 'C#',
+                            topic: c.topic || '',
+                            title: c.title,
+                            difficulty: c.difficulty,
+                            language: c.language,
+                            description: c.description,
+                            content: c.content,
+                            blocks: parseBlocks(c.content),
+                            options: c.options || [],
+                            code: c.code || '',
+                            codeBefore: c.codeBefore || '',
+                            blank: c.blank || '',
+                            codeAfter: c.codeAfter || '',
+                            statements: [],
+                            dataset: null,
+                            starterQuery: '',
+                            expectedRows: null,
+                            prompt: '',
+                            hints: c.hints,
+                            explanation: c.explanation,
+                            points: c.points || 100,
+                            order: c.order
+                        }));
+                    return [...mappedDb, ...missingBuiltIn];
+                }
+
+                // Sanitize: do not send raw solution to client
+                return mappedDb;
             }
         } catch {
             // DB fallback
@@ -1443,6 +1487,7 @@ const GameModel = {
                 gameSlug: c.gameSlug,
                 technology: c.technology || 'general',
                 technologyName: c.technologyName || '',
+                topic: c.topic || parsedContent.topic || '',
                 title: c.title,
                 difficulty: c.difficulty,
                 language: c.language,

@@ -400,11 +400,11 @@ export const GamePlayer = () => {
             case 'complete-the-code':
             case 'csharp-complete-the-code':
             case 'complete-the-code-csharp':
-                return <CompleteTheCodeEngine {...commonProps} />;
+                return <CompleteTheCodeEngine {...commonProps} hideDifficultyFilter />;
             case 'missing-code':
             case 'csharp-missing-code':
                 if (selectedTechnology === 'csharp' || slug === 'csharp-missing-code') {
-                    return <CompleteTheCodeEngine {...commonProps} />;
+                    return <CompleteTheCodeEngine {...commonProps} hideDifficultyFilter />;
                 }
                 return <MissingCodeEngine {...commonProps} />;
             case 'logic-builder':
@@ -467,52 +467,53 @@ export const GamePlayer = () => {
         >
             <main className="max-w-4xl mx-auto w-full flex-1 flex flex-col">
                 {/* Game Player Header */}
-                <header className="w-full flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-3 sm:p-4 mb-4 shadow-sm">
+                <header className="w-full flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-3 sm:p-4 mb-3.5 shadow-sm">
                     {/* Left: Exit & Title */}
                     <div className="flex min-w-0 flex-1 items-center gap-3">
                         <Link
                             to="/games"
-                            className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground)] transition-colors flex items-center gap-1.5 text-xs font-bold"
+                            className="px-3 py-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground)] transition-colors flex items-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0"
                             title="Back to Games Hub"
                         >
-                            <ArrowLeft size={16} />
+                            <ArrowLeft size={15} className="shrink-0" />
                             <span className="hidden sm:inline">All Games</span>
                         </Link>
-                        <div className="min-w-0">
-                            <div className="flex items-center gap-2">
-                                <h1 className="text-base sm:text-lg font-black tracking-tight flex items-center gap-1.5 min-w-0">
-                                    <span className="truncate">{activeGame.title}</span>
-                                    <span className="hidden sm:inline text-xs font-semibold text-[var(--foreground-muted)] whitespace-nowrap">
-                                        — {activeGame.category === 'Typing Games' ? 'Developer Typing Practice' : 'Interactive Coding Challenge'}
-                                    </span>
+                        <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2 min-w-0">
+                                <h1 className="text-base sm:text-lg font-black tracking-tight text-[var(--foreground)] truncate">
+                                    {activeGame.title}
                                 </h1>
                                 {activeGame.badge && (
-                                    <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                                    <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
                                         {activeGame.badge}
                                     </span>
                                 )}
                             </div>
-                            <p className="text-[11px] text-[var(--foreground-muted)] hidden sm:flex items-center gap-1">
-                                {isTyping ? <Keyboard size={12} /> : <Code2 size={12} />}
-                                <span>{activeGame.category} &bull; {activeGame.difficulty || 'All Levels'}</span>
+                            <p className="text-[11px] text-[var(--foreground-muted)] hidden sm:flex items-center gap-1.5 mt-0.5 truncate">
+                                {isTyping ? <Keyboard size={12} className="shrink-0 text-emerald-600 dark:text-emerald-400" /> : <Code2 size={12} className="shrink-0 text-emerald-600 dark:text-emerald-400" />}
+                                <span>{activeGame.category}</span>
+                                <span aria-hidden="true">&bull;</span>
+                                <span>{activeGame.category === 'Typing Games' ? 'Developer Typing Practice' : 'Interactive Coding Challenge'}</span>
+                                <span aria-hidden="true">&bull;</span>
+                                <span className="font-semibold text-[var(--foreground-secondary)]">{selectedDifficulty || activeGame.difficulty || 'All Levels'}</span>
                             </p>
                         </div>
                     </div>
 
                     {/* Middle: Scores */}
-                    <div className="ml-auto flex items-center gap-2 sm:gap-3">
-                        <div className="text-center px-2.5 py-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)]">
-                            <span className="text-[9px] uppercase font-bold text-[var(--foreground-muted)] block">Score</span>
-                            <span className="text-sm sm:text-base font-mono font-black text-emerald-600 dark:text-emerald-400">{currentScore}</span>
+                    <div className="ml-auto flex items-center gap-2 shrink-0">
+                        <div className="text-center px-3 py-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] min-w-[60px]">
+                            <span className="text-[9px] uppercase font-bold text-[var(--foreground-muted)] block leading-tight">Score</span>
+                            <span className="text-sm sm:text-base font-mono font-black text-emerald-600 dark:text-emerald-400 leading-tight">{currentScore}</span>
                         </div>
-                        <div className="text-center px-2.5 py-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)]">
-                            <span className="text-[9px] uppercase font-bold text-[var(--foreground-muted)] block">Best</span>
-                            <span className="text-sm sm:text-base font-mono font-black text-amber-600 dark:text-amber-400">{personalBest}</span>
+                        <div className="text-center px-3 py-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] min-w-[60px]">
+                            <span className="text-[9px] uppercase font-bold text-[var(--foreground-muted)] block leading-tight">Best</span>
+                            <span className="text-sm sm:text-base font-mono font-black text-amber-600 dark:text-amber-400 leading-tight">{personalBest}</span>
                         </div>
                     </div>
 
                     {/* Right: Controls HUD */}
-                    <div className="flex w-full items-center justify-end gap-1.5 sm:w-auto">
+                    <div className="flex w-full lg:w-auto items-center justify-end gap-1.5 shrink-0">
                         {/* Pause / Resume */}
                         <button
                             onClick={() => setIsPaused(!isPaused)}
@@ -578,18 +579,18 @@ export const GamePlayer = () => {
                 </header>
 
                 {/* Technology & Difficulty Selector Bar */}
-                <div className="w-full flex flex-wrap items-center justify-between gap-3 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-3 mb-4 shadow-xs">
+                <div className="w-full flex flex-wrap items-center justify-between gap-3 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl px-3.5 py-2.5 mb-4 shadow-xs">
                     {/* Technology Selector */}
                     <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-bold text-[var(--foreground-muted)] flex items-center gap-1">
-                            <Layers size={13} className="text-emerald-500" /> Technology:
+                        <span className="text-[11px] font-bold text-[var(--foreground-muted)] flex items-center gap-1.5 whitespace-nowrap">
+                            <Layers size={13} className="text-emerald-600 dark:text-emerald-400" /> Technology
                         </span>
                         <select
                             value={selectedTechnology}
                             onChange={(e) => handleTechChange(e.target.value)}
                             className="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] text-[var(--foreground)] focus:outline-hidden focus:border-emerald-500 cursor-pointer"
                         >
-                            <option value="all">🌐 All Technologies</option>
+                            <option value="all">All Technologies</option>
                             {supportedTechs.map(t => (
                                 <option key={t.slug} value={t.slug}>
                                     {t.name}
@@ -606,14 +607,14 @@ export const GamePlayer = () => {
 
                     {/* Difficulty Selector: Beginner, Intermediate, Advanced */}
                     <div className="flex max-w-full flex-wrap items-center gap-1.5">
-                        <span className="text-[11px] font-bold text-[var(--foreground-muted)] mr-1">Difficulty:</span>
+                        <span className="text-[11px] font-bold text-[var(--foreground-muted)] mr-1">Difficulty</span>
                         {['All Levels', 'Beginner', 'Intermediate', 'Advanced'].map(diff => (
                             <button
                                 key={diff}
                                 onClick={() => handleDifficultyChange(diff)}
-                                className={`px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
+                                className={`px-3 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
                                     selectedDifficulty === diff
-                                        ? 'bg-gradient-to-r from-indigo-500 to-violet-600 text-white shadow-xs'
+                                        ? 'bg-[#193D35] dark:bg-emerald-500 text-white dark:text-stone-950 shadow-xs'
                                         : 'bg-[var(--muted-bg)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
                                 }`}
                             >
