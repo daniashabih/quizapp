@@ -396,6 +396,15 @@ const INITIAL_TECHNOLOGIES = [
             'code-scramble',
             'missing-code',
             'logic-builder',
+            'code-puzzle',
+            'speed-typing',
+            'code-typing',
+            'syntax-typing',
+            'error-free-typing',
+            'csharp-oop-challenge',
+            'csharp-collections-challenge',
+            'csharp-linq-challenge',
+            'csharp-exception-handling',
             'csharp-quiz-challenge'
         ],
         isEnabled: true,
@@ -426,6 +435,128 @@ const INITIAL_TECHNOLOGIES = [
 let memCategories = JSON.parse(JSON.stringify(INITIAL_TECH_CATEGORIES));
 let memTechnologies = JSON.parse(JSON.stringify(INITIAL_TECHNOLOGIES));
 let memTechProgress = {}; // key: `${userId}_${techSlug}_${gameSlug}`
+let hasSyncedInitialTechData = false;
+let initialTechSyncPromise = null;
+
+const CSHARP_SEARCH_ALIASES = ['c#', 'csharp', 'c sharp', 'c-sharp', 'dotnet', '.net'];
+
+function matchesTechnologySearch(tech, searchQuery) {
+    const q = String(searchQuery || '').toLowerCase().trim();
+    if (!q) return true;
+    const name = String(tech?.name || '').toLowerCase();
+    const slug = String(tech?.slug || '').toLowerCase();
+    const desc = String(tech?.description || '').toLowerCase();
+    const badge = String(tech?.badge || '').toLowerCase();
+    if (name.includes(q) || slug.includes(q) || desc.includes(q) || badge.includes(q)) {
+        return true;
+    }
+    const isCSharpMatch = slug === 'csharp' || name === 'c#';
+    if (isCSharpMatch) {
+        return CSHARP_SEARCH_ALIASES.some(alias => alias === q || (q.length >= 2 && alias.includes(q)));
+    }
+    return false;
+}
+
+/**
+ * Ensure built-in categories and technologies added after initial DB seeding
+ * (such as C# and Agile & DevOps) are synced into MongoDB without overwriting
+ * existing records or re-enabling admin-disabled entries.
+ */
+async function ensureMissingInitialTechData() {
+    if (hasSyncedInitialTechData) {
+        return { synced: true, existingTechSlugs: null };
+    }
+    if (initialTechSyncPromise) {
+        return initialTechSyncPromise;
+    }
+
+    initialTechSyncPromise = (async () => {
+        const existingCats = await prisma.gameTechCategory.findMany({
+            select: { id: true, slug: true, name: true }
+        });
+        const catMap = {};
+        const existingCatNames = new Set();
+        existingCats.forEach(c => {
+            if (c.slug) catMap[c.slug] = c.id;
+            if (c.name) existingCatNames.add(String(c.name).toLowerCase().trim());
+        });
+
+        for (const cat of INITIAL_TECH_CATEGORIES) {
+            const normName = cat.name.toLowerCase().trim();
+            if (!catMap[cat.slug] && !existingCatNames.has(normName)) {
+                try {
+                    const upsertedCat = await prisma.gameTechCategory.upsert({
+                        where: { slug: cat.slug },
+                        create: {
+                            name: cat.name,
+                            slug: cat.slug,
+                            description: cat.description,
+                            icon: cat.icon,
+                            order: cat.order,
+                            isEnabled: cat.isEnabled
+                        },
+                        update: {}
+                    });
+                    catMap[cat.slug] = upsertedCat.id;
+                    existingCatNames.add(normName);
+                } catch {
+                    // Skip individual write errors so remaining items still sync
+                }
+            }
+        }
+
+        const existingTechs = await prisma.gameTechnology.findMany({
+            select: { slug: true, name: true }
+        });
+        const existingTechSlugs = new Set();
+        const existingTechNames = new Set();
+        existingTechs.forEach(t => {
+            if (t.slug) existingTechSlugs.add(t.slug);
+            if (t.name) existingTechNames.add(String(t.name).toLowerCase().trim());
+        });
+
+        for (const tech of INITIAL_TECHNOLOGIES) {
+            const normName = tech.name.toLowerCase().trim();
+            if (!existingTechSlugs.has(tech.slug) && !existingTechNames.has(normName)) {
+                const catId = catMap[tech.categorySlug] || Object.values(catMap)[0];
+                if (catId) {
+                    try {
+                        await prisma.gameTechnology.upsert({
+                            where: { slug: tech.slug },
+                            create: {
+                                name: tech.name,
+                                slug: tech.slug,
+                                categoryId: catId,
+                                categorySlug: tech.categorySlug,
+                                description: tech.description,
+                                icon: tech.icon,
+                                color: tech.color,
+                                badge: tech.badge,
+                                supportedGames: tech.supportedGames,
+                                isEnabled: tech.isEnabled,
+                                order: tech.order
+                            },
+                            update: {}
+                        });
+                        existingTechSlugs.add(tech.slug);
+                        existingTechNames.add(normName);
+                    } catch {
+                        // Skip individual write errors so remaining items still sync
+                    }
+                }
+            }
+        }
+
+        if (existingCats.length > 0 || existingTechs.length > 0) {
+            hasSyncedInitialTechData = true;
+        }
+        return { synced: true, existingTechSlugs };
+    })().finally(() => {
+        initialTechSyncPromise = null;
+    });
+
+    return initialTechSyncPromise;
+}
 
 /**
  * Technology Model providing full CRUD and dynamic queries
@@ -433,6 +564,11 @@ let memTechProgress = {}; // key: `${userId}_${techSlug}_${gameSlug}`
 const TechnologyModel = {
     INITIAL_TECH_CATEGORIES,
     INITIAL_TECHNOLOGIES,
+    matchesTechnologySearch,
+    _resetSyncState: () => {
+        hasSyncedInitialTechData = false;
+        initialTechSyncPromise = null;
+    },
 
     // ==========================================
     // CATEGORY METHODS
@@ -443,6 +579,7 @@ const TechnologyModel = {
      */
     getAllCategories: async ({ includeDisabled = false } = {}) => {
         try {
+            const syncInfo = await ensureMissingInitialTechData().catch(() => ({ synced: false, existingTechSlugs: null }));
             let categories = await prisma.gameTechCategory.findMany({
                 where: includeDisabled ? {} : { isEnabled: true },
                 include: {
@@ -470,29 +607,49 @@ const TechnologyModel = {
             }
 
             if (categories && categories.length > 0) {
-                return categories.map(cat => ({
-                    id: cat.id,
-                    name: cat.name,
-                    slug: cat.slug,
-                    description: cat.description || '',
-                    icon: cat.icon || 'Layout',
-                    order: cat.order,
-                    isEnabled: cat.isEnabled,
-                    technologiesCount: cat.technologies ? cat.technologies.length : 0,
-                    technologies: cat.technologies || []
-                }));
+                const existingSlugs = syncInfo?.existingTechSlugs;
+                return categories.map(cat => {
+                    const dbTechs = Array.isArray(cat.technologies) ? cat.technologies.slice() : [];
+                    if (existingSlugs) {
+                        const presentInCat = new Set(dbTechs.map(t => t.slug));
+                        for (const builtIn of INITIAL_TECHNOLOGIES) {
+                            if (
+                                builtIn.categorySlug === cat.slug &&
+                                !presentInCat.has(builtIn.slug) &&
+                                !existingSlugs.has(builtIn.slug) &&
+                                (includeDisabled || builtIn.isEnabled)
+                            ) {
+                                dbTechs.push({ ...builtIn });
+                            }
+                        }
+                        dbTechs.sort((a, b) => (a.order || 0) - (b.order || 0));
+                    }
+                    return {
+                        id: cat.id,
+                        name: cat.name,
+                        slug: cat.slug,
+                        description: cat.description || '',
+                        icon: cat.icon || 'Layout',
+                        order: cat.order,
+                        isEnabled: cat.isEnabled,
+                        technologiesCount: dbTechs.length,
+                        technologies: dbTechs
+                    };
+                });
             }
         } catch {
             // Memory fallback
         }
 
         // Return memory fallback
-        let list = memCategories.slice();
+        let list = memCategories.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
         if (!includeDisabled) {
             list = list.filter(c => c.isEnabled);
         }
         return list.map(cat => {
-            const techs = memTechnologies.filter(t => t.categorySlug === cat.slug && (includeDisabled || t.isEnabled));
+            const techs = memTechnologies
+                .filter(t => t.categorySlug === cat.slug && (includeDisabled || t.isEnabled))
+                .sort((a, b) => (a.order || 0) - (b.order || 0));
             return {
                 ...cat,
                 technologiesCount: techs.length,
@@ -647,6 +804,7 @@ const TechnologyModel = {
      */
     getAllTechnologies: async ({ categorySlug, isEnabled = true, search = '', userId = null } = {}) => {
         try {
+            const syncInfo = await ensureMissingInitialTechData().catch(() => ({ synced: false, existingTechSlugs: null }));
             const where = {};
             if (categorySlug && categorySlug !== 'all') {
                 where.categorySlug = categorySlug;
@@ -669,6 +827,22 @@ const TechnologyModel = {
             }
 
             if (techs && techs.length > 0) {
+                const existingAllSlugs = syncInfo?.existingTechSlugs;
+                if (existingAllSlugs) {
+                    const returnedSlugs = new Set(techs.map(t => t.slug));
+                    let addedFallback = false;
+                    for (const builtIn of INITIAL_TECHNOLOGIES) {
+                        if (returnedSlugs.has(builtIn.slug) || existingAllSlugs.has(builtIn.slug)) continue;
+                        if (categorySlug && categorySlug !== 'all' && builtIn.categorySlug !== categorySlug) continue;
+                        if (isEnabled !== undefined && isEnabled !== null && Boolean(builtIn.isEnabled) !== Boolean(isEnabled)) continue;
+                        techs.push({ ...builtIn });
+                        addedFallback = true;
+                    }
+                    if (addedFallback) {
+                        techs.sort((a, b) => (a.order || 0) - (b.order || 0));
+                    }
+                }
+
                 let userProgressMap = {};
                 if (userId) {
                     const userProg = await prisma.userTechProgress.findMany({
@@ -678,12 +852,7 @@ const TechnologyModel = {
                 }
 
                 if (search) {
-                    const q = search.toLowerCase();
-                    techs = techs.filter(t =>
-                        t.name.toLowerCase().includes(q) ||
-                        t.slug.toLowerCase().includes(q) ||
-                        (t.description || '').toLowerCase().includes(q)
-                    );
+                    techs = techs.filter(t => matchesTechnologySearch(t, search));
                 }
 
                 return techs.map(t => ({
@@ -699,7 +868,7 @@ const TechnologyModel = {
         }
 
         // Memory fallback
-        let list = memTechnologies.slice();
+        let list = memTechnologies.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
         if (categorySlug && categorySlug !== 'all') {
             list = list.filter(t => t.categorySlug === categorySlug);
         }
@@ -707,12 +876,7 @@ const TechnologyModel = {
             list = list.filter(t => Boolean(t.isEnabled) === Boolean(isEnabled));
         }
         if (search) {
-            const q = search.toLowerCase();
-            list = list.filter(t =>
-                t.name.toLowerCase().includes(q) ||
-                t.slug.toLowerCase().includes(q) ||
-                (t.description || '').toLowerCase().includes(q)
-            );
+            list = list.filter(t => matchesTechnologySearch(t, search));
         }
 
         return list.map(t => {

@@ -1577,8 +1577,13 @@ const GameModel = {
             // Line number match
             isCorrect = String(userSub).trim() === expected;
         } else {
-            // Textual / token normalization
-            isCorrect = userSub.toLowerCase().replace(/\s+/g, ' ') === expected.toLowerCase().replace(/\s+/g, ' ');
+            // Textual / token normalization (tolerant of spacing around operators & punctuation)
+            const normalizeToken = (s) => String(s || '')
+                .trim()
+                .toLowerCase()
+                .replace(/\s+/g, ' ')
+                .replace(/\s*([+\-*/=<>(),;:])\s*/g, '$1');
+            isCorrect = normalizeToken(userSub) === normalizeToken(expected);
         }
 
         const basePoints = challenge.difficulty === 'Advanced' ? 300 : challenge.difficulty === 'Intermediate' ? 200 : 100;

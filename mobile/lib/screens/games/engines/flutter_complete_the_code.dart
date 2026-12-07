@@ -35,8 +35,6 @@ class _FlutterCompleteTheCodeState
   String _trackFilter = 'all'; // 'all' | 'workbook'
   int _currentIdx = 0;
   String _selectedDifficulty = 'All Levels';
-  bool _isInputModeType = false; // false = choice buttons, true = text input
-  String? _selectedOption;
   bool _isSubmitted = false;
   bool _isValidating = false;
   bool _isLoading = true;
@@ -85,7 +83,6 @@ class _FlutterCompleteTheCodeState
       'codeAfter':
           ' name = "Hangbug";\n        Console.WriteLine(name);\n    }\n}',
       'solution': 'string',
-      'options': ['string', 'int', 'bool', 'double'],
       'hints': 'Textual data in C# uses the string keyword.',
       'explanation':
           'In C#, `string` represents a sequence of characters and is an alias for the System.String class.',
@@ -103,7 +100,6 @@ class _FlutterCompleteTheCodeState
       'blank': 'Console',
       'codeAfter': '.WriteLine("Hello Hangbug!");\n    }\n}',
       'solution': 'Console',
-      'options': ['Console', 'System', 'Terminal', 'Print'],
       'hints': 'The standard I/O class located in the System namespace.',
       'explanation':
           '`Console.WriteLine()` outputs the specified data followed by a line terminator.',
@@ -120,7 +116,6 @@ class _FlutterCompleteTheCodeState
       'blank': '>=',
       'codeAfter': ' 18)\n{\n    Console.WriteLine("Adult");\n}',
       'solution': '>=',
-      'options': ['>=', '<=', '==', '!='],
       'hints': 'Relational operator for greater than or equal to.',
       'explanation':
           'The `>=` operator returns true if the left operand is greater than or equal to the right operand.',
@@ -137,7 +132,6 @@ class _FlutterCompleteTheCodeState
       'blank': '<',
       'codeAfter': ' 5; i++)\n{\n    Console.WriteLine(i);\n}',
       'solution': '<',
-      'options': ['<', '>', '==', '!='],
       'hints': 'Less than relational operator.',
       'explanation':
           'The condition `i < 5` runs iterations for i = 0, 1, 2, 3, 4, executing the body 5 times.',
@@ -156,7 +150,6 @@ class _FlutterCompleteTheCodeState
       'codeAfter':
           ' numbers = new int[5];\n        numbers[0] = 10;\n        Console.WriteLine(numbers[0]);\n    }\n}',
       'solution': 'int[]',
-      'options': ['int[]', 'int()', 'Array<int>', 'int{}'],
       'hints': 'In C#, array brackets follow the element type.',
       'explanation':
           'In C#, `type[]` declares a single-dimensional array of elements of the specified type.',
@@ -173,7 +166,6 @@ class _FlutterCompleteTheCodeState
       'blank': 'void',
       'codeAfter': ' Log(string msg)\n    {\n        Console.WriteLine(msg);\n    }\n}',
       'solution': 'void',
-      'options': ['void', 'null', 'empty', 'unit'],
       'hints': 'Standard keyword signifying no return value.',
       'explanation': '`void` specifies that a method does not return a value when called.',
       'points': 150,
@@ -190,7 +182,6 @@ class _FlutterCompleteTheCodeState
       'blank': 'Where',
       'codeAfter': '(n => n % 2 == 0);\nConsole.WriteLine(evens.Count());',
       'solution': 'Where',
-      'options': ['Where', 'Filter', 'FindAll', 'Select'],
       'hints': 'Standard LINQ method equivalent to SQL WHERE.',
       'explanation': '`Where()` filters a sequence of values based on a predicate function.',
       'points': 200,
@@ -208,13 +199,23 @@ class _FlutterCompleteTheCodeState
       'codeAfter':
           ' percentage = 87.5;\n        bool isEnrolled = true;\n        Console.WriteLine(name);\n    }\n}',
       'solution': 'double',
-      'options': ['double', 'int', 'string', 'bool'],
       'hints': 'Floating-point numbers with decimals default to double in C#.',
       'explanation': '`double` stores 64-bit floating-point numbers like 87.5.',
       'points': 100,
       'order': 106,
     },
   ];
+
+  String _normalizeCodeAnswer(String val) {
+    return val
+        .trim()
+        .toLowerCase()
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .replaceAllMapped(
+          RegExp(r'\s*([+\-*/=<>(),;:])\s*'),
+          (m) => m.group(1) ?? '',
+        );
+  }
 
   bool _isWorkbookChallenge(Map<String, dynamic> c) {
     final order = c['order'];
@@ -259,6 +260,14 @@ class _FlutterCompleteTheCodeState
     _textInputCtrl.dispose();
     _inputFocusNode.dispose();
     super.dispose();
+  }
+
+  void _focusBlankAfterBuild() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_isSubmitted && !widget.isPaused && !_showResultScreen) {
+        _inputFocusNode.requestFocus();
+      }
+    });
   }
 
   Future<void> _loadChallenges() async {
@@ -312,32 +321,22 @@ class _FlutterCompleteTheCodeState
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
+        _focusBlankAfterBuild();
       }
     }
   }
 
   void _resetQuestionState() {
     _textInputCtrl.clear();
-    _selectedOption = null;
     _isSubmitted = false;
     _isValidating = false;
     _feedback = null;
     _showHint = false;
-  }
-
-  void _selectOption(String opt) {
-    if (_isSubmitted || widget.isPaused || _isValidating) return;
-    setState(() {
-      _selectedOption = opt;
-      _textInputCtrl.text = opt;
-    });
+    _focusBlankAfterBuild();
   }
 
   Future<void> _submitAnswer() async {
-    final submission = (_isInputModeType
-            ? _textInputCtrl.text
-            : (_selectedOption ?? _textInputCtrl.text))
-        .trim();
+    final submission = _textInputCtrl.text.trim();
     if (submission.isEmpty ||
         _isSubmitted ||
         widget.isPaused ||
@@ -369,13 +368,12 @@ class _FlutterCompleteTheCodeState
           explanation = verifyRes['explanation'].toString();
         }
       } else {
-        isMatch =
-            submission.toLowerCase().replaceAll(RegExp(r'\s+'), ' ') ==
-                solution.toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+        isMatch = _normalizeCodeAnswer(submission) ==
+            _normalizeCodeAnswer(solution);
       }
     } catch (_) {
-      isMatch = submission.toLowerCase().replaceAll(RegExp(r'\s+'), ' ') ==
-          solution.toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+      isMatch =
+          _normalizeCodeAnswer(submission) == _normalizeCodeAnswer(solution);
     }
 
     final questionPoints = (challenge['points'] is num)
@@ -693,13 +691,7 @@ class _FlutterCompleteTheCodeState
         (challenge['difficulty'] ?? _selectedDifficulty).toString();
     final solution =
         (challenge['solution'] ?? challenge['blank'] ?? '').toString();
-    final options = (challenge['options'] is List)
-        ? (challenge['options'] as List).map((e) => e.toString()).toList()
-        : <String>[];
-    final currentToken = (_isInputModeType
-            ? _textInputCtrl.text
-            : (_selectedOption ?? _textInputCtrl.text))
-        .trim();
+    final currentToken = _textInputCtrl.text.trim();
     final total = _challenges.length;
     final progressPct = ((_currentIdx + 1) / total).clamp(0.0, 1.0);
     final challengePoints = (challenge['points'] is num)
@@ -715,7 +707,8 @@ class _FlutterCompleteTheCodeState
     final beforeLines = before.split('\n');
     final afterLines = after.split('\n');
     final totalLines = beforeLines.length + afterLines.length - 1;
-    final hasLongOptions = options.any((o) => o.length > 12);
+    final double inlineBlankWidth =
+        (_textInputCtrl.text.length * 8.6 + 26).clamp(76.0, 260.0);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 2.0, vertical: 6.0),
@@ -1040,203 +1033,232 @@ class _FlutterCompleteTheCodeState
 
                 const SizedBox(height: 10),
 
-                // 3. IDE Code Editor with Line Numbers & C# Syntax Highlighting
-                Container(
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF0E1512),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: const Color(0xFF23322B)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.22),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Editor Chrome Header
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
+                // 3. IDE Code Editor with Direct Inline Editable Blank
+                GestureDetector(
+                  onTap: () {
+                    if (!_isSubmitted && !widget.isPaused) {
+                      _inputFocusNode.requestFocus();
+                    }
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF0E1512),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: const Color(0xFF23322B)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.22),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
                         ),
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF090E0C),
-                          borderRadius: BorderRadius.vertical(
-                            top: Radius.circular(18),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // Editor Chrome Header
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
                           ),
-                          border: Border(
-                            bottom: BorderSide(color: Color(0xFF1C2822)),
+                          decoration: const BoxDecoration(
+                            color: Color(0xFF090E0C),
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(18),
+                            ),
+                            border: Border(
+                              bottom: BorderSide(color: Color(0xFF1C2822)),
+                            ),
                           ),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.circle, size: 9, color: Color(0xFFEF4444)),
-                            const SizedBox(width: 5),
-                            const Icon(Icons.circle, size: 9, color: Color(0xFFF59E0B)),
-                            const SizedBox(width: 5),
-                            const Icon(Icons.circle, size: 9, color: Color(0xFF10B981)),
-                            const SizedBox(width: 10),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 3,
-                              ),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFF14201B),
-                                borderRadius: BorderRadius.circular(6),
-                                border: Border.all(color: const Color(0xFF22332B)),
-                              ),
-                              child: const Text(
-                                'Program.cs',
-                                style: TextStyle(
-                                  color: Color(0xFF9BB5A7),
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                            const Spacer(),
-                            Container(
-                              padding: const EdgeInsets.all(2),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFF14201B),
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: const Color(0xFF22332B)),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  _editorModeTab(
-                                    label: 'Choices',
-                                    icon: Icons.list_rounded,
-                                    active: !_isInputModeType,
-                                    onTap: () =>
-                                        setState(() => _isInputModeType = false),
-                                  ),
-                                  _editorModeTab(
-                                    label: 'Type In',
-                                    icon: Icons.keyboard_rounded,
-                                    active: _isInputModeType,
-                                    onTap: () {
-                                      setState(() => _isInputModeType = true);
-                                      Future.delayed(
-                                        const Duration(milliseconds: 100),
-                                        () => _inputFocusNode.requestFocus(),
-                                      );
-                                    },
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      // Line-numbered Code Body
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: List.generate(totalLines, (lineIdx) {
-                              final blankLineIdx = beforeLines.length - 1;
-                              final isBlankLine = lineIdx == blankLineIdx;
-                              final lineNumber = lineIdx + 1;
-
-                              return Container(
+                          child: Row(
+                            children: [
+                              const Icon(Icons.circle, size: 9, color: Color(0xFFEF4444)),
+                              const SizedBox(width: 5),
+                              const Icon(Icons.circle, size: 9, color: Color(0xFFF59E0B)),
+                              const SizedBox(width: 5),
+                              const Icon(Icons.circle, size: 9, color: Color(0xFF10B981)),
+                              const SizedBox(width: 10),
+                              Container(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 1.5,
+                                  horizontal: 8,
+                                  vertical: 3,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: isBlankLine
-                                      ? const Color(0xFF10B981)
-                                          .withValues(alpha: 0.08)
-                                      : Colors.transparent,
-                                  border: Border(
-                                    left: BorderSide(
-                                      color: isBlankLine
-                                          ? const Color(0xFF34D399)
-                                          : Colors.transparent,
-                                      width: 2.5,
-                                    ),
+                                  color: const Color(0xFF14201B),
+                                  borderRadius: BorderRadius.circular(6),
+                                  border: Border.all(color: const Color(0xFF22332B)),
+                                ),
+                                child: const Text(
+                                  'Program.cs',
+                                  style: TextStyle(
+                                    color: Color(0xFF9BB5A7),
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    SizedBox(
-                                      width: 22,
-                                      child: Text(
-                                        '$lineNumber',
-                                        textAlign: TextAlign.right,
-                                        style: const TextStyle(
-                                          fontFamily: 'monospace',
-                                          fontSize: 11,
-                                          color: Color(0xFF4C6659),
+                              ),
+                              const Spacer(),
+                              if (_textInputCtrl.text.isNotEmpty && !_isSubmitted)
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 6),
+                                  child: InkWell(
+                                    onTap: () {
+                                      setState(() => _textInputCtrl.clear());
+                                      _inputFocusNode.requestFocus();
+                                    },
+                                    borderRadius: BorderRadius.circular(6),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 7,
+                                        vertical: 3,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFF14201B),
+                                        borderRadius: BorderRadius.circular(6),
+                                        border: Border.all(
+                                          color: const Color(0xFF22332B),
+                                        ),
+                                      ),
+                                      child: const Text(
+                                        'Clear',
+                                        style: TextStyle(
+                                          color: Color(0xFF9BB5A7),
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w700,
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(width: 10),
-                                    if (!isBlankLine)
-                                      Text.rich(
-                                        TextSpan(
+                                  ),
+                                ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF10B981)
+                                      .withValues(alpha: 0.14),
+                                  borderRadius: BorderRadius.circular(6),
+                                  border: Border.all(
+                                    color: const Color(0xFF10B981)
+                                        .withValues(alpha: 0.3),
+                                  ),
+                                ),
+                                child: const Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.keyboard_rounded,
+                                      size: 11,
+                                      color: Color(0xFF6EE7B7),
+                                    ),
+                                    SizedBox(width: 4),
+                                    Text(
+                                      'Type in blank',
+                                      style: TextStyle(
+                                        color: Color(0xFF6EE7B7),
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // Line-numbered Code Body with Inline TextField
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: List.generate(totalLines, (lineIdx) {
+                                final blankLineIdx = beforeLines.length - 1;
+                                final isBlankLine = lineIdx == blankLineIdx;
+                                final lineNumber = lineIdx + 1;
+
+                                return Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: isBlankLine
+                                        ? const Color(0xFF10B981)
+                                            .withValues(alpha: 0.08)
+                                        : Colors.transparent,
+                                    border: Border(
+                                      left: BorderSide(
+                                        color: isBlankLine
+                                            ? const Color(0xFF34D399)
+                                            : Colors.transparent,
+                                        width: 2.5,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      SizedBox(
+                                        width: 22,
+                                        child: Text(
+                                          '$lineNumber',
+                                          textAlign: TextAlign.right,
                                           style: const TextStyle(
                                             fontFamily: 'monospace',
-                                            fontSize: 13,
-                                            color: Color(0xFFDCE7E1),
-                                            height: 1.45,
-                                          ),
-                                          children: _highlightCsharpText(
-                                            lineIdx < blankLineIdx
-                                                ? beforeLines[lineIdx]
-                                                : afterLines[
-                                                    lineIdx - blankLineIdx],
+                                            fontSize: 11,
+                                            color: Color(0xFF4C6659),
                                           ),
                                         ),
-                                      )
-                                    else
-                                      Text.rich(
-                                        TextSpan(
-                                          style: const TextStyle(
-                                            fontFamily: 'monospace',
-                                            fontSize: 13,
-                                            color: Color(0xFFDCE7E1),
-                                            height: 1.45,
-                                          ),
-                                          children: [
-                                            ..._highlightCsharpText(
-                                              beforeLines[blankLineIdx],
+                                      ),
+                                      const SizedBox(width: 10),
+                                      if (!isBlankLine)
+                                        Text.rich(
+                                          TextSpan(
+                                            style: const TextStyle(
+                                              fontFamily: 'monospace',
+                                              fontSize: 13,
+                                              color: Color(0xFFDCE7E1),
+                                              height: 1.45,
                                             ),
-                                            WidgetSpan(
-                                              alignment:
-                                                  PlaceholderAlignment.middle,
-                                              child: InkWell(
-                                                onTap: () {
-                                                  if (!_isSubmitted &&
-                                                      !_isInputModeType) {
-                                                    setState(() =>
-                                                        _isInputModeType =
-                                                            true);
-                                                    _inputFocusNode
-                                                        .requestFocus();
-                                                  }
-                                                },
-                                                borderRadius:
-                                                    BorderRadius.circular(6),
+                                            children: _highlightCsharpText(
+                                              lineIdx < blankLineIdx
+                                                  ? beforeLines[lineIdx]
+                                                  : afterLines[
+                                                      lineIdx - blankLineIdx],
+                                            ),
+                                          ),
+                                        )
+                                      else
+                                        Text.rich(
+                                          TextSpan(
+                                            style: const TextStyle(
+                                              fontFamily: 'monospace',
+                                              fontSize: 13,
+                                              color: Color(0xFFDCE7E1),
+                                              height: 1.45,
+                                            ),
+                                            children: [
+                                              ..._highlightCsharpText(
+                                                beforeLines[blankLineIdx],
+                                              ),
+                                              WidgetSpan(
+                                                alignment:
+                                                    PlaceholderAlignment.middle,
                                                 child: Container(
+                                                  width: inlineBlankWidth,
+                                                  margin: const EdgeInsets
+                                                      .symmetric(horizontal: 3),
                                                   padding: const EdgeInsets
                                                       .symmetric(
-                                                    horizontal: 8,
+                                                    horizontal: 6,
                                                     vertical: 2,
                                                   ),
-                                                  margin: const EdgeInsets
-                                                      .symmetric(horizontal: 2),
                                                   decoration: BoxDecoration(
                                                     color: _isSubmitted
                                                         ? (_feedback?[
@@ -1255,7 +1277,7 @@ class _FlutterCompleteTheCodeState
                                                             ? const Color(
                                                                     0xFF8B5CF6)
                                                                 .withValues(
-                                                                    alpha: 0.3)
+                                                                    alpha: 0.25)
                                                             : const Color(
                                                                     0xFF10B981)
                                                                 .withValues(
@@ -1280,10 +1302,27 @@ class _FlutterCompleteTheCodeState
                                                       width: 1.4,
                                                     ),
                                                   ),
-                                                  child: Text(
-                                                    currentToken.isNotEmpty
-                                                        ? currentToken
-                                                        : ' _____ ',
+                                                  child: TextField(
+                                                    controller: _textInputCtrl,
+                                                    focusNode: _inputFocusNode,
+                                                    enabled: !_isSubmitted &&
+                                                        !_isValidating &&
+                                                        !widget.isPaused,
+                                                    autocorrect: false,
+                                                    enableSuggestions: false,
+                                                    textAlign: TextAlign.center,
+                                                    textInputAction:
+                                                        TextInputAction.done,
+                                                    onChanged: (_) =>
+                                                        setState(() {}),
+                                                    onSubmitted: (_) {
+                                                      if (!_isSubmitted &&
+                                                          _textInputCtrl.text
+                                                              .trim()
+                                                              .isNotEmpty) {
+                                                        _submitAnswer();
+                                                      }
+                                                    },
                                                     style: TextStyle(
                                                       fontFamily: 'monospace',
                                                       fontWeight:
@@ -1297,12 +1336,8 @@ class _FlutterCompleteTheCodeState
                                                                   0xFF34D399)
                                                               : const Color(
                                                                   0xFFF87171))
-                                                          : (currentToken
-                                                                  .isNotEmpty
-                                                              ? const Color(
-                                                                  0xFFEDE9FE)
-                                                              : const Color(
-                                                                  0xFF6EE7B7)),
+                                                          : const Color(
+                                                              0xFFEDE9FE),
                                                       decoration: (_isSubmitted &&
                                                               _feedback?[
                                                                       'isCorrect'] ==
@@ -1311,177 +1346,96 @@ class _FlutterCompleteTheCodeState
                                                               .lineThrough
                                                           : null,
                                                     ),
+                                                    cursorColor:
+                                                        const Color(0xFF34D399),
+                                                    decoration:
+                                                        const InputDecoration(
+                                                      hintText: '_____',
+                                                      hintStyle: TextStyle(
+                                                        fontFamily: 'monospace',
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        fontSize: 13,
+                                                        color: Color(0xFF6EE7B7),
+                                                      ),
+                                                      isDense: true,
+                                                      contentPadding:
+                                                          EdgeInsets.zero,
+                                                      border: InputBorder.none,
+                                                      enabledBorder:
+                                                          InputBorder.none,
+                                                      focusedBorder:
+                                                          InputBorder.none,
+                                                      disabledBorder:
+                                                          InputBorder.none,
+                                                    ),
                                                   ),
                                                 ),
                                               ),
-                                            ),
-                                            if (_isSubmitted &&
-                                                _feedback?['isCorrect'] ==
-                                                    false)
-                                              WidgetSpan(
-                                                alignment:
-                                                    PlaceholderAlignment.middle,
-                                                child: Container(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                    horizontal: 8,
-                                                    vertical: 2,
-                                                  ),
-                                                  margin: const EdgeInsets.only(
-                                                    left: 4,
-                                                  ),
-                                                  decoration: BoxDecoration(
-                                                    color: const Color(
-                                                            0xFF10B981)
-                                                        .withValues(alpha: 0.2),
-                                                    borderRadius:
-                                                        BorderRadius.circular(6),
-                                                    border: Border.all(
+                                              if (_isSubmitted &&
+                                                  _feedback?['isCorrect'] ==
+                                                      false)
+                                                WidgetSpan(
+                                                  alignment:
+                                                      PlaceholderAlignment
+                                                          .middle,
+                                                  child: Container(
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                      horizontal: 8,
+                                                      vertical: 2,
+                                                    ),
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                      left: 4,
+                                                    ),
+                                                    decoration: BoxDecoration(
                                                       color: const Color(
-                                                          0xFF34D399),
+                                                              0xFF10B981)
+                                                          .withValues(
+                                                              alpha: 0.2),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              6),
+                                                      border: Border.all(
+                                                        color: const Color(
+                                                            0xFF34D399),
+                                                      ),
                                                     ),
-                                                  ),
-                                                  child: Text(
-                                                    solution,
-                                                    style: const TextStyle(
-                                                      fontFamily: 'monospace',
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      fontSize: 13,
-                                                      color: Color(0xFF34D399),
+                                                    child: Text(
+                                                      solution,
+                                                      style: const TextStyle(
+                                                        fontFamily: 'monospace',
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        fontSize: 13,
+                                                        color:
+                                                            Color(0xFF34D399),
+                                                      ),
                                                     ),
                                                   ),
                                                 ),
+                                              ..._highlightCsharpText(
+                                                afterLines[0],
                                               ),
-                                            ..._highlightCsharpText(
-                                              afterLines[0],
-                                            ),
-                                          ],
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                  ],
-                                ),
-                              );
-                            }),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(height: 14),
-
-                // 4. Answer Input Deck
-                if (!_isInputModeType && options.isNotEmpty)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'SELECT THE MISSING C# TOKEN',
-                        style: TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.6,
-                          color: context.textSecondaryColor,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      if (hasLongOptions)
-                        Column(
-                          children: List.generate(options.length, (i) {
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: 8.0),
-                              child: _buildOptionTile(
-                                context,
-                                idx: i,
-                                opt: options[i],
-                                solution: solution,
-                              ),
-                            );
-                          }),
-                        )
-                      else
-                        GridView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            childAspectRatio: 3.1,
-                            crossAxisSpacing: 8,
-                            mainAxisSpacing: 8,
-                          ),
-                          itemCount: options.length,
-                          itemBuilder: (ctx, i) => _buildOptionTile(
-                            context,
-                            idx: i,
-                            opt: options[i],
-                            solution: solution,
-                          ),
-                        ),
-                    ],
-                  )
-                else if (_isInputModeType)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'TYPE THE MISSING C# TOKEN',
-                        style: TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.6,
-                          color: context.textSecondaryColor,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      TextField(
-                        controller: _textInputCtrl,
-                        focusNode: _inputFocusNode,
-                        enabled: !_isSubmitted && !_isValidating,
-                        onChanged: (_) => setState(() {}),
-                        style: const TextStyle(
-                          fontFamily: 'monospace',
-                          fontSize: 13.5,
-                        ),
-                        decoration: InputDecoration(
-                          prefixText: '>_ ',
-                          prefixStyle: TextStyle(
-                            fontFamily: 'monospace',
-                            fontWeight: FontWeight.w900,
-                            color: context.brandAccentColor,
-                          ),
-                          hintText: 'e.g. string, Console, >=, <',
-                          filled: true,
-                          fillColor: context.mutedBgColor,
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 12,
-                          ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: BorderSide(color: context.borderColor),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: BorderSide(color: context.borderColor),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: BorderSide(
-                              color: context.brandAccentColor,
-                              width: 1.5,
+                                    ],
+                                  ),
+                                );
+                              }),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
+                ),
 
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
 
-                // 5. Feedback Banner
+                // 4. Feedback Banner
                 if (_isSubmitted && _feedback != null)
                   Container(
                     padding: const EdgeInsets.all(12),
@@ -1543,9 +1497,7 @@ class _FlutterCompleteTheCodeState
                     ),
                   ),
 
-                // 6. Action Row: Hint & Check / Next
-                Divider(height: 1, color: context.borderColor),
-                const SizedBox(height: 10),
+                // 5. Action Row: Hint & Check / Next
                 Row(
                   children: [
                     if (challenge['hints'] != null &&
@@ -1724,156 +1676,6 @@ class _FlutterCompleteTheCodeState
                 ? (isDark ? const Color(0xFF0A0E0C) : Colors.white)
                 : context.textSecondaryColor,
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _editorModeTab({
-    required String label,
-    required IconData icon,
-    required bool active,
-    required VoidCallback onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(6),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: BoxDecoration(
-          color: active ? const Color(0xFF10B981) : Colors.transparent,
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: 12,
-              color: active ? const Color(0xFF090E0C) : const Color(0xFF8EA89A),
-            ),
-            const SizedBox(width: 4),
-            Text(
-              label,
-              style: TextStyle(
-                color:
-                    active ? const Color(0xFF090E0C) : const Color(0xFF8EA89A),
-                fontSize: 10.5,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildOptionTile(
-    BuildContext context, {
-    required int idx,
-    required String opt,
-    required String solution,
-  }) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isSelected = _selectedOption == opt;
-    final isOptCorrect = _isSubmitted && opt == solution;
-    final isOptWrong =
-        _isSubmitted && isSelected && _feedback?['isCorrect'] == false;
-
-    final Color bgColor = isOptCorrect
-        ? const Color(0xFF10B981).withValues(alpha: 0.16)
-        : isOptWrong
-            ? const Color(0xFFEF4444).withValues(alpha: 0.16)
-            : isSelected
-                ? (isDark ? AppColors.darkPrimaryAccent : AppColors.primary)
-                : context.mutedBgColor;
-
-    final Color borderColor = isOptCorrect
-        ? const Color(0xFF10B981)
-        : isOptWrong
-            ? const Color(0xFFEF4444)
-            : isSelected
-                ? (isDark ? AppColors.darkPrimaryAccent : AppColors.primary)
-                : context.borderColor;
-
-    final Color textColor = isOptCorrect
-        ? const Color(0xFF10B981)
-        : isOptWrong
-            ? const Color(0xFFEF4444)
-            : isSelected
-                ? (isDark ? const Color(0xFF0A0E0C) : Colors.white)
-                : context.textPrimaryColor;
-
-    return InkWell(
-      onTap: () => _selectOption(opt),
-      borderRadius: BorderRadius.circular(14),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: borderColor,
-            width: isSelected ? 1.5 : 1,
-          ),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 22,
-              height: 22,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: isSelected && !isOptCorrect && !isOptWrong
-                    ? (isDark
-                        ? Colors.black.withValues(alpha: 0.15)
-                        : Colors.white.withValues(alpha: 0.2))
-                    : context.cardBgColor,
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(
-                  color: isSelected && !isOptCorrect && !isOptWrong
-                      ? Colors.transparent
-                      : context.borderColor,
-                ),
-              ),
-              child: Text(
-                '${idx + 1}',
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w900,
-                  color: isSelected && !isOptCorrect && !isOptWrong
-                      ? textColor
-                      : context.textSecondaryColor,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                opt,
-                style: TextStyle(
-                  fontFamily: 'monospace',
-                  fontWeight: FontWeight.w800,
-                  fontSize: 12.5,
-                  color: textColor,
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            if (isOptCorrect)
-              const Icon(
-                Icons.check_circle_rounded,
-                size: 16,
-                color: Color(0xFF10B981),
-              )
-            else if (isOptWrong)
-              const Icon(
-                Icons.cancel_rounded,
-                size: 16,
-                color: Color(0xFFEF4444),
-              ),
-          ],
         ),
       ),
     );

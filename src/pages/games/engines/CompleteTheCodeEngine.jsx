@@ -13,12 +13,12 @@ import {
     Loader2,
     Check,
     Keyboard,
-    ListFilter,
     Lightbulb,
     Terminal,
     BookOpen,
     Layers,
-    Sparkles
+    Sparkles,
+    X
 } from 'lucide-react';
 import gameService from '../../../services/gameService';
 import TechIcon from '../components/TechIcon';
@@ -42,7 +42,6 @@ const TOKEN_REGEX = /(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]
 
 /**
  * Lightweight C# syntax highlighter for inline code segments.
- * Returns React spans with dark-IDE optimized colors.
  */
 function renderHighlightedCsharp(segment) {
     if (!segment) return null;
@@ -66,6 +65,14 @@ function renderHighlightedCsharp(segment) {
         }
         return <span key={idx}>{part}</span>;
     });
+}
+
+function normalizeCodeAnswer(val) {
+    return String(val || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .replace(/\s*([+\-*/=<>(),;:])\s*/g, '$1');
 }
 
 function isWorkbookChallenge(challenge) {
@@ -100,9 +107,7 @@ export const CompleteTheCodeEngine = ({
     const [trackFilter, setTrackFilter] = useState('all'); // 'all' | 'workbook'
     const [currentIdx, setCurrentIdx] = useState(0);
     const [selectedDifficulty, setSelectedDifficulty] = useState(difficulty || 'All Levels');
-    const [inputMode, setInputMode] = useState('choice'); // 'choice' | 'type'
     const [userCodeInput, setUserCodeInput] = useState('');
-    const [selectedOption, setSelectedOption] = useState(null);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [feedback, setFeedback] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -121,14 +126,12 @@ export const CompleteTheCodeEngine = ({
     const inputRef = useRef(null);
     const isMountedRef = useRef(true);
 
-    // Keep difficulty synced with parent prop when controlled by GamePlayer
     useEffect(() => {
         setSelectedDifficulty(difficulty || 'All Levels');
     }, [difficulty]);
 
     const resetQuestionState = useCallback(() => {
         setUserCodeInput('');
-        setSelectedOption(null);
         setIsSubmitted(false);
         setFeedback(null);
         setShowHint(false);
@@ -221,21 +224,15 @@ export const CompleteTheCodeEngine = ({
 
     const currentChallenge = challenges[currentIdx] || null;
 
-    // Focus input field when entering type mode
+    // Auto-focus inline blank input whenever a question loads
     useEffect(() => {
-        if (inputMode === 'type' && inputRef.current && !isSubmitted) {
+        if (!loading && !isPaused && !isSubmitted && !showResultScreen && inputRef.current) {
             inputRef.current.focus();
         }
-    }, [inputMode, currentIdx, isSubmitted]);
-
-    const handleSelectOption = useCallback((opt) => {
-        if (isSubmitted || isPaused || isValidating) return;
-        setSelectedOption(opt);
-        setUserCodeInput(opt);
-    }, [isSubmitted, isPaused, isValidating]);
+    }, [loading, isPaused, currentIdx, isSubmitted, showResultScreen, trackFilter]);
 
     const handleSubmit = useCallback(async () => {
-        const finalSubmission = (inputMode === 'type' ? userCodeInput : selectedOption || userCodeInput).trim();
+        const finalSubmission = userCodeInput.trim();
         if (!finalSubmission || isSubmitted || isPaused || isValidating || !currentChallenge) return;
 
         setIsValidating(true);
@@ -250,10 +247,10 @@ export const CompleteTheCodeEngine = ({
                 if (res.explanation) explanation = res.explanation;
                 if (res.solution) solution = res.solution;
             } else {
-                isCorrect = finalSubmission.toLowerCase().replace(/\s+/g, ' ') === solution.toLowerCase().replace(/\s+/g, ' ');
+                isCorrect = normalizeCodeAnswer(finalSubmission) === normalizeCodeAnswer(solution);
             }
         } catch {
-            isCorrect = finalSubmission.toLowerCase().replace(/\s+/g, ' ') === solution.toLowerCase().replace(/\s+/g, ' ');
+            isCorrect = normalizeCodeAnswer(finalSubmission) === normalizeCodeAnswer(solution);
         }
 
         const questionPoints = currentChallenge.points || (currentChallenge.difficulty === 'Advanced' ? 200 : currentChallenge.difficulty === 'Intermediate' ? 150 : 100);
@@ -299,7 +296,7 @@ export const CompleteTheCodeEngine = ({
             difficulty: selectedDifficulty
         }).catch(() => null);
     }, [
-        inputMode, userCodeInput, selectedOption, isSubmitted, isPaused, isValidating,
+        userCodeInput, isSubmitted, isPaused, isValidating,
         currentChallenge, streak, maxStreak, score, onScoreUpdate, currentIdx,
         correctCount, incorrectCount, selectedDifficulty
     ]);
@@ -365,35 +362,20 @@ export const CompleteTheCodeEngine = ({
         if (onScoreUpdate) onScoreUpdate(0);
     };
 
-    // Keyboard shortcuts: 1-4 to pick options, Enter to check/advance, H for hint
+    // Global Enter after submission to move to next challenge quickly
     useEffect(() => {
         const onKeyDown = (e) => {
             if (isPaused || loading || showResultScreen || !currentChallenge) return;
-            const tag = e.target?.tagName?.toLowerCase();
-            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-
-            if (e.key >= '1' && e.key <= '4' && inputMode === 'choice' && !isSubmitted) {
-                const idx = Number(e.key) - 1;
-                const opts = currentChallenge.options;
-                if (Array.isArray(opts) && opts[idx] !== undefined) {
-                    e.preventDefault();
-                    handleSelectOption(opts[idx]);
-                }
-            } else if (e.key === 'Enter') {
+            if (e.key === 'Enter' && isSubmitted) {
+                const tag = e.target?.tagName?.toLowerCase();
+                if (tag === 'select' || tag === 'button') return;
                 e.preventDefault();
-                if (!isSubmitted) {
-                    handleSubmit();
-                } else {
-                    handleNext();
-                }
-            } else if ((e.key === 'h' || e.key === 'H') && currentChallenge.hints) {
-                e.preventDefault();
-                setShowHint(prev => !prev);
+                handleNext();
             }
         };
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
-    }, [isPaused, loading, showResultScreen, currentChallenge, inputMode, isSubmitted, handleSelectOption, handleSubmit, handleNext]);
+    }, [isPaused, loading, showResultScreen, currentChallenge, isSubmitted, handleNext]);
 
     // Parse code segments before and after the blank
     const parsedCode = useMemo(() => {
@@ -441,13 +423,8 @@ export const CompleteTheCodeEngine = ({
         return result;
     }, [parsedCode]);
 
-    const activeBlankToken = (inputMode === 'type' ? userCodeInput : selectedOption || userCodeInput).trim();
-
-    const useTwoColumnOptions = useMemo(() => {
-        const opts = currentChallenge?.options;
-        if (!Array.isArray(opts)) return false;
-        return opts.some(opt => String(opt).length > 12);
-    }, [currentChallenge]);
+    const trimmedInput = userCodeInput.trim();
+    const blankChWidth = Math.min(Math.max(userCodeInput.length + 2, 7), 28);
 
     if (loading) {
         return (
@@ -615,7 +592,6 @@ export const CompleteTheCodeEngine = ({
                 {/* Track Switcher + Progress & Challenge Stepper */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-3 border-t border-[var(--card-border)]">
                     <div className="flex flex-wrap items-center gap-2">
-                        {/* Show Difficulty Tabs ONLY when embedded standalone without GamePlayer's bar */}
                         {!hideDifficultyFilter && (
                             <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)]">
                                 {['All Levels', 'Beginner', 'Intermediate', 'Advanced'].map((diff) => (
@@ -635,7 +611,6 @@ export const CompleteTheCodeEngine = ({
                             </div>
                         )}
 
-                        {/* Track Filter: All Challenges vs Practice Workbook */}
                         {workbookCount > 0 && (
                             <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)]">
                                 <button
@@ -719,10 +694,17 @@ export const CompleteTheCodeEngine = ({
                     </div>
                 </div>
 
-                {/* IDE Code Editor */}
-                <div className="rounded-2xl overflow-hidden border border-[#23322b] bg-[#0e1512] text-[#dce7e1] font-mono shadow-lg">
+                {/* IDE Code Editor with Direct Inline Blank Input */}
+                <div
+                    onClick={() => {
+                        if (!isSubmitted && !isPaused && inputRef.current) {
+                            inputRef.current.focus();
+                        }
+                    }}
+                    className="rounded-2xl overflow-hidden border border-[#23322b] bg-[#0e1512] text-[#dce7e1] font-mono shadow-lg cursor-text"
+                >
                     {/* Editor Window Chrome */}
-                    <div className="flex items-center justify-between px-4 py-2.5 bg-[#090e0c] border-b border-[#1c2822] select-none">
+                    <div className="flex items-center justify-between px-4 py-2.5 bg-[#090e0c] border-b border-[#1c2822] select-none cursor-default">
                         <div className="flex items-center gap-2 min-w-0">
                             <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block shrink-0" />
                             <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block shrink-0" />
@@ -734,44 +716,38 @@ export const CompleteTheCodeEngine = ({
                             </div>
                         </div>
 
-                        {/* Segmented Input Mode Switch */}
-                        <div className="flex items-center gap-1 bg-[#14201b] p-0.5 rounded-lg border border-[#22332b] shrink-0">
-                            <button
-                                type="button"
-                                onClick={() => setInputMode('choice')}
-                                className={`px-2.5 py-1 rounded-md text-[11px] font-sans font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                                    inputMode === 'choice'
-                                        ? 'bg-emerald-500 text-stone-950 shadow-xs'
-                                        : 'text-[#8ea89a] hover:text-white'
-                                }`}
-                                title="Multiple Choice Mode"
-                            >
-                                <ListFilter size={11} /> Choices
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setInputMode('type')}
-                                className={`px-2.5 py-1 rounded-md text-[11px] font-sans font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                                    inputMode === 'type'
-                                        ? 'bg-emerald-500 text-stone-950 shadow-xs'
-                                        : 'text-[#8ea89a] hover:text-white'
-                                }`}
-                                title="Direct Type Mode"
-                            >
-                                <Keyboard size={11} /> Type In
-                            </button>
+                        <div className="flex items-center gap-2 shrink-0">
+                            {userCodeInput && !isSubmitted && (
+                                <button
+                                    type="button"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        setUserCodeInput('');
+                                        inputRef.current?.focus();
+                                    }}
+                                    className="px-2 py-0.5 rounded-md bg-[#14201b] border border-[#22332b] text-[#9bb5a7] hover:text-white text-[10px] font-sans font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                                    title="Clear blank"
+                                >
+                                    <X size={11} /> Clear
+                                </button>
+                            )}
+                            <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/12 border border-emerald-500/25 text-emerald-300 text-[10.5px] font-sans font-bold inline-flex items-center gap-1.5">
+                                <Keyboard size={11} />
+                                <span className="hidden xs:inline">Type directly in blank</span>
+                                <span className="xs:hidden">Type in blank</span>
+                            </span>
                         </div>
                     </div>
 
-                    {/* Code Lines with Line-Number Gutter & Syntax Highlighting */}
-                    <div className="py-3 sm:py-4 overflow-x-auto text-xs sm:text-[13.5px] leading-6">
+                    {/* Code Lines with Line-Number Gutter & Inline Editable Input */}
+                    <div className="py-3.5 sm:py-4 overflow-x-auto text-xs sm:text-[13.5px] leading-6">
                         <div className="min-w-fit">
                             {codeLines.map((line) => (
                                 <div
                                     key={line.lineNum}
                                     className={`flex items-baseline px-3 sm:px-4 ${
                                         line.hasBlank
-                                            ? 'bg-emerald-500/[0.07] border-l-2 border-emerald-400'
+                                            ? 'bg-emerald-500/[0.08] border-l-2 border-emerald-400'
                                             : 'border-l-2 border-transparent hover:bg-white/[0.02]'
                                     }`}
                                 >
@@ -782,25 +758,36 @@ export const CompleteTheCodeEngine = ({
                                         {line.hasBlank ? (
                                             <>
                                                 {renderHighlightedCsharp(line.beforeText)}
-                                                <span
-                                                    onClick={() => {
-                                                        if (!isSubmitted && inputMode !== 'type') {
-                                                            setInputMode('type');
+                                                <input
+                                                    ref={inputRef}
+                                                    type="text"
+                                                    value={userCodeInput}
+                                                    disabled={isSubmitted || isValidating || isPaused}
+                                                    onChange={(e) => setUserCodeInput(e.target.value)}
+                                                    onClick={(e) => e.stopPropagation()}
+                                                    onKeyDown={(e) => {
+                                                        if (e.key === 'Enter' && !isSubmitted && trimmedInput) {
+                                                            e.preventDefault();
+                                                            handleSubmit();
                                                         }
                                                     }}
-                                                    className={`inline-flex items-center justify-center min-w-[72px] px-2.5 py-0.5 mx-1 rounded-md border font-mono font-bold transition-all cursor-pointer align-baseline ${
+                                                    placeholder="_____"
+                                                    autoComplete="off"
+                                                    autoCorrect="off"
+                                                    autoCapitalize="off"
+                                                    spellCheck={false}
+                                                    aria-label="Missing C# code blank"
+                                                    style={{ width: `${blankChWidth}ch` }}
+                                                    className={`inline-block px-2 py-0.5 mx-1 rounded-md border font-mono font-bold text-center transition-all focus:outline-none align-baseline ${
                                                         isSubmitted
                                                             ? feedback?.isCorrect
                                                                 ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 ring-2 ring-emerald-500/25'
                                                                 : 'bg-rose-500/20 border-rose-400 text-rose-300 ring-2 ring-rose-500/25 line-through'
-                                                            : activeBlankToken
+                                                            : trimmedInput
                                                             ? 'bg-violet-500/25 border-violet-400 text-violet-100 ring-2 ring-violet-500/25'
-                                                            : 'bg-emerald-500/12 border-dashed border-emerald-400/70 text-emerald-300'
+                                                            : 'bg-emerald-500/15 border-dashed border-emerald-400/80 text-emerald-200 placeholder:text-emerald-400/70 focus:border-solid focus:border-emerald-400 focus:bg-emerald-500/20 focus:ring-2 focus:ring-emerald-500/30'
                                                     }`}
-                                                    title="Interactive code gap: pick an option below or click to type"
-                                                >
-                                                    {activeBlankToken || '_____'}
-                                                </span>
+                                                />
                                                 {isSubmitted && !feedback?.isCorrect && (
                                                     <span className="inline-flex items-center px-2.5 py-0.5 mx-1 rounded-md bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-mono font-bold animate-in fade-in">
                                                         {feedback?.solution}
@@ -818,214 +805,121 @@ export const CompleteTheCodeEngine = ({
                     </div>
                 </div>
 
-                {/* Answer Input Deck */}
-                <div className="flex flex-col gap-3">
-                    {/* Mode 1: Multiple Choice Options */}
-                    {inputMode === 'choice' && Array.isArray(currentChallenge.options) && currentChallenge.options.length > 0 && (
-                        <div className="flex flex-col gap-2">
-                            <div className="flex items-center justify-between gap-2">
-                                <span className="text-[11px] font-bold text-[var(--foreground-muted)] uppercase tracking-wider">
-                                    Select the Missing C# Token
-                                </span>
-                                <span className="text-[10px] text-[var(--foreground-muted)] hidden sm:inline">
-                                    Shortcut: press <kbd className="px-1.5 py-0.5 rounded bg-[var(--muted-bg)] border border-[var(--card-border)] font-mono">1</kbd>–<kbd className="px-1.5 py-0.5 rounded bg-[var(--muted-bg)] border border-[var(--card-border)] font-mono">4</kbd> &amp; <kbd className="px-1.5 py-0.5 rounded bg-[var(--muted-bg)] border border-[var(--card-border)] font-mono">Enter</kbd>
-                                </span>
-                            </div>
-                            <div className={`grid gap-2.5 ${useTwoColumnOptions ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2 sm:grid-cols-4'}`}>
-                                {currentChallenge.options.map((opt, idx) => {
-                                    const isSelected = selectedOption === opt;
-                                    const isOptionCorrect = isSubmitted && opt === (feedback?.solution || currentChallenge.solution);
-                                    const isOptionWrong = isSubmitted && isSelected && !feedback?.isCorrect;
-
-                                    return (
-                                        <button
-                                            key={idx}
-                                            type="button"
-                                            disabled={isSubmitted || isValidating}
-                                            onClick={() => handleSelectOption(opt)}
-                                            className={`group flex items-center gap-2.5 p-3 rounded-2xl border text-xs sm:text-sm font-mono font-bold transition-all text-left cursor-pointer disabled:cursor-default ${
-                                                isOptionCorrect
-                                                    ? 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300 shadow-xs'
-                                                    : isOptionWrong
-                                                    ? 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300'
-                                                    : isSelected
-                                                    ? 'bg-[#193D35] dark:bg-emerald-500 text-white dark:text-stone-950 border-[#193D35] dark:border-emerald-500 shadow-md -translate-y-0.5'
-                                                    : 'bg-[var(--muted-bg)] hover:bg-[var(--hover-bg)] hover:border-emerald-500/50 border-[var(--card-border)] text-[var(--foreground)]'
-                                            }`}
-                                        >
-                                            <span
-                                                className={`w-6 h-6 rounded-lg text-[10px] font-sans font-black flex items-center justify-center shrink-0 border transition-colors ${
-                                                    isOptionCorrect
-                                                        ? 'bg-emerald-500 text-white border-emerald-500'
-                                                        : isOptionWrong
-                                                        ? 'bg-rose-500 text-white border-rose-500'
-                                                        : isSelected
-                                                        ? 'bg-white/20 text-current border-white/30 dark:bg-black/15 dark:border-black/20'
-                                                        : 'bg-[var(--card-bg)] text-[var(--foreground-muted)] border-[var(--card-border)] group-hover:border-emerald-500/40'
-                                                }`}
-                                            >
-                                                {idx + 1}
-                                            </span>
-                                            <span className="flex-1 break-words">{opt}</span>
-                                            {isOptionCorrect && <Check size={15} className="shrink-0 text-emerald-500" />}
-                                            {isOptionWrong && <XCircle size={15} className="shrink-0 text-rose-500" />}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Mode 2: Direct Text Input */}
-                    {inputMode === 'type' && (
-                        <div className="flex flex-col gap-2">
-                            <label className="text-[11px] font-bold text-[var(--foreground-muted)] uppercase tracking-wider">
-                                Type the Missing C# Token
-                            </label>
-                            <div className="relative flex items-center">
-                                <span className="absolute left-3.5 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 select-none">
-                                    &gt;_
-                                </span>
-                                <input
-                                    ref={inputRef}
-                                    type="text"
-                                    disabled={isSubmitted || isValidating}
-                                    value={userCodeInput}
-                                    onChange={(e) => setUserCodeInput(e.target.value)}
-                                    onKeyDown={(e) => {
-                                        if (e.key === 'Enter' && !isSubmitted && userCodeInput.trim()) {
-                                            handleSubmit();
-                                        }
-                                    }}
-                                    placeholder="Type keyword, operator, or expression..."
-                                    className="w-full pl-10 pr-16 py-3 rounded-2xl bg-[var(--muted-bg)] border border-[var(--card-border)] text-[var(--foreground)] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500"
-                                />
-                                {userCodeInput && !isSubmitted && (
-                                    <button
-                                        type="button"
-                                        onClick={() => setUserCodeInput('')}
-                                        className="absolute right-3 text-xs font-semibold text-[var(--foreground-muted)] hover:text-[var(--foreground)] cursor-pointer"
-                                    >
-                                        Clear
-                                    </button>
-                                )}
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Action Bar: Hint & Check/Next */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--card-border)]">
-                        <div className="flex items-center gap-2">
-                            {currentChallenge.hints && (
-                                <button
-                                    type="button"
-                                    onClick={() => setShowHint(prev => !prev)}
-                                    className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                                        showHint
-                                            ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30'
-                                            : 'bg-[var(--muted-bg)] text-[var(--foreground-secondary)] hover:text-amber-600 dark:hover:text-amber-400 border border-[var(--card-border)]'
-                                    }`}
-                                >
-                                    <Lightbulb size={14} className={showHint ? 'text-amber-500' : ''} />
-                                    <span>{showHint ? 'Hide Hint' : 'Need a Hint?'}</span>
-                                </button>
-                            )}
-                        </div>
-
-                        <div className="flex items-center gap-2.5">
-                            {!isSubmitted ? (
-                                <button
-                                    type="button"
-                                    disabled={!activeBlankToken || isValidating}
-                                    onClick={handleSubmit}
-                                    className={`flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-xs transition-all ${
-                                        activeBlankToken && !isValidating
-                                            ? 'bg-[#193D35] hover:bg-[#122C26] dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-stone-950 shadow-md cursor-pointer'
-                                            : 'bg-[var(--muted-bg)] text-[var(--foreground-muted)] border border-[var(--card-border)] cursor-not-allowed opacity-65'
-                                    }`}
-                                >
-                                    {isValidating ? (
-                                        <>
-                                            <Loader2 size={14} className="animate-spin" /> Checking...
-                                        </>
-                                    ) : (
-                                        <>
-                                            <Check size={14} /> Check Answer
-                                        </>
-                                    )}
-                                </button>
-                            ) : (
-                                <button
-                                    type="button"
-                                    onClick={handleNext}
-                                    className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-all shadow-md shadow-emerald-600/20 cursor-pointer"
-                                >
-                                    <span>{currentIdx + 1 < challenges.length ? 'Next Challenge' : 'View Results'}</span>
-                                    <ArrowRight size={14} />
-                                </button>
-                            )}
-                        </div>
+                {/* Action Bar: Hint & Check/Next */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div className="flex items-center gap-2.5">
+                        {currentChallenge.hints && (
+                            <button
+                                type="button"
+                                onClick={() => setShowHint(prev => !prev)}
+                                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                                    showHint
+                                        ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30'
+                                        : 'bg-[var(--muted-bg)] text-[var(--foreground-secondary)] hover:text-amber-600 dark:hover:text-amber-400 border border-[var(--card-border)]'
+                                }`}
+                            >
+                                <Lightbulb size={14} className={showHint ? 'text-amber-500' : ''} />
+                                <span>{showHint ? 'Hide Hint' : 'Need a Hint?'}</span>
+                            </button>
+                        )}
+                        <span className="text-[11px] text-[var(--foreground-muted)] hidden sm:inline">
+                            Press <kbd className="px-1.5 py-0.5 rounded bg-[var(--muted-bg)] border border-[var(--card-border)] font-mono">Enter</kbd> to {isSubmitted ? 'continue' : 'submit'}
+                        </span>
                     </div>
 
-                    {/* Hint Card */}
-                    {showHint && currentChallenge.hints && (
-                        <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2.5 animate-in fade-in">
-                            <Lightbulb size={16} className="shrink-0 mt-0.5 text-amber-500" />
-                            <div>
-                                <span className="font-black block mb-0.5">Hint</span>
-                                <span className="leading-relaxed">{currentChallenge.hints}</span>
-                            </div>
-                        </div>
-                    )}
+                    <div className="flex items-center gap-2.5 ml-auto">
+                        {!isSubmitted ? (
+                            <button
+                                type="button"
+                                disabled={!trimmedInput || isValidating}
+                                onClick={handleSubmit}
+                                className={`flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-xs transition-all ${
+                                    trimmedInput && !isValidating
+                                        ? 'bg-[#193D35] hover:bg-[#122C26] dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-stone-950 shadow-md cursor-pointer'
+                                        : 'bg-[var(--muted-bg)] text-[var(--foreground-muted)] border border-[var(--card-border)] cursor-not-allowed opacity-65'
+                                }`}
+                            >
+                                {isValidating ? (
+                                    <>
+                                        <Loader2 size={14} className="animate-spin" /> Checking...
+                                    </>
+                                ) : (
+                                    <>
+                                        <Check size={14} /> Check Answer
+                                    </>
+                                )}
+                            </button>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={handleNext}
+                                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-all shadow-md shadow-emerald-600/20 cursor-pointer"
+                            >
+                                <span>{currentIdx + 1 < challenges.length ? 'Next Challenge' : 'View Results'}</span>
+                                <ArrowRight size={14} />
+                            </button>
+                        )}
+                    </div>
+                </div>
 
-                    {/* Educational Feedback Card */}
-                    {isSubmitted && feedback && (
-                        <div className={`p-4 rounded-2xl border text-xs leading-relaxed animate-in fade-in ${
-                            feedback.isCorrect
-                                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-900 dark:text-emerald-100'
-                                : 'bg-rose-500/10 border-rose-500/30 text-rose-900 dark:text-rose-100'
-                        }`}>
-                            <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                                <div className="flex items-center gap-2 font-black text-sm">
-                                    {feedback.isCorrect ? (
-                                        <>
-                                            <CheckCircle2 size={18} className="text-emerald-500 shrink-0" />
-                                            <span>Correct!</span>
-                                        </>
-                                    ) : (
-                                        <>
-                                            <XCircle size={18} className="text-rose-500 shrink-0" />
-                                            <span>
-                                                Incorrect — Expected{' '}
-                                                <code className="px-2 py-0.5 rounded-md bg-black/10 dark:bg-white/10 font-mono text-xs">
-                                                    {feedback.solution}
-                                                </code>
-                                            </span>
-                                        </>
-                                    )}
-                                </div>
-                                {feedback.isCorrect && (
-                                    <div className="flex items-center gap-1.5">
-                                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-black text-[11px]">
-                                            +{feedback.addedPoints} pts
+                {/* Hint Card */}
+                {showHint && currentChallenge.hints && (
+                    <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2.5 animate-in fade-in">
+                        <Lightbulb size={16} className="shrink-0 mt-0.5 text-amber-500" />
+                        <div>
+                            <span className="font-black block mb-0.5">Hint</span>
+                            <span className="leading-relaxed">{currentChallenge.hints}</span>
+                        </div>
+                    </div>
+                )}
+
+                {/* Educational Feedback Card */}
+                {isSubmitted && feedback && (
+                    <div className={`p-4 rounded-2xl border text-xs leading-relaxed animate-in fade-in ${
+                        feedback.isCorrect
+                            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-900 dark:text-emerald-100'
+                            : 'bg-rose-500/10 border-rose-500/30 text-rose-900 dark:text-rose-100'
+                    }`}>
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <div className="flex items-center gap-2 font-black text-sm">
+                                {feedback.isCorrect ? (
+                                    <>
+                                        <CheckCircle2 size={18} className="text-emerald-500 shrink-0" />
+                                        <span>Correct!</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <XCircle size={18} className="text-rose-500 shrink-0" />
+                                        <span>
+                                            Incorrect — Expected{' '}
+                                            <code className="px-2 py-0.5 rounded-md bg-black/10 dark:bg-white/10 font-mono text-xs">
+                                                {feedback.solution}
+                                            </code>
                                         </span>
-                                        {feedback.streakBonus > 0 && (
-                                            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 font-black text-[11px] inline-flex items-center gap-1">
-                                                <Flame size={11} /> +{feedback.streakBonus} streak
-                                            </span>
-                                        )}
-                                    </div>
+                                    </>
                                 )}
                             </div>
-
-                            {feedback.explanation && (
-                                <p className="opacity-90 pl-6 leading-relaxed">
-                                    {feedback.explanation}
-                                </p>
+                            {feedback.isCorrect && (
+                                <div className="flex items-center gap-1.5">
+                                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-black text-[11px]">
+                                        +{feedback.addedPoints} pts
+                                    </span>
+                                    {feedback.streakBonus > 0 && (
+                                        <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 font-black text-[11px] inline-flex items-center gap-1">
+                                            <Flame size={11} /> +{feedback.streakBonus} streak
+                                        </span>
+                                    )}
+                                </div>
                             )}
                         </div>
-                    )}
-                </div>
+
+                        {feedback.explanation && (
+                            <p className="opacity-90 pl-6 leading-relaxed">
+                                {feedback.explanation}
+                            </p>
+                        )}
+                    </div>
+                )}
             </div>
         </div>
     );
