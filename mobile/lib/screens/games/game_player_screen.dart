@@ -499,12 +499,13 @@ class _GamePlayerScreenState extends ConsumerState<GamePlayerScreen> {
     final primaryBtnBg = isDark ? const Color(0xFF99D3BA) : const Color(0xFF003224);
     final primaryBtnFg = isDark ? const Color(0xFF003829) : Colors.white;
 
-    return Scaffold(
-      backgroundColor: surfaceBg,
-      body: SafeArea(
-        child: Column(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: surfaceBg,
+        body: Column(
           children: [
-            // Edge-to-Edge Stitch Forest-Teal Game Header
+            // Edge-to-Edge Stitch Forest-Teal Game Header (extends behind status bar)
             Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
@@ -514,9 +515,11 @@ class _GamePlayerScreenState extends ConsumerState<GamePlayerScreen> {
                   bottom: BorderSide(color: Color(0xFF003224), width: 1.2),
                 ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+              child: SafeArea(
+                bottom: false,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                   Row(
                     children: [
                       Material(
@@ -729,10 +732,16 @@ class _GamePlayerScreenState extends ConsumerState<GamePlayerScreen> {
                   ),
                 ],
               ),
+              ),
             ),
 
-            // Edge-to-Edge Filter Bar
-            Container(
+            Expanded(
+              child: SafeArea(
+                top: false,
+                child: Column(
+                  children: [
+                    // Edge-to-Edge Filter Bar
+                    Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
               decoration: BoxDecoration(
@@ -1046,6 +1055,10 @@ class _GamePlayerScreenState extends ConsumerState<GamePlayerScreen> {
                         ],
                       ),
                     ],
+                  ],
+                ),
+              ),
+            ),
                   ],
                 ),
               ),

@@ -605,7 +605,7 @@ export const GamePlayer = () => {
             <div
                 ref={playerContainerRef}
                 className={`min-h-screen flex flex-col bg-[#F8FAF6] dark:bg-[#111412] text-[#191C1B] dark:text-[#E1E3E0] overflow-x-clip ${
-                    isFullscreen ? 'fixed inset-0 z-50 overflow-y-auto' : 'pt-16'
+                    isFullscreen ? 'fixed inset-0 z-50 overflow-y-auto' : ''
                 }`}
             >
                 {/* Edge-to-Edge Top Game Header */}
