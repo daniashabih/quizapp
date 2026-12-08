@@ -20,7 +20,9 @@ import {
     Keyboard,
     Layers,
     ChevronDown,
-    BookOpen
+    BookOpen,
+    HelpCircle,
+    ArrowRight
 } from 'lucide-react';
 import { toast } from '../../services/notificationService';
 import { useAuth } from '../../context/AuthContext';
@@ -465,277 +467,540 @@ export const GamePlayer = () => {
         cleanSlug === 'csharp-missing-code' ||
         cleanSlug === 'missing-code-csharp';
 
-    return (
-        <div
-            ref={playerContainerRef}
-            className={`min-h-screen text-[var(--foreground)] flex flex-col relative overflow-x-clip ${
-                isMissingCodePage
-                    ? 'bg-[#F5FAF7] dark:bg-[var(--page-bg)]'
-                    : 'bg-[var(--page-bg)]'
-            } ${
-                isFullscreen ? 'fixed inset-0 z-50 p-4 sm:p-6 overflow-y-auto' : 'pt-20 pb-12 px-4 sm:px-6'
-            }`}
-        >
-            {isMissingCodePage && !isFullscreen && (
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-                    <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-400/12 blur-3xl dark:bg-emerald-500/10" />
-                    <div className="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-teal-300/15 blur-3xl dark:bg-teal-500/10" />
-                </div>
-            )}
-
-            <main className="max-w-4xl mx-auto w-full flex-1 flex flex-col relative z-10">
-                {/* Game Player Header */}
-                {isMissingCodePage ? (
-                    <header className="w-full bg-gradient-to-br from-[#193D35] via-[#13332C] to-[#0D2520] text-white border border-emerald-400/20 rounded-3xl p-4 sm:p-6 mb-4 shadow-xl shadow-emerald-950/15 relative overflow-hidden">
-                        <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-emerald-400/15 blur-2xl" />
-                        <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                            {/* Left: Back link, Brand Mark, Title, Description */}
-                            <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 min-w-0 flex-1">
-                                <div className="flex items-center gap-3 shrink-0">
-                                    <Link
-                                        to="/games"
-                                        className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all flex items-center gap-1.5 text-xs font-bold whitespace-nowrap"
-                                        title="Back to Games Hub"
-                                    >
-                                        <ArrowLeft size={15} className="shrink-0" />
-                                        <span>All Games</span>
-                                    </Link>
-                                    <BrandLogo
-                                        variant="mark"
-                                        size="lg"
-                                        className="bg-white/95 dark:bg-white/95 border-white/30 shadow-md"
-                                    />
-                                </div>
-
-                                <div className="min-w-0 flex-1">
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <h1 className="text-xl sm:text-2xl font-display font-black tracking-tight text-white truncate">
-                                            {activeGame.title}
-                                        </h1>
-                                        <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/35">
-                                            {activeGame.badge || 'Featured'}
-                                        </span>
-                                    </div>
-                                    <p className="text-xs text-emerald-100/85 mt-1 line-clamp-2 leading-relaxed">
-                                        {activeGame.description || `${activeGame.category} • Interactive Coding Challenge • ${selectedDifficulty || activeGame.difficulty || 'All Levels'}`}
-                                    </p>
+    const missingCodeSidebarExtras = isMissingCodePage && !isFullscreen ? (
+        <div className="flex flex-col gap-4">
+            {/* Collapsible Practice Guide & Quick Answers */}
+            {(() => {
+                const faqs = getGameFaqs(activeGame);
+                if (!Array.isArray(faqs) || faqs.length === 0) return null;
+                return (
+                    <details className="rounded-xl bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] group overflow-hidden">
+                        <summary className="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer list-none select-none">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                                <HelpCircle size={20} className="text-[#003224] dark:text-[#99D3BA] shrink-0" aria-hidden="true" />
+                                <div className="flex flex-col min-w-0">
+                                    <span className="text-sm font-bold text-[#191C1B] dark:text-[#E1E3E0]">
+                                        Practice Guide &amp; Quick Answers
+                                    </span>
+                                    <span className="text-xs text-[#404944] dark:text-[#C0C9C3]">
+                                        How syntax recall and verification work
+                                    </span>
                                 </div>
                             </div>
+                            <ChevronDown size={18} className="text-[#404944] dark:text-[#C0C9C3] shrink-0 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+                        </summary>
 
-                            {/* Right: Score Panels & Controls HUD */}
-                            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-3 shrink-0">
-                                <div className="flex items-center gap-2 shrink-0">
-                                    <div className="text-center px-3.5 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs min-w-[74px]">
-                                        <span className="text-[9px] uppercase tracking-wider font-bold text-emerald-200/80 block leading-tight">Score</span>
-                                        <span className="text-base sm:text-lg font-mono font-black text-emerald-300 leading-tight">{currentScore}</span>
+                        <div className="px-5 pb-5 pt-3 border-t border-[#C0C9C3] dark:border-[#404944] flex flex-col gap-3">
+                            <div className="flex flex-col gap-2">
+                                {faqs.map((item) => (
+                                    <div key={item.question} className="p-3.5 rounded-lg bg-[#F2F4F1] dark:bg-[#1D201F] flex flex-col gap-1">
+                                        <h3 className="text-xs sm:text-[13px] font-bold text-[#191C1B] dark:text-[#E1E3E0]">
+                                            {item.question}
+                                        </h3>
+                                        <p className="text-xs text-[#404944] dark:text-[#C0C9C3] leading-relaxed">
+                                            {item.answer}
+                                        </p>
                                     </div>
-                                    <div className="text-center px-3.5 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs min-w-[74px]">
-                                        <span className="text-[9px] uppercase tracking-wider font-bold text-amber-200/80 block leading-tight">Best</span>
-                                        <span className="text-base sm:text-lg font-mono font-black text-amber-300 leading-tight">{personalBest}</span>
-                                    </div>
-                                </div>
-
-                                <div className="flex items-center gap-1.5 shrink-0">
-                                    <button
-                                        type="button"
-                                        onClick={() => setIsPaused(!isPaused)}
-                                        className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
-                                        title={isPaused ? 'Resume Game' : 'Pause Game'}
-                                        aria-label={isPaused ? 'Resume Game' : 'Pause Game'}
-                                    >
-                                        {isPaused ? <Play size={16} className="text-emerald-300 fill-emerald-300" /> : <Pause size={16} />}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={handleRestart}
-                                        className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
-                                        title="Restart Game"
-                                        aria-label="Restart Game"
-                                    >
-                                        <RotateCcw size={16} />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setShowInstructions(true)}
-                                        className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
-                                        title="Instructions & Rules"
-                                        aria-label="Game Instructions"
-                                    >
-                                        <Info size={16} />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={handleToggleSound}
-                                        className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
-                                            isMuted
-                                                ? 'bg-amber-400/20 text-amber-200 border-amber-300/40'
-                                                : 'bg-white/10 hover:bg-white/20 border-white/15 text-white'
-                                        }`}
-                                        title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
-                                        aria-label={isMuted ? 'Unmute Sound' : 'Mute Sound'}
-                                    >
-                                        {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={handleToggleFavorite}
-                                        className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
-                                            isFavorite
-                                                ? 'bg-rose-500/25 text-rose-200 border-rose-300/40'
-                                                : 'bg-white/10 hover:bg-white/20 border-white/15 text-white hover:text-rose-200'
-                                        }`}
-                                        title={isFavorite ? 'Favorited' : 'Add to favorites'}
-                                        aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-                                    >
-                                        <Heart size={16} className={isFavorite ? 'fill-rose-400 text-rose-400' : ''} />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={toggleFullscreen}
-                                        className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white hidden sm:flex items-center justify-center transition-colors cursor-pointer"
-                                        title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
-                                        aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
-                                    >
-                                        {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-                                    </button>
-                                </div>
+                                ))}
                             </div>
+
+                            <Link
+                                to="/questions"
+                                className="inline-flex items-center gap-1 text-xs font-bold text-[#003224] dark:text-[#99D3BA] hover:underline self-start"
+                            >
+                                <span>Browse Programming Q&amp;A</span>
+                                <ArrowRight size={13} aria-hidden="true" />
+                            </Link>
                         </div>
-                    </header>
-                ) : (
-                    <header className="w-full flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-3 sm:p-4 mb-3.5 shadow-sm">
-                        {/* Left: Exit & Title */}
-                        <div className="flex min-w-0 flex-1 items-center gap-3">
+                    </details>
+                );
+            })()}
+
+            {/* Related Tracks */}
+            <aside aria-label="Related Practice & Guides" className="flex flex-wrap items-center gap-2 pt-1">
+                <span className="text-xs font-semibold text-[#404944] dark:text-[#C0C9C3] mr-1">Related Tracks</span>
+                {(() => {
+                    const selectedTechObj = supportedTechs.find(t => t.slug === selectedTechnology);
+                    const guide = resolveGameTechnologyGuide(selectedTechnology, selectedTechObj?.name);
+                    return (
+                        <>
+                            <Link
+                                to={guide.to}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#191C1B] text-[#191C1B] dark:text-[#E1E3E0] border border-[#C0C9C3] dark:border-[#404944] hover:bg-[#F2F4F1] dark:hover:bg-[#282B29] text-xs font-semibold transition-colors"
+                            >
+                                {selectedTechnology && selectedTechnology !== 'all' ? (
+                                    <TechIcon slug={selectedTechnology} className="w-3.5 h-3.5" />
+                                ) : (
+                                    <Layers size={14} className="text-[#003224] dark:text-[#99D3BA]" />
+                                )}
+                                <span>{guide.label}</span>
+                            </Link>
+                            {guide.blogTo !== '/blog' && (
+                                <Link
+                                    to={guide.blogTo}
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#191C1B] text-[#191C1B] dark:text-[#E1E3E0] border border-[#C0C9C3] dark:border-[#404944] hover:bg-[#F2F4F1] dark:hover:bg-[#282B29] text-xs font-semibold transition-colors"
+                                >
+                                    <BookOpen size={14} className="text-[#003224] dark:text-[#99D3BA]" />
+                                    <span>Read: {guide.blogLabel}</span>
+                                </Link>
+                            )}
+                        </>
+                    );
+                })()}
+                <Link
+                    to="/blog"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#191C1B] text-[#191C1B] dark:text-[#E1E3E0] border border-[#C0C9C3] dark:border-[#404944] hover:bg-[#F2F4F1] dark:hover:bg-[#282B29] text-xs font-semibold transition-colors"
+                >
+                    <BookOpen size={14} className="text-[#003224] dark:text-[#99D3BA]" />
+                    <span>Developer Tutorials</span>
+                </Link>
+                <Link
+                    to="/leaderboard"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#191C1B] text-[#191C1B] dark:text-[#E1E3E0] border border-[#C0C9C3] dark:border-[#404944] hover:bg-[#F2F4F1] dark:hover:bg-[#282B29] text-xs font-semibold transition-colors"
+                >
+                    <Trophy size={14} className="text-[#003224] dark:text-[#99D3BA]" />
+                    <span>Global Leaderboard</span>
+                </Link>
+            </aside>
+        </div>
+    ) : null;
+
+    // Render active game engine with optional workspace mode for Missing Code
+    const renderWorkspaceEngine = () => {
+        const engineProps = {
+            key: `${playKey}_${selectedTechnology}_${selectedDifficulty}`,
+            technology: selectedTechnology,
+            difficulty: selectedDifficulty,
+            onGameOver: handleGameOver,
+            onScoreUpdate: handleScoreUpdate,
+            isPaused,
+            isMuted
+        };
+
+        if (isMissingCodePage) {
+            if (selectedTechnology === 'csharp' || slug === 'csharp-missing-code') {
+                return (
+                    <CompleteTheCodeEngine
+                        {...engineProps}
+                        hideDifficultyFilter
+                        workspaceMode
+                        sidebarExtras={missingCodeSidebarExtras}
+                    />
+                );
+            }
+            return (
+                <MissingCodeEngine
+                    {...engineProps}
+                    workspaceMode
+                    sidebarExtras={missingCodeSidebarExtras}
+                />
+            );
+        }
+
+        return renderEngine();
+    };
+
+    if (isMissingCodePage) {
+        return (
+            <div
+                ref={playerContainerRef}
+                className={`min-h-screen flex flex-col bg-[#F8FAF6] dark:bg-[#111412] text-[#191C1B] dark:text-[#E1E3E0] overflow-x-clip ${
+                    isFullscreen ? 'fixed inset-0 z-50 overflow-y-auto' : 'pt-16'
+                }`}
+            >
+                {/* Edge-to-Edge Top Game Header */}
+                <header className="bg-[#0C4A38] text-[#C2FDE4] border-b border-[#003224]">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+                        <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                             <Link
                                 to="/games"
-                                className="px-3 py-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground)] transition-colors flex items-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#003224] text-white hover:bg-[#15503E] transition-colors shrink-0 text-xs font-semibold"
                                 title="Back to Games Hub"
                             >
                                 <ArrowLeft size={15} className="shrink-0" />
-                                <span className="hidden sm:inline">All Games</span>
+                                <span>All Games</span>
                             </Link>
-                            <div className="min-w-0 flex-1">
-                                <div className="flex items-center gap-2 min-w-0">
-                                    <h1 className="text-base sm:text-lg font-black tracking-tight text-[var(--foreground)] truncate">
-                                        {activeGame.title}
-                                    </h1>
-                                    {activeGame.badge && (
-                                        <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-                                            {activeGame.badge}
+
+                            <div className="flex items-center gap-3 min-w-0">
+                                <BrandLogo
+                                    variant="mark"
+                                    size="md"
+                                    className="bg-white dark:bg-white border-none rounded-md shadow-xs"
+                                />
+                                <div className="flex flex-col min-w-0">
+                                    <div className="flex items-center gap-2">
+                                        <h1 className="text-lg sm:text-xl font-display font-bold text-white whitespace-nowrap truncate">
+                                            {activeGame.title}
+                                        </h1>
+                                        <span className="px-2 py-0.5 rounded-full bg-[#99D3BA] text-[#002116] text-[11px] font-bold shrink-0">
+                                            {activeGame.badge || 'Featured'}
                                         </span>
-                                    )}
+                                    </div>
+                                    <p className="text-xs text-[#C2FDE4] truncate">
+                                        {activeGame.description || 'Fill in missing keywords, expressions, and syntax tokens to complete defective code.'}
+                                    </p>
                                 </div>
-                                <p className="text-[11px] text-[var(--foreground-muted)] hidden sm:flex items-center gap-1.5 mt-0.5 truncate">
-                                    {isTyping ? <Keyboard size={12} className="shrink-0 text-emerald-600 dark:text-emerald-400" /> : <Code2 size={12} className="shrink-0 text-emerald-600 dark:text-emerald-400" />}
-                                    <span>{activeGame.category}</span>
-                                    <span aria-hidden="true">&bull;</span>
-                                    <span>{activeGame.category === 'Typing Games' ? 'Developer Typing Practice' : 'Interactive Coding Challenge'}</span>
-                                    <span aria-hidden="true">&bull;</span>
-                                    <span className="font-semibold text-[var(--foreground-secondary)]">{selectedDifficulty || activeGame.difficulty || 'All Levels'}</span>
-                                </p>
                             </div>
                         </div>
 
-                        {/* Middle: Scores */}
-                        <div className="ml-auto flex items-center gap-2 shrink-0">
-                            <div className="text-center px-3 py-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] min-w-[60px]">
-                                <span className="text-[9px] uppercase font-bold text-[var(--foreground-muted)] block leading-tight">Score</span>
-                                <span className="text-sm sm:text-base font-mono font-black text-emerald-600 dark:text-emerald-400 leading-tight">{currentScore}</span>
+                        <div className="flex flex-wrap items-center gap-3 shrink-0 ml-auto">
+                            <div className="flex items-center gap-2">
+                                <div className="px-3 py-1 rounded-lg bg-[#003224] flex items-center gap-2">
+                                    <span className="text-[11px] font-semibold tracking-wider text-[#C2FDE4]">SCORE</span>
+                                    <span className="font-mono text-sm font-bold text-[#99D3BA] tabular-nums">{currentScore}</span>
+                                </div>
+                                <div className="px-3 py-1 rounded-lg bg-[#003224] flex items-center gap-2">
+                                    <span className="text-[11px] font-semibold tracking-wider text-[#C2FDE4]">BEST</span>
+                                    <span className="font-mono text-sm font-bold text-[#F4C983] tabular-nums">{personalBest}</span>
+                                </div>
                             </div>
-                            <div className="text-center px-3 py-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] min-w-[60px]">
-                                <span className="text-[9px] uppercase font-bold text-[var(--foreground-muted)] block leading-tight">Best</span>
-                                <span className="text-sm sm:text-base font-mono font-black text-amber-600 dark:text-amber-400 leading-tight">{personalBest}</span>
+
+                            <div className="flex items-center gap-1.5">
+                                <button
+                                    type="button"
+                                    onClick={() => setIsPaused(!isPaused)}
+                                    aria-label={isPaused ? 'Resume Game' : 'Pause Game'}
+                                    title={isPaused ? 'Resume Game' : 'Pause Game'}
+                                    className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#003224] text-[#C2FDE4] hover:bg-[#15503E] transition-colors cursor-pointer"
+                                >
+                                    {isPaused ? <Play size={15} className="text-[#99D3BA] fill-[#99D3BA]" /> : <Pause size={15} />}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={handleRestart}
+                                    aria-label="Restart Game"
+                                    title="Restart Game"
+                                    className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#003224] text-[#C2FDE4] hover:bg-[#15503E] transition-colors cursor-pointer"
+                                >
+                                    <RotateCcw size={15} />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setShowInstructions(true)}
+                                    aria-label="Game Instructions"
+                                    title="Instructions & Rules"
+                                    className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#003224] text-[#C2FDE4] hover:bg-[#15503E] transition-colors cursor-pointer"
+                                >
+                                    <Info size={15} />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={handleToggleSound}
+                                    aria-label={isMuted ? 'Unmute Sound' : 'Mute Sound'}
+                                    title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
+                                    className={`inline-flex items-center justify-center w-8 h-8 rounded-full transition-colors cursor-pointer ${
+                                        isMuted
+                                            ? 'bg-amber-400/20 text-[#F4C983]'
+                                            : 'bg-[#003224] text-[#C2FDE4] hover:bg-[#15503E]'
+                                    }`}
+                                >
+                                    {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={handleToggleFavorite}
+                                    aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                                    title={isFavorite ? 'Favorited' : 'Add to favorites'}
+                                    className={`inline-flex items-center justify-center w-8 h-8 rounded-full transition-colors cursor-pointer ${
+                                        isFavorite
+                                            ? 'bg-[#65322C] text-[#FFB4AA]'
+                                            : 'bg-[#003224] text-[#C2FDE4] hover:bg-[#15503E]'
+                                    }`}
+                                >
+                                    <Heart size={15} className={isFavorite ? 'fill-[#FFB4AA]' : ''} />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={toggleFullscreen}
+                                    aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+                                    title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+                                    className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#003224] text-[#C2FDE4] hover:bg-[#15503E] transition-colors cursor-pointer"
+                                >
+                                    {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+                                </button>
                             </div>
                         </div>
+                    </div>
+                </header>
 
-                        {/* Right: Controls HUD */}
-                        <div className="flex w-full lg:w-auto items-center justify-end gap-1.5 shrink-0">
-                            {/* Pause / Resume */}
-                            <button
-                                onClick={() => setIsPaused(!isPaused)}
-                                className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
-                                title={isPaused ? "Resume Game" : "Pause Game"}
+                {/* Edge-to-Edge Technology & Difficulty Filter Bar */}
+                <nav aria-label="Challenge filters" className="bg-white dark:bg-[#191C1B] border-b border-[#C0C9C3] dark:border-[#404944]">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-3">
+                            <div className="flex items-center gap-1.5 text-[#404944] dark:text-[#C0C9C3]">
+                                <Layers size={16} aria-hidden="true" />
+                                <label htmlFor="workspace-tech-select" className="text-xs font-semibold">Technology</label>
+                            </div>
+                            <select
+                                id="workspace-tech-select"
+                                value={selectedTechnology}
+                                onChange={(e) => handleTechChange(e.target.value)}
+                                className="px-3 py-1.5 rounded-lg bg-[#F2F4F1] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944] text-xs font-semibold text-[#191C1B] dark:text-[#E1E3E0] focus:outline-none focus:ring-2 focus:ring-[#003224] dark:focus:ring-[#99D3BA] cursor-pointer"
                             >
-                                {isPaused ? <Play size={16} className="text-emerald-500 fill-emerald-500" /> : <Pause size={16} />}
-                            </button>
+                                <option value="all">All Technologies</option>
+                                {supportedTechs.map(t => (
+                                    <option key={t.slug} value={t.slug}>
+                                        {t.name}
+                                    </option>
+                                ))}
+                            </select>
+                            {selectedTechnology !== 'all' && (
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D0E8DC] dark:bg-[#364B42] text-[#152B22] dark:text-[#D0E8DC] font-mono text-xs font-semibold">
+                                    <TechIcon slug={selectedTechnology} className="w-3.5 h-3.5" />
+                                    {supportedTechs.find(t => t.slug === selectedTechnology)?.name || selectedTechnology}
+                                </span>
+                            )}
+                        </div>
 
-                            {/* Restart */}
-                            <button
-                                onClick={handleRestart}
-                                className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
-                                title="Restart Game"
-                            >
-                                <RotateCcw size={16} />
-                            </button>
+                        <div className="flex max-w-full flex-wrap items-center gap-2" role="group" aria-label="Difficulty filter">
+                            <span className="text-xs font-semibold text-[#404944] dark:text-[#C0C9C3] mr-1">Difficulty</span>
+                            {['All Levels', 'Beginner', 'Intermediate', 'Advanced'].map(diff => (
+                                <button
+                                    key={diff}
+                                    type="button"
+                                    onClick={() => handleDifficultyChange(diff)}
+                                    aria-pressed={selectedDifficulty === diff}
+                                    className={`inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                                        selectedDifficulty === diff
+                                            ? 'bg-[#003224] text-white dark:bg-[#99D3BA] dark:text-[#003829]'
+                                            : 'bg-white dark:bg-[#191C1B] text-[#404944] dark:text-[#C0C9C3] border border-[#C0C9C3] dark:border-[#404944] hover:bg-[#F2F4F1] dark:hover:bg-[#282B29]'
+                                    }`}
+                                >
+                                    {diff}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                </nav>
 
-                            {/* Instructions */}
+                {/* Main Split-Pane Workspace */}
+                <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col">
+                    {isPaused && (
+                        <div className="mb-5 p-3.5 rounded-xl bg-amber-500/12 border border-amber-500/30 text-amber-800 dark:text-[#F4C983] text-xs flex items-center justify-between">
+                            <span>⏸️ <strong>Game Paused:</strong> Take a breath! Click Resume to continue.</span>
                             <button
-                                onClick={() => setShowInstructions(true)}
-                                className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
-                                title="Instructions & Rules"
+                                type="button"
+                                onClick={() => setIsPaused(false)}
+                                className="px-3 py-1 rounded-lg bg-[#003224] text-white dark:bg-[#99D3BA] dark:text-[#003829] font-bold cursor-pointer"
                             >
-                                <Info size={16} />
-                            </button>
-
-                            {/* Sound Toggle */}
-                            <button
-                                onClick={handleToggleSound}
-                                className={`p-2 rounded-xl transition-colors cursor-pointer ${
-                                    isMuted
-                                        ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
-                                        : 'bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
-                                }`}
-                                title={isMuted ? "Unmute Sound" : "Mute Sound"}
-                            >
-                                {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-                            </button>
-
-                            {/* Favorite */}
-                            <button
-                                onClick={handleToggleFavorite}
-                                className={`p-2 rounded-xl transition-colors cursor-pointer ${
-                                    isFavorite
-                                        ? 'bg-rose-500/20 text-rose-500 border border-rose-500/30'
-                                        : 'bg-[var(--muted-bg)] text-[var(--foreground-muted)] hover:text-rose-500'
-                                }`}
-                                title={isFavorite ? "Favorited" : "Add to favorites"}
-                            >
-                                <Heart size={16} className={isFavorite ? "fill-rose-500" : ""} />
-                            </button>
-
-                            {/* Fullscreen */}
-                            <button
-                                onClick={toggleFullscreen}
-                                className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer hidden sm:block"
-                                title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
-                            >
-                                {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+                                Resume
                             </button>
                         </div>
-                    </header>
+                    )}
+
+                    <section aria-label="Interactive Game Workspace" className="w-full flex-1">
+                        <Suspense fallback={<div className="py-16 text-center text-xs font-semibold text-[#404944] dark:text-[#C0C9C3]">Loading workspace...</div>}>
+                            {renderWorkspaceEngine()}
+                        </Suspense>
+                    </section>
+                </main>
+
+                {/* Shared Modals rendered below */}
+                {showInstructions && (
+                    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+                        <div className="bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] rounded-2xl p-6 max-w-md w-full shadow-2xl">
+                            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#C0C9C3] dark:border-[#404944]">
+                                <h2 className="text-base font-black flex items-center gap-2 text-[#191C1B] dark:text-[#E1E3E0]">
+                                    <Info size={18} className="text-[#003224] dark:text-[#99D3BA]" /> How to Play: {activeGame.title}
+                                </h2>
+                                <button
+                                    onClick={() => setShowInstructions(false)}
+                                    className="p-1 rounded-xl hover:bg-[#F2F4F1] dark:hover:bg-[#282B29] text-[#404944] dark:text-[#C0C9C3] transition-colors cursor-pointer"
+                                >
+                                    <X size={18} />
+                                </button>
+                            </div>
+                            <div className="space-y-4 text-xs text-[#404944] dark:text-[#C0C9C3] leading-relaxed">
+                                <div>
+                                    <h3 className="font-bold text-[#191C1B] dark:text-[#E1E3E0] mb-1">Overview:</h3>
+                                    <p>{activeGame.description}</p>
+                                </div>
+                                <div>
+                                    <h3 className="font-bold text-[#191C1B] dark:text-[#E1E3E0] mb-1">Instructions:</h3>
+                                    <p>{activeGame.instructions}</p>
+                                </div>
+                                <div className="p-3 rounded-xl bg-[#F2F4F1] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944]">
+                                    <span className="font-bold text-[#191C1B] dark:text-[#E1E3E0] block mb-1">Category &amp; Difficulty:</span>
+                                    <p>{activeGame.category} &bull; {activeGame.difficulty || 'All Levels'}</p>
+                                </div>
+                            </div>
+                            <div className="pt-5 mt-4 border-t border-[#C0C9C3] dark:border-[#404944] flex justify-end">
+                                <button
+                                    onClick={() => setShowInstructions(false)}
+                                    className="px-5 py-2.5 rounded-lg bg-[#003224] hover:bg-[#0C4A38] text-white dark:bg-[#99D3BA] dark:text-[#003829] text-xs font-bold cursor-pointer transition-colors"
+                                >
+                                    Got it, Let's Play!
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 )}
 
+                {gameOverModal && (
+                    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+                        <div className="bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] rounded-2xl p-6 sm:p-8 max-w-md w-full text-center shadow-2xl">
+                            <div className={`w-16 h-16 rounded-2xl mx-auto flex items-center justify-center mb-4 ${
+                                gameOverModal.isNewHighScore
+                                    ? 'bg-[#F4C983]/25 text-[#8C5E00] dark:text-[#F4C983] border border-[#F4C983]/50'
+                                    : 'bg-[#D0E8DC] text-[#003224] border border-[#99D3BA]'
+                            }`}>
+                                {gameOverModal.isNewHighScore ? <Trophy size={32} /> : <Sparkles size={32} />}
+                            </div>
+                            <h2 className="text-2xl font-display font-bold text-[#191C1B] dark:text-[#E1E3E0] mb-1">
+                                {gameOverModal.isNewHighScore ? 'New High Score!' : 'Challenge Complete!'}
+                            </h2>
+                            <p className="text-xs text-[#404944] dark:text-[#C0C9C3] mb-6">
+                                {gameOverModal.isGuest
+                                    ? 'Sign in to save your scores permanently to the global leaderboard.'
+                                    : 'Score verified and synced to your Hangbug profile!'}
+                            </p>
+                            <div className="grid grid-cols-2 gap-3 mb-6">
+                                <div className="p-3.5 rounded-xl bg-[#F2F4F1] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944]">
+                                    <span className="text-[10px] uppercase font-bold text-[#404944] dark:text-[#C0C9C3] block mb-1">Final Score</span>
+                                    <span className="text-2xl font-mono font-black text-[#003224] dark:text-[#99D3BA]">{gameOverModal.score}</span>
+                                </div>
+                                <div className="p-3.5 rounded-xl bg-[#F2F4F1] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944]">
+                                    <span className="text-[10px] uppercase font-bold text-[#404944] dark:text-[#C0C9C3] block mb-1">Accuracy</span>
+                                    <span className="text-2xl font-mono font-black text-[#191C1B] dark:text-[#E1E3E0]">{gameOverModal.accuracy || 100}%</span>
+                                </div>
+                            </div>
+                            <div className="flex flex-col sm:flex-row gap-3">
+                                <button
+                                    onClick={handleRestart}
+                                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-[#003224] hover:bg-[#0C4A38] text-white dark:bg-[#99D3BA] dark:text-[#003829] text-xs font-bold transition-colors cursor-pointer"
+                                >
+                                    <RotateCcw size={15} /> Play Again
+                                </button>
+                                <button
+                                    onClick={() => navigate('/games')}
+                                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-[#F2F4F1] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944] text-xs font-bold cursor-pointer"
+                                >
+                                    All Games
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
+        );
+    }
+
+    return (
+        <div
+            ref={playerContainerRef}
+            className={`min-h-screen bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col ${
+                isFullscreen ? 'fixed inset-0 z-50 p-4 sm:p-6 overflow-y-auto' : 'pt-20 pb-12 px-4 sm:px-6'
+            }`}
+        >
+            <main className="max-w-4xl mx-auto w-full flex-1 flex flex-col">
+                {/* Game Player Header */}
+                <header className="w-full flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-3 sm:p-4 mb-3.5 shadow-sm">
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                        <Link
+                            to="/games"
+                            className="px-3 py-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground)] transition-colors flex items-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0"
+                            title="Back to Games Hub"
+                        >
+                            <ArrowLeft size={15} className="shrink-0" />
+                            <span className="hidden sm:inline">All Games</span>
+                        </Link>
+                        <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2 min-w-0">
+                                <h1 className="text-base sm:text-lg font-black tracking-tight text-[var(--foreground)] truncate">
+                                    {activeGame.title}
+                                </h1>
+                                {activeGame.badge && (
+                                    <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                                        {activeGame.badge}
+                                    </span>
+                                )}
+                            </div>
+                            <p className="text-[11px] text-[var(--foreground-muted)] hidden sm:flex items-center gap-1.5 mt-0.5 truncate">
+                                {isTyping ? <Keyboard size={12} className="shrink-0 text-emerald-600 dark:text-emerald-400" /> : <Code2 size={12} className="shrink-0 text-emerald-600 dark:text-emerald-400" />}
+                                <span>{activeGame.category}</span>
+                                <span aria-hidden="true">&bull;</span>
+                                <span>{activeGame.category === 'Typing Games' ? 'Developer Typing Practice' : 'Interactive Coding Challenge'}</span>
+                                <span aria-hidden="true">&bull;</span>
+                                <span className="font-semibold text-[var(--foreground-secondary)]">{selectedDifficulty || activeGame.difficulty || 'All Levels'}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="ml-auto flex items-center gap-2 shrink-0">
+                        <div className="text-center px-3 py-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] min-w-[60px]">
+                            <span className="text-[9px] uppercase font-bold text-[var(--foreground-muted)] block leading-tight">Score</span>
+                            <span className="text-sm sm:text-base font-mono font-black text-emerald-600 dark:text-emerald-400 leading-tight">{currentScore}</span>
+                        </div>
+                        <div className="text-center px-3 py-1 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] min-w-[60px]">
+                            <span className="text-[9px] uppercase font-bold text-[var(--foreground-muted)] block leading-tight">Best</span>
+                            <span className="text-sm sm:text-base font-mono font-black text-amber-600 dark:text-amber-400 leading-tight">{personalBest}</span>
+                        </div>
+                    </div>
+
+                    <div className="flex w-full lg:w-auto items-center justify-end gap-1.5 shrink-0">
+                        <button
+                            onClick={() => setIsPaused(!isPaused)}
+                            className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+                            title={isPaused ? "Resume Game" : "Pause Game"}
+                        >
+                            {isPaused ? <Play size={16} className="text-emerald-500 fill-emerald-500" /> : <Pause size={16} />}
+                        </button>
+                        <button
+                            onClick={handleRestart}
+                            className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+                            title="Restart Game"
+                        >
+                            <RotateCcw size={16} />
+                        </button>
+                        <button
+                            onClick={() => setShowInstructions(true)}
+                            className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+                            title="Instructions & Rules"
+                        >
+                            <Info size={16} />
+                        </button>
+                        <button
+                            onClick={handleToggleSound}
+                            className={`p-2 rounded-xl transition-colors cursor-pointer ${
+                                isMuted
+                                    ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
+                                    : 'bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
+                            }`}
+                            title={isMuted ? "Unmute Sound" : "Mute Sound"}
+                        >
+                            {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+                        </button>
+                        <button
+                            onClick={handleToggleFavorite}
+                            className={`p-2 rounded-xl transition-colors cursor-pointer ${
+                                isFavorite
+                                    ? 'bg-rose-500/20 text-rose-500 border border-rose-500/30'
+                                    : 'bg-[var(--muted-bg)] text-[var(--foreground-muted)] hover:text-rose-500'
+                            }`}
+                            title={isFavorite ? "Favorited" : "Add to favorites"}
+                        >
+                            <Heart size={16} className={isFavorite ? "fill-rose-500" : ""} />
+                        </button>
+                        <button
+                            onClick={toggleFullscreen}
+                            className="p-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-border)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer hidden sm:block"
+                            title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+                        >
+                            {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+                        </button>
+                    </div>
+                </header>
+
                 {/* Technology & Difficulty Selector Bar */}
-                <div
-                    className={`w-full flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 mb-5 ${
-                        isMissingCodePage
-                            ? 'bg-white dark:bg-[var(--card-bg)] border border-emerald-950/10 dark:border-[var(--card-border)] shadow-sm'
-                            : 'bg-[var(--card-bg)] border border-[var(--card-border)] px-3.5 py-2.5 mb-4 shadow-xs'
-                    }`}
-                >
-                    {/* Technology Selector */}
-                    <div className="flex flex-wrap items-center gap-2">
+                <div className="w-full flex flex-wrap items-center justify-between gap-3 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl px-3.5 py-2.5 mb-4 shadow-xs">
+                    <div className="flex items-center gap-2">
                         <span className="text-[11px] font-bold text-[var(--foreground-muted)] flex items-center gap-1.5 whitespace-nowrap">
-                            <Layers size={13} className="text-[#193D35] dark:text-emerald-400" /> Technology
+                            <Layers size={13} className="text-emerald-600 dark:text-emerald-400" /> Technology
                         </span>
                         <select
                             value={selectedTechnology}
                             onChange={(e) => handleTechChange(e.target.value)}
-                            className={`text-xs font-bold px-3 py-1.5 rounded-xl border text-[var(--foreground)] focus:outline-hidden focus:border-emerald-600 cursor-pointer ${
-                                isMissingCodePage
-                                    ? 'bg-[#F4FAF7] dark:bg-[var(--muted-bg)] border-emerald-950/10 dark:border-[var(--card-border)]'
-                                    : 'bg-[var(--muted-bg)] border-[var(--card-border)]'
-                            }`}
+                            className="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] text-[var(--foreground)] focus:outline-hidden focus:border-emerald-500 cursor-pointer"
                         >
                             <option value="all">All Technologies</option>
                             {supportedTechs.map(t => (
@@ -752,18 +1017,15 @@ export const GamePlayer = () => {
                         )}
                     </div>
 
-                    {/* Difficulty Selector: Beginner, Intermediate, Advanced */}
                     <div className="flex max-w-full flex-wrap items-center gap-1.5">
                         <span className="text-[11px] font-bold text-[var(--foreground-muted)] mr-1">Difficulty</span>
                         {['All Levels', 'Beginner', 'Intermediate', 'Advanced'].map(diff => (
                             <button
                                 key={diff}
                                 onClick={() => handleDifficultyChange(diff)}
-                                className={`px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
+                                className={`px-3 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
                                     selectedDifficulty === diff
                                         ? 'bg-[#193D35] dark:bg-emerald-500 text-white dark:text-stone-950 shadow-xs'
-                                        : isMissingCodePage
-                                        ? 'bg-[#F4FAF7] dark:bg-[var(--muted-bg)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:bg-emerald-950/5'
                                         : 'bg-[var(--muted-bg)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
                                 }`}
                             >
@@ -796,14 +1058,7 @@ export const GamePlayer = () => {
 
                 {/* Contextual Links: Bridge Game with Tech Tracks & Guides */}
                 {!isFullscreen && (
-                    <aside
-                        aria-label="Related Practice & Guides"
-                        className={
-                            isMissingCodePage
-                                ? 'w-full mt-6 px-4 py-3 rounded-2xl bg-white dark:bg-[var(--card-bg)] border border-emerald-950/10 dark:border-[var(--card-border)] shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs'
-                                : 'w-full mt-6 pt-5 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-3 text-xs'
-                        }
-                    >
+                    <aside aria-label="Related Practice & Guides" className="w-full mt-6 pt-5 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-3 text-xs">
                         <div className="flex flex-wrap items-center gap-2">
                             <span className="text-[var(--foreground-muted)] font-semibold">Related Tracks:</span>
                             {(() => {
@@ -813,30 +1068,17 @@ export const GamePlayer = () => {
                                     <>
                                         <Link
                                             to={guide.to}
-                                            className={`px-3 py-1.5 rounded-xl border font-bold text-[var(--foreground)] transition-all inline-flex items-center gap-1.5 ${
-                                                isMissingCodePage
-                                                    ? 'bg-[#F4FAF7] dark:bg-[var(--muted-bg)] border-emerald-900/10 dark:border-[var(--card-border)] hover:border-emerald-600/40 hover:-translate-y-0.5'
-                                                    : 'bg-[var(--card-bg)] border-[var(--card-border)] hover:border-emerald-500'
-                                            }`}
+                                            className="px-2.5 py-1 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-emerald-500 font-bold text-[var(--foreground)] transition-colors inline-flex items-center gap-1"
                                         >
-                                            {selectedTechnology && selectedTechnology !== 'all' ? (
-                                                <TechIcon slug={selectedTechnology} className="w-3.5 h-3.5" />
-                                            ) : (
-                                                <Layers size={13} className="text-[#193D35] dark:text-emerald-400" />
-                                            )}
+                                            {selectedTechnology && selectedTechnology !== 'all' && <TechIcon slug={selectedTechnology} className="w-3.5 h-3.5" />}
                                             <span>{guide.label}</span>
                                         </Link>
                                         {guide.blogTo !== '/blog' && (
                                             <Link
                                                 to={guide.blogTo}
-                                                className={`px-3 py-1.5 rounded-xl border font-semibold text-[var(--foreground)] transition-all inline-flex items-center gap-1.5 ${
-                                                    isMissingCodePage
-                                                        ? 'bg-[#F4FAF7] dark:bg-[var(--muted-bg)] border-emerald-900/10 dark:border-[var(--card-border)] hover:border-[#193D35]/40 hover:-translate-y-0.5'
-                                                        : 'bg-[var(--card-bg)] border-[var(--card-border)] hover:border-[#193D35]'
-                                                }`}
+                                                className="px-2.5 py-1 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] font-semibold text-[var(--foreground)] transition-colors"
                                             >
-                                                <BookOpen size={13} className="text-[#193D35] dark:text-emerald-400" />
-                                                <span>Read: {guide.blogLabel}</span>
+                                                Read: {guide.blogLabel}
                                             </Link>
                                         )}
                                     </>
@@ -844,23 +1086,14 @@ export const GamePlayer = () => {
                             })()}
                             <Link
                                 to="/blog"
-                                className={`px-3 py-1.5 rounded-xl border text-[var(--foreground)] font-semibold transition-all inline-flex items-center gap-1.5 ${
-                                    isMissingCodePage
-                                        ? 'bg-[#F4FAF7] dark:bg-[var(--muted-bg)] border-emerald-900/10 dark:border-[var(--card-border)] hover:border-emerald-600/40 hover:-translate-y-0.5'
-                                        : 'bg-[var(--card-bg)] border-[var(--card-border)] hover:border-emerald-500'
-                                }`}
+                                className="px-2.5 py-1 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-emerald-500 text-[var(--foreground)] font-semibold transition-colors"
                             >
-                                <BookOpen size={13} className="text-[#193D35] dark:text-emerald-400" />
-                                <span>Developer Tutorials</span>
+                                Developer Tutorials
                             </Link>
                         </div>
                         <Link
                             to="/leaderboard"
-                            className={`font-bold inline-flex items-center gap-1.5 transition-all ${
-                                isMissingCodePage
-                                    ? 'px-3 py-1.5 rounded-xl bg-[#ECF7F2] dark:bg-emerald-500/15 text-[#193D35] dark:text-emerald-300 border border-emerald-900/10 dark:border-emerald-500/25 hover:bg-[#DFEFE7]'
-                                    : 'text-emerald-500 dark:text-emerald-400 hover:underline'
-                            }`}
+                            className="text-emerald-500 dark:text-emerald-400 font-bold hover:underline inline-flex items-center gap-1"
                         >
                             <Trophy size={13} /> Global Leaderboard →
                         </Link>
@@ -874,7 +1107,6 @@ export const GamePlayer = () => {
                             title={`${activeGame.title} — Quick Answers & Practice Guide`}
                             faqs={getGameFaqs(activeGame)}
                             footerLink={{ label: 'Browse Programming Q&A', to: '/questions' }}
-                            variant={isMissingCodePage ? 'mint' : 'default'}
                         />
                     </div>
                 )}

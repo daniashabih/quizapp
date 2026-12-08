@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { HelpCircle, CheckCircle2, XCircle, ArrowRight, Sparkles, Loader2, Terminal } from 'lucide-react';
+import { HelpCircle, CheckCircle2, XCircle, ArrowRight, Loader2, Terminal, Check, RotateCcw } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import gameService from '../../../services/gameService';
 import TechIcon from '../components/TechIcon';
@@ -82,7 +82,7 @@ const EXTENSION_BY_LANG = {
     java: 'Main.java',
 };
 
-const CODE_TOKEN_REGEX = /(\/\/[^\n]*|#[^\n]*|--[^\n]*|`(?:\\.|[^`])*`|"(?:\\.|[^"])*"|'(?:\\.|[^'])*'|\b(?:async|await|function|const|let|var|return|import|from|export|default|for|in|if|else|elif|def|print|while|switch|case|break|class|public|private|protected|static|void|using|new|try|catch|finally|throw|true|false|null|undefined|SELECT|FROM|WHERE|GROUP|BY|HAVING|ORDER|ASC|DESC|LIMIT|JOIN|ON|AS|COUNT|SUM|AVG|INTO|VALUES|INSERT|UPDATE)\b|\b\d+(?:\.\d+)?\b)/g;
+const CODE_TOKEN_REGEX = /(\/\/[^\n]*|#[^\n]*|--[^\n]*|`(?:\\.|[^`])*`|"(?:\\.|[^"])*"|'(?:\\.|[^'])*'|\b(?:async|await|function|const|let|var|return|import|from|export|default|for|in|if|else|elif|def|print|while|switch|case|break|class|public|private|protected|static|void|using|new|try|catch|finally|throw|true|false|null|undefined|SELECT|FROM|WHERE|GROUP|BY|HAVING|ORDER|ASC|DESC|LIMIT|JOIN|ON|AS|COUNT|SUM|AVG|INTO|VALUES|INSERT|UPDATE)\b|\b(?:Promise|Array|Object|Console|string|int|bool)\b|\b\d+(?:\.\d+)?\b)/g;
 
 const KEYWORDS_SET = new Set([
     'async', 'await', 'function', 'const', 'let', 'var', 'return', 'import', 'from',
@@ -92,6 +92,10 @@ const KEYWORDS_SET = new Set([
     'null', 'undefined', 'SELECT', 'FROM', 'WHERE', 'GROUP', 'BY', 'HAVING', 'ORDER',
     'ASC', 'DESC', 'LIMIT', 'JOIN', 'ON', 'AS', 'COUNT', 'SUM', 'AVG', 'INTO', 'VALUES',
     'INSERT', 'UPDATE',
+]);
+
+const TYPES_SET = new Set([
+    'Promise', 'Array', 'Object', 'Console', 'string', 'int', 'bool',
 ]);
 
 function highlightCodeText(text, keyPrefix = 'tok') {
@@ -107,15 +111,17 @@ function highlightCodeText(text, keyPrefix = 'tok') {
             parts.push(text.slice(lastIndex, match.index));
         }
         const token = match[0];
-        let className = 'text-slate-100';
+        let className = 'text-[#E1E3E0]';
         if (token.startsWith('//') || token.startsWith('#') || token.startsWith('--')) {
-            className = 'text-emerald-300/60 italic';
+            className = 'text-[#7EB7A0] italic';
         } else if (token.startsWith('"') || token.startsWith("'") || token.startsWith('`')) {
-            className = 'text-amber-300';
+            className = 'text-[#F4C983]';
         } else if (KEYWORDS_SET.has(token)) {
-            className = 'text-violet-300 font-semibold';
+            className = 'text-[#99D3BA] font-semibold';
+        } else if (TYPES_SET.has(token)) {
+            className = 'text-[#8ECAE6]';
         } else if (/^\d/.test(token)) {
-            className = 'text-teal-300';
+            className = 'text-[#F4C983]';
         }
         parts.push(
             <span key={`${keyPrefix}_${partIdx++}`} className={className}>
@@ -131,7 +137,15 @@ function highlightCodeText(text, keyPrefix = 'tok') {
     return parts;
 }
 
-export const MissingCodeEngine = ({ onGameOver, onScoreUpdate, isPaused, technology, difficulty }) => {
+export const MissingCodeEngine = ({
+    onGameOver,
+    onScoreUpdate,
+    isPaused,
+    technology,
+    difficulty,
+    workspaceMode = false,
+    sidebarExtras = null
+}) => {
     const shouldReduceMotion = useReducedMotion();
     const [challenges, setChallenges] = useState(FALLBACK_MISSING_CODE_CHALLENGES);
     const [challengeIdx, setChallengeIdx] = useState(0);
@@ -233,6 +247,11 @@ export const MissingCodeEngine = ({ onGameOver, onScoreUpdate, isPaused, technol
         setSelectedOption(opt);
     };
 
+    const handleResetSelection = () => {
+        if (isSubmitted || isValidating) return;
+        setSelectedOption(null);
+    };
+
     const handleSubmit = async () => {
         if (!selectedOption || isSubmitted || isPaused || isValidating) return;
 
@@ -286,12 +305,14 @@ export const MissingCodeEngine = ({ onGameOver, onScoreUpdate, isPaused, technol
 
     if (loading) {
         return (
-            <div className="flex flex-col items-center justify-center p-14 bg-white dark:bg-[var(--card-bg)] border border-emerald-950/10 dark:border-[var(--card-border)] rounded-3xl shadow-xl max-w-3xl mx-auto w-full">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-3">
-                    <Loader2 size={26} className="animate-spin text-[#193D35] dark:text-emerald-400" />
+            <div className="flex flex-col items-center justify-center p-14 bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] rounded-2xl shadow-sm w-full">
+                <div className="w-12 h-12 rounded-xl bg-[#D0E8DC] dark:bg-[#15503E] flex items-center justify-center mb-3">
+                    <Loader2 size={24} className="animate-spin text-[#003224] dark:text-[#99D3BA]" />
                 </div>
-                <p className="text-sm font-bold text-[var(--foreground)]">Loading {technology && technology !== 'all' ? technology : 'coding'} syntax gaps...</p>
-                <p className="text-xs text-[var(--foreground-muted)] mt-1">Preparing missing token challenge</p>
+                <p className="text-sm font-bold text-[#191C1B] dark:text-[#E1E3E0]">
+                    Loading {technology && technology !== 'all' ? technology : 'coding'} syntax gaps...
+                </p>
+                <p className="text-xs text-[#404944] dark:text-[#C0C9C3] mt-1">Preparing missing token workspace</p>
             </div>
         );
     }
@@ -301,246 +322,282 @@ export const MissingCodeEngine = ({ onGameOver, onScoreUpdate, isPaused, technol
     const techDisplay = challenge.technologyName || (challenge.language ? String(challenge.language).toUpperCase() : 'Code');
     const fileLabel = EXTENSION_BY_LANG[techKey] || 'snippet.code';
     const progressPercent = challenges.length > 0 ? Math.round(((challengeIdx + 1) / challenges.length) * 100) : 100;
+    const challengePoints = challenge.points || 200;
 
     const combinedLines = `${challenge.codeBefore || ''}${BLANK_SENTINEL}${challenge.codeAfter || ''}`.split('\n');
 
     const renderBlankSlot = () => (
         <span
-            className={`inline-flex items-center justify-center min-w-[56px] px-2.5 py-0.5 mx-0.5 rounded-lg border font-mono text-xs sm:text-sm font-black transition-all duration-200 ${
+            className={`inline-flex items-center justify-center min-w-[60px] px-2.5 py-0.5 mx-1 rounded-sm border font-mono text-xs sm:text-sm font-semibold transition-all duration-150 ${
                 isSubmitted
                     ? isCorrect
-                        ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200 shadow-xs shadow-emerald-500/30'
-                        : 'bg-rose-500/25 border-rose-400 text-rose-200 shadow-xs shadow-rose-500/30'
+                        ? 'bg-[#15503E] border-[#99D3BA] text-[#99D3BA]'
+                        : 'bg-[#93000A]/40 border-[#FFB4AB] text-[#FFDAD6]'
                     : selectedOption
-                    ? 'bg-violet-500/30 border-violet-400 text-violet-100 shadow-xs shadow-violet-500/30'
-                    : 'bg-violet-500/15 border-violet-400/60 text-violet-200 border-dashed animate-pulse'
+                    ? 'bg-[#0C1512] border-[#99D3BA] text-[#99D3BA]'
+                    : 'bg-[#0C1512] border-[#99D3BA] border-dashed text-[#7EB7A0]'
             }`}
         >
-            {selectedOption || '_____'}
+            {selectedOption || '____'}
         </span>
     );
 
-    return (
-        <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25 }}
-            className="w-full max-w-3xl mx-auto bg-white dark:bg-[var(--card-bg)] border border-emerald-950/10 dark:border-[var(--card-border)] rounded-3xl shadow-xl shadow-emerald-950/5 overflow-hidden"
-        >
-            {/* Top Brand Gradient Accent */}
-            <div className="h-1.5 w-full bg-gradient-to-r from-[#193D35] via-emerald-500 to-[#7C3AED]" />
+    const editorCard = (
+        <div className="rounded-2xl bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] shadow-md overflow-hidden flex flex-col">
+            {/* Dark Code Window */}
+            <div className="bg-[#0C1512] text-[#E1E3E0] flex flex-col">
+                <div className="px-4 py-3 bg-[#15221D] border-b border-[#15503E] flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-3 min-w-0">
+                        <div className="flex items-center gap-1.5" aria-hidden="true">
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#FFDAD6]" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#F4C983]" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#99D3BA]" />
+                        </div>
+                        <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#0C1512]">
+                            <Terminal size={13} className="text-[#99D3BA]" aria-hidden="true" />
+                            <span className="font-mono text-xs text-[#E1E3E0]">{fileLabel}</span>
+                            <span className="font-mono text-xs text-[#7EB7A0]">{techDisplay}</span>
+                        </div>
+                    </div>
 
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#15503E] text-[#99D3BA] text-xs font-semibold">
+                        <span>Select missing token</span>
+                    </span>
+                </div>
+
+                {/* Code Lines */}
+                <div className="py-5 font-mono text-xs sm:text-sm leading-6 overflow-x-auto">
+                    <div className="min-w-fit">
+                        {combinedLines.map((line, lineIdx) => {
+                            const hasBlank = line.includes(BLANK_SENTINEL);
+                            const segments = hasBlank ? line.split(BLANK_SENTINEL) : [line];
+
+                            return (
+                                <div
+                                    key={lineIdx}
+                                    className={`flex items-center px-5 ${
+                                        hasBlank ? 'py-2 my-1 bg-[#15503E]' : 'py-0.5'
+                                    }`}
+                                >
+                                    <span
+                                        className={`w-8 text-xs select-none tabular-nums shrink-0 ${
+                                            hasBlank ? 'text-[#99D3BA] font-bold' : 'text-[#7EB7A0]'
+                                        }`}
+                                    >
+                                        {lineIdx + 1}
+                                    </span>
+                                    <pre className="whitespace-pre font-mono m-0 flex-1">
+                                        {hasBlank ? (
+                                            <>
+                                                {highlightCodeText(segments[0], `l${lineIdx}_a`)}
+                                                {renderBlankSlot()}
+                                                {highlightCodeText(segments.slice(1).join(''), `l${lineIdx}_b`)}
+                                            </>
+                                        ) : (
+                                            highlightCodeText(line, `l${lineIdx}`) || ' '
+                                        )}
+                                    </pre>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {/* Verification Feedback Banner */}
+                {isSubmitted && (
+                    <div
+                        className={`mx-5 mb-5 px-4 py-3 rounded-lg border flex flex-col gap-1 text-xs leading-relaxed ${
+                            isCorrect
+                                ? 'bg-[#15503E] text-white border-[#99D3BA]'
+                                : 'bg-[#FFDAD6] text-[#93000A] border-[#BA1A1A]'
+                        }`}
+                    >
+                        <div className="flex items-center gap-2 font-bold">
+                            {isCorrect ? (
+                                <CheckCircle2 size={18} className="text-[#99D3BA] shrink-0" />
+                            ) : (
+                                <XCircle size={18} className="text-[#BA1A1A] shrink-0" />
+                            )}
+                            <span>
+                                {isCorrect
+                                    ? `Correct! Syntax restored. +${challengePoints} pts earned.`
+                                    : `Incorrect Token (Expected: ${challenge.blank || 'Specified keyword'})`}
+                            </span>
+                        </div>
+                        <p className="pl-6 opacity-95">
+                            {verificationResult?.explanation || challenge.explanation}
+                        </p>
+                    </div>
+                )}
+            </div>
+
+            {/* Token Selection Grid */}
+            <div className="px-5 py-4 bg-[#F8FAF6] dark:bg-[#141816] border-t border-[#C0C9C3] dark:border-[#404944] flex flex-col gap-2.5">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#404944] dark:text-[#C0C9C3]">
+                    Select Missing Keyword or Token
+                </span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {challenge.options.map((opt, idx) => {
+                        const isSelected = selectedOption === opt;
+                        const isAnswer = isSubmitted && isSelected && isCorrect;
+                        const isWrongSelection = isSubmitted && isSelected && !isCorrect;
+
+                        return (
+                            <button
+                                key={`${opt}_${idx}`}
+                                type="button"
+                                onClick={() => handleSelect(opt)}
+                                disabled={isSubmitted || isPaused || isValidating}
+                                className={`min-h-[44px] px-3 py-2 rounded-lg border font-mono text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5 disabled:cursor-default ${
+                                    isAnswer
+                                        ? 'bg-[#15503E] border-[#99D3BA] text-white'
+                                        : isWrongSelection
+                                        ? 'bg-[#FFDAD6] border-[#BA1A1A] text-[#93000A]'
+                                        : isSelected
+                                        ? 'bg-[#003224] border-[#003224] text-white dark:bg-[#99D3BA] dark:border-[#99D3BA] dark:text-[#003829]'
+                                        : 'bg-white dark:bg-[#191C1B] border-[#C0C9C3] dark:border-[#404944] text-[#191C1B] dark:text-[#E1E3E0] hover:bg-[#F2F4F1] dark:hover:bg-[#282B29]'
+                                }`}
+                            >
+                                {isAnswer && <CheckCircle2 size={14} className="text-[#99D3BA] shrink-0" />}
+                                {isWrongSelection && <XCircle size={14} className="text-[#BA1A1A] shrink-0" />}
+                                <span className="truncate">{opt}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+            </div>
+
+            {/* Editor Action Footer */}
+            <footer className="px-5 py-4 bg-white dark:bg-[#191C1B] border-t border-[#C0C9C3] dark:border-[#404944] flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs font-medium text-[#404944] dark:text-[#C0C9C3]">
+                    {selectedOption ? (
+                        <>
+                            Selected: <code className="font-mono font-bold text-[#003224] dark:text-[#99D3BA]">{selectedOption}</code>
+                        </>
+                    ) : (
+                        'Pick a token above to fill the blank'
+                    )}
+                </span>
+
+                <div className="flex items-center gap-2.5 ml-auto">
+                    {!isSubmitted && (
+                        <button
+                            type="button"
+                            onClick={handleResetSelection}
+                            disabled={!selectedOption || isValidating}
+                            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-white dark:bg-[#191C1B] text-[#191C1B] dark:text-[#E1E3E0] border border-[#C0C9C3] dark:border-[#404944] hover:bg-[#F2F4F1] dark:hover:bg-[#282B29] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                        >
+                            <RotateCcw size={13} aria-hidden="true" />
+                            <span>Reset</span>
+                        </button>
+                    )}
+
+                    {!isSubmitted ? (
+                        <button
+                            type="button"
+                            onClick={handleSubmit}
+                            disabled={!selectedOption || isPaused || isValidating}
+                            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#003224] hover:bg-[#0C4A38] text-white dark:bg-[#99D3BA] dark:text-[#003829] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                        >
+                            {isValidating ? <Loader2 size={15} className="animate-spin" /> : <Check size={16} aria-hidden="true" />}
+                            <span>Check Answer</span>
+                        </button>
+                    ) : (
+                        <button
+                            type="button"
+                            onClick={handleNext}
+                            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#003224] hover:bg-[#0C4A38] text-white dark:bg-[#99D3BA] dark:text-[#003829] text-xs font-semibold transition-colors cursor-pointer"
+                        >
+                            <span>{challengeIdx + 1 < challenges.length ? 'Next Challenge' : 'Finish Round'}</span>
+                            <ArrowRight size={15} aria-hidden="true" />
+                        </button>
+                    )}
+                </div>
+            </footer>
+        </div>
+    );
+
+    const briefCard = (
+        <article className="p-6 rounded-2xl bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] shadow-xs flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs text-[#404944] dark:text-[#C0C9C3] tabular-nums font-semibold">
+                        #{String(challengeIdx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D0E8DC] dark:bg-[#364B42] text-[#152B22] dark:text-[#D0E8DC] text-xs font-semibold">
+                        {techKey && techKey !== 'general' ? (
+                            <TechIcon slug={techKey} className="w-3.5 h-3.5" />
+                        ) : (
+                            <HelpCircle size={12} />
+                        )}
+                        <span>{techDisplay}</span>
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#F2F4F1] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944] text-xs font-semibold text-[#404944] dark:text-[#C0C9C3]">
+                        {challenge.difficulty || difficulty || 'All Levels'}
+                    </span>
+                </div>
+
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F2F4F1] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944] font-mono text-xs text-[#003224] dark:text-[#99D3BA] tabular-nums font-semibold">
+                    +{challengePoints} pts
+                </span>
+            </div>
+
+            <header className="flex flex-col gap-1.5">
+                <h2 className="text-xl sm:text-2xl font-display font-bold text-[#191C1B] dark:text-[#E1E3E0]">
+                    {challenge.title}
+                </h2>
+                <p className="text-sm text-[#404944] dark:text-[#C0C9C3] leading-relaxed">
+                    {challenge.description || 'Fill in the missing token to complete working code.'}
+                </p>
+            </header>
+
+            <div className="pt-3 border-t border-[#C0C9C3] dark:border-[#404944] flex flex-col gap-2.5">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-[#404944] dark:text-[#C0C9C3]">
+                        Challenge <span className="font-mono">{challengeIdx + 1} / {challenges.length}</span>
+                    </span>
+                    <span className="font-mono font-bold text-[#003224] dark:text-[#99D3BA]">
+                        SCORE: {score} pts
+                    </span>
+                </div>
+                <div className="w-full h-1.5 rounded-full bg-[#E7E9E5] dark:bg-[#282B29] overflow-hidden">
+                    <div
+                        className="h-full rounded-full bg-[#003224] dark:bg-[#99D3BA] transition-all duration-300"
+                        style={{ width: `${progressPercent}%` }}
+                    />
+                </div>
+            </div>
+        </article>
+    );
+
+    if (workspaceMode) {
+        return (
             <AnimatePresence mode="wait">
                 <motion.div
                     key={challenge.id || challengeIdx}
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2 }}
-                    className="p-5 sm:p-7 flex flex-col gap-5"
+                    transition={{ duration: 0.18 }}
+                    className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full"
                 >
-                    {/* Card Header */}
-                    <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-emerald-950/8 dark:border-[var(--card-border)]">
-                        <div className="min-w-0 flex-1 space-y-1.5">
-                            <div className="flex flex-wrap items-center gap-2">
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-500/30 text-[11px] font-black uppercase tracking-wider">
-                                    {techKey && techKey !== 'general' ? (
-                                        <TechIcon slug={techKey} className="w-3.5 h-3.5" />
-                                    ) : (
-                                        <HelpCircle size={12} />
-                                    )}
-                                    <span>{techDisplay}</span>
-                                </span>
-                                <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#ECF7F2] dark:bg-emerald-500/15 text-[#193D35] dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/25">
-                                    {challenge.difficulty || difficulty || 'All Levels'}
-                                </span>
-                                <span className="text-xs font-semibold text-[var(--foreground-muted)]">
-                                    Challenge {challengeIdx + 1} of {challenges.length}
-                                </span>
-                            </div>
-
-                            <h2 className="text-lg sm:text-xl font-display font-black text-[var(--foreground)] tracking-tight">
-                                {challenge.title}
-                            </h2>
-                            <p className="text-xs sm:text-[13px] text-[var(--foreground-muted)]">
-                                {challenge.description || 'Fill in the missing token to complete working code.'}
-                            </p>
-                        </div>
-
-                        <div className="shrink-0 px-3.5 py-2 rounded-2xl bg-[#F4FAF7] dark:bg-emerald-500/10 border border-emerald-900/10 dark:border-emerald-500/20 text-right">
-                            <span className="text-[10px] uppercase tracking-wider font-extrabold text-[var(--foreground-muted)] block leading-none mb-1">
-                                Score
-                            </span>
-                            <motion.span
-                                key={score}
-                                initial={shouldReduceMotion ? false : { scale: 1.12 }}
-                                animate={{ scale: 1 }}
-                                transition={{ duration: 0.2 }}
-                                className="inline-block text-base font-mono font-black text-[#193D35] dark:text-emerald-400 leading-none"
-                            >
-                                {score} pts
-                            </motion.span>
-                        </div>
-                    </div>
-
-                    {/* Slim Progress Bar */}
-                    <div className="w-full h-1.5 rounded-full bg-emerald-950/5 dark:bg-[var(--muted-bg)] overflow-hidden -mt-2">
-                        <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#193D35] via-emerald-500 to-[#7C3AED] transition-all duration-300"
-                            style={{ width: `${progressPercent}%` }}
-                        />
-                    </div>
-
-                    {/* Code Editor Container */}
-                    <div className="rounded-2xl overflow-hidden bg-[#0E1D19] border border-[#1E3B33] shadow-inner">
-                        <div className="flex items-center justify-between px-4 py-2.5 bg-[#0A1613] border-b border-[#1E3B33]">
-                            <div className="flex items-center gap-2">
-                                <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-                                <span className="ml-2 text-[11px] font-mono text-emerald-100/70 flex items-center gap-1.5">
-                                    <Terminal size={12} className="text-emerald-400" />
-                                    {fileLabel}
-                                </span>
-                            </div>
-                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-violet-500/20 text-violet-200 border border-violet-400/30">
-                                Missing Token
-                            </span>
-                        </div>
-
-                        <div className="p-4 sm:p-5 font-mono text-xs sm:text-sm leading-7 text-slate-100 overflow-x-auto">
-                            <div className="min-w-max space-y-0.5">
-                                {combinedLines.map((line, lineIdx) => {
-                                    const hasBlank = line.includes(BLANK_SENTINEL);
-                                    const segments = hasBlank ? line.split(BLANK_SENTINEL) : [line];
-
-                                    return (
-                                        <div key={lineIdx} className="flex items-start gap-4">
-                                            <span className="select-none w-5 text-right text-[11px] leading-7 text-emerald-200/35 shrink-0">
-                                                {lineIdx + 1}
-                                            </span>
-                                            <pre className="whitespace-pre font-mono m-0">
-                                                {hasBlank ? (
-                                                    <>
-                                                        {highlightCodeText(segments[0], `l${lineIdx}_a`)}
-                                                        {renderBlankSlot()}
-                                                        {highlightCodeText(segments.slice(1).join(''), `l${lineIdx}_b`)}
-                                                    </>
-                                                ) : (
-                                                    highlightCodeText(line, `l${lineIdx}`)
-                                                )}
-                                            </pre>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Token Options */}
-                    <div className="flex flex-col gap-2.5">
-                        <span className="text-[11px] font-extrabold text-[var(--foreground-muted)] uppercase tracking-wider">
-                            Select Missing Keyword or Token:
-                        </span>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            {challenge.options.map((opt, idx) => {
-                                const isSelected = selectedOption === opt;
-                                const isAnswer = isSubmitted && isSelected && isCorrect;
-                                const isWrongSelection = isSubmitted && isSelected && !isCorrect;
-
-                                return (
-                                    <motion.button
-                                        key={`${opt}_${idx}`}
-                                        type="button"
-                                        whileHover={shouldReduceMotion || isSubmitted || isPaused || isValidating ? undefined : { y: -2 }}
-                                        whileTap={shouldReduceMotion || isSubmitted || isPaused || isValidating ? undefined : { scale: 0.98 }}
-                                        onClick={() => handleSelect(opt)}
-                                        disabled={isSubmitted || isPaused || isValidating}
-                                        className={`min-h-[48px] px-3.5 py-3 rounded-2xl border font-mono text-xs sm:text-sm text-center font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 disabled:cursor-default ${
-                                            isAnswer
-                                                ? 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 text-emerald-800 dark:text-emerald-200 ring-2 ring-emerald-500/25 shadow-sm'
-                                                : isWrongSelection
-                                                ? 'bg-rose-50 dark:bg-rose-500/20 border-rose-500 text-rose-800 dark:text-rose-200 ring-2 ring-rose-500/25 shadow-sm'
-                                                : isSelected
-                                                ? 'bg-violet-50 dark:bg-violet-500/20 border-[#7C3AED] text-violet-900 dark:text-violet-100 ring-2 ring-[#7C3AED]/25 shadow-sm'
-                                                : 'bg-[#F8FAF9] dark:bg-[var(--muted-bg)] border-emerald-950/10 dark:border-[var(--card-border)] text-[var(--foreground)] hover:border-[#7C3AED]/50 hover:bg-violet-50/40 dark:hover:bg-violet-500/10'
-                                        }`}
-                                    >
-                                        {isAnswer && <CheckCircle2 size={15} className="text-emerald-600 dark:text-emerald-400 shrink-0" />}
-                                        {isWrongSelection && <XCircle size={15} className="text-rose-600 dark:text-rose-400 shrink-0" />}
-                                        <span className="truncate">{opt}</span>
-                                    </motion.button>
-                                );
-                            })}
-                        </div>
-                    </div>
-
-                    {/* Verification Feedback */}
-                    {isSubmitted && (
-                        <motion.div
-                            initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className={`p-4 rounded-2xl border flex flex-col gap-1.5 ${
-                                isCorrect
-                                    ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-500/40 text-emerald-900 dark:text-emerald-200'
-                                    : 'bg-rose-50 dark:bg-rose-500/15 border-rose-500/40 text-rose-900 dark:text-rose-200'
-                            }`}
-                        >
-                            <div className="flex items-center gap-2 font-extrabold text-sm">
-                                {isCorrect ? (
-                                    <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
-                                ) : (
-                                    <XCircle size={18} className="text-rose-600 dark:text-rose-400 shrink-0" />
-                                )}
-                                <span>
-                                    {isCorrect
-                                        ? `Syntax Restored! (+${challenge.points || 200} pts)`
-                                        : `Incorrect Token (Correct: ${challenge.blank || 'Specified keyword'})`}
-                                </span>
-                            </div>
-                            <p className="text-xs leading-relaxed text-[var(--foreground-secondary)] pl-6">
-                                {verificationResult?.explanation || challenge.explanation}
-                            </p>
-                        </motion.div>
-                    )}
-
-                    {/* Submission / Next Row */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-emerald-950/8 dark:border-[var(--card-border)]">
-                        <span className="text-xs font-semibold text-[var(--foreground-muted)] flex items-center gap-1.5">
-                            <span className={`w-2 h-2 rounded-full ${selectedOption ? 'bg-[#7C3AED]' : 'bg-slate-300 dark:bg-slate-600'}`} />
-                            {selectedOption ? (
-                                <>
-                                    Selected: <code className="font-mono font-bold text-[var(--foreground)]">{selectedOption}</code>
-                                </>
-                            ) : (
-                                'Pick a token to enable submission'
-                            )}
-                        </span>
-
-                        {!isSubmitted ? (
-                            <button
-                                type="button"
-                                onClick={handleSubmit}
-                                disabled={!selectedOption || isPaused || isValidating}
-                                className="min-h-[44px] px-6 py-2.5 rounded-2xl bg-gradient-to-r from-[#7C3AED] via-[#6D28D9] to-[#4F46E5] hover:from-[#6D28D9] hover:to-[#4338CA] text-white text-xs sm:text-[13px] font-black uppercase tracking-wider inline-flex items-center justify-center gap-2 shadow-lg shadow-violet-500/25 transition-all cursor-pointer active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none"
-                            >
-                                {isValidating ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
-                                Submit Answer
-                            </button>
-                        ) : (
-                            <button
-                                type="button"
-                                onClick={handleNext}
-                                className="min-h-[44px] px-6 py-2.5 rounded-2xl bg-gradient-to-r from-[#193D35] to-emerald-700 hover:from-[#13312A] hover:to-emerald-800 text-white text-xs sm:text-[13px] font-black uppercase tracking-wider inline-flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/20 transition-all cursor-pointer active:scale-[0.98]"
-                            >
-                                {challengeIdx + 1 < challenges.length ? 'Next Challenge' : 'Finish Round'}
-                                <ArrowRight size={15} />
-                            </button>
-                        )}
-                    </div>
+                    <section className="lg:col-span-5 flex flex-col gap-4" aria-label="Challenge brief and guide">
+                        {briefCard}
+                        {sidebarExtras}
+                    </section>
+                    <section className="lg:col-span-7 flex flex-col" aria-label="Code editor">
+                        {editorCard}
+                    </section>
                 </motion.div>
             </AnimatePresence>
-        </motion.div>
+        );
+    }
+
+    return (
+        <div className="flex flex-col gap-4 max-w-3xl mx-auto w-full">
+            {briefCard}
+            {editorCard}
+        </div>
     );
 };
 

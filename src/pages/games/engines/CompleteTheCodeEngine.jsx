@@ -43,25 +43,25 @@ const TOKEN_REGEX = /(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]
 /**
  * Lightweight C# syntax highlighter for inline code segments.
  */
-function renderHighlightedCsharp(segment) {
+function renderHighlightedCsharp(segment, workspaceMode = false) {
     if (!segment) return null;
     const parts = segment.split(TOKEN_REGEX);
     return parts.map((part, idx) => {
         if (!part) return null;
         if (part.startsWith('//')) {
-            return <span key={idx} className="text-[#6b8f7a] italic">{part}</span>;
+            return <span key={idx} className={workspaceMode ? 'text-[#7EB7A0] italic' : 'text-[#6b8f7a] italic'}>{part}</span>;
         }
         if (part.startsWith('"') && part.endsWith('"')) {
-            return <span key={idx} className="text-[#e8b86d]">{part}</span>;
+            return <span key={idx} className={workspaceMode ? 'text-[#F4C983]' : 'text-[#e8b86d]'}>{part}</span>;
         }
         if (/^\d+(?:\.\d+)?$/.test(part)) {
-            return <span key={idx} className="text-[#f78c6c]">{part}</span>;
+            return <span key={idx} className={workspaceMode ? 'text-[#F4C983]' : 'text-[#f78c6c]'}>{part}</span>;
         }
         if (CSHARP_KEYWORDS.has(part)) {
-            return <span key={idx} className="text-[#c792ea] font-semibold">{part}</span>;
+            return <span key={idx} className={workspaceMode ? 'text-[#99D3BA] font-semibold' : 'text-[#c792ea] font-semibold'}>{part}</span>;
         }
         if (CSHARP_TYPES.has(part)) {
-            return <span key={idx} className="text-[#7fdbca]">{part}</span>;
+            return <span key={idx} className={workspaceMode ? 'text-[#8ECAE6]' : 'text-[#7fdbca]'}>{part}</span>;
         }
         return <span key={idx}>{part}</span>;
     });
@@ -101,7 +101,9 @@ export const CompleteTheCodeEngine = ({
     isPaused,
     technology = 'csharp',
     difficulty = 'All Levels',
-    hideDifficultyFilter = false
+    hideDifficultyFilter = false,
+    workspaceMode = false,
+    sidebarExtras = null
 }) => {
     const [allChallenges, setAllChallenges] = useState([]);
     const [trackFilter, setTrackFilter] = useState('all'); // 'all' | 'workbook'
@@ -529,6 +531,347 @@ export const CompleteTheCodeEngine = ({
     const progressPct = Math.round(((currentIdx + 1) / challenges.length) * 100);
     const challengePoints = currentChallenge.points || (currentChallenge.difficulty === 'Advanced' ? 200 : currentChallenge.difficulty === 'Intermediate' ? 150 : 100);
     const isWorkbook = isWorkbookChallenge(currentChallenge);
+
+    if (workspaceMode) {
+        return (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full">
+                {/* Left Pane: Challenge Brief, Tabs, Progress, Hint & Extras */}
+                <section className="lg:col-span-5 flex flex-col gap-4" aria-label="Challenge brief and guide">
+                    <article className="p-6 rounded-2xl bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] shadow-xs flex flex-col gap-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-xs text-[#404944] dark:text-[#C0C9C3] tabular-nums font-semibold">
+                                    #{String(currentIdx + 1).padStart(2, '0')}
+                                </span>
+                                <span className="px-2.5 py-0.5 rounded-full bg-[#D0E8DC] dark:bg-[#364B42] text-[#152B22] dark:text-[#D0E8DC] text-xs font-semibold">
+                                    {currentChallenge.difficulty || 'Beginner'}
+                                </span>
+                                {currentChallenge.topic && (
+                                    <span className="text-xs text-[#404944] dark:text-[#C0C9C3]">
+                                        {currentChallenge.topic}
+                                    </span>
+                                )}
+                                {isWorkbook && (
+                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F4C983]/25 text-[#8C5E00] dark:text-[#F4C983] text-[11px] font-bold">
+                                        <BookOpen size={11} /> Workbook
+                                    </span>
+                                )}
+                            </div>
+                            <div className="flex items-center gap-2">
+                                {streak >= 2 && (
+                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-[#F4C983] text-[11px] font-bold">
+                                        <Flame size={11} /> {streak}x
+                                    </span>
+                                )}
+                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F2F4F1] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944] font-mono text-xs text-[#003224] dark:text-[#99D3BA] tabular-nums font-semibold">
+                                    +{challengePoints} pts
+                                </span>
+                            </div>
+                        </div>
+
+                        <header className="flex flex-col gap-1.5">
+                            <h2 className="text-xl sm:text-2xl font-display font-bold text-[#191C1B] dark:text-[#E1E3E0]">
+                                {currentChallenge.title}
+                            </h2>
+                            {currentChallenge.description && (
+                                <p className="text-sm text-[#404944] dark:text-[#C0C9C3] leading-relaxed">
+                                    {currentChallenge.description}
+                                </p>
+                            )}
+                        </header>
+
+                        {/* Tabs & Progress Navigator */}
+                        <div className="pt-3 border-t border-[#C0C9C3] dark:border-[#404944] flex flex-col gap-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                {workbookCount > 0 ? (
+                                    <div role="tablist" aria-label="Challenge sets" className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#EDEEEB] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944]">
+                                        <button
+                                            role="tab"
+                                            type="button"
+                                            aria-selected={trackFilter === 'all'}
+                                            onClick={() => handleTrackChange('all')}
+                                            className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                                                trackFilter === 'all'
+                                                    ? 'bg-white dark:bg-[#282B29] text-[#191C1B] dark:text-[#E1E3E0] shadow-xs'
+                                                    : 'text-[#404944] dark:text-[#C0C9C3] hover:text-[#191C1B]'
+                                            }`}
+                                        >
+                                            All ({allChallenges.length})
+                                        </button>
+                                        <button
+                                            role="tab"
+                                            type="button"
+                                            aria-selected={trackFilter === 'workbook'}
+                                            onClick={() => handleTrackChange('workbook')}
+                                            className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                                                trackFilter === 'workbook'
+                                                    ? 'bg-white dark:bg-[#282B29] text-[#191C1B] dark:text-[#E1E3E0] shadow-xs'
+                                                    : 'text-[#404944] dark:text-[#C0C9C3] hover:text-[#191C1B]'
+                                            }`}
+                                        >
+                                            Workbook ({workbookCount})
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <span className="text-xs font-semibold text-[#404944] dark:text-[#C0C9C3]">
+                                        Solved: <strong className="text-[#003224] dark:text-[#99D3BA] font-mono">{correctCount}</strong>
+                                    </span>
+                                )}
+
+                                <div className="flex items-center gap-1.5">
+                                    <button
+                                        type="button"
+                                        onClick={handlePrev}
+                                        disabled={currentIdx === 0}
+                                        aria-label="Previous challenge"
+                                        className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#F2F4F1] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944] text-[#404944] dark:text-[#C0C9C3] hover:text-[#191C1B] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                                    >
+                                        <ChevronLeft size={15} />
+                                    </button>
+                                    <span className="font-mono text-xs text-[#404944] dark:text-[#C0C9C3] tabular-nums px-1">
+                                        {currentIdx + 1} / {challenges.length}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={handleNext}
+                                        aria-label="Next challenge"
+                                        className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#F2F4F1] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944] text-[#404944] dark:text-[#C0C9C3] hover:text-[#191C1B] cursor-pointer"
+                                    >
+                                        <ChevronRight size={15} />
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div className="w-full h-1.5 rounded-full bg-[#E7E9E5] dark:bg-[#282B29] overflow-hidden">
+                                <div
+                                    className="h-full rounded-full bg-[#003224] dark:bg-[#99D3BA] transition-all duration-300"
+                                    style={{ width: `${progressPct}%` }}
+                                />
+                            </div>
+                        </div>
+
+                        {/* Hint Action & Reveal */}
+                        {currentChallenge.hints && (
+                            <div className="flex flex-col gap-2">
+                                <div className="flex items-center justify-between gap-2">
+                                    <button
+                                        type="button"
+                                        aria-expanded={showHint}
+                                        onClick={() => setShowHint(prev => !prev)}
+                                        className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-[#F2F4F1] dark:bg-[#1D201F] text-[#191C1B] dark:text-[#E1E3E0] border border-[#C0C9C3] dark:border-[#404944] hover:bg-[#EDEEEB] dark:hover:bg-[#282B29] text-xs font-semibold transition-colors cursor-pointer"
+                                    >
+                                        <Lightbulb size={16} className="text-[#003224] dark:text-[#99D3BA]" aria-hidden="true" />
+                                        <span>{showHint ? 'Hide Hint' : 'Need a Hint?'}</span>
+                                    </button>
+                                    <span className="text-xs text-[#404944] dark:text-[#C0C9C3]">No point penalty</span>
+                                </div>
+
+                                {showHint && (
+                                    <div className="p-3.5 rounded-lg bg-[#D0E8DC] dark:bg-[#364B42] text-[#152B22] dark:text-[#D0E8DC] text-xs leading-relaxed">
+                                        {currentChallenge.hints}
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </article>
+
+                    {sidebarExtras}
+                </section>
+
+                {/* Right Pane: Interactive Code Editor & Verification */}
+                <section className="lg:col-span-7 flex flex-col" aria-label="Code editor">
+                    <div
+                        onClick={() => {
+                            if (!isSubmitted && !isPaused && inputRef.current) {
+                                inputRef.current.focus();
+                            }
+                        }}
+                        className="rounded-2xl bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] shadow-md overflow-hidden flex flex-col cursor-text"
+                    >
+                        {/* Dark Code Window */}
+                        <div className="bg-[#0C1512] text-[#E1E3E0] flex flex-col">
+                            {/* Editor Title Bar */}
+                            <div className="px-4 py-3 bg-[#15221D] border-b border-[#15503E] flex flex-wrap items-center justify-between gap-2 select-none cursor-default">
+                                <div className="flex items-center gap-3 min-w-0">
+                                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                                        <span className="w-2.5 h-2.5 rounded-full bg-[#FFDAD6]" />
+                                        <span className="w-2.5 h-2.5 rounded-full bg-[#F4C983]" />
+                                        <span className="w-2.5 h-2.5 rounded-full bg-[#99D3BA]" />
+                                    </div>
+                                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#0C1512]">
+                                        <Terminal size={13} className="text-[#99D3BA]" aria-hidden="true" />
+                                        <span className="font-mono text-xs text-[#E1E3E0]">Program.cs</span>
+                                        <span className="font-mono text-xs text-[#7EB7A0]">C# .NET</span>
+                                    </div>
+                                </div>
+
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#15503E] text-[#99D3BA] text-xs font-semibold">
+                                    <Keyboard size={13} aria-hidden="true" />
+                                    <span>Type directly in blank</span>
+                                </span>
+                            </div>
+
+                            {/* Code Lines */}
+                            <div className="py-5 font-mono text-xs sm:text-sm leading-6 overflow-x-auto">
+                                <div className="min-w-fit">
+                                    {codeLines.map((line) => (
+                                        <div
+                                            key={line.lineNum}
+                                            className={`flex items-baseline px-5 ${
+                                                line.hasBlank ? 'py-2 my-1 bg-[#15503E]' : 'py-0.5'
+                                            }`}
+                                        >
+                                            <span
+                                                className={`w-8 text-xs select-none tabular-nums shrink-0 ${
+                                                    line.hasBlank ? 'text-[#99D3BA] font-bold' : 'text-[#7EB7A0]'
+                                                }`}
+                                            >
+                                                {line.lineNum}
+                                            </span>
+                                            <pre className="whitespace-pre font-mono m-0 flex-1">
+                                                {line.hasBlank ? (
+                                                    <>
+                                                        {renderHighlightedCsharp(line.beforeText, true)}
+                                                        <input
+                                                            ref={inputRef}
+                                                            type="text"
+                                                            value={userCodeInput}
+                                                            disabled={isSubmitted || isValidating || isPaused}
+                                                            onChange={(e) => setUserCodeInput(e.target.value)}
+                                                            onClick={(e) => e.stopPropagation()}
+                                                            onKeyDown={(e) => {
+                                                                if (e.key === 'Enter' && !isSubmitted && trimmedInput) {
+                                                                    e.preventDefault();
+                                                                    handleSubmit();
+                                                                }
+                                                            }}
+                                                            placeholder="____"
+                                                            autoComplete="off"
+                                                            autoCorrect="off"
+                                                            autoCapitalize="off"
+                                                            spellCheck={false}
+                                                            aria-label="Missing C# code blank"
+                                                            style={{ width: `${blankChWidth}ch` }}
+                                                            className={`inline-block px-2.5 py-0.5 mx-1 rounded-md border font-mono font-semibold text-center focus:outline-none focus:ring-2 focus:ring-[#99D3BA] align-baseline ${
+                                                                isSubmitted
+                                                                    ? feedback?.isCorrect
+                                                                        ? 'bg-[#15503E] border-[#99D3BA] text-[#99D3BA]'
+                                                                        : 'bg-[#93000A]/40 border-[#FFB4AB] text-[#FFDAD6] line-through'
+                                                                    : 'bg-[#0C1512] border-[#99D3BA] text-[#99D3BA] placeholder-[#7EB7A0]'
+                                                            }`}
+                                                        />
+                                                        {isSubmitted && !feedback?.isCorrect && (
+                                                            <span className="inline-flex items-center px-2.5 py-0.5 mx-1 rounded-md bg-[#15503E] border border-[#99D3BA] text-[#99D3BA] font-mono font-bold">
+                                                                {feedback?.solution}
+                                                            </span>
+                                                        )}
+                                                        {renderHighlightedCsharp(line.afterText, true)}
+                                                    </>
+                                                ) : (
+                                                    renderHighlightedCsharp(line.text, true) || ' '
+                                                )}
+                                            </pre>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Verification Feedback Banner inside dark editor */}
+                            {isSubmitted && feedback && (
+                                <div
+                                    className={`mx-5 mb-5 px-4 py-3 rounded-lg border flex flex-col gap-1 text-xs leading-relaxed ${
+                                        feedback.isCorrect
+                                            ? 'bg-[#15503E] text-white border-[#99D3BA]'
+                                            : 'bg-[#FFDAD6] text-[#93000A] border-[#BA1A1A]'
+                                    }`}
+                                >
+                                    <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+                                        <div className="flex items-center gap-2">
+                                            {feedback.isCorrect ? (
+                                                <CheckCircle2 size={18} className="text-[#99D3BA] shrink-0" />
+                                            ) : (
+                                                <XCircle size={18} className="text-[#BA1A1A] shrink-0" />
+                                            )}
+                                            <span>
+                                                {feedback.isCorrect
+                                                    ? `Correct! +${feedback.addedPoints} pts earned.`
+                                                    : `Incorrect — Expected "${feedback.solution}".`}
+                                            </span>
+                                        </div>
+                                        {feedback.isCorrect && feedback.streakBonus > 0 && (
+                                            <span className="px-2 py-0.5 rounded-full bg-[#0C1512]/50 text-[#F4C983] text-[11px] font-bold">
+                                                +{feedback.streakBonus} streak bonus
+                                            </span>
+                                        )}
+                                    </div>
+                                    {feedback.explanation && (
+                                        <p className="pl-6 opacity-95">{feedback.explanation}</p>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Editor Action Footer */}
+                        <footer
+                            onClick={(e) => e.stopPropagation()}
+                            className="px-5 py-4 bg-white dark:bg-[#191C1B] border-t border-[#C0C9C3] dark:border-[#404944] flex flex-wrap items-center justify-between gap-3 cursor-default"
+                        >
+                            <span className="inline-flex items-center gap-1.5 text-xs text-[#404944] dark:text-[#C0C9C3]">
+                                Press{' '}
+                                <kbd className="px-2 py-0.5 rounded-sm bg-[#EDEEEB] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944] font-mono text-xs text-[#191C1B] dark:text-[#E1E3E0]">
+                                    Enter
+                                </kbd>{' '}
+                                to {isSubmitted ? 'continue' : 'submit'}
+                            </span>
+
+                            <div className="flex items-center gap-2.5 ml-auto">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        resetQuestionState();
+                                        setTimeout(() => inputRef.current?.focus(), 0);
+                                    }}
+                                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-[#191C1B] text-[#191C1B] dark:text-[#E1E3E0] border border-[#C0C9C3] dark:border-[#404944] hover:bg-[#F2F4F1] dark:hover:bg-[#282B29] text-xs font-semibold transition-colors cursor-pointer"
+                                >
+                                    Reset Code
+                                </button>
+
+                                {!isSubmitted ? (
+                                    <button
+                                        type="button"
+                                        disabled={!trimmedInput || isValidating || isPaused}
+                                        onClick={handleSubmit}
+                                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#003224] hover:bg-[#0C4A38] text-white dark:bg-[#99D3BA] dark:text-[#003829] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                    >
+                                        {isValidating ? (
+                                            <>
+                                                <Loader2 size={15} className="animate-spin" />
+                                                <span>Checking...</span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Check size={16} aria-hidden="true" />
+                                                <span>Check Answer</span>
+                                            </>
+                                        )}
+                                    </button>
+                                ) : (
+                                    <button
+                                        type="button"
+                                        onClick={handleNext}
+                                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#003224] hover:bg-[#0C4A38] text-white dark:bg-[#99D3BA] dark:text-[#003829] text-xs font-semibold transition-colors cursor-pointer"
+                                    >
+                                        <span>{currentIdx + 1 < challenges.length ? 'Next Challenge' : 'View Results'}</span>
+                                        <ArrowRight size={15} />
+                                    </button>
+                                )}
+                            </div>
+                        </footer>
+                    </div>
+                </section>
+            </div>
+        );
+    }
 
     return (
         <div className="flex flex-col gap-3.5 max-w-4xl mx-auto w-full">

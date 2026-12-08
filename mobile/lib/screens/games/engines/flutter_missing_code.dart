@@ -309,6 +309,10 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
     }
   }
 
+  static const Set<String> _syntaxTypes = {
+    'Promise', 'Array', 'Object', 'Console', 'string', 'int', 'bool',
+  };
+
   List<TextSpan> _highlightLine(String text) {
     if (text.isEmpty) return const [TextSpan(text: '')];
     final tokenRegex = RegExp(
@@ -321,24 +325,26 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
       if (match.start > lastIndex) {
         spans.add(TextSpan(
           text: text.substring(lastIndex, match.start),
-          style: const TextStyle(color: Color(0xFFE2E8F0)),
+          style: const TextStyle(color: Color(0xFFE1E3E0)),
         ));
       }
       final token = match.group(0)!;
-      Color color = const Color(0xFFF1F5F9);
+      Color color = const Color(0xFFE1E3E0);
       FontWeight weight = FontWeight.w500;
       FontStyle style = FontStyle.normal;
 
       if (token.startsWith('//') || token.startsWith('#') || token.startsWith('--')) {
-        color = const Color(0xFF86EFAC).withValues(alpha: 0.65);
+        color = const Color(0xFF7EB7A0);
         style = FontStyle.italic;
       } else if (token.startsWith('"') || token.startsWith("'") || token.startsWith('`')) {
-        color = const Color(0xFFFCD34D);
+        color = const Color(0xFFF4C983);
       } else if (_syntaxKeywords.contains(token)) {
-        color = const Color(0xFFC4B5FD);
+        color = const Color(0xFF99D3BA);
         weight = FontWeight.w700;
+      } else if (_syntaxTypes.contains(token)) {
+        color = const Color(0xFF8ECAE6);
       } else if (RegExp(r'^\d').hasMatch(token)) {
-        color = const Color(0xFF5EEAD4);
+        color = const Color(0xFFF4C983);
       }
 
       spans.add(TextSpan(
@@ -356,7 +362,7 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
     if (lastIndex < text.length) {
       spans.add(TextSpan(
         text: text.substring(lastIndex),
-        style: const TextStyle(color: Color(0xFFE2E8F0)),
+        style: const TextStyle(color: Color(0xFFE1E3E0)),
       ));
     }
     return spans;
@@ -404,51 +410,47 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
     final lines = '$codeBefore$blankSentinel$codeAfter'.split('\n');
 
     final Color slotBg = _isSubmitted
-        ? (_isCorrect ? const Color(0xFF10B981).withValues(alpha: 0.25) : const Color(0xFFF43F5E).withValues(alpha: 0.25))
-        : (_selectedOption != null
-            ? const Color(0xFF7C3AED).withValues(alpha: 0.35)
-            : const Color(0xFF7C3AED).withValues(alpha: 0.16));
+        ? (_isCorrect ? const Color(0xFF15503E) : const Color(0xFF93000A).withValues(alpha: 0.4))
+        : const Color(0xFF0C1512);
     final Color slotBorder = _isSubmitted
-        ? (_isCorrect ? const Color(0xFF34D399) : const Color(0xFFFB7185))
-        : const Color(0xFFA78BFA);
+        ? (_isCorrect ? const Color(0xFF99D3BA) : const Color(0xFFFFB4AB))
+        : const Color(0xFF99D3BA);
+    final Color slotTextColor = _isSubmitted
+        ? (_isCorrect ? const Color(0xFF99D3BA) : const Color(0xFFFFDAD6))
+        : (_selectedOption != null ? const Color(0xFF99D3BA) : const Color(0xFF7EB7A0));
+
+    final cardBg = isDark ? const Color(0xFF191C1B) : Colors.white;
+    final outlineColor = isDark ? const Color(0xFF404944) : const Color(0xFFC0C9C3);
+    final secondaryText = isDark ? const Color(0xFFC0C9C3) : const Color(0xFF404944);
+    final primaryBtnBg = isDark ? const Color(0xFF99D3BA) : const Color(0xFF003224);
+    final primaryBtnFg = isDark ? const Color(0xFF003829) : Colors.white;
 
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: isDark ? context.cardBgColor : Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: isDark ? context.borderColor : AppColors.primary.withValues(alpha: 0.10),
-        ),
+        color: cardBg,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: outlineColor),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primary.withValues(alpha: isDark ? 0.12 : 0.06),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
+            color: const Color(0xFF003224).withValues(alpha: isDark ? 0.12 : 0.05),
+            blurRadius: 14,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Top gradient accent strip
-            Container(
-              height: 5,
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [AppColors.primary, Color(0xFF10B981), Color(0xFF7C3AED)],
-                ),
-              ),
-            ),
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Header metadata + Score pill
+                  // Header metadata + Points pill
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -461,51 +463,44 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
                               runSpacing: 6,
                               crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
+                                Text(
+                                  '#${(_challengeIdx + 1).toString().padLeft(2, '0')}',
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    fontFamily: 'monospace',
+                                    fontWeight: FontWeight.w700,
+                                    color: secondaryText,
+                                  ),
+                                ),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
                                   decoration: BoxDecoration(
-                                    color: isDark ? AppColors.darkGameBadgeBg : AppColors.gameBadgeBg,
-                                    borderRadius: BorderRadius.circular(20),
-                                    border: Border.all(
-                                      color: isDark ? AppColors.darkGameBadgeBorder : AppColors.gameBadgeBorder,
-                                    ),
+                                    color: isDark ? const Color(0xFF364B42) : const Color(0xFFD0E8DC),
+                                    borderRadius: BorderRadius.circular(999),
                                   ),
                                   child: Text(
                                     techLabel,
                                     style: TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w900,
-                                      letterSpacing: 0.6,
-                                      color: isDark ? AppColors.darkGameBadgeText : AppColors.gameBadgeText,
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: isDark ? const Color(0xFFD0E8DC) : const Color(0xFF152B22),
                                     ),
                                   ),
                                 ),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
                                   decoration: BoxDecoration(
-                                    color: isDark
-                                        ? const Color(0xFF10B981).withValues(alpha: 0.16)
-                                        : const Color(0xFFECF7F2),
-                                    borderRadius: BorderRadius.circular(20),
-                                    border: Border.all(
-                                      color: const Color(0xFF10B981).withValues(alpha: 0.3),
-                                    ),
+                                    color: isDark ? const Color(0xFF1D201F) : const Color(0xFFF2F4F1),
+                                    borderRadius: BorderRadius.circular(999),
+                                    border: Border.all(color: outlineColor),
                                   ),
                                   child: Text(
                                     diffLabel,
                                     style: TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w800,
-                                      color: isDark ? const Color(0xFF6EE7B7) : AppColors.primary,
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: secondaryText,
                                     ),
-                                  ),
-                                ),
-                                Text(
-                                  'Challenge ${_challengeIdx + 1} of ${_challenges.length}',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                    color: context.textSecondaryColor,
                                   ),
                                 ),
                               ],
@@ -514,19 +509,19 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
                             Text(
                               (challenge['title'] ?? 'Missing Code').toString(),
                               style: TextStyle(
-                                fontSize: 17,
-                                fontWeight: FontWeight.w900,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800,
                                 color: context.textPrimaryColor,
                                 height: 1.2,
                               ),
                             ),
-                            const SizedBox(height: 3),
+                            const SizedBox(height: 4),
                             Text(
                               (challenge['description'] ?? 'Fill in the missing token to complete working code.')
                                   .toString(),
                               style: TextStyle(
-                                fontSize: 12,
-                                color: context.textSecondaryColor,
+                                fontSize: 12.5,
+                                color: secondaryText,
                               ),
                             ),
                           ],
@@ -534,107 +529,118 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
                       ),
                       const SizedBox(width: 10),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
-                          color: isDark
-                              ? const Color(0xFF10B981).withValues(alpha: 0.12)
-                              : const Color(0xFFF4FAF7),
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: AppColors.primary.withValues(alpha: isDark ? 0.35 : 0.12),
-                          ),
+                          color: isDark ? const Color(0xFF1D201F) : const Color(0xFFF2F4F1),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: outlineColor),
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              'SCORE',
-                              style: TextStyle(
-                                fontSize: 9,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 0.6,
-                                color: context.textSecondaryColor,
-                              ),
-                            ),
-                            Text(
-                              '$_score pts',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w900,
-                                fontFamily: 'monospace',
-                                color: isDark ? const Color(0xFF34D399) : AppColors.primary,
-                              ),
-                            ),
-                          ],
+                        child: Text(
+                          '+${challenge['points'] ?? 200} pts',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            fontFamily: 'monospace',
+                            color: isDark ? const Color(0xFF99D3BA) : const Color(0xFF003224),
+                          ),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 12),
 
-                  // Progress Bar
+                  // Progress Row & Bar
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Challenge ${_challengeIdx + 1} / ${_challenges.length}',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: secondaryText,
+                        ),
+                      ),
+                      Text(
+                        'SCORE: $_score pts',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          fontFamily: 'monospace',
+                          color: isDark ? const Color(0xFF99D3BA) : const Color(0xFF003224),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(99),
                     child: LinearProgressIndicator(
                       value: progress,
                       minHeight: 5,
-                      backgroundColor: isDark ? AppColors.darkMutedBg : const Color(0xFFE7F2EC),
-                      valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF7C3AED)),
+                      backgroundColor: isDark ? const Color(0xFF282B29) : const Color(0xFFE7E9E5),
+                      valueColor: AlwaysStoppedAnimation<Color>(primaryBtnBg),
                     ),
                   ),
                   const SizedBox(height: 14),
 
-                  // Dark IDE Code Editor Box
+                  // Stitch Dark IDE Code Editor Box
                   Container(
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF0E1D19),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: const Color(0xFF1E3B33)),
+                      color: const Color(0xFF0C1512),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: outlineColor),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
                           decoration: const BoxDecoration(
-                            color: Color(0xFF0A1613),
-                            borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
-                            border: Border(bottom: BorderSide(color: Color(0xFF1E3B33))),
+                            color: Color(0xFF15221D),
+                            borderRadius: BorderRadius.vertical(top: Radius.circular(11)),
+                            border: Border(bottom: BorderSide(color: Color(0xFF15503E))),
                           ),
                           child: Row(
                             children: [
-                              _dot(const Color(0xFFFB7185)),
+                              _dot(const Color(0xFFFFDAD6)),
                               const SizedBox(width: 5),
-                              _dot(const Color(0xFFFBBF24)),
+                              _dot(const Color(0xFFF4C983)),
                               const SizedBox(width: 5),
-                              _dot(const Color(0xFF34D399)),
+                              _dot(const Color(0xFF99D3BA)),
                               const SizedBox(width: 10),
                               Expanded(
-                                child: Text(
-                                  fileName,
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontFamily: 'monospace',
-                                    color: Colors.white.withValues(alpha: 0.72),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFF0C1512),
+                                    borderRadius: BorderRadius.circular(6),
                                   ),
-                                  overflow: TextOverflow.ellipsis,
+                                  child: Text(
+                                    '$fileName · $techLabel',
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      fontFamily: 'monospace',
+                                      color: Color(0xFFE1E3E0),
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
                               ),
+                              const SizedBox(width: 8),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF7C3AED).withValues(alpha: 0.25),
-                                  borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(color: const Color(0xFFA78BFA).withValues(alpha: 0.4)),
+                                  color: const Color(0xFF15503E),
+                                  borderRadius: BorderRadius.circular(999),
                                 ),
                                 child: const Text(
-                                  'MISSING TOKEN',
+                                  'Select token',
                                   style: TextStyle(
-                                    fontSize: 9,
-                                    fontWeight: FontWeight.w800,
-                                    color: Color(0xFFDDD6FE),
-                                    letterSpacing: 0.5,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF99D3BA),
                                   ),
                                 ),
                               ),
@@ -643,25 +649,36 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
                         ),
                         SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
-                          padding: const EdgeInsets.all(14),
+                          padding: const EdgeInsets.symmetric(vertical: 14),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               for (int i = 0; i < lines.length; i++)
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 1.5),
+                                Container(
+                                  color: lines[i].contains(blankSentinel)
+                                      ? const Color(0xFF15503E)
+                                      : Colors.transparent,
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: lines[i].contains(blankSentinel) ? 6 : 1.5,
+                                  ),
                                   child: Row(
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     children: [
                                       SizedBox(
-                                        width: 22,
+                                        width: 24,
                                         child: Text(
                                           '${i + 1}',
                                           textAlign: TextAlign.right,
                                           style: TextStyle(
                                             fontSize: 11,
                                             fontFamily: 'monospace',
-                                            color: const Color(0xFF86EFAC).withValues(alpha: 0.4),
+                                            fontWeight: lines[i].contains(blankSentinel)
+                                                ? FontWeight.w700
+                                                : FontWeight.w500,
+                                            color: lines[i].contains(blankSentinel)
+                                                ? const Color(0xFF99D3BA)
+                                                : const Color(0xFF7EB7A0),
                                           ),
                                         ),
                                       ),
@@ -670,7 +687,7 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
                                         RichText(
                                           text: TextSpan(
                                             style: const TextStyle(
-                                              fontSize: 12.5,
+                                              fontSize: 13,
                                               fontFamily: 'monospace',
                                               height: 1.55,
                                             ),
@@ -681,7 +698,7 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
                                         RichText(
                                           text: TextSpan(
                                             style: const TextStyle(
-                                              fontSize: 12.5,
+                                              fontSize: 13,
                                               fontFamily: 'monospace',
                                               height: 1.55,
                                             ),
@@ -690,20 +707,20 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
                                               WidgetSpan(
                                                 alignment: PlaceholderAlignment.middle,
                                                 child: Container(
-                                                  margin: const EdgeInsets.symmetric(horizontal: 3),
-                                                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
+                                                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
                                                   decoration: BoxDecoration(
                                                     color: slotBg,
-                                                    borderRadius: BorderRadius.circular(7),
+                                                    borderRadius: BorderRadius.circular(6),
                                                     border: Border.all(color: slotBorder, width: 1.2),
                                                   ),
                                                   child: Text(
-                                                    _selectedOption ?? '_____',
-                                                    style: const TextStyle(
-                                                      fontSize: 12,
+                                                    _selectedOption ?? '____',
+                                                    style: TextStyle(
+                                                      fontSize: 12.5,
                                                       fontFamily: 'monospace',
-                                                      fontWeight: FontWeight.w900,
-                                                      color: Colors.white,
+                                                      fontWeight: FontWeight.w700,
+                                                      color: slotTextColor,
                                                     ),
                                                   ),
                                                 ),
@@ -720,26 +737,77 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
                             ],
                           ),
                         ),
+                        // Verification Feedback Banner inside dark editor
+                        if (_isSubmitted)
+                          Container(
+                            margin: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: _isCorrect ? const Color(0xFF15503E) : const Color(0xFFFFDAD6),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: _isCorrect ? const Color(0xFF99D3BA) : const Color(0xFFBA1A1A),
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Icon(
+                                      _isCorrect ? Icons.check_circle_rounded : Icons.error_rounded,
+                                      size: 18,
+                                      color: _isCorrect ? const Color(0xFF99D3BA) : const Color(0xFFBA1A1A),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        _isCorrect
+                                            ? 'Correct! +${challenge['points'] ?? 200} pts earned.'
+                                            : 'Incorrect (Expected: ${challenge['blank'] ?? 'Specified keyword'})',
+                                        style: TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: _isCorrect ? Colors.white : const Color(0xFF93000A),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  _verifiedExplanation ?? (challenge['explanation'] ?? '').toString(),
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    height: 1.45,
+                                    color: _isCorrect
+                                        ? Colors.white.withValues(alpha: 0.92)
+                                        : const Color(0xFF93000A),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
 
                   // Select Token Grid
                   Text(
-                    'SELECT MISSING KEYWORD OR TOKEN:',
+                    'SELECT MISSING KEYWORD OR TOKEN',
                     style: TextStyle(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.6,
-                      color: context.textSecondaryColor,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.5,
+                      color: secondaryText,
                     ),
                   ),
                   const SizedBox(height: 8),
                   LayoutBuilder(
                     builder: (context, constraints) {
                       final cols = constraints.maxWidth >= 500 ? 4 : 2;
-                      final spacing = 10.0;
+                      const spacing = 10.0;
                       final itemWidth = (constraints.maxWidth - spacing * (cols - 1)) / cols;
                       return Wrap(
                         spacing: spacing,
@@ -749,52 +817,52 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
                           final isAnswer = _isSubmitted && isSelected && _isCorrect;
                           final isWrong = _isSubmitted && isSelected && !_isCorrect;
 
-                          Color bg = isDark ? context.mutedBgColor : const Color(0xFFF6FAF8);
-                          Color border = isDark ? context.borderColor : AppColors.primary.withValues(alpha: 0.12);
+                          Color bg = cardBg;
+                          Color border = outlineColor;
                           Color textCol = context.textPrimaryColor;
 
                           if (isAnswer) {
-                            bg = const Color(0xFF10B981).withValues(alpha: 0.15);
-                            border = const Color(0xFF10B981);
-                            textCol = isDark ? const Color(0xFF6EE7B7) : const Color(0xFF065F46);
+                            bg = const Color(0xFF15503E);
+                            border = const Color(0xFF99D3BA);
+                            textCol = Colors.white;
                           } else if (isWrong) {
-                            bg = const Color(0xFFF43F5E).withValues(alpha: 0.15);
-                            border = const Color(0xFFF43F5E);
-                            textCol = isDark ? const Color(0xFFFDA4AF) : const Color(0xFF9F1239);
+                            bg = const Color(0xFFFFDAD6);
+                            border = const Color(0xFFBA1A1A);
+                            textCol = const Color(0xFF93000A);
                           } else if (isSelected) {
-                            bg = const Color(0xFF7C3AED).withValues(alpha: isDark ? 0.25 : 0.12);
-                            border = const Color(0xFF7C3AED);
-                            textCol = isDark ? const Color(0xFFEDE9FE) : const Color(0xFF4C1D95);
+                            bg = primaryBtnBg;
+                            border = primaryBtnBg;
+                            textCol = primaryBtnFg;
                           }
 
                           return SizedBox(
                             width: itemWidth,
                             child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 160),
+                              duration: const Duration(milliseconds: 120),
                               curve: Curves.easeOut,
                               decoration: BoxDecoration(
                                 color: bg,
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                   color: border,
-                                  width: isSelected || isAnswer || isWrong ? 1.7 : 1.0,
+                                  width: isSelected || isAnswer || isWrong ? 1.5 : 1.0,
                                 ),
                               ),
                               child: InkWell(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(10),
                                 onTap: (_isSubmitted || widget.isPaused || _isValidating)
                                     ? null
                                     : () => setState(() => _selectedOption = opt),
                                 child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 13),
+                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       if (isAnswer) ...[
-                                        const Icon(Icons.check_circle_rounded, size: 15, color: Color(0xFF10B981)),
+                                        const Icon(Icons.check_circle_rounded, size: 14, color: Color(0xFF99D3BA)),
                                         const SizedBox(width: 5),
                                       ] else if (isWrong) ...[
-                                        const Icon(Icons.cancel_rounded, size: 15, color: Color(0xFFF43F5E)),
+                                        const Icon(Icons.cancel_rounded, size: 14, color: Color(0xFFBA1A1A)),
                                         const SizedBox(width: 5),
                                       ],
                                       Flexible(
@@ -803,7 +871,7 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
                                           style: TextStyle(
                                             fontSize: 13,
                                             fontFamily: 'monospace',
-                                            fontWeight: FontWeight.w800,
+                                            fontWeight: FontWeight.w600,
                                             color: textCol,
                                           ),
                                           overflow: TextOverflow.ellipsis,
@@ -820,151 +888,94 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
                     },
                   ),
 
-                  // Verification Feedback Banner
-                  if (_isSubmitted) ...[
-                    const SizedBox(height: 14),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(13),
-                      decoration: BoxDecoration(
-                        color: (_isCorrect ? const Color(0xFF10B981) : const Color(0xFFF43F5E))
-                            .withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: (_isCorrect ? const Color(0xFF10B981) : const Color(0xFFF43F5E))
-                              .withValues(alpha: 0.45),
-                        ),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Icon(
-                                _isCorrect ? Icons.check_circle_rounded : Icons.cancel_rounded,
-                                size: 18,
-                                color: _isCorrect ? const Color(0xFF10B981) : const Color(0xFFF43F5E),
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  _isCorrect
-                                      ? 'Syntax Restored! (+${challenge['points'] ?? 200} pts)'
-                                      : 'Incorrect Token (Correct: ${challenge['blank'] ?? 'Specified keyword'})',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w900,
-                                    color: _isCorrect
-                                        ? (isDark ? const Color(0xFF6EE7B7) : const Color(0xFF065F46))
-                                        : (isDark ? const Color(0xFFFDA4AF) : const Color(0xFF9F1239)),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            _verifiedExplanation ?? (challenge['explanation'] ?? '').toString(),
-                            style: TextStyle(
-                              fontSize: 12,
-                              height: 1.45,
-                              color: context.textSecondaryColor,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-
                   const SizedBox(height: 16),
-                  const Divider(height: 1),
+                  Divider(height: 1, color: outlineColor),
                   const SizedBox(height: 12),
 
-                  // Action Row + Purple Gradient CTA
+                  // Action Row + Reset / Check Answer
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        _selectedOption != null ? 'Selected token: $_selectedOption' : 'Pick a token to continue',
+                        _selectedOption != null
+                            ? 'Selected token: $_selectedOption'
+                            : 'Pick a token above to fill the blank',
                         style: TextStyle(
                           fontSize: 11.5,
-                          fontWeight: FontWeight.w600,
-                          color: context.textSecondaryColor,
+                          fontWeight: FontWeight.w500,
+                          color: secondaryText,
                         ),
                       ),
                       const SizedBox(height: 10),
-                      if (!_isSubmitted)
-                        Opacity(
-                          opacity: (_selectedOption == null || widget.isPaused || _isValidating) ? 0.5 : 1.0,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Color(0xFF7C3AED), Color(0xFF6D28D9), Color(0xFF4F46E5)],
-                              ),
-                              borderRadius: BorderRadius.circular(14),
-                              boxShadow: _selectedOption != null
-                                  ? [
-                                      BoxShadow(
-                                        color: const Color(0xFF7C3AED).withValues(alpha: 0.3),
-                                        blurRadius: 12,
-                                        offset: const Offset(0, 4),
-                                      ),
-                                    ]
-                                  : null,
-                            ),
-                            child: ElevatedButton.icon(
-                              onPressed: (_selectedOption == null || widget.isPaused || _isValidating)
-                                  ? null
-                                  : _handleSubmit,
-                              icon: _isValidating
-                                  ? const SizedBox(
-                                      width: 15,
-                                      height: 15,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: Colors.white,
-                                      ),
-                                    )
-                                  : const Icon(Icons.auto_awesome_rounded, size: 16),
-                              label: Text(
-                                _isValidating ? 'VERIFYING...' : 'SUBMIT ANSWER',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 12.5,
-                                  letterSpacing: 0.7,
+                      Row(
+                        children: [
+                          if (!_isSubmitted) ...[
+                            Expanded(
+                              flex: 2,
+                              child: OutlinedButton(
+                                onPressed: (_selectedOption == null || _isValidating)
+                                    ? null
+                                    : () => setState(() => _selectedOption = null),
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: context.textPrimaryColor,
+                                  side: BorderSide(color: outlineColor),
+                                  padding: const EdgeInsets.symmetric(vertical: 13),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                ),
+                                child: const Text(
+                                  'Reset',
+                                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
                                 ),
                               ),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.transparent,
-                                shadowColor: Colors.transparent,
-                                foregroundColor: Colors.white,
-                                disabledForegroundColor: Colors.white70,
-                                disabledBackgroundColor: Colors.transparent,
-                                padding: const EdgeInsets.symmetric(vertical: 14),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              flex: 3,
+                              child: ElevatedButton.icon(
+                                onPressed: (_selectedOption == null || widget.isPaused || _isValidating)
+                                    ? null
+                                    : _handleSubmit,
+                                icon: _isValidating
+                                    ? const SizedBox(
+                                        width: 15,
+                                        height: 15,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          color: Colors.white,
+                                        ),
+                                      )
+                                    : const Icon(Icons.check_rounded, size: 17),
+                                label: Text(
+                                  _isValidating ? 'Checking...' : 'Check Answer',
+                                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                                ),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: primaryBtnBg,
+                                  foregroundColor: primaryBtnFg,
+                                  padding: const EdgeInsets.symmetric(vertical: 13),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                ),
                               ),
                             ),
-                          ),
-                        )
-                      else
-                        ElevatedButton.icon(
-                          onPressed: _handleNext,
-                          icon: const Icon(Icons.arrow_forward_rounded, size: 17),
-                          label: Text(
-                            _challengeIdx + 1 < _challenges.length ? 'NEXT CHALLENGE' : 'FINISH ROUND',
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w900,
-                              fontSize: 12.5,
-                              letterSpacing: 0.7,
+                          ] else
+                            Expanded(
+                              child: ElevatedButton.icon(
+                                onPressed: _handleNext,
+                                icon: const Icon(Icons.arrow_forward_rounded, size: 17),
+                                label: Text(
+                                  _challengeIdx + 1 < _challenges.length ? 'Next Challenge' : 'Finish Round',
+                                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                                ),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: primaryBtnBg,
+                                  foregroundColor: primaryBtnFg,
+                                  padding: const EdgeInsets.symmetric(vertical: 13),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                ),
+                              ),
                             ),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primary,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                          ),
-                        ),
+                        ],
+                      ),
                     ],
                   ),
                 ],
