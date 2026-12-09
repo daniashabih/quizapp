@@ -1,6 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Cpu, CheckCircle2, XCircle, ArrowRight, Lightbulb, Sparkles, Loader2 } from 'lucide-react';
+import { Cpu, CheckCircle2, XCircle, Sparkles, Loader2 } from 'lucide-react';
 import gameService from '../../../services/gameService';
+import gameAudio from '../../../utils/gameAudio';
+import {
+    GameLayout,
+    ChallengeInfoPanel,
+    GameWorkspace,
+    GameFeedback,
+    GameActionButtons
+} from '../components/ui';
 
 const FALLBACK_LOGIC_PROBLEMS = [
     {
@@ -11,10 +19,12 @@ const FALLBACK_LOGIC_PROBLEMS = [
         technologyName: 'Programming Logic',
         description: 'Deduce the algorithmic rule and calculate the next integer.',
         prompt: 'Given sequence: 2, 4, 8, 10, 20, 22, 44, ___',
+        tokens: ['2', '4', '8', '10', '20', '22', '44'],
         options: ['46', '88', '50', '48'],
         solution: '46',
         hint: 'Observe the alternating pattern of (+2) and (*2).',
-        explanation: 'The pattern alternates: 2(+2)=4, 4(*2)=8, 8(+2)=10, 10(*2)=20, 20(+2)=22, 22(*2)=44, and finally 44(+2)=46.'
+        explanation: 'The pattern alternates: 2(+2)=4, 4(*2)=8, 8(+2)=10, 10(*2)=20, 20(+2)=22, 22(*2)=44, and finally 44(+2)=46.',
+        points: 100
     },
     {
         id: 'lb_2',
@@ -24,10 +34,12 @@ const FALLBACK_LOGIC_PROBLEMS = [
         technologyName: 'Programming Logic',
         description: 'Evaluate the logical statement for inputs A=true, B=false, C=true.',
         prompt: 'Expression: (A && !B) || (B && C)',
+        tokens: ['A = true', '&& !B', '||', 'B && C'],
         options: ['true', 'false', 'undefined', 'null'],
         solution: 'true',
         hint: '!B evaluates to true, so A && !B is true && true.',
-        explanation: 'Left operand: (true && !false) = (true && true) = true. Since the left side of the OR operator is true, short-circuit evaluation yields true.'
+        explanation: 'Left operand: (true && !false) = (true && true) = true. Since the left side of the OR operator is true, short-circuit evaluation yields true.',
+        points: 200
     },
     {
         id: 'lb_3',
@@ -35,26 +47,41 @@ const FALLBACK_LOGIC_PROBLEMS = [
         difficulty: 'Advanced',
         technology: 'dsa',
         technologyName: 'Data Structures & Algorithms',
-        description: 'Predict the element at index 1 after 14 circular right-shifts on array of length 5.',
+        description: 'Predict the element at index 0 after 14 circular right-shifts on array of length 5.',
         prompt: 'Array: [10, 20, 30, 40, 50] shifted right by 14 positions. What is element at index 0?',
+        tokens: ['[10, 20, 30, 40, 50]', 'shiftRight(14)', '14 % 5 = 4'],
         options: ['20', '30', '40', '50'],
         solution: '20',
         hint: '14 shifts modulo 5 equals 4 effective right-shifts (or 1 left-shift).',
-        explanation: 'Shift count = 14 % 5 = 4 right shifts. The original array [10, 20, 30, 40, 50] shifted 4 places right becomes [20, 30, 40, 50, 10]. Index 0 is 20.'
+        explanation: 'Shift count = 14 % 5 = 4 right shifts. The original array [10, 20, 30, 40, 50] shifted 4 places right becomes [20, 30, 40, 50, 10]. Index 0 is 20.',
+        points: 300
     }
 ];
 
-export const LogicBuilderEngine = ({ onGameOver, onScoreUpdate, isPaused, technology, difficulty }) => {
+export const LogicBuilderEngine = ({
+    onGameOver,
+    onScoreUpdate,
+    isPaused,
+    isMuted,
+    technology,
+    difficulty,
+    sidebarExtras = null
+}) => {
     const [problems, setProblems] = useState(FALLBACK_LOGIC_PROBLEMS);
     const [problemIdx, setProblemIdx] = useState(0);
     const [selectedOption, setSelectedOption] = useState(null);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [verificationResult, setVerificationResult] = useState(null);
     const [isValidating, setIsValidating] = useState(false);
-    const [showHint, setShowHint] = useState(false);
     const [score, setScore] = useState(0);
     const [correctCount, setCorrectCount] = useState(0);
     const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        if (typeof isMuted === 'boolean') {
+            gameAudio.setMuted(isMuted);
+        }
+    }, [isMuted]);
 
     useEffect(() => {
         let isMounted = true;
@@ -82,14 +109,20 @@ export const LogicBuilderEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
                         setProblemIdx(0);
                         setSelectedOption(null);
                         setIsSubmitted(false);
+                        setVerificationResult(null);
                     }
-                } else if (technology && technology !== 'all') {
-                    const filtered = FALLBACK_LOGIC_PROBLEMS.filter(c =>
-                        c.technology === technology.toLowerCase()
-                    );
-                    if (isMounted && filtered.length > 0) {
-                        setProblems(filtered);
+                } else {
+                    const filtered = FALLBACK_LOGIC_PROBLEMS.filter(c => {
+                        const techMatch = !technology || technology === 'all' || c.technology === technology.toLowerCase();
+                        const diffMatch = !difficulty || difficulty === 'All Levels' || c.difficulty.toLowerCase() === difficulty.toLowerCase();
+                        return techMatch && diffMatch;
+                    });
+                    if (isMounted) {
+                        setProblems(filtered.length > 0 ? filtered : FALLBACK_LOGIC_PROBLEMS);
                         setProblemIdx(0);
+                        setSelectedOption(null);
+                        setIsSubmitted(false);
+                        setVerificationResult(null);
                     }
                 }
             } catch (err) {
@@ -108,6 +141,7 @@ export const LogicBuilderEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
     const handleSelect = (opt) => {
         if (isSubmitted || isPaused || isValidating) return;
         setSelectedOption(opt);
+        gameAudio.playMove();
     };
 
     const handleSubmit = async () => {
@@ -116,12 +150,14 @@ export const LogicBuilderEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
         setIsValidating(true);
         let isMatch = false;
         let explanation = problem.explanation;
+        let expectedSolution = problem.solution || '';
 
         try {
             const res = await gameService.verifyChallenge('logic-builder', problem.id, selectedOption);
             if (res && typeof res.isCorrect === 'boolean') {
                 isMatch = res.isCorrect;
                 if (res.explanation) explanation = res.explanation;
+                if (res.solution) expectedSolution = res.solution;
             } else if (problem.solution) {
                 isMatch = String(selectedOption).trim().toLowerCase() === String(problem.solution).trim().toLowerCase();
             }
@@ -129,17 +165,19 @@ export const LogicBuilderEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
             isMatch = problem.solution ? (String(selectedOption).trim().toLowerCase() === String(problem.solution).trim().toLowerCase()) : false;
         }
 
-        setVerificationResult({ isMatch, explanation });
+        setVerificationResult({ isMatch, explanation, expectedSolution });
         setIsSubmitted(true);
         setIsValidating(false);
 
-        let newScore = score;
         if (isMatch) {
             const points = problem.points || (problem.difficulty === 'Advanced' ? 300 : problem.difficulty === 'Intermediate' ? 200 : 100);
-            newScore = score + points;
+            const newScore = score + points;
             setScore(newScore);
             setCorrectCount(prev => prev + 1);
+            gameAudio.playSuccess();
             if (onScoreUpdate) onScoreUpdate(newScore);
+        } else {
+            gameAudio.playError();
         }
     };
 
@@ -149,15 +187,15 @@ export const LogicBuilderEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
             setSelectedOption(null);
             setIsSubmitted(false);
             setVerificationResult(null);
-            setShowHint(false);
         } else {
+            gameAudio.playGameOver();
             if (onGameOver) {
                 const total = problems.length;
-                const correct = correctCount + (verificationResult?.isMatch ? 1 : 0);
+                const accuracy = total > 0 ? Math.min(100, Math.round((correctCount / total) * 100)) : 100;
                 onGameOver({
                     score,
-                    accuracy: Math.round((correct / total) * 100),
-                    metadata: { problemsSolved: total, correctCount: correct, technology }
+                    accuracy,
+                    metadata: { problemsSolved: total, correctCount, technology }
                 });
             }
         }
@@ -165,61 +203,31 @@ export const LogicBuilderEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
 
     if (loading) {
         return (
-            <div className="flex flex-col items-center justify-center p-12 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl max-w-3xl mx-auto w-full">
-                <Loader2 size={32} className="animate-spin text-emerald-500 mb-3" />
-                <p className="text-sm font-semibold text-[var(--foreground-muted)]">Loading {technology || 'logic'} reasoning problems...</p>
+            <div className="flex flex-col items-center justify-center p-14 bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] rounded-2xl shadow-sm w-full">
+                <div className="w-12 h-12 rounded-xl bg-[#D0E8DC] dark:bg-[#15503E] flex items-center justify-center mb-3">
+                    <Loader2 size={24} className="animate-spin text-[#003224] dark:text-[#99D3BA]" />
+                </div>
+                <p className="text-sm font-bold text-[#191C1B] dark:text-[#E1E3E0]">
+                    Loading {technology && technology !== 'all' ? technology : 'logic'} reasoning problems...
+                </p>
             </div>
         );
     }
 
     const isCorrect = verificationResult ? verificationResult.isMatch : (selectedOption === problem.solution);
+    const techKey = String(problem.technology || problem.language || 'programming-logic').toLowerCase().trim();
+    const techDisplay = problem.technologyName || (problem.language ? String(problem.language).toUpperCase() : 'Logic');
+    const challengePoints = problem.points || (problem.difficulty === 'Advanced' ? 300 : problem.difficulty === 'Intermediate' ? 200 : 100);
+    const visualTokens = Array.isArray(problem.tokens) && problem.tokens.length > 0
+        ? problem.tokens
+        : [problem.prompt];
 
-    return (
-        <div className="flex flex-col gap-5 p-4 sm:p-6 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl shadow-xl max-w-3xl mx-auto w-full">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--card-border)]">
-                <div>
-                    <div className="flex items-center gap-2 mb-1">
-                        <span className="game-tech-badge flex items-center gap-1">
-                            <Cpu size={12} /> {problem.technologyName || problem.language || 'Logic'}
-                        </span>
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                            {problem.difficulty || difficulty || 'All Levels'}
-                        </span>
-                        <span className="text-xs font-semibold text-[var(--foreground-muted)]">
-                            Problem {problemIdx + 1} of {problems.length}
-                        </span>
-                    </div>
-                    <h2 className="text-lg font-black text-[var(--foreground)]">{problem.title}</h2>
-                    <p className="text-xs text-[var(--foreground-muted)]">{problem.description}</p>
-                </div>
-
-                <div className="text-right">
-                    <span className="text-[10px] uppercase font-bold text-[var(--foreground-muted)] block">Score</span>
-                    <span className="text-sm font-black text-emerald-600 dark:text-emerald-400 font-black">{score} pts</span>
-                </div>
-            </div>
-
-            {/* Prompt Box */}
-            <div className="p-5 rounded-2xl bg-[var(--game-hint-bg)] border border-[var(--game-hint-border)] text-[var(--game-hint-text)] flex flex-col gap-2 shadow-xs">
-                <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--game-hint-text)]">Logic Problem:</span>
-                <p className="text-base sm:text-lg font-mono font-bold text-[var(--foreground)]">{problem.prompt}</p>
-                <div className="flex justify-end pt-2">
-                    <button
-                        onClick={() => setShowHint(!showHint)}
-                        className="text-xs font-bold text-[var(--game-hint-btn)] hover:opacity-80 flex items-center gap-1 cursor-pointer"
-                    >
-                        <Lightbulb size={13} /> {showHint ? 'Hide Hint' : 'Show Hint'}
-                    </button>
-                </div>
-                {showHint && (
-                    <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs">
-                        💡 {problem.hint}
-                    </div>
-                )}
-            </div>
-
-            {/* Choices */}
-            <div className="grid grid-cols-2 gap-3">
+    const choicesSlot = (
+        <div className="px-5 py-4 bg-[#F8FAF6] dark:bg-[#141816] border-t border-[#C0C9C3] dark:border-[#404944] flex flex-col gap-2.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#404944] dark:text-[#C0C9C3]">
+                Select Logic Result
+            </span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {problem.options.map((opt, idx) => {
                     const isSelected = selectedOption === opt;
                     const isAnswer = isSubmitted && isSelected && isCorrect;
@@ -227,65 +235,133 @@ export const LogicBuilderEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
 
                     return (
                         <button
-                            key={idx}
+                            key={`${opt}_${idx}`}
+                            type="button"
                             onClick={() => handleSelect(opt)}
                             disabled={isSubmitted || isPaused || isValidating}
-                            className={`p-4 rounded-2xl border font-mono text-sm sm:text-base text-center font-bold transition-all cursor-pointer ${
+                            className={`min-h-[44px] px-3 py-2 rounded-lg border font-mono text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5 disabled:cursor-default ${
                                 isAnswer
-                                    ? 'bg-emerald-500/15 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-bold'
+                                    ? 'bg-[#15503E] border-[#99D3BA] text-white'
                                     : isWrongSelection
-                                    ? 'bg-rose-500/15 border-rose-500 text-rose-800 dark:text-rose-200'
+                                    ? 'bg-[#FFDAD6] border-[#BA1A1A] text-[#93000A]'
                                     : isSelected
-                                    ? 'bg-indigo-500/20 border-indigo-500 text-indigo-800 dark:text-indigo-200 font-bold'
-                                    : 'bg-[var(--muted-bg)] border-[var(--card-border)] text-[var(--foreground)] hover:border-indigo-500/40'
+                                    ? 'bg-[#003224] border-[#003224] text-white dark:bg-[#99D3BA] dark:border-[#99D3BA] dark:text-[#003829]'
+                                    : 'bg-white dark:bg-[#191C1B] border-[#C0C9C3] dark:border-[#404944] text-[#191C1B] dark:text-[#E1E3E0] hover:bg-[#F2F4F1] dark:hover:bg-[#282B29]'
                             }`}
                         >
-                            {opt}
+                            {isAnswer && <CheckCircle2 size={14} className="text-[#99D3BA] shrink-0" />}
+                            {isWrongSelection && <XCircle size={14} className="text-[#BA1A1A] shrink-0" />}
+                            <span className="truncate">{opt}</span>
                         </button>
                     );
                 })}
             </div>
-
-            {isSubmitted && (
-                <div className={`p-4 rounded-2xl border flex flex-col gap-2 ${
-                    isCorrect
-                        ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-800 dark:text-emerald-300'
-                        : 'bg-rose-500/15 border border-rose-500/40 text-rose-800 dark:text-rose-300'
-                }`}>
-                    <div className="flex items-center gap-2 font-bold text-sm">
-                        {isCorrect ? <CheckCircle2 size={18} className="text-emerald-400" /> : <XCircle size={18} className="text-rose-400" />}
-                        <span>{isCorrect ? 'Logic Solved!' : `Incorrect (Expected: ${problem.solution || 'Specified solution'})`}</span>
-                    </div>
-                    <p className="text-xs leading-relaxed text-[var(--foreground-secondary)]">
-                        {verificationResult?.explanation || problem.explanation}
-                    </p>
-                </div>
-            )}
-
-            <div className="flex items-center justify-between pt-2">
-                <span className="text-xs text-[var(--foreground-muted)]">
-                    {selectedOption ? `Selection: ${selectedOption}` : 'Pick an answer'}
-                </span>
-
-                {!isSubmitted ? (
-                    <button
-                        onClick={handleSubmit}
-                        disabled={!selectedOption || isPaused || isValidating}
-                        className="game-btn-primary"
-                    >
-                        {isValidating ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-                        Submit Solution
-                    </button>
-                ) : (
-                    <button
-                        onClick={handleNext}
-                        className="game-btn-primary"
-                    >
-                        Next Problem <ArrowRight size={14} />
-                    </button>
-                )}
-            </div>
         </div>
+    );
+
+    return (
+        <GameLayout
+            motionKey={problem.id || problemIdx}
+            sidebarExtras={sidebarExtras}
+            ariaLabel="Logic builder workspace"
+            infoPanel={
+                <ChallengeInfoPanel
+                    challengeNumber={problemIdx + 1}
+                    totalChallenges={problems.length}
+                    technologySlug={techKey}
+                    technologyName={techDisplay}
+                    difficulty={problem.difficulty || difficulty || 'All Levels'}
+                    points={challengePoints}
+                    title={problem.title}
+                    description={problem.description || 'Analyze the logic chain and select the evaluated output.'}
+                    progressLabel="Problem"
+                    score={score}
+                    hint={problem.hint}
+                />
+            }
+        >
+            <GameWorkspace
+                fileName="logic.eval"
+                techLabel={techDisplay}
+                modeLabel="Evaluate logic blocks"
+                headerIcon={Cpu}
+                controlsSlot={choicesSlot}
+                footerSlot={
+                    <GameActionButtons
+                        helperText={
+                            selectedOption
+                                ? <>Selection: <code className="font-mono font-bold text-[#003224] dark:text-[#99D3BA]">{selectedOption}</code></>
+                                : 'Pick a logic output block above'
+                        }
+                        showReset={!isSubmitted}
+                        onReset={() => setSelectedOption(null)}
+                        resetDisabled={!selectedOption || isValidating}
+                        onPrimary={isSubmitted ? handleNext : handleSubmit}
+                        primaryLabel={
+                            isSubmitted
+                                ? problemIdx + 1 < problems.length
+                                    ? 'Next Problem'
+                                    : 'Finish Round'
+                                : 'Check Solution'
+                        }
+                        primaryIcon={isSubmitted ? undefined : Sparkles}
+                        primaryDisabled={!isSubmitted && (!selectedOption || isPaused || isValidating)}
+                        primaryLoading={isValidating}
+                        isNextState={isSubmitted}
+                    />
+                }
+            >
+                <div className="p-5 flex flex-col gap-4">
+                    <div className="p-4 rounded-xl bg-[#15221D] border border-[#15503E]">
+                        <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-[#7EB7A0] block mb-1.5">
+                            Logic Rule &amp; Condition
+                        </span>
+                        <p className="font-mono text-sm sm:text-base font-semibold text-[#E1E3E0] leading-relaxed">
+                            {problem.prompt}
+                        </p>
+                    </div>
+
+                    {/* Visual Logic Block Pipeline */}
+                    <div className="flex flex-wrap items-center gap-2">
+                        {visualTokens.map((tok, idx) => (
+                            <React.Fragment key={idx}>
+                                <div className="px-3 py-2 rounded-lg bg-[#15221D] border border-[#263C34] font-mono text-xs text-[#C2FDE4]">
+                                    {tok}
+                                </div>
+                                <span className="text-[#7EB7A0] font-mono text-xs select-none">&rarr;</span>
+                            </React.Fragment>
+                        ))}
+                        <div
+                            className={`px-3.5 py-2 rounded-lg border font-mono text-xs font-bold transition-colors ${
+                                isSubmitted
+                                    ? isCorrect
+                                        ? 'bg-[#15503E] border-[#99D3BA] text-[#99D3BA]'
+                                        : 'bg-[#65322C] border-[#FFB4AB] text-[#FFDAD6]'
+                                    : selectedOption
+                                    ? 'bg-[#15503E] border-[#99D3BA] text-[#99D3BA]'
+                                    : 'bg-[#0C1512] border-dashed border-[#99D3BA] text-[#7EB7A0]'
+                            }`}
+                        >
+                            {selectedOption || 'Result ?'}
+                        </div>
+                    </div>
+                </div>
+
+                {isSubmitted && (
+                    <div className="px-5 pb-5">
+                        <GameFeedback
+                            status={isCorrect ? 'correct' : 'incorrect'}
+                            title={
+                                isCorrect
+                                    ? `Logic Solved! (+${challengePoints} pts)`
+                                    : `Incorrect (Expected: ${verificationResult?.expectedSolution || problem.solution || 'Specified solution'})`
+                            }
+                            message={verificationResult?.explanation || problem.explanation}
+                        />
+                    </div>
+                )}
+            </GameWorkspace>
+        </GameLayout>
     );
 };
 

@@ -1,6 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { Terminal, CheckCircle2, XCircle, ArrowRight, Sparkles, Play, Loader2 } from 'lucide-react';
+import { Terminal, Play, CheckCircle2, XCircle, Loader2 } from 'lucide-react';
 import gameService from '../../../services/gameService';
+import gameAudio from '../../../utils/gameAudio';
+import { highlightCodeText, getExtensionForTech } from '../utils/codeHighlighter';
+import {
+    GameLayout,
+    ChallengeInfoPanel,
+    GameWorkspace,
+    GameFeedback,
+    GameActionButtons
+} from '../components/ui';
 
 const FALLBACK_PREDICTOR_CHALLENGES = [
     {
@@ -10,9 +19,8 @@ const FALLBACK_PREDICTOR_CHALLENGES = [
         technology: 'javascript',
         technologyName: 'JavaScript',
         difficulty: 'Intermediate',
-        code: `for (var i = 0; i < 3; i++) {
-    setTimeout(() => console.log(i), 10);
-}`,
+        description: 'Trace the event loop and predict the exact console output.',
+        code: `for (var i = 0; i < 3; i++) {\n    setTimeout(() => console.log(i), 10);\n}`,
         options: [
             '0, 1, 2',
             '3, 3, 3',
@@ -20,7 +28,8 @@ const FALLBACK_PREDICTOR_CHALLENGES = [
             '0, 0, 0'
         ],
         solution: '3, 3, 3',
-        explanation: 'Because `var` is function-scoped rather than block-scoped, all timeouts reference the same mutable variable `i`. By the time the event loop executes the callbacks after 10ms, the loop has terminated and `i` equals 3.'
+        explanation: 'Because `var` is function-scoped rather than block-scoped, all timeouts reference the same mutable variable `i`. By the time the callbacks execute, `i` equals 3.',
+        points: 200
     },
     {
         id: 'op_2',
@@ -29,18 +38,12 @@ const FALLBACK_PREDICTOR_CHALLENGES = [
         technology: 'python',
         technologyName: 'Python',
         difficulty: 'Beginner',
-        code: `a = [1, 2, 3]
-b = a
-b.append(4)
-print(len(a))`,
-        options: [
-            '3',
-            '4',
-            'TypeError',
-            'None'
-        ],
+        description: 'Determine the printed list length after mutating `b`.',
+        code: `a = [1, 2, 3]\nb = a\nb.append(4)\nprint(len(a))`,
+        options: ['3', '4', 'TypeError', 'None'],
         solution: '4',
-        explanation: 'In Python, assigning `b = a` creates a new reference to the same underlying list in memory. Calling `b.append(4)` mutates that shared object, so `len(a)` also becomes 4.'
+        explanation: 'In Python, assigning `b = a` creates a new reference to the same underlying list in memory. Calling `b.append(4)` mutates that shared object, so `len(a)` becomes 4.',
+        points: 100
     },
     {
         id: 'op_3',
@@ -49,16 +52,12 @@ print(len(a))`,
         technology: 'javascript',
         technologyName: 'JavaScript',
         difficulty: 'Beginner',
-        code: `const result = "5" - 2 + "3";
-console.log(result);`,
-        options: [
-            '"33"',
-            '6',
-            '"523"',
-            'NaN'
-        ],
+        description: 'Evaluate mixed string/number subtraction and concatenation.',
+        code: `const result = "5" - 2 + "3";\nconsole.log(result);`,
+        options: ['"33"', '6', '"523"', 'NaN'],
         solution: '"33"',
-        explanation: 'The subtraction operator `-` coerces `"5"` into numeric 5, yielding 3. Then, the addition operator `+` with string `"3"` coerces 3 into `"3"` and concatenates, resulting in `"33"`.'
+        explanation: 'The subtraction operator `-` coerces `"5"` into numeric 5, yielding 3. Then `+` with string `"3"` coerces 3 into `"3"`, resulting in `"33"`.',
+        points: 100
     },
     {
         id: 'op_4',
@@ -66,11 +65,9 @@ console.log(result);`,
         language: 'sql',
         technology: 'sql',
         technologyName: 'SQL',
-        difficulty: 'Intermediate',
-        code: `-- Users: 3 rows | Orders: 0 rows
-SELECT u.name, o.order_id
-FROM users u
-LEFT JOIN orders o ON u.id = o.user_id;`,
+        difficulty: 'Advanced',
+        description: 'Predict the result set returned when the right table has zero rows.',
+        code: `-- Users: 3 rows | Orders: 0 rows\nSELECT u.name, o.order_id\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id;`,
         options: [
             '3 rows with NULL for o.order_id',
             '0 rows',
@@ -78,11 +75,21 @@ LEFT JOIN orders o ON u.id = o.user_id;`,
             '1 row'
         ],
         solution: '3 rows with NULL for o.order_id',
-        explanation: 'A LEFT JOIN always retains all rows from the left table (`users`). Even if the right table (`orders`) has zero matching records, all 3 user rows are returned with NULL for order columns.'
+        explanation: 'A LEFT JOIN always retains all rows from the left table (`users`). Even when `orders` has zero matching records, all 3 user rows return with NULL for order columns.',
+        points: 300
     }
 ];
 
-export const OutputPredictorEngine = ({ onGameOver, onScoreUpdate, isPaused, technology, difficulty, gameSlug = 'output-predictor' }) => {
+export const OutputPredictorEngine = ({
+    onGameOver,
+    onScoreUpdate,
+    isPaused,
+    isMuted,
+    technology,
+    difficulty,
+    gameSlug = 'output-predictor',
+    sidebarExtras = null
+}) => {
     const [challenges, setChallenges] = useState(FALLBACK_PREDICTOR_CHALLENGES);
     const [challengeIdx, setChallengeIdx] = useState(0);
     const [selectedOption, setSelectedOption] = useState(null);
@@ -93,7 +100,12 @@ export const OutputPredictorEngine = ({ onGameOver, onScoreUpdate, isPaused, tec
     const [score, setScore] = useState(0);
     const [correctCount, setCorrectCount] = useState(0);
 
-    // Fetch technology challenges
+    useEffect(() => {
+        if (typeof isMuted === 'boolean') {
+            gameAudio.setMuted(isMuted);
+        }
+    }, [isMuted]);
+
     useEffect(() => {
         let isMounted = true;
         async function loadChallenges() {
@@ -122,13 +134,18 @@ export const OutputPredictorEngine = ({ onGameOver, onScoreUpdate, isPaused, tec
                         setIsSubmitted(false);
                         setVerificationResult(null);
                     }
-                } else if (technology && technology !== 'all') {
-                    const filtered = FALLBACK_PREDICTOR_CHALLENGES.filter(c =>
-                        c.technology === technology.toLowerCase()
-                    );
-                    if (isMounted && filtered.length > 0) {
-                        setChallenges(filtered);
+                } else {
+                    const filtered = FALLBACK_PREDICTOR_CHALLENGES.filter(c => {
+                        const techMatch = !technology || technology === 'all' || c.technology === technology.toLowerCase();
+                        const diffMatch = !difficulty || difficulty === 'All Levels' || c.difficulty.toLowerCase() === difficulty.toLowerCase();
+                        return techMatch && diffMatch;
+                    });
+                    if (isMounted) {
+                        setChallenges(filtered.length > 0 ? filtered : FALLBACK_PREDICTOR_CHALLENGES);
                         setChallengeIdx(0);
+                        setSelectedOption(null);
+                        setIsSubmitted(false);
+                        setVerificationResult(null);
                     }
                 }
             } catch (err) {
@@ -140,13 +157,14 @@ export const OutputPredictorEngine = ({ onGameOver, onScoreUpdate, isPaused, tec
 
         loadChallenges();
         return () => { isMounted = false; };
-    }, [technology, difficulty]);
+    }, [technology, difficulty, gameSlug]);
 
     const challenge = challenges[challengeIdx] || FALLBACK_PREDICTOR_CHALLENGES[0];
 
     const handleSelect = (opt) => {
         if (isSubmitted || isPaused || isValidating) return;
         setSelectedOption(opt);
+        gameAudio.playMove();
     };
 
     const handleSubmit = async () => {
@@ -155,12 +173,15 @@ export const OutputPredictorEngine = ({ onGameOver, onScoreUpdate, isPaused, tec
         setIsValidating(true);
         let isMatch = false;
         let explanation = challenge.explanation;
+        let expectedSolution = challenge.solution || '';
 
         try {
-            const res = await gameService.verifyChallenge('output-predictor', challenge.id, selectedOption);
+            const targetSlug = gameSlug || 'output-predictor';
+            const res = await gameService.verifyChallenge(targetSlug, challenge.id, selectedOption);
             if (res && typeof res.isCorrect === 'boolean') {
                 isMatch = res.isCorrect;
                 if (res.explanation) explanation = res.explanation;
+                if (res.solution) expectedSolution = res.solution;
             } else if (challenge.solution) {
                 isMatch = String(selectedOption).trim().toLowerCase() === String(challenge.solution).trim().toLowerCase();
             }
@@ -168,16 +189,19 @@ export const OutputPredictorEngine = ({ onGameOver, onScoreUpdate, isPaused, tec
             isMatch = challenge.solution ? (String(selectedOption).trim().toLowerCase() === String(challenge.solution).trim().toLowerCase()) : false;
         }
 
-        setVerificationResult({ isMatch, explanation });
+        setVerificationResult({ isMatch, explanation, expectedSolution });
         setIsSubmitted(true);
         setIsValidating(false);
 
-        let newScore = score;
         if (isMatch) {
-            newScore = score + (challenge.points || 200);
+            const pts = challenge.points || 200;
+            const newScore = score + pts;
             setScore(newScore);
             setCorrectCount(prev => prev + 1);
+            gameAudio.playSuccess();
             if (onScoreUpdate) onScoreUpdate(newScore);
+        } else {
+            gameAudio.playError();
         }
     };
 
@@ -188,13 +212,14 @@ export const OutputPredictorEngine = ({ onGameOver, onScoreUpdate, isPaused, tec
             setIsSubmitted(false);
             setVerificationResult(null);
         } else {
+            gameAudio.playGameOver();
             if (onGameOver) {
                 const total = challenges.length;
-                const correct = correctCount + (verificationResult?.isMatch ? 1 : 0);
+                const accuracy = total > 0 ? Math.min(100, Math.round((correctCount / total) * 100)) : 100;
                 onGameOver({
                     score,
-                    accuracy: Math.round((correct / total) * 100),
-                    metadata: { challengesCompleted: total, correctCount: correct, technology }
+                    accuracy,
+                    metadata: { challengesCompleted: total, correctCount, technology }
                 });
             }
         }
@@ -202,135 +227,147 @@ export const OutputPredictorEngine = ({ onGameOver, onScoreUpdate, isPaused, tec
 
     if (loading) {
         return (
-            <div className="flex flex-col items-center justify-center p-12 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl max-w-3xl mx-auto w-full">
-                <Loader2 size={32} className="animate-spin text-emerald-500 mb-3" />
-                <p className="text-sm font-semibold text-[var(--foreground-muted)]">Loading {technology || 'technology'} predictor challenges...</p>
+            <div className="flex flex-col items-center justify-center p-14 bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] rounded-2xl shadow-sm w-full">
+                <div className="w-12 h-12 rounded-xl bg-[#D0E8DC] dark:bg-[#15503E] flex items-center justify-center mb-3">
+                    <Loader2 size={24} className="animate-spin text-[#003224] dark:text-[#99D3BA]" />
+                </div>
+                <p className="text-sm font-bold text-[#191C1B] dark:text-[#E1E3E0]">
+                    Loading {technology && technology !== 'all' ? technology : 'code'} predictor challenges...
+                </p>
             </div>
         );
     }
 
     const isCorrect = verificationResult ? verificationResult.isMatch : (selectedOption === challenge.solution);
+    const techKey = String(challenge.technology || challenge.language || 'javascript').toLowerCase().trim();
+    const techDisplay = challenge.technologyName || (challenge.language ? String(challenge.language).toUpperCase() : 'Code');
+    const fileLabel = getExtensionForTech(techKey, 'snippet.code');
+    const challengePoints = challenge.points || 200;
+    const codeLines = String(challenge.code || '').split('\n');
 
-    return (
-        <div className="flex flex-col gap-5 p-4 sm:p-6 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl shadow-xl max-w-3xl mx-auto w-full">
-            {/* Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--card-border)]">
-                <div>
-                    <div className="flex items-center gap-2 mb-1">
-                        <span className="game-tech-badge">
-                            <Terminal size={12} /> {challenge.technologyName || challenge.language || 'Code'}
-                        </span>
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                            {challenge.difficulty || difficulty || 'All Levels'}
-                        </span>
-                        <span className="text-xs font-semibold text-[var(--foreground-muted)]">
-                            Predictor {challengeIdx + 1} of {challenges.length}
-                        </span>
-                    </div>
-                    <h2 className="text-lg font-black text-[var(--foreground)]">{challenge.title}</h2>
-                    <p className="text-xs text-[var(--foreground-muted)]">Trace the logic and predict the terminal output before running.</p>
-                </div>
+    const outputSelectorSlot = (
+        <div className="px-5 py-4 bg-[#F8FAF6] dark:bg-[#141816] border-t border-[#C0C9C3] dark:border-[#404944] flex flex-col gap-2.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#404944] dark:text-[#C0C9C3]">
+                Select Expected Output
+            </span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {challenge.options.map((opt, idx) => {
+                    const isSelected = selectedOption === opt;
+                    const isWrongSelection = isSubmitted && isSelected && !isCorrect;
+                    const isVerifiedCorrect = isSubmitted && isSelected && isCorrect;
 
-                <div className="text-right">
-                    <span className="text-[10px] uppercase font-bold text-[var(--foreground-muted)] block">Score</span>
-                    <span className="text-sm font-black text-emerald-600 dark:text-emerald-400">{score} pts</span>
-                </div>
-            </div>
-
-            {/* Code Snippet Box */}
-            <div className="rounded-2xl overflow-hidden border border-[var(--card-border)] bg-[var(--muted-bg)] font-mono text-xs sm:text-sm shadow-xs">
-                <div className="flex items-center gap-1.5 px-4 py-2 bg-[var(--card-bg)] border-b border-[var(--card-border)] text-[var(--foreground-muted)] text-[11px]">
-                    <div className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-                    <span className="ml-2 font-mono font-semibold text-[var(--foreground)]">
-                        snippet.{challenge.language === 'python' ? 'py' : challenge.language === 'sql' ? 'sql' : challenge.language === 'php' ? 'php' : 'js'}
-                    </span>
-                </div>
-                <div className="p-4 overflow-x-auto text-[var(--foreground)] leading-relaxed font-mono font-medium">
-                    <pre className="whitespace-pre">{challenge.code}</pre>
-                </div>
-            </div>
-
-            {/* Options Grid */}
-            <div className="flex flex-col gap-2">
-                <label className="text-xs font-bold text-[var(--foreground-muted)] uppercase tracking-wider">
-                    Select Expected Output:
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {challenge.options.map((opt, idx) => {
-                        const isSelected = selectedOption === opt;
-                        const isWrongSelection = isSubmitted && isSelected && !isCorrect;
-                        const isVerifiedCorrect = isSubmitted && isSelected && isCorrect;
-
-                        return (
-                            <button
-                                key={idx}
-                                onClick={() => handleSelect(opt)}
-                                disabled={isSubmitted || isPaused || isValidating}
-                                className={`p-3.5 rounded-2xl border font-mono text-xs sm:text-sm text-left transition-all cursor-pointer flex items-center justify-between ${
-                                    isVerifiedCorrect
-                                        ? 'bg-emerald-500/15 border-emerald-500/60 text-emerald-800 dark:text-emerald-200 font-bold'
-                                        : isWrongSelection
-                                        ? 'bg-rose-500/15 border-rose-500/60 text-rose-800 dark:text-rose-200'
-                                        : isSelected
-                                        ? 'bg-indigo-500/20 border-indigo-500/50 text-indigo-800 dark:text-indigo-200 font-bold'
-                                        : 'bg-[var(--muted-bg)] border-[var(--card-border)] text-[var(--foreground)] hover:border-indigo-500/30'
-                                }`}
-                            >
-                                <span>{opt}</span>
-                                {isVerifiedCorrect && <CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0" />}
-                                {isWrongSelection && <XCircle size={16} className="text-rose-600 dark:text-rose-400 shrink-0" />}
-                            </button>
-                        );
-                    })}
-                </div>
-            </div>
-
-            {/* Feedback & Execution Step Breakdown */}
-            {isSubmitted && (
-                <div className={`p-4 rounded-2xl border flex flex-col gap-2 ${
-                    isCorrect
-                        ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-800 dark:text-emerald-300'
-                        : 'bg-rose-500/15 border-rose-500/40 text-rose-800 dark:text-rose-300'
-                }`}>
-                    <div className="flex items-center gap-2 font-bold text-sm">
-                        {isCorrect ? <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400" /> : <XCircle size={18} className="text-rose-600 dark:text-rose-400" />}
-                        <span className="text-[var(--foreground)] font-black">
-                            {isCorrect ? `Correct Prediction! (+${challenge.points || 200} pts)` : 'Incorrect Prediction'}
-                        </span>
-                    </div>
-                    <p className="text-xs leading-relaxed text-[var(--foreground-secondary)]">
-                        {verificationResult?.explanation || challenge.explanation}
-                    </p>
-                </div>
-            )}
-
-            {/* Footer Buttons */}
-            <div className="flex items-center justify-between pt-2">
-                <span className="text-xs text-[var(--foreground-muted)] font-medium">
-                    {selectedOption ? `Selected: ${selectedOption}` : 'Choose an output'}
-                </span>
-
-                {!isSubmitted ? (
-                    <button
-                        onClick={handleSubmit}
-                        disabled={!selectedOption || isPaused || isValidating}
-                        className="game-btn-primary"
-                    >
-                        {isValidating ? <Loader2 size={14} className="animate-spin" /> : <Play size={14} className="fill-white" />}
-                        Verify Output
-                    </button>
-                ) : (
-                    <button
-                        onClick={handleNext}
-                        className="game-btn-primary"
-                    >
-                        Next Snippet <ArrowRight size={14} />
-                    </button>
-                )}
+                    return (
+                        <button
+                            key={`${opt}_${idx}`}
+                            type="button"
+                            onClick={() => handleSelect(opt)}
+                            disabled={isSubmitted || isPaused || isValidating}
+                            className={`min-h-[44px] px-3.5 py-2.5 rounded-lg border font-mono text-xs sm:text-sm text-left font-semibold transition-colors cursor-pointer flex items-center justify-between gap-2 disabled:cursor-default ${
+                                isVerifiedCorrect
+                                    ? 'bg-[#15503E] border-[#99D3BA] text-white'
+                                    : isWrongSelection
+                                    ? 'bg-[#FFDAD6] border-[#BA1A1A] text-[#93000A]'
+                                    : isSelected
+                                    ? 'bg-[#003224] border-[#003224] text-white dark:bg-[#99D3BA] dark:border-[#99D3BA] dark:text-[#003829]'
+                                    : 'bg-white dark:bg-[#191C1B] border-[#C0C9C3] dark:border-[#404944] text-[#191C1B] dark:text-[#E1E3E0] hover:bg-[#F2F4F1] dark:hover:bg-[#282B29]'
+                            }`}
+                        >
+                            <span className="break-words">{opt}</span>
+                            {isVerifiedCorrect && <CheckCircle2 size={15} className="text-[#99D3BA] shrink-0" />}
+                            {isWrongSelection && <XCircle size={15} className="text-[#BA1A1A] shrink-0" />}
+                        </button>
+                    );
+                })}
             </div>
         </div>
+    );
+
+    return (
+        <GameLayout
+            motionKey={challenge.id || challengeIdx}
+            sidebarExtras={sidebarExtras}
+            ariaLabel="Output prediction workspace"
+            infoPanel={
+                <ChallengeInfoPanel
+                    challengeNumber={challengeIdx + 1}
+                    totalChallenges={challenges.length}
+                    technologySlug={techKey}
+                    technologyName={techDisplay}
+                    difficulty={challenge.difficulty || difficulty || 'All Levels'}
+                    points={challengePoints}
+                    title={challenge.title}
+                    description={challenge.description || 'Trace the execution flow and predict the exact terminal output before code runs.'}
+                    progressLabel="Predictor"
+                    score={score}
+                    hint={challenge.hints}
+                />
+            }
+        >
+            <GameWorkspace
+                fileName={fileLabel}
+                techLabel={techDisplay}
+                modeLabel="Predict output"
+                headerIcon={Terminal}
+                controlsSlot={outputSelectorSlot}
+                footerSlot={
+                    <GameActionButtons
+                        helperText={
+                            selectedOption
+                                ? <>Selected: <code className="font-mono font-bold text-[#003224] dark:text-[#99D3BA]">{selectedOption}</code></>
+                                : 'Choose the predicted output above'
+                        }
+                        showReset={!isSubmitted}
+                        onReset={() => setSelectedOption(null)}
+                        resetDisabled={!selectedOption || isValidating}
+                        onPrimary={isSubmitted ? handleNext : handleSubmit}
+                        primaryLabel={
+                            isSubmitted
+                                ? challengeIdx + 1 < challenges.length
+                                    ? 'Next Snippet'
+                                    : 'Finish Round'
+                                : 'Verify Output'
+                        }
+                        primaryIcon={isSubmitted ? undefined : Play}
+                        primaryDisabled={!isSubmitted && (!selectedOption || isPaused || isValidating)}
+                        primaryLoading={isValidating}
+                        isNextState={isSubmitted}
+                    />
+                }
+            >
+                <div className="py-5 font-mono text-xs sm:text-sm leading-6 overflow-x-auto">
+                    <div className="min-w-fit">
+                        {codeLines.map((line, idx) => (
+                            <div key={idx} className="flex items-center px-5 py-0.5">
+                                <span className="w-8 text-xs select-none tabular-nums shrink-0 text-[#7EB7A0]">
+                                    {idx + 1}
+                                </span>
+                                <pre className="whitespace-pre font-mono m-0 flex-1">
+                                    {highlightCodeText(line, `op_${idx}`) || ' '}
+                                </pre>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {isSubmitted && (
+                    <div className="px-5 pb-5">
+                        <GameFeedback
+                            status={isCorrect ? 'correct' : 'incorrect'}
+                            title={
+                                isCorrect
+                                    ? `Correct Prediction! (+${challengePoints} pts)`
+                                    : `Incorrect Prediction${
+                                          verificationResult?.expectedSolution
+                                              ? ` (Expected: ${verificationResult.expectedSolution})`
+                                              : ''
+                                      }`
+                            }
+                            message={verificationResult?.explanation || challenge.explanation}
+                        />
+                    </div>
+                )}
+            </GameWorkspace>
+        </GameLayout>
     );
 };
 

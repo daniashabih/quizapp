@@ -1,6 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Database, Play, CheckCircle2, XCircle, ArrowRight, Lightbulb, Sparkles, Table, Loader2 } from 'lucide-react';
+import { Database, Play, Table, Loader2 } from 'lucide-react';
 import gameService from '../../../services/gameService';
+import gameAudio from '../../../utils/gameAudio';
+import {
+    GameLayout,
+    ChallengeInfoPanel,
+    GameWorkspace,
+    GameFeedback,
+    GameActionButtons
+} from '../components/ui';
 
 const FALLBACK_SQL_SCENARIOS = [
     {
@@ -25,7 +33,8 @@ const FALLBACK_SQL_SCENARIOS = [
             { id: 3, name: 'Carlos Ray', major: 'Computer Science', gpa: 3.7 }
         ],
         hint: 'Filter on major = "Computer Science" AND gpa >= 3.5, then add ORDER BY gpa DESC.',
-        explanation: 'Combines multiple filtering predicates using boolean AND, and applies descending sorting on the floating point GPA attribute.'
+        explanation: 'Combines multiple filtering predicates using boolean AND, and applies descending sorting on the GPA attribute.',
+        points: 200
     },
     {
         id: 'sql_2',
@@ -49,20 +58,35 @@ const FALLBACK_SQL_SCENARIOS = [
             { course: 'Calculus', count: 2 }
         ],
         hint: 'GROUP BY course with COUNT(*), then sort with ORDER BY count DESC.',
-        explanation: 'Aggregates enrollment entries by course and counts members belonging to each distinct group.'
+        explanation: 'Aggregates enrollment entries by course and counts members belonging to each distinct group.',
+        points: 250
     }
 ];
 
-export const SqlChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused, technology, difficulty }) => {
+export const SqlChallengeEngine = ({
+    onGameOver,
+    onScoreUpdate,
+    isPaused,
+    isMuted,
+    technology,
+    difficulty,
+    sidebarExtras = null
+}) => {
     const [scenarios, setScenarios] = useState(FALLBACK_SQL_SCENARIOS);
     const [scenarioIdx, setScenarioIdx] = useState(0);
     const [query, setQuery] = useState(FALLBACK_SQL_SCENARIOS[0].starterQuery);
     const [queryResult, setQueryResult] = useState(null);
     const [status, setStatus] = useState(null);
-    const [showHint, setShowHint] = useState(false);
     const [score, setScore] = useState(0);
+    const [correctCount, setCorrectCount] = useState(0);
     const [loading, setLoading] = useState(true);
     const [isValidating, setIsValidating] = useState(false);
+
+    useEffect(() => {
+        if (typeof isMuted === 'boolean') {
+            gameAudio.setMuted(isMuted);
+        }
+    }, [isMuted]);
 
     useEffect(() => {
         let isMounted = true;
@@ -89,15 +113,22 @@ export const SqlChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
                         setScenarios(parsed);
                         setScenarioIdx(0);
                         setQuery(parsed[0].starterQuery);
+                        setQueryResult(null);
+                        setStatus(null);
                     }
-                } else if (technology && technology !== 'all') {
-                    const filtered = FALLBACK_SQL_SCENARIOS.filter(c =>
-                        c.technology === technology.toLowerCase()
-                    );
-                    if (isMounted && filtered.length > 0) {
-                        setScenarios(filtered);
+                } else {
+                    const filtered = FALLBACK_SQL_SCENARIOS.filter(c => {
+                        const techMatch = !technology || technology === 'all' || c.technology === technology.toLowerCase();
+                        const diffMatch = !difficulty || difficulty === 'All Levels' || c.difficulty.toLowerCase() === difficulty.toLowerCase();
+                        return techMatch && diffMatch;
+                    });
+                    const nextScenarios = filtered.length > 0 ? filtered : FALLBACK_SQL_SCENARIOS;
+                    if (isMounted) {
+                        setScenarios(nextScenarios);
                         setScenarioIdx(0);
-                        setQuery(filtered[0].starterQuery);
+                        setQuery(nextScenarios[0].starterQuery);
+                        setQueryResult(null);
+                        setStatus(null);
                     }
                 }
             } catch (err) {
@@ -116,10 +147,10 @@ export const SqlChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
     const executeQuery = async () => {
         if (isPaused || isValidating) return;
         const q = query.trim();
+        if (!q) return;
         setIsValidating(true);
 
         try {
-            // Check via backend first
             let isMatch = false;
             try {
                 const res = await gameService.verifyChallenge('sql-challenge', scenario.id, q);
@@ -127,10 +158,9 @@ export const SqlChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
                     isMatch = res.isCorrect;
                 }
             } catch {
-                // Ignore API verify failure and fall back to local validation
+                // Fall back to local sandboxed evaluation
             }
 
-            // Local fallback simulation if API verify returned false or was unavailable
             let rows = [];
             if (!isMatch) {
                 if (scenario.dataset?.students) {
@@ -158,9 +188,7 @@ export const SqlChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
                 }
 
                 if (scenario.expectedRows) {
-                    const expectedStr = JSON.stringify(scenario.expectedRows);
-                    const actualStr = JSON.stringify(rows);
-                    isMatch = expectedStr === actualStr;
+                    isMatch = JSON.stringify(scenario.expectedRows) === JSON.stringify(rows);
                 } else if (scenario.solution) {
                     isMatch = q.replace(/\s+/g, ' ').toLowerCase() === scenario.solution.replace(/\s+/g, ' ').toLowerCase();
                 } else {
@@ -174,15 +202,20 @@ export const SqlChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
 
             if (isMatch) {
                 setStatus('correct');
-                const newScore = score + (scenario.points || 250);
+                const pts = scenario.points || 250;
+                const newScore = score + pts;
                 setScore(newScore);
+                setCorrectCount(prev => prev + 1);
+                gameAudio.playSuccess();
                 if (onScoreUpdate) onScoreUpdate(newScore);
             } else {
                 setStatus('incorrect');
+                gameAudio.playError();
             }
         } catch {
             setStatus('incorrect');
             setQueryResult([]);
+            gameAudio.playError();
         } finally {
             setIsValidating(false);
         }
@@ -195,13 +228,15 @@ export const SqlChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
             setQuery(scenarios[nextIdx].starterQuery);
             setQueryResult(null);
             setStatus(null);
-            setShowHint(false);
         } else {
+            gameAudio.playGameOver();
+            const total = scenarios.length;
+            const accuracy = total > 0 ? Math.min(100, Math.round((correctCount / total) * 100)) : 100;
             if (onGameOver) {
                 onGameOver({
                     score,
-                    accuracy: 100,
-                    metadata: { sqlScenariosCompleted: scenarios.length, technology }
+                    accuracy,
+                    metadata: { sqlScenariosCompleted: total, technology }
                 });
             }
         }
@@ -209,153 +244,196 @@ export const SqlChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
 
     if (loading) {
         return (
-            <div className="flex flex-col items-center justify-center p-12 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl max-w-3xl mx-auto w-full">
-                <Loader2 size={32} className="animate-spin text-emerald-500 mb-3" />
-                <p className="text-sm font-semibold text-[var(--foreground-muted)]">Loading {technology || 'database'} SQL challenges...</p>
+            <div className="flex flex-col items-center justify-center p-14 bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] rounded-2xl shadow-sm w-full">
+                <div className="w-12 h-12 rounded-xl bg-[#D0E8DC] dark:bg-[#15503E] flex items-center justify-center mb-3">
+                    <Loader2 size={24} className="animate-spin text-[#003224] dark:text-[#99D3BA]" />
+                </div>
+                <p className="text-sm font-bold text-[#191C1B] dark:text-[#E1E3E0]">
+                    Loading {technology && technology !== 'all' ? technology : 'database'} SQL challenges...
+                </p>
             </div>
         );
     }
 
-    return (
-        <div className="flex flex-col gap-5 p-4 sm:p-6 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl shadow-xl max-w-3xl mx-auto w-full">
-            {/* Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--card-border)]">
-                <div>
-                    <div className="flex items-center gap-2 mb-1">
-                        <span className="game-tech-badge flex items-center gap-1">
-                            <Database size={12} /> {scenario.technologyName || 'SQL'}
-                        </span>
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                            {scenario.difficulty || difficulty || 'All Levels'}
-                        </span>
-                        <span className="text-xs font-semibold text-[var(--foreground-muted)]">
-                            Scenario {scenarioIdx + 1} of {scenarios.length}
-                        </span>
-                    </div>
-                    <h2 className="text-lg font-black text-[var(--foreground)]">{scenario.title}</h2>
-                    <p className="text-xs text-[var(--foreground-muted)] mt-1">{scenario.prompt}</p>
-                </div>
+    const techKey = String(scenario.technology || 'sql').toLowerCase().trim();
+    const techDisplay = scenario.technologyName || 'SQL';
+    const challengePoints = scenario.points || 250;
+    const datasetEntries = scenario.dataset ? Object.entries(scenario.dataset) : [];
+    const lineCount = Math.max(4, query.split('\n').length);
 
-                <div className="text-right">
-                    <span className="text-[10px] uppercase font-bold text-[var(--foreground-muted)] block">Score</span>
-                    <span className="text-sm font-black text-emerald-600 dark:text-emerald-400">{score} pts</span>
-                </div>
-            </div>
-
-            {/* Query Editor Box */}
-            <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-[var(--foreground-muted)] uppercase tracking-wider flex items-center gap-1.5">
-                        <Table size={13} /> SQL Query Editor:
-                    </label>
-                    <button
-                        onClick={() => setShowHint(!showHint)}
-                        className="text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1 hover:underline cursor-pointer"
-                    >
-                        <Lightbulb size={12} /> {showHint ? 'Hide Hint' : 'View Hint'}
-                    </button>
-                </div>
-
-                {showHint && (
-                    <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-200">
-                        {scenario.hint}
-                    </div>
-                )}
-
-                <div className="rounded-2xl overflow-hidden border border-[var(--card-border)] bg-[var(--muted-bg)] font-mono text-xs sm:text-sm shadow-xs">
-                    <div className="flex items-center justify-between px-4 py-2 bg-[var(--card-bg)] border-b border-[var(--card-border)] text-[var(--foreground-muted)] text-[11px]">
-                        <span>query.sql</span>
-                        <span>Standard SQL</span>
-                    </div>
-                    <textarea
-                        value={query}
-                        onChange={(e) => {
-                            setQuery(e.target.value);
-                            setStatus(null);
-                        }}
-                        disabled={isPaused}
-                        rows={4}
-                        className="w-full p-4 bg-transparent text-[var(--foreground)] font-mono focus:outline-none resize-none leading-relaxed"
-                        placeholder="SELECT ... FROM ... WHERE ...;"
-                    />
-                </div>
-            </div>
-
-            {/* Query Execution Status */}
-            {status === 'correct' && (
-                <div className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-800 dark:text-emerald-300 flex items-center gap-3">
-                    <CheckCircle2 size={20} className="shrink-0" />
-                    <div>
-                        <p className="font-black text-sm text-emerald-900 dark:text-emerald-200">
-                            Query Succeeded! Expected Result Set Matched (+{scenario.points || 250} pts)
-                        </p>
-                        <p className="text-xs text-emerald-800/80 dark:text-emerald-300/80 mt-0.5">{scenario.explanation}</p>
-                    </div>
-                </div>
-            )}
-
-            {status === 'incorrect' && (
-                <div className="p-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-800 dark:text-rose-300 flex items-center gap-3">
-                    <XCircle size={20} className="shrink-0" />
-                    <div>
-                        <p className="font-black text-sm text-rose-900 dark:text-rose-200">Result Set Mismatch</p>
-                        <p className="text-xs text-rose-800/80 dark:text-rose-300/80 mt-0.5">The query executed but the returned rows did not match requirements. Check sorting, filters, and predicates.</p>
-                    </div>
-                </div>
-            )}
-
-            {/* Results Table Preview */}
-            {queryResult && (
-                <div className="flex flex-col gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--foreground-muted)]">Query Output Preview</span>
-                    <div className="rounded-2xl border border-[var(--card-border)] overflow-x-auto bg-[var(--muted-bg)]">
-                        <table className="w-full text-left font-mono text-xs">
-                            <thead className="bg-[var(--card-bg)] border-b border-[var(--card-border)] text-[var(--foreground-muted)] uppercase text-[10px]">
-                                <tr>
-                                    {queryResult.length > 0 && Object.keys(queryResult[0]).map(col => (
-                                        <th key={col} className="p-2.5 font-bold">{col}</th>
+    const resultsControlSlot = queryResult ? (
+        <div className="px-5 py-4 bg-[#F8FAF6] dark:bg-[#141816] border-t border-[#C0C9C3] dark:border-[#404944] flex flex-col gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#404944] dark:text-[#C0C9C3]">
+                Query Results ({queryResult.length} {queryResult.length === 1 ? 'row' : 'rows'})
+            </span>
+            <div className="rounded-xl border border-[#C0C9C3] dark:border-[#404944] overflow-x-auto bg-white dark:bg-[#191C1B]">
+                {queryResult.length > 0 ? (
+                    <table className="w-full text-left font-mono text-xs">
+                        <thead className="bg-[#F2F4F1] dark:bg-[#1D201F] border-b border-[#C0C9C3] dark:border-[#404944] text-[#404944] dark:text-[#C0C9C3] uppercase text-[10px]">
+                            <tr>
+                                {Object.keys(queryResult[0]).map(col => (
+                                    <th key={col} className="px-3 py-2 font-bold whitespace-nowrap">{col}</th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#C0C9C3]/60 dark:divide-[#404944]/60">
+                            {queryResult.map((row, idx) => (
+                                <tr key={idx} className="hover:bg-[#F8FAF6] dark:hover:bg-[#222624]">
+                                    {Object.values(row).map((val, cIdx) => (
+                                        <td key={cIdx} className="px-3 py-2 text-[#191C1B] dark:text-[#E1E3E0] whitespace-nowrap">
+                                            {String(val)}
+                                        </td>
                                     ))}
                                 </tr>
-                            </thead>
-                            <tbody className="divide-y divide-[var(--card-border)]/50">
-                                {queryResult.map((row, idx) => (
-                                    <tr key={idx} className="hover:bg-[var(--card-bg)]/50">
-                                        {Object.values(row).map((val, cIdx) => (
-                                            <td key={cIdx} className="p-2.5 text-[var(--foreground)]">{String(val)}</td>
-                                        ))}
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            )}
-
-            {/* Action Bar */}
-            <div className="flex items-center justify-between pt-2">
-                <span className="text-xs text-[var(--foreground-muted)] font-medium">
-                    {query.length} characters
-                </span>
-
-                {status !== 'correct' ? (
-                    <button
-                        onClick={executeQuery}
-                        disabled={!query.trim() || isPaused || isValidating}
-                        className="game-btn-primary"
-                    >
-                        {isValidating ? <Loader2 size={14} className="animate-spin" /> : <Play size={14} className="fill-white" />}
-                        Execute SQL
-                    </button>
+                            ))}
+                        </tbody>
+                    </table>
                 ) : (
-                    <button
-                        onClick={handleNext}
-                        className="game-btn-primary"
-                    >
-                        Next Scenario <ArrowRight size={14} />
-                    </button>
+                    <div className="p-3 text-xs text-[#404944] dark:text-[#C0C9C3]">No rows returned.</div>
                 )}
             </div>
         </div>
+    ) : null;
+
+    return (
+        <GameLayout
+            motionKey={scenario.id || scenarioIdx}
+            sidebarExtras={sidebarExtras}
+            ariaLabel="SQL query workspace"
+            infoPanel={
+                <ChallengeInfoPanel
+                    challengeNumber={scenarioIdx + 1}
+                    totalChallenges={scenarios.length}
+                    technologySlug={techKey}
+                    technologyName={techDisplay}
+                    difficulty={scenario.difficulty || difficulty || 'All Levels'}
+                    points={challengePoints}
+                    title={scenario.title}
+                    description={scenario.prompt}
+                    progressLabel="Scenario"
+                    score={score}
+                    hint={scenario.hint}
+                />
+            }
+        >
+            <GameWorkspace
+                fileName="query.sql"
+                techLabel={techDisplay}
+                modeLabel="Sandboxed SQL"
+                headerIcon={Database}
+                controlsSlot={resultsControlSlot}
+                footerSlot={
+                    <GameActionButtons
+                        helperText={`${query.length} characters · Ctrl+Enter to execute`}
+                        onReset={() => {
+                            setQuery(scenario.starterQuery || '');
+                            setQueryResult(null);
+                            setStatus(null);
+                        }}
+                        resetLabel="Reset Query"
+                        resetDisabled={isPaused || isValidating}
+                        onPrimary={status === 'correct' ? handleNext : executeQuery}
+                        primaryLabel={
+                            status === 'correct'
+                                ? scenarioIdx + 1 < scenarios.length
+                                    ? 'Next Scenario'
+                                    : 'Finish Round'
+                                : 'Execute SQL'
+                        }
+                        primaryIcon={status === 'correct' ? undefined : Play}
+                        primaryDisabled={status !== 'correct' && (!query.trim() || isPaused || isValidating)}
+                        primaryLoading={isValidating}
+                        isNextState={status === 'correct'}
+                    />
+                }
+            >
+                <div className="p-5 flex flex-col gap-4">
+                    {/* Database Table Preview */}
+                    {datasetEntries.length > 0 && (
+                        <div className="flex flex-col gap-2">
+                            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#99D3BA]">
+                                <Table size={13} aria-hidden="true" />
+                                <span>Database Table Preview</span>
+                            </span>
+                            {datasetEntries.map(([tableName, rows]) => (
+                                <div key={tableName} className="rounded-xl border border-[#15503E] bg-[#15221D] overflow-hidden">
+                                    <div className="px-3.5 py-1.5 bg-[#0C4A38]/40 border-b border-[#15503E] flex items-center justify-between text-[11px] font-mono">
+                                        <span className="font-bold text-[#99D3BA]">TABLE {tableName}</span>
+                                        <span className="text-[#7EB7A0]">{Array.isArray(rows) ? rows.length : 0} sample rows</span>
+                                    </div>
+                                    {Array.isArray(rows) && rows.length > 0 && (
+                                        <div className="overflow-x-auto">
+                                            <table className="w-full text-left font-mono text-[11px]">
+                                                <thead className="border-b border-[#15503E] text-[#7EB7A0] uppercase text-[10px]">
+                                                    <tr>
+                                                        {Object.keys(rows[0]).map(col => (
+                                                            <th key={col} className="px-3 py-1.5 font-semibold whitespace-nowrap">{col}</th>
+                                                        ))}
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="divide-y divide-[#15503E]/60 text-[#E1E3E0]">
+                                                    {rows.slice(0, 5).map((r, rIdx) => (
+                                                        <tr key={rIdx}>
+                                                            {Object.values(r).map((val, cIdx) => (
+                                                                <td key={cIdx} className="px-3 py-1.5 whitespace-nowrap">{String(val)}</td>
+                                                            ))}
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
+                    {/* Numbered SQL Query Editor */}
+                    <div className="rounded-xl border border-[#15503E] bg-[#15221D] flex overflow-hidden">
+                        <div className="py-3.5 px-3 bg-[#0C1512] border-r border-[#15503E] flex flex-col items-end select-none font-mono text-xs text-[#7EB7A0] leading-6">
+                            {Array.from({ length: lineCount }, (_, i) => (
+                                <span key={i}>{i + 1}</span>
+                            ))}
+                        </div>
+                        <textarea
+                            aria-label="SQL query editor"
+                            value={query}
+                            onChange={(e) => {
+                                setQuery(e.target.value);
+                                setStatus(null);
+                            }}
+                            onKeyDown={(e) => {
+                                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                                    e.preventDefault();
+                                    executeQuery();
+                                }
+                            }}
+                            disabled={isPaused}
+                            rows={Math.max(4, Math.min(8, lineCount))}
+                            className="w-full p-3.5 bg-transparent text-[#99D3BA] placeholder-[#7EB7A0]/60 font-mono text-xs sm:text-sm leading-6 focus:outline-none resize-y"
+                            placeholder="SELECT ... FROM ... WHERE ...;"
+                            spellCheck={false}
+                        />
+                    </div>
+
+                    {status === 'correct' && (
+                        <GameFeedback
+                            status="correct"
+                            title={`Query Succeeded! Expected Result Set Matched (+${challengePoints} pts)`}
+                            message={scenario.explanation}
+                        />
+                    )}
+
+                    {status === 'incorrect' && (
+                        <GameFeedback
+                            status="incorrect"
+                            title="Result Set Mismatch"
+                            message="The query executed, but the returned rows did not match the target output. Check your WHERE filters, grouping, and ORDER BY."
+                        />
+                    )}
+                </div>
+            </GameWorkspace>
+        </GameLayout>
     );
 };
 
