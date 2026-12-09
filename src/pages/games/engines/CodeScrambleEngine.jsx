@@ -1,6 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import { Shuffle, ArrowUp, ArrowDown, CheckCircle2, XCircle, Sparkles, RotateCcw, Loader2 } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { ArrowUp, ArrowDown, GripVertical, Sparkles, Loader2 } from 'lucide-react';
 import gameService from '../../../services/gameService';
+import gameAudio from '../../../utils/gameAudio';
+import { highlightCodeText, getExtensionForTech } from '../utils/codeHighlighter';
+import {
+    GameLayout,
+    ChallengeInfoPanel,
+    GameWorkspace,
+    GameFeedback,
+    GameActionButtons
+} from '../components/ui';
 
 const FALLBACK_SCRAMBLE_SETS = [
     {
@@ -23,7 +32,8 @@ const FALLBACK_SCRAMBLE_SETS = [
             'const data = await res.json();',
             'return data;'
         ],
-        explanation: 'The request is dispatched first, HTTP response status is verified, the JSON body stream is parsed, and finally the resulting object is returned.'
+        explanation: 'The request is dispatched first, HTTP response status is verified, the JSON body stream is parsed, and finally the resulting object is returned.',
+        points: 100
     },
     {
         id: 'cs_2',
@@ -35,17 +45,18 @@ const FALLBACK_SCRAMBLE_SETS = [
         description: 'Order statements to open a log file with context manager and clean lines.',
         statements: [
             'with open("audit.log", "r") as file:',
-            'lines = file.readlines()',
-            'clean = [l.strip() for l in lines]',
+            '    lines = file.readlines()',
+            '    clean = [l.strip() for l in lines]',
             'print(f"Processed {len(clean)} entries")'
         ],
         solution: [
             'with open("audit.log", "r") as file:',
-            'lines = file.readlines()',
-            'clean = [l.strip() for l in lines]',
+            '    lines = file.readlines()',
+            '    clean = [l.strip() for l in lines]',
             'print(f"Processed {len(clean)} entries")'
         ],
-        explanation: 'Open context manager handles opening and automatic closing, readlines reads into list, list comprehension cleans whitespace, and total count is logged.'
+        explanation: 'Open context manager handles opening and automatic closing, readlines reads into list, list comprehension cleans whitespace, and total count is logged.',
+        points: 200
     },
     {
         id: 'cs_3',
@@ -58,22 +69,44 @@ const FALLBACK_SCRAMBLE_SETS = [
         statements: [
             'let low = 0, high = arr.length - 1;',
             'while (low <= high) {',
-            'const mid = Math.floor((low + high) / 2);',
-            'if (arr[mid] === target) return mid;',
-            'if (arr[mid] < target) low = mid + 1;'
+            '    const mid = Math.floor((low + high) / 2);',
+            '    if (arr[mid] === target) return mid;',
+            '    if (arr[mid] < target) low = mid + 1;'
         ],
         solution: [
             'let low = 0, high = arr.length - 1;',
             'while (low <= high) {',
-            'const mid = Math.floor((low + high) / 2);',
-            'if (arr[mid] === target) return mid;',
-            'if (arr[mid] < target) low = mid + 1;'
+            '    const mid = Math.floor((low + high) / 2);',
+            '    if (arr[mid] === target) return mid;',
+            '    if (arr[mid] < target) low = mid + 1;'
         ],
-        explanation: 'Pointers are initialized, while loop guards the boundary, mid point is computed, equality checked, and pointer narrowed.'
+        explanation: 'Pointers are initialized, while loop guards the boundary, mid point is computed, equality checked, and pointer narrowed.',
+        points: 300
     }
 ];
 
-export const CodeScrambleEngine = ({ onGameOver, onScoreUpdate, isPaused, technology, difficulty }) => {
+function shuffleNonIdentity(arr) {
+    if (!Array.isArray(arr) || arr.length <= 1) return arr ? [...arr] : [];
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    if (copy.every((val, idx) => val === arr[idx])) {
+        [copy[0], copy[1]] = [copy[1], copy[0]];
+    }
+    return copy;
+}
+
+export const CodeScrambleEngine = ({
+    onGameOver,
+    onScoreUpdate,
+    isPaused,
+    isMuted,
+    technology,
+    difficulty,
+    sidebarExtras = null
+}) => {
     const [challenges, setChallenges] = useState(FALLBACK_SCRAMBLE_SETS);
     const [scrambleIdx, setScrambleIdx] = useState(0);
     const [statements, setStatements] = useState([]);
@@ -82,6 +115,14 @@ export const CodeScrambleEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
     const [loading, setLoading] = useState(true);
     const [isValidating, setIsValidating] = useState(false);
     const [feedbackExplanation, setFeedbackExplanation] = useState('');
+    const [selectedIdx, setSelectedIdx] = useState(null);
+    const [draggedIdx, setDraggedIdx] = useState(null);
+
+    useEffect(() => {
+        if (typeof isMuted === 'boolean') {
+            gameAudio.setMuted(isMuted);
+        }
+    }, [isMuted]);
 
     useEffect(() => {
         let isMounted = true;
@@ -115,12 +156,14 @@ export const CodeScrambleEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
                         setChallenges(parsed);
                         setScrambleIdx(0);
                     }
-                } else if (technology && technology !== 'all') {
-                    const filtered = FALLBACK_SCRAMBLE_SETS.filter(c =>
-                        c.technology === technology.toLowerCase()
-                    );
-                    if (isMounted && filtered.length > 0) {
-                        setChallenges(filtered);
+                } else {
+                    const filtered = FALLBACK_SCRAMBLE_SETS.filter(c => {
+                        const techMatch = !technology || technology === 'all' || c.technology === technology.toLowerCase();
+                        const diffMatch = !difficulty || difficulty === 'All Levels' || c.difficulty.toLowerCase() === difficulty.toLowerCase();
+                        return techMatch && diffMatch;
+                    });
+                    if (isMounted) {
+                        setChallenges(filtered.length > 0 ? filtered : FALLBACK_SCRAMBLE_SETS);
                         setScrambleIdx(0);
                     }
                 }
@@ -137,21 +180,43 @@ export const CodeScrambleEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
 
     const challenge = challenges[scrambleIdx] || FALLBACK_SCRAMBLE_SETS[0];
 
-    useEffect(() => {
+    const reshuffle = useCallback(() => {
         if (!challenge) return;
-        const shuffled = [...challenge.statements].sort(() => Math.random() - 0.5);
-        setStatements(shuffled);
+        setStatements(shuffleNonIdentity(challenge.statements));
         setStatus(null);
+        setSelectedIdx(null);
         setFeedbackExplanation('');
-    }, [challenge, scrambleIdx]);
+    }, [challenge]);
+
+    useEffect(() => {
+        reshuffle();
+    }, [reshuffle, scrambleIdx]);
 
     const moveStatement = (fromIdx, toIdx) => {
-        if (toIdx < 0 || toIdx >= statements.length || isPaused || status === 'correct' || isValidating) return;
+        if (fromIdx === toIdx || toIdx < 0 || toIdx >= statements.length || isPaused || status === 'correct' || isValidating) return;
         const copy = [...statements];
         const [moved] = copy.splice(fromIdx, 1);
         copy.splice(toIdx, 0, moved);
         setStatements(copy);
+        setSelectedIdx(null);
         setStatus(null);
+        gameAudio.playMove();
+    };
+
+    const handleCardClick = (idx) => {
+        if (isPaused || status === 'correct' || isValidating) return;
+        if (selectedIdx === null) {
+            setSelectedIdx(idx);
+        } else if (selectedIdx === idx) {
+            setSelectedIdx(null);
+        } else {
+            const copy = [...statements];
+            [copy[selectedIdx], copy[idx]] = [copy[idx], copy[selectedIdx]];
+            setStatements(copy);
+            setSelectedIdx(null);
+            setStatus(null);
+            gameAudio.playMove();
+        }
     };
 
     const handleCheck = async () => {
@@ -178,145 +243,182 @@ export const CodeScrambleEngine = ({ onGameOver, onScoreUpdate, isPaused, techno
         if (isMatch) {
             setStatus('correct');
             setFeedbackExplanation(explanation);
-            const newScore = score + (challenge.points || 220);
+            const pts = challenge.points || 220;
+            const newScore = score + pts;
             setScore(newScore);
+            gameAudio.playSuccess();
             if (onScoreUpdate) onScoreUpdate(newScore);
-
-            setTimeout(() => {
-                if (scrambleIdx + 1 < challenges.length) {
-                    setScrambleIdx(prev => prev + 1);
-                } else {
-                    if (onGameOver) {
-                        onGameOver({
-                            score: newScore,
-                            accuracy: 100,
-                            metadata: { scramblesCompleted: challenges.length, technology }
-                        });
-                    }
-                }
-            }, 1800);
         } else {
             setStatus('incorrect');
+            gameAudio.playError();
+        }
+    };
+
+    const handleNext = () => {
+        if (scrambleIdx + 1 < challenges.length) {
+            setScrambleIdx(prev => prev + 1);
+        } else {
+            gameAudio.playGameOver();
+            if (onGameOver) {
+                onGameOver({
+                    score,
+                    accuracy: 100,
+                    metadata: { scramblesCompleted: challenges.length, technology }
+                });
+            }
         }
     };
 
     if (loading) {
         return (
-            <div className="flex flex-col items-center justify-center p-12 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl max-w-3xl mx-auto w-full">
-                <Loader2 size={32} className="animate-spin text-emerald-500 mb-3" />
-                <p className="text-sm font-semibold text-[var(--foreground-muted)]">Loading {technology || 'technology'} scramble challenges...</p>
+            <div className="flex flex-col items-center justify-center p-14 bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] rounded-2xl shadow-sm w-full">
+                <div className="w-12 h-12 rounded-xl bg-[#D0E8DC] dark:bg-[#15503E] flex items-center justify-center mb-3">
+                    <Loader2 size={24} className="animate-spin text-[#003224] dark:text-[#99D3BA]" />
+                </div>
+                <p className="text-sm font-bold text-[#191C1B] dark:text-[#E1E3E0]">
+                    Loading {technology && technology !== 'all' ? technology : 'coding'} scramble challenges...
+                </p>
             </div>
         );
     }
 
+    const techKey = String(challenge.technology || challenge.language || 'javascript').toLowerCase().trim();
+    const techDisplay = challenge.technologyName || (challenge.language ? String(challenge.language).toUpperCase() : 'Code');
+    const fileLabel = getExtensionForTech(techKey, 'scramble.code');
+    const challengePoints = challenge.points || 220;
+
     return (
-        <div className="flex flex-col gap-5 p-4 sm:p-6 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl shadow-xl max-w-3xl mx-auto w-full">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--card-border)]">
-                <div>
-                    <div className="flex items-center gap-2 mb-1">
-                        <span className="game-tech-badge">
-                            <Shuffle size={12} /> {challenge.technologyName || challenge.language || 'Code'}
-                        </span>
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                            {challenge.difficulty || difficulty || 'All Levels'}
-                        </span>
-                        <span className="text-xs font-semibold text-[var(--foreground-muted)]">
-                            Scramble {scrambleIdx + 1} of {challenges.length}
-                        </span>
-                    </div>
-                    <h2 className="text-lg font-black text-[var(--foreground)]">{challenge.title}</h2>
-                    <p className="text-xs text-[var(--foreground-muted)]">{challenge.description}</p>
-                </div>
-
-                <div className="text-right">
-                    <span className="text-[10px] uppercase font-bold text-[var(--foreground-muted)] block">Score</span>
-                    <span className="text-sm font-black text-emerald-600 dark:text-emerald-400">{score} pts</span>
-                </div>
-            </div>
-
-            <div className="flex flex-col gap-2.5">
-                {statements.map((stmt, idx) => (
-                    <div
-                        key={idx}
-                        className={`flex items-center justify-between p-3 rounded-2xl border font-mono text-xs sm:text-sm transition-all ${
+        <GameLayout
+            motionKey={challenge.id || scrambleIdx}
+            sidebarExtras={sidebarExtras}
+            ariaLabel="Code scramble workspace"
+            infoPanel={
+                <ChallengeInfoPanel
+                    challengeNumber={scrambleIdx + 1}
+                    totalChallenges={challenges.length}
+                    technologySlug={techKey}
+                    technologyName={techDisplay}
+                    difficulty={challenge.difficulty || difficulty || 'All Levels'}
+                    points={challengePoints}
+                    title={challenge.title}
+                    description={challenge.description || 'Rearrange the scrambled statements into an executable sequence.'}
+                    progressLabel="Scramble"
+                    score={score}
+                    hint={challenge.hints || challenge.explanation}
+                />
+            }
+        >
+            <GameWorkspace
+                fileName={fileLabel}
+                techLabel={techDisplay}
+                modeLabel="Drag, tap to swap, or reorder"
+                footerSlot={
+                    <GameActionButtons
+                        helperText={
+                            selectedIdx !== null
+                                ? `Line ${selectedIdx + 1} selected — tap another line to swap`
+                                : 'Drag blocks, tap two lines to swap, or use arrows'
+                        }
+                        onReset={reshuffle}
+                        resetLabel="Re-shuffle"
+                        resetDisabled={isPaused || isValidating || status === 'correct'}
+                        showReset={status !== 'correct'}
+                        onPrimary={status === 'correct' ? handleNext : handleCheck}
+                        primaryLabel={
                             status === 'correct'
-                                ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500/60 text-emerald-800 dark:text-emerald-200'
-                                : status === 'incorrect'
-                                ? 'bg-rose-50 dark:bg-rose-950/30 border-rose-500/50 text-rose-800 dark:text-rose-200'
-                                : 'bg-[var(--muted-bg)] border-[var(--card-border)] text-[var(--foreground)] hover:border-indigo-500/40'
-                        }`}
-                    >
-                        <div className="flex items-center gap-3 overflow-x-auto">
-                            <span className="text-[11px] font-bold text-[var(--foreground-muted)] w-5 text-right select-none">
-                                {idx + 1}.
-                            </span>
-                            <pre className="whitespace-pre font-mono">{stmt}</pre>
-                        </div>
-
-                        <div className="flex items-center gap-1 ml-2 select-none">
-                            <button
-                                onClick={() => moveStatement(idx, idx - 1)}
-                                disabled={idx === 0 || isPaused || status === 'correct' || isValidating}
-                                className="p-1.5 rounded-lg bg-[var(--card-bg)] hover:bg-indigo-500/15 text-[var(--foreground-muted)] hover:text-indigo-600 dark:hover:text-indigo-400 border border-[var(--card-border)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                                ? scrambleIdx + 1 < challenges.length
+                                    ? 'Next Scramble'
+                                    : 'Finish Round'
+                                : 'Verify Sequence'
+                        }
+                        primaryIcon={status === 'correct' ? undefined : Sparkles}
+                        primaryDisabled={status !== 'correct' && (isPaused || isValidating)}
+                        primaryLoading={isValidating}
+                        isNextState={status === 'correct'}
+                    />
+                }
+            >
+                <div className="p-4 sm:p-5 flex flex-col gap-2.5">
+                    {statements.map((stmt, idx) => {
+                        const isSelected = selectedIdx === idx;
+                        return (
+                            <div
+                                key={`${idx}_${stmt.slice(0, 12)}`}
+                                draggable={!isPaused && status !== 'correct' && !isValidating}
+                                onDragStart={() => setDraggedIdx(idx)}
+                                onDragOver={(e) => e.preventDefault()}
+                                onDrop={() => {
+                                    if (draggedIdx !== null && draggedIdx !== idx) {
+                                        moveStatement(draggedIdx, idx);
+                                    }
+                                    setDraggedIdx(null);
+                                }}
+                                onDragEnd={() => setDraggedIdx(null)}
+                                onClick={() => handleCardClick(idx)}
+                                className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border font-mono text-xs sm:text-sm transition-all cursor-pointer ${
+                                    status === 'correct'
+                                        ? 'bg-[#15503E] border-[#99D3BA] text-white'
+                                        : status === 'incorrect'
+                                        ? 'bg-[#65322C]/40 border-[#FFB4AB]/60 text-[#FFDAD6]'
+                                        : isSelected
+                                        ? 'bg-[#15503E] border-[#99D3BA] text-white ring-1 ring-[#99D3BA]'
+                                        : 'bg-[#15221D] border-[#263C34] text-[#E1E3E0] hover:border-[#99D3BA]/60'
+                                }`}
                             >
-                                <ArrowUp size={14} />
-                            </button>
-                            <button
-                                onClick={() => moveStatement(idx, idx + 1)}
-                                disabled={idx === statements.length - 1 || isPaused || status === 'correct' || isValidating}
-                                className="p-1.5 rounded-lg bg-[var(--card-bg)] hover:bg-indigo-500/15 text-[var(--foreground-muted)] hover:text-indigo-600 dark:hover:text-indigo-400 border border-[var(--card-border)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
-                            >
-                                <ArrowDown size={14} />
-                            </button>
-                        </div>
-                    </div>
-                ))}
-            </div>
+                                <div className="flex items-center gap-2.5 min-w-0 flex-1 overflow-x-auto">
+                                    <GripVertical size={15} className="text-[#7EB7A0] shrink-0" aria-hidden="true" />
+                                    <span className="text-xs font-bold text-[#7EB7A0] w-5 text-right select-none tabular-nums shrink-0">
+                                        {idx + 1}.
+                                    </span>
+                                    <pre className="whitespace-pre font-mono m-0">{highlightCodeText(stmt, `s${idx}`)}</pre>
+                                </div>
 
-            {status === 'correct' && (
-                <div className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-800 dark:text-emerald-300 flex items-center gap-3">
-                    <CheckCircle2 size={20} className="shrink-0" />
-                    <div>
-                        <p className="font-black text-sm text-emerald-900 dark:text-emerald-200">
-                            Sequence Reconstructed! (+{challenge.points || 220} pts)
-                        </p>
-                        <p className="text-xs text-emerald-800/80 dark:text-emerald-300/80 mt-0.5">{feedbackExplanation || challenge.explanation}</p>
-                    </div>
+                                <div className="flex items-center gap-1 shrink-0 select-none" onClick={(e) => e.stopPropagation()}>
+                                    <button
+                                        type="button"
+                                        onClick={() => moveStatement(idx, idx - 1)}
+                                        disabled={idx === 0 || isPaused || status === 'correct' || isValidating}
+                                        aria-label={`Move statement ${idx + 1} up`}
+                                        className="p-2 rounded-lg bg-[#0C1512] hover:bg-[#15503E] text-[#C2FDE4] border border-[#263C34] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                                    >
+                                        <ArrowUp size={14} />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => moveStatement(idx, idx + 1)}
+                                        disabled={idx === statements.length - 1 || isPaused || status === 'correct' || isValidating}
+                                        aria-label={`Move statement ${idx + 1} down`}
+                                        className="p-2 rounded-lg bg-[#0C1512] hover:bg-[#15503E] text-[#C2FDE4] border border-[#263C34] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                                    >
+                                        <ArrowDown size={14} />
+                                    </button>
+                                </div>
+                            </div>
+                        );
+                    })}
                 </div>
-            )}
 
-            {status === 'incorrect' && (
-                <div className="p-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-800 dark:text-rose-300 flex items-center gap-3">
-                    <XCircle size={20} className="shrink-0" />
-                    <div>
-                        <p className="font-black text-sm text-rose-900 dark:text-rose-200">Incorrect Sequence.</p>
-                        <p className="text-xs text-rose-800/80 dark:text-rose-300/80 mt-0.5">Trace the inputs, conditional branches, and return points.</p>
+                {status === 'correct' && (
+                    <div className="px-5 pb-5">
+                        <GameFeedback
+                            status="correct"
+                            title={`Sequence Reconstructed! (+${challengePoints} pts)`}
+                            message={feedbackExplanation || challenge.explanation}
+                        />
                     </div>
-                </div>
-            )}
+                )}
 
-            <div className="flex items-center justify-between pt-2">
-                <button
-                    onClick={() => {
-                        setStatements([...challenge.statements].sort(() => Math.random() - 0.5));
-                        setStatus(null);
-                    }}
-                    disabled={isPaused || isValidating}
-                    className="game-btn-secondary"
-                >
-                    <RotateCcw size={14} /> Re-shuffle
-                </button>
-
-                <button
-                    onClick={handleCheck}
-                    disabled={isPaused || status === 'correct' || isValidating}
-                    className="game-btn-primary"
-                >
-                    {isValidating ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-                    Verify Sequence
-                </button>
-            </div>
-        </div>
+                {status === 'incorrect' && (
+                    <div className="px-5 pb-5">
+                        <GameFeedback
+                            status="incorrect"
+                            title="Incorrect Sequence"
+                            message="Trace variable initialization, conditional guards, and return statements, then try again."
+                        />
+                    </div>
+                )}
+            </GameWorkspace>
+        </GameLayout>
     );
 };
 

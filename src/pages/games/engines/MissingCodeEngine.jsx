@@ -1,8 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { HelpCircle, CheckCircle2, XCircle, ArrowRight, Loader2, Terminal, Check, RotateCcw } from 'lucide-react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { CheckCircle2, XCircle, Loader2 } from 'lucide-react';
 import gameService from '../../../services/gameService';
-import TechIcon from '../components/TechIcon';
+import gameAudio from '../../../utils/gameAudio';
+import { highlightCodeText, getExtensionForTech } from '../utils/codeHighlighter';
+import {
+    GameLayout,
+    ChallengeInfoPanel,
+    GameWorkspace,
+    GameFeedback,
+    GameActionButtons
+} from '../components/ui';
 
 const FALLBACK_MISSING_CODE_CHALLENGES = [
     {
@@ -12,11 +19,14 @@ const FALLBACK_MISSING_CODE_CHALLENGES = [
         technology: 'javascript',
         technologyName: 'JavaScript',
         difficulty: 'Beginner',
-        codeBefore: `async function loadData() {\n    const [users, posts] = await Promise.`,
+        description: 'Fill in the missing keyword to wait for all asynchronous operations.',
+        codeBefore: `async function loadDashboard() {\n    const results = await Promise.`,
         blank: 'all',
-        codeAfter: `([\n        fetchUsers(),\n        fetchPosts()\n    ]);\n    return { users, posts };\n}`,
-        options: ['all', 'race', 'any', 'resolve'],
-        explanation: '`Promise.all` accepts an iterable of promises and fulfills only when all of the input promises have fulfilled.'
+        codeAfter: `([\n        fetchUsers(),\n        fetchStats()\n    ]);\n    return results;\n}`,
+        options: ['all', 'race', 'resolve', 'any'],
+        hints: 'Choose the Promise combinator that resolves only after every promise in the iterable succeeds.',
+        explanation: '`Promise.all` accepts an iterable of promises and fulfills only when all of the input promises have fulfilled.',
+        points: 100
     },
     {
         id: 'mc_2',
@@ -25,11 +35,14 @@ const FALLBACK_MISSING_CODE_CHALLENGES = [
         technology: 'python',
         technologyName: 'Python',
         difficulty: 'Beginner',
+        description: 'Supply the missing conditional keyword in this list comprehension.',
         codeBefore: `numbers = [1, 2, 3, 4, 5, 6]\nevens = [n for n in numbers `,
         blank: 'if',
         codeAfter: ` n % 2 == 0]\nprint(evens)`,
         options: ['if', 'where', 'filter', 'when'],
-        explanation: 'In Python, the `if` keyword filters items in a list comprehension: `[expr for item in iterable if condition]`.'
+        hints: 'Python comprehensions place the filtering keyword at the end of the expression.',
+        explanation: 'In Python, the `if` keyword filters items in a list comprehension: `[expr for item in iterable if condition]`.',
+        points: 100
     },
     {
         id: 'mc_3',
@@ -38,11 +51,14 @@ const FALLBACK_MISSING_CODE_CHALLENGES = [
         technology: 'sql',
         technologyName: 'SQL',
         difficulty: 'Intermediate',
+        description: 'Which SQL clause filters aggregated group results?',
         codeBefore: `SELECT department, COUNT(*)\nFROM employees\nGROUP BY department\n`,
         blank: 'HAVING',
         codeAfter: ` COUNT(*) >= 5;`,
         options: ['HAVING', 'WHERE', 'LIMIT', 'FILTER'],
-        explanation: '`HAVING` filters rows AFTER aggregation has occurred, whereas `WHERE` filters rows BEFORE aggregation.'
+        hints: 'This clause runs after GROUP BY so it can evaluate aggregate functions like COUNT(*).',
+        explanation: '`HAVING` filters rows AFTER aggregation has occurred, whereas `WHERE` filters rows BEFORE aggregation.',
+        points: 200
     },
     {
         id: 'mc_4',
@@ -51,102 +67,44 @@ const FALLBACK_MISSING_CODE_CHALLENGES = [
         technology: 'react',
         technologyName: 'React.js',
         difficulty: 'Beginner',
+        description: 'Import the React hook used to store local component state.',
         codeBefore: `import React, { `,
         blank: 'useState',
         codeAfter: ` } from 'react';\n\nfunction Counter() {\n    const [count, setCount] = useState(0);\n    return <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n}`,
         options: ['useState', 'useEffect', 'useMemo', 'useReducer'],
-        explanation: '`useState` is the core React hook that declares local state variables that persist across re-renders.'
+        hints: 'This hook returns a `[value, setValue]` tuple.',
+        explanation: '`useState` is the core React hook that declares local state variables that persist across re-renders.',
+        points: 100
+    },
+    {
+        id: 'mc_5',
+        title: 'JavaScript WeakMap Garbage Collection',
+        language: 'javascript',
+        technology: 'javascript',
+        technologyName: 'JavaScript',
+        difficulty: 'Advanced',
+        description: 'Select the collection type that holds weak references to object keys.',
+        codeBefore: `const metadataCache = new `,
+        blank: 'WeakMap',
+        codeAfter: `();\nfunction attachMeta(node, info) {\n    metadataCache.set(node, info);\n}`,
+        options: ['WeakMap', 'Map', 'WeakSet', 'Object'],
+        hints: 'Allows key-value associations without preventing garbage collection of DOM nodes or objects.',
+        explanation: '`WeakMap` holds weak references to its object keys, allowing unused keys to be garbage-collected automatically.',
+        points: 300
     }
 ];
 
 const BLANK_SENTINEL = '\u0000__HANGBUG_BLANK__\u0000';
 
-const EXTENSION_BY_LANG = {
-    javascript: 'snippet.js',
-    js: 'snippet.js',
-    typescript: 'snippet.ts',
-    ts: 'snippet.ts',
-    react: 'Component.jsx',
-    nextjs: 'page.jsx',
-    python: 'snippet.py',
-    sql: 'query.sql',
-    mysql: 'query.sql',
-    postgresql: 'query.sql',
-    csharp: 'Program.cs',
-    php: 'index.php',
-    laravel: 'Controller.php',
-    dart: 'main.dart',
-    flutter: 'widget.dart',
-    html: 'index.html',
-    css: 'styles.css',
-    java: 'Main.java',
-};
-
-const CODE_TOKEN_REGEX = /(\/\/[^\n]*|#[^\n]*|--[^\n]*|`(?:\\.|[^`])*`|"(?:\\.|[^"])*"|'(?:\\.|[^'])*'|\b(?:async|await|function|const|let|var|return|import|from|export|default|for|in|if|else|elif|def|print|while|switch|case|break|class|public|private|protected|static|void|using|new|try|catch|finally|throw|true|false|null|undefined|SELECT|FROM|WHERE|GROUP|BY|HAVING|ORDER|ASC|DESC|LIMIT|JOIN|ON|AS|COUNT|SUM|AVG|INTO|VALUES|INSERT|UPDATE)\b|\b(?:Promise|Array|Object|Console|string|int|bool)\b|\b\d+(?:\.\d+)?\b)/g;
-
-const KEYWORDS_SET = new Set([
-    'async', 'await', 'function', 'const', 'let', 'var', 'return', 'import', 'from',
-    'export', 'default', 'for', 'in', 'if', 'else', 'elif', 'def', 'print', 'while',
-    'switch', 'case', 'break', 'class', 'public', 'private', 'protected', 'static',
-    'void', 'using', 'new', 'try', 'catch', 'finally', 'throw', 'true', 'false',
-    'null', 'undefined', 'SELECT', 'FROM', 'WHERE', 'GROUP', 'BY', 'HAVING', 'ORDER',
-    'ASC', 'DESC', 'LIMIT', 'JOIN', 'ON', 'AS', 'COUNT', 'SUM', 'AVG', 'INTO', 'VALUES',
-    'INSERT', 'UPDATE',
-]);
-
-const TYPES_SET = new Set([
-    'Promise', 'Array', 'Object', 'Console', 'string', 'int', 'bool',
-]);
-
-function highlightCodeText(text, keyPrefix = 'tok') {
-    if (!text) return null;
-    const parts = [];
-    let lastIndex = 0;
-    let match;
-    let partIdx = 0;
-
-    CODE_TOKEN_REGEX.lastIndex = 0;
-    while ((match = CODE_TOKEN_REGEX.exec(text)) !== null) {
-        if (match.index > lastIndex) {
-            parts.push(text.slice(lastIndex, match.index));
-        }
-        const token = match[0];
-        let className = 'text-[#E1E3E0]';
-        if (token.startsWith('//') || token.startsWith('#') || token.startsWith('--')) {
-            className = 'text-[#7EB7A0] italic';
-        } else if (token.startsWith('"') || token.startsWith("'") || token.startsWith('`')) {
-            className = 'text-[#F4C983]';
-        } else if (KEYWORDS_SET.has(token)) {
-            className = 'text-[#99D3BA] font-semibold';
-        } else if (TYPES_SET.has(token)) {
-            className = 'text-[#8ECAE6]';
-        } else if (/^\d/.test(token)) {
-            className = 'text-[#F4C983]';
-        }
-        parts.push(
-            <span key={`${keyPrefix}_${partIdx++}`} className={className}>
-                {token}
-            </span>
-        );
-        lastIndex = CODE_TOKEN_REGEX.lastIndex;
-    }
-
-    if (lastIndex < text.length) {
-        parts.push(text.slice(lastIndex));
-    }
-    return parts;
-}
-
 export const MissingCodeEngine = ({
     onGameOver,
     onScoreUpdate,
     isPaused,
+    isMuted,
     technology,
     difficulty,
-    workspaceMode = false,
     sidebarExtras = null
 }) => {
-    const shouldReduceMotion = useReducedMotion();
     const [challenges, setChallenges] = useState(FALLBACK_MISSING_CODE_CHALLENGES);
     const [challengeIdx, setChallengeIdx] = useState(0);
     const [selectedOption, setSelectedOption] = useState(null);
@@ -156,6 +114,12 @@ export const MissingCodeEngine = ({
     const [loading, setLoading] = useState(true);
     const [score, setScore] = useState(0);
     const [correctCount, setCorrectCount] = useState(0);
+
+    useEffect(() => {
+        if (typeof isMuted === 'boolean') {
+            gameAudio.setMuted(isMuted);
+        }
+    }, [isMuted]);
 
     useEffect(() => {
         let isMounted = true;
@@ -209,6 +173,7 @@ export const MissingCodeEngine = ({
                             codeAfter,
                             blank: item.blank || parsedContent.blank || parsedContent.blankToken || item.solution || '',
                             options: parsedOptions,
+                            hints: item.hints || parsedContent.hints || '',
                             explanation: item.explanation || parsedContent.explanation || 'Supplying the proper keyword restores syntax and semantic meaning.'
                         };
                     });
@@ -220,13 +185,18 @@ export const MissingCodeEngine = ({
                         setIsSubmitted(false);
                         setVerificationResult(null);
                     }
-                } else if (technology && technology !== 'all') {
-                    const filtered = FALLBACK_MISSING_CODE_CHALLENGES.filter(c =>
-                        c.technology === technology.toLowerCase()
-                    );
-                    if (isMounted && filtered.length > 0) {
-                        setChallenges(filtered);
+                } else {
+                    const filtered = FALLBACK_MISSING_CODE_CHALLENGES.filter(c => {
+                        const techMatch = !technology || technology === 'all' || c.technology === technology.toLowerCase();
+                        const diffMatch = !difficulty || difficulty === 'All Levels' || c.difficulty.toLowerCase() === difficulty.toLowerCase();
+                        return techMatch && diffMatch;
+                    });
+                    if (isMounted) {
+                        setChallenges(filtered.length > 0 ? filtered : FALLBACK_MISSING_CODE_CHALLENGES);
                         setChallengeIdx(0);
+                        setSelectedOption(null);
+                        setIsSubmitted(false);
+                        setVerificationResult(null);
                     }
                 }
             } catch (err) {
@@ -245,6 +215,7 @@ export const MissingCodeEngine = ({
     const handleSelect = (opt) => {
         if (isSubmitted || isPaused || isValidating) return;
         setSelectedOption(opt);
+        gameAudio.playMove();
     };
 
     const handleResetSelection = () => {
@@ -275,12 +246,15 @@ export const MissingCodeEngine = ({
         setIsSubmitted(true);
         setIsValidating(false);
 
-        let newScore = score;
         if (isMatch) {
-            newScore = score + (challenge.points || 200);
+            const pts = challenge.points || 100;
+            const newScore = score + pts;
             setScore(newScore);
             setCorrectCount(prev => prev + 1);
+            gameAudio.playSuccess();
             if (onScoreUpdate) onScoreUpdate(newScore);
+        } else {
+            gameAudio.playError();
         }
     };
 
@@ -291,13 +265,14 @@ export const MissingCodeEngine = ({
             setIsSubmitted(false);
             setVerificationResult(null);
         } else {
+            gameAudio.playGameOver();
             if (onGameOver) {
                 const total = challenges.length;
-                const correct = correctCount + (verificationResult?.isMatch ? 1 : 0);
+                const accuracy = total > 0 ? Math.min(100, Math.round((correctCount / total) * 100)) : 100;
                 onGameOver({
                     score,
-                    accuracy: Math.round((correct / total) * 100),
-                    metadata: { challengesCompleted: total, correctCount: correct, technology }
+                    accuracy,
+                    metadata: { challengesCompleted: total, correctCount, technology }
                 });
             }
         }
@@ -320,10 +295,8 @@ export const MissingCodeEngine = ({
     const isCorrect = verificationResult ? verificationResult.isMatch : (selectedOption === challenge.blank);
     const techKey = String(challenge.technology || challenge.language || 'javascript').toLowerCase().trim();
     const techDisplay = challenge.technologyName || (challenge.language ? String(challenge.language).toUpperCase() : 'Code');
-    const fileLabel = EXTENSION_BY_LANG[techKey] || 'snippet.code';
-    const progressPercent = challenges.length > 0 ? Math.round(((challengeIdx + 1) / challenges.length) * 100) : 100;
-    const challengePoints = challenge.points || 200;
-
+    const fileLabel = getExtensionForTech(techKey, 'snippet.code');
+    const challengePoints = challenge.points || 100;
     const combinedLines = `${challenge.codeBefore || ''}${BLANK_SENTINEL}${challenge.codeAfter || ''}`.split('\n');
 
     const renderBlankSlot = () => (
@@ -342,30 +315,99 @@ export const MissingCodeEngine = ({
         </span>
     );
 
-    const editorCard = (
-        <div className="rounded-2xl bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] shadow-md overflow-hidden flex flex-col">
-            {/* Dark Code Window */}
-            <div className="bg-[#0C1512] text-[#E1E3E0] flex flex-col">
-                <div className="px-4 py-3 bg-[#15221D] border-b border-[#15503E] flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-3 min-w-0">
-                        <div className="flex items-center gap-1.5" aria-hidden="true">
-                            <span className="w-2.5 h-2.5 rounded-full bg-[#FFDAD6]" />
-                            <span className="w-2.5 h-2.5 rounded-full bg-[#F4C983]" />
-                            <span className="w-2.5 h-2.5 rounded-full bg-[#99D3BA]" />
-                        </div>
-                        <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#0C1512]">
-                            <Terminal size={13} className="text-[#99D3BA]" aria-hidden="true" />
-                            <span className="font-mono text-xs text-[#E1E3E0]">{fileLabel}</span>
-                            <span className="font-mono text-xs text-[#7EB7A0]">{techDisplay}</span>
-                        </div>
-                    </div>
+    const tokenSelectorSlot = (
+        <div className="px-5 py-4 bg-[#F8FAF6] dark:bg-[#141816] border-t border-[#C0C9C3] dark:border-[#404944] flex flex-col gap-2.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#404944] dark:text-[#C0C9C3]">
+                Select Missing Keyword or Token
+            </span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {challenge.options.map((opt, idx) => {
+                    const isSelected = selectedOption === opt;
+                    const isAnswer = isSubmitted && isSelected && isCorrect;
+                    const isWrongSelection = isSubmitted && isSelected && !isCorrect;
 
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#15503E] text-[#99D3BA] text-xs font-semibold">
-                        <span>Select missing token</span>
-                    </span>
-                </div>
+                    return (
+                        <button
+                            key={`${opt}_${idx}`}
+                            type="button"
+                            onClick={() => handleSelect(opt)}
+                            disabled={isSubmitted || isPaused || isValidating}
+                            className={`min-h-[44px] px-3 py-2 rounded-lg border font-mono text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5 disabled:cursor-default ${
+                                isAnswer
+                                    ? 'bg-[#15503E] border-[#99D3BA] text-white'
+                                    : isWrongSelection
+                                    ? 'bg-[#FFDAD6] border-[#BA1A1A] text-[#93000A]'
+                                    : isSelected
+                                    ? 'bg-[#003224] border-[#003224] text-white dark:bg-[#99D3BA] dark:border-[#99D3BA] dark:text-[#003829]'
+                                    : 'bg-white dark:bg-[#191C1B] border-[#C0C9C3] dark:border-[#404944] text-[#191C1B] dark:text-[#E1E3E0] hover:bg-[#F2F4F1] dark:hover:bg-[#282B29]'
+                            }`}
+                        >
+                            {isAnswer && <CheckCircle2 size={14} className="text-[#99D3BA] shrink-0" />}
+                            {isWrongSelection && <XCircle size={14} className="text-[#BA1A1A] shrink-0" />}
+                            <span className="truncate">{opt}</span>
+                        </button>
+                    );
+                })}
+            </div>
+        </div>
+    );
 
-                {/* Code Lines */}
+    return (
+        <GameLayout
+            motionKey={challenge.id || challengeIdx}
+            sidebarExtras={sidebarExtras}
+            ariaLabel="Code editor"
+            infoPanel={
+                <ChallengeInfoPanel
+                    challengeNumber={challengeIdx + 1}
+                    totalChallenges={challenges.length}
+                    technologySlug={techKey}
+                    technologyName={techDisplay}
+                    difficulty={challenge.difficulty || difficulty || 'All Levels'}
+                    points={challengePoints}
+                    title={challenge.title}
+                    description={challenge.description || 'Fill in the missing token to complete working code.'}
+                    score={score}
+                    hint={challenge.hints}
+                />
+            }
+        >
+            <GameWorkspace
+                fileName={fileLabel}
+                techLabel={techDisplay}
+                modeLabel="Select missing token"
+                controlsSlot={tokenSelectorSlot}
+                footerSlot={
+                    <GameActionButtons
+                        helperText={
+                            selectedOption ? (
+                                <>
+                                    Selected:{' '}
+                                    <code className="font-mono font-bold text-[#003224] dark:text-[#99D3BA]">
+                                        {selectedOption}
+                                    </code>
+                                </>
+                            ) : (
+                                'Pick a token above to fill the blank'
+                            )
+                        }
+                        showReset={!isSubmitted}
+                        onReset={handleResetSelection}
+                        resetDisabled={!selectedOption || isValidating}
+                        onPrimary={isSubmitted ? handleNext : handleSubmit}
+                        primaryLabel={
+                            isSubmitted
+                                ? challengeIdx + 1 < challenges.length
+                                    ? 'Next Challenge'
+                                    : 'Finish Round'
+                                : 'Check Answer'
+                        }
+                        primaryDisabled={!isSubmitted && (!selectedOption || isPaused || isValidating)}
+                        primaryLoading={isValidating}
+                        isNextState={isSubmitted}
+                    />
+                }
+            >
                 <div className="py-5 font-mono text-xs sm:text-sm leading-6 overflow-x-auto">
                     <div className="min-w-fit">
                         {combinedLines.map((line, lineIdx) => {
@@ -403,201 +445,21 @@ export const MissingCodeEngine = ({
                     </div>
                 </div>
 
-                {/* Verification Feedback Banner */}
                 {isSubmitted && (
-                    <div
-                        className={`mx-5 mb-5 px-4 py-3 rounded-lg border flex flex-col gap-1 text-xs leading-relaxed ${
-                            isCorrect
-                                ? 'bg-[#15503E] text-white border-[#99D3BA]'
-                                : 'bg-[#FFDAD6] text-[#93000A] border-[#BA1A1A]'
-                        }`}
-                    >
-                        <div className="flex items-center gap-2 font-bold">
-                            {isCorrect ? (
-                                <CheckCircle2 size={18} className="text-[#99D3BA] shrink-0" />
-                            ) : (
-                                <XCircle size={18} className="text-[#BA1A1A] shrink-0" />
-                            )}
-                            <span>
-                                {isCorrect
+                    <div className="px-5 pb-5">
+                        <GameFeedback
+                            status={isCorrect ? 'correct' : 'incorrect'}
+                            title={
+                                isCorrect
                                     ? `Correct! Syntax restored. +${challengePoints} pts earned.`
-                                    : `Incorrect Token (Expected: ${challenge.blank || 'Specified keyword'})`}
-                            </span>
-                        </div>
-                        <p className="pl-6 opacity-95">
-                            {verificationResult?.explanation || challenge.explanation}
-                        </p>
+                                    : `Incorrect Token (Expected: ${challenge.blank || 'Specified keyword'})`
+                            }
+                            message={verificationResult?.explanation || challenge.explanation}
+                        />
                     </div>
                 )}
-            </div>
-
-            {/* Token Selection Grid */}
-            <div className="px-5 py-4 bg-[#F8FAF6] dark:bg-[#141816] border-t border-[#C0C9C3] dark:border-[#404944] flex flex-col gap-2.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#404944] dark:text-[#C0C9C3]">
-                    Select Missing Keyword or Token
-                </span>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    {challenge.options.map((opt, idx) => {
-                        const isSelected = selectedOption === opt;
-                        const isAnswer = isSubmitted && isSelected && isCorrect;
-                        const isWrongSelection = isSubmitted && isSelected && !isCorrect;
-
-                        return (
-                            <button
-                                key={`${opt}_${idx}`}
-                                type="button"
-                                onClick={() => handleSelect(opt)}
-                                disabled={isSubmitted || isPaused || isValidating}
-                                className={`min-h-[44px] px-3 py-2 rounded-lg border font-mono text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5 disabled:cursor-default ${
-                                    isAnswer
-                                        ? 'bg-[#15503E] border-[#99D3BA] text-white'
-                                        : isWrongSelection
-                                        ? 'bg-[#FFDAD6] border-[#BA1A1A] text-[#93000A]'
-                                        : isSelected
-                                        ? 'bg-[#003224] border-[#003224] text-white dark:bg-[#99D3BA] dark:border-[#99D3BA] dark:text-[#003829]'
-                                        : 'bg-white dark:bg-[#191C1B] border-[#C0C9C3] dark:border-[#404944] text-[#191C1B] dark:text-[#E1E3E0] hover:bg-[#F2F4F1] dark:hover:bg-[#282B29]'
-                                }`}
-                            >
-                                {isAnswer && <CheckCircle2 size={14} className="text-[#99D3BA] shrink-0" />}
-                                {isWrongSelection && <XCircle size={14} className="text-[#BA1A1A] shrink-0" />}
-                                <span className="truncate">{opt}</span>
-                            </button>
-                        );
-                    })}
-                </div>
-            </div>
-
-            {/* Editor Action Footer */}
-            <footer className="px-5 py-4 bg-white dark:bg-[#191C1B] border-t border-[#C0C9C3] dark:border-[#404944] flex flex-wrap items-center justify-between gap-3">
-                <span className="text-xs font-medium text-[#404944] dark:text-[#C0C9C3]">
-                    {selectedOption ? (
-                        <>
-                            Selected: <code className="font-mono font-bold text-[#003224] dark:text-[#99D3BA]">{selectedOption}</code>
-                        </>
-                    ) : (
-                        'Pick a token above to fill the blank'
-                    )}
-                </span>
-
-                <div className="flex items-center gap-2.5 ml-auto">
-                    {!isSubmitted && (
-                        <button
-                            type="button"
-                            onClick={handleResetSelection}
-                            disabled={!selectedOption || isValidating}
-                            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-white dark:bg-[#191C1B] text-[#191C1B] dark:text-[#E1E3E0] border border-[#C0C9C3] dark:border-[#404944] hover:bg-[#F2F4F1] dark:hover:bg-[#282B29] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
-                        >
-                            <RotateCcw size={13} aria-hidden="true" />
-                            <span>Reset</span>
-                        </button>
-                    )}
-
-                    {!isSubmitted ? (
-                        <button
-                            type="button"
-                            onClick={handleSubmit}
-                            disabled={!selectedOption || isPaused || isValidating}
-                            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#003224] hover:bg-[#0C4A38] text-white dark:bg-[#99D3BA] dark:text-[#003829] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
-                        >
-                            {isValidating ? <Loader2 size={15} className="animate-spin" /> : <Check size={16} aria-hidden="true" />}
-                            <span>Check Answer</span>
-                        </button>
-                    ) : (
-                        <button
-                            type="button"
-                            onClick={handleNext}
-                            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#003224] hover:bg-[#0C4A38] text-white dark:bg-[#99D3BA] dark:text-[#003829] text-xs font-semibold transition-colors cursor-pointer"
-                        >
-                            <span>{challengeIdx + 1 < challenges.length ? 'Next Challenge' : 'Finish Round'}</span>
-                            <ArrowRight size={15} aria-hidden="true" />
-                        </button>
-                    )}
-                </div>
-            </footer>
-        </div>
-    );
-
-    const briefCard = (
-        <article className="p-6 rounded-2xl bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] shadow-xs flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs text-[#404944] dark:text-[#C0C9C3] tabular-nums font-semibold">
-                        #{String(challengeIdx + 1).padStart(2, '0')}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D0E8DC] dark:bg-[#364B42] text-[#152B22] dark:text-[#D0E8DC] text-xs font-semibold">
-                        {techKey && techKey !== 'general' ? (
-                            <TechIcon slug={techKey} className="w-3.5 h-3.5" />
-                        ) : (
-                            <HelpCircle size={12} />
-                        )}
-                        <span>{techDisplay}</span>
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#F2F4F1] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944] text-xs font-semibold text-[#404944] dark:text-[#C0C9C3]">
-                        {challenge.difficulty || difficulty || 'All Levels'}
-                    </span>
-                </div>
-
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F2F4F1] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944] font-mono text-xs text-[#003224] dark:text-[#99D3BA] tabular-nums font-semibold">
-                    +{challengePoints} pts
-                </span>
-            </div>
-
-            <header className="flex flex-col gap-1.5">
-                <h2 className="text-xl sm:text-2xl font-display font-bold text-[#191C1B] dark:text-[#E1E3E0]">
-                    {challenge.title}
-                </h2>
-                <p className="text-sm text-[#404944] dark:text-[#C0C9C3] leading-relaxed">
-                    {challenge.description || 'Fill in the missing token to complete working code.'}
-                </p>
-            </header>
-
-            <div className="pt-3 border-t border-[#C0C9C3] dark:border-[#404944] flex flex-col gap-2.5">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-[#404944] dark:text-[#C0C9C3]">
-                        Challenge <span className="font-mono">{challengeIdx + 1} / {challenges.length}</span>
-                    </span>
-                    <span className="font-mono font-bold text-[#003224] dark:text-[#99D3BA]">
-                        SCORE: {score} pts
-                    </span>
-                </div>
-                <div className="w-full h-1.5 rounded-full bg-[#E7E9E5] dark:bg-[#282B29] overflow-hidden">
-                    <div
-                        className="h-full rounded-full bg-[#003224] dark:bg-[#99D3BA] transition-all duration-300"
-                        style={{ width: `${progressPercent}%` }}
-                    />
-                </div>
-            </div>
-        </article>
-    );
-
-    if (workspaceMode) {
-        return (
-            <AnimatePresence mode="wait">
-                <motion.div
-                    key={challenge.id || challengeIdx}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
-                    transition={{ duration: 0.18 }}
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full"
-                >
-                    <section className="lg:col-span-5 flex flex-col gap-4" aria-label="Challenge brief and guide">
-                        {briefCard}
-                        {sidebarExtras}
-                    </section>
-                    <section className="lg:col-span-7 flex flex-col" aria-label="Code editor">
-                        {editorCard}
-                    </section>
-                </motion.div>
-            </AnimatePresence>
-        );
-    }
-
-    return (
-        <div className="flex flex-col gap-4 max-w-3xl mx-auto w-full">
-            {briefCard}
-            {editorCard}
-        </div>
+            </GameWorkspace>
+        </GameLayout>
     );
 };
 
