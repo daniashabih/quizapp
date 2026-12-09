@@ -1,6 +1,8 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangbug/models/game_model.dart';
 import 'package:hangbug/repositories/game_repository.dart';
+import 'package:hangbug/screens/games/widgets/unified_game_widgets.dart';
 
 void main() {
   group('Coding & Typing Games Feature Model & Repository Tests', () {
@@ -120,6 +122,69 @@ void main() {
       final devops = techs.firstWhere((t) => t.slug == 'agile-devops');
       expect(devops.name, 'Agile & DevOps');
       expect(devops.isEnabled, isTrue);
+    });
+  });
+
+  group('Unified Gaming UI Widget Smoke Tests', () {
+    testWidgets('UnifiedGameHeader, FilterBar, and ChallengeInfoCard render in Light and Dark themes',
+        (WidgetTester tester) async {
+      for (final brightness in [Brightness.light, Brightness.dark]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(brightness: brightness),
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    UnifiedGameHeader(
+                      slug: 'missing-code',
+                      title: 'Missing Code',
+                      description: 'Fill missing tokens cleanly.',
+                      badge: 'Featured',
+                      score: 200,
+                      bestScore: 500,
+                      isPaused: false,
+                      isMuted: false,
+                      isFavorite: true,
+                      isFullscreen: false,
+                      onBack: () {},
+                      onTogglePause: () {},
+                      onRestart: () {},
+                      onShowInstructions: () {},
+                      onToggleSound: () {},
+                      onToggleFavorite: () {},
+                      onToggleFullscreen: () {},
+                    ),
+                    UnifiedGameFilterBar(
+                      technologies: GameRepository.fallbackTechnologies.take(3).toList(),
+                      selectedTechnology: 'all',
+                      selectedDifficulty: 'All Levels',
+                      onTechnologyChanged: (_) {},
+                      onDifficultyChanged: (_) {},
+                    ),
+                    const UnifiedChallengeInfoCard(
+                      challengeNumber: 1,
+                      totalChallenges: 4,
+                      technologyLabel: 'JAVASCRIPT',
+                      difficultyLabel: 'Beginner',
+                      pointsReward: 100,
+                      title: 'Promise All Settlement',
+                      description: 'Complete the expression.',
+                      progressValue: 0.25,
+                      scoreLabel: 'SCORE: 200 pts',
+                      hint: 'Check Promise static methods.',
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        expect(find.text('Missing Code'), findsOneWidget);
+        expect(find.text('All Levels'), findsOneWidget);
+        expect(find.text('Promise All Settlement'), findsOneWidget);
+      }
     });
   });
 }

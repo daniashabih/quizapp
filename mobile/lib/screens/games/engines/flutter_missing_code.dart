@@ -445,109 +445,6 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
         fileName: fileName,
         techLabel: techLabel,
         modeLabel: 'Select missing token',
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (int i = 0; i < lines.length; i++)
-                    Container(
-                      color: lines[i].contains(blankSentinel)
-                          ? UnifiedGameColors.ideBorder
-                          : Colors.transparent,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: lines[i].contains(blankSentinel) ? 6 : 1.5,
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          SizedBox(
-                            width: 24,
-                            child: Text(
-                              '${i + 1}',
-                              textAlign: TextAlign.right,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontFamily: 'monospace',
-                                fontWeight: lines[i].contains(blankSentinel)
-                                    ? FontWeight.w700
-                                    : FontWeight.w500,
-                                color: lines[i].contains(blankSentinel)
-                                    ? UnifiedGameColors.mintAccent
-                                    : UnifiedGameColors.ideMuted,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          if (!lines[i].contains(blankSentinel))
-                            RichText(
-                              text: TextSpan(
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontFamily: 'monospace',
-                                  height: 1.55,
-                                ),
-                                children: _highlightLine(lines[i]),
-                              ),
-                            )
-                          else
-                            RichText(
-                              text: TextSpan(
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontFamily: 'monospace',
-                                  height: 1.55,
-                                ),
-                                children: [
-                                  ..._highlightLine(lines[i].split(blankSentinel).first),
-                                  WidgetSpan(
-                                    alignment: PlaceholderAlignment.middle,
-                                    child: Container(
-                                      margin: const EdgeInsets.symmetric(horizontal: 4),
-                                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                                      decoration: BoxDecoration(
-                                        color: slotBg,
-                                        borderRadius: BorderRadius.circular(6),
-                                        border: Border.all(color: slotBorder, width: 1.2),
-                                      ),
-                                      child: Text(
-                                        _selectedOption ?? '____',
-                                        style: TextStyle(
-                                          fontSize: 12.5,
-                                          fontFamily: 'monospace',
-                                          fontWeight: FontWeight.w700,
-                                          color: slotTextColor,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  ..._highlightLine(
-                                    lines[i].split(blankSentinel).skip(1).join(''),
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            if (_isSubmitted)
-              UnifiedGameFeedbackBanner(
-                isCorrect: _isCorrect,
-                title: _isCorrect
-                    ? 'Correct! +$challengePoints pts earned.'
-                    : 'Incorrect (Expected: ${challenge['blank'] ?? 'Specified keyword'})',
-                message: _verifiedExplanation ?? (challenge['explanation'] ?? '').toString(),
-              ),
-          ],
-        ),
         controlsSlot: Padding(
           padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
           child: Column(
@@ -674,6 +571,109 @@ class _FlutterMissingCodeState extends ConsumerState<FlutterMissingCode> {
               ? (_challengeIdx + 1 < _challenges.length ? 'Next Challenge' : 'Finish Round')
               : (_isValidating ? 'Checking...' : 'Check Answer'),
           isNext: _isSubmitted,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (int i = 0; i < lines.length; i++)
+                    Container(
+                      color: lines[i].contains(blankSentinel)
+                          ? UnifiedGameColors.ideBorder
+                          : Colors.transparent,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: lines[i].contains(blankSentinel) ? 6 : 1.5,
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SizedBox(
+                            width: 24,
+                            child: Text(
+                              '${i + 1}',
+                              textAlign: TextAlign.right,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontFamily: 'monospace',
+                                fontWeight: lines[i].contains(blankSentinel)
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                color: lines[i].contains(blankSentinel)
+                                    ? UnifiedGameColors.mintAccent
+                                    : UnifiedGameColors.ideMuted,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          if (!lines[i].contains(blankSentinel))
+                            RichText(
+                              text: TextSpan(
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontFamily: 'monospace',
+                                  height: 1.55,
+                                ),
+                                children: _highlightLine(lines[i]),
+                              ),
+                            )
+                          else
+                            RichText(
+                              text: TextSpan(
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontFamily: 'monospace',
+                                  height: 1.55,
+                                ),
+                                children: [
+                                  ..._highlightLine(lines[i].split(blankSentinel).first),
+                                  WidgetSpan(
+                                    alignment: PlaceholderAlignment.middle,
+                                    child: Container(
+                                      margin: const EdgeInsets.symmetric(horizontal: 4),
+                                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                                      decoration: BoxDecoration(
+                                        color: slotBg,
+                                        borderRadius: BorderRadius.circular(6),
+                                        border: Border.all(color: slotBorder, width: 1.2),
+                                      ),
+                                      child: Text(
+                                        _selectedOption ?? '____',
+                                        style: TextStyle(
+                                          fontSize: 12.5,
+                                          fontFamily: 'monospace',
+                                          fontWeight: FontWeight.w700,
+                                          color: slotTextColor,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  ..._highlightLine(
+                                    lines[i].split(blankSentinel).skip(1).join(''),
+                                  ),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (_isSubmitted)
+              UnifiedGameFeedbackBanner(
+                isCorrect: _isCorrect,
+                title: _isCorrect
+                    ? 'Correct! +$challengePoints pts earned.'
+                    : 'Incorrect (Expected: ${challenge['blank'] ?? 'Specified keyword'})',
+                message: _verifiedExplanation ?? (challenge['explanation'] ?? '').toString(),
+              ),
+          ],
         ),
       ),
       practiceGuide: const UnifiedPracticeGuideSection(

@@ -39,7 +39,6 @@ class _FlutterCompleteTheCodeState
   bool _isSubmitted = false;
   bool _isValidating = false;
   bool _isLoading = true;
-  bool _showHint = false;
   bool _showResultScreen = false;
 
   Map<String, dynamic>? _feedback;
@@ -332,7 +331,6 @@ class _FlutterCompleteTheCodeState
     _isSubmitted = false;
     _isValidating = false;
     _feedback = null;
-    _showHint = false;
     _focusBlankAfterBuild();
   }
 
@@ -522,19 +520,6 @@ class _FlutterCompleteTheCodeState
       spans.add(TextSpan(text: text.substring(lastEnd)));
     }
     return spans;
-  }
-
-  Color _difficultyColor(String difficulty) {
-    switch (difficulty.toLowerCase()) {
-      case 'beginner':
-        return const Color(0xFF10B981);
-      case 'intermediate':
-        return const Color(0xFFF59E0B);
-      case 'advanced':
-        return const Color(0xFF8B5CF6);
-      default:
-        return AppColors.primary;
-    }
   }
 
   void _showJumpDialog(BuildContext context) {
@@ -855,6 +840,86 @@ class _FlutterCompleteTheCodeState
         fileName: 'Program.cs',
         techLabel: isWorkbook ? 'C# WORKBOOK' : 'C#',
         modeLabel: 'Type in blank',
+        controlsSlot: quickOptions.isEmpty
+            ? null
+            : Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'QUICK SUGGESTIONS',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.5,
+                        color: UnifiedGameColors.secondaryText(isDark),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: quickOptions.map((opt) {
+                        final isSelected = currentToken == opt;
+                        return InkWell(
+                          borderRadius: BorderRadius.circular(9),
+                          onTap: (_isSubmitted || _isValidating || widget.isPaused)
+                              ? null
+                              : () => setState(() => _textInputCtrl.text = opt),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? UnifiedGameColors.primaryBtnBg(isDark)
+                                  : UnifiedGameColors.mutedSurface(isDark),
+                              borderRadius: BorderRadius.circular(9),
+                              border: Border.all(
+                                color: isSelected
+                                    ? UnifiedGameColors.primaryBtnBg(isDark)
+                                    : UnifiedGameColors.outline(isDark),
+                              ),
+                            ),
+                            child: Text(
+                              opt,
+                              style: TextStyle(
+                                fontFamily: 'monospace',
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                                color: isSelected
+                                    ? UnifiedGameColors.primaryBtnFg(isDark)
+                                    : UnifiedGameColors.primaryText(isDark),
+                              ),
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                ),
+              ),
+        footerSlot: UnifiedGameActionFooter(
+          helperText: currentToken.isNotEmpty
+              ? 'Entered token: $currentToken'
+              : 'Tap the blank above to type your C# answer',
+          onReset: _isSubmitted
+              ? null
+              : () {
+                  setState(() => _textInputCtrl.clear());
+                  _inputFocusNode.requestFocus();
+                },
+          resetLabel: 'Clear',
+          resetEnabled: _textInputCtrl.text.isNotEmpty && !_isValidating && !widget.isPaused,
+          onPrimary: _isSubmitted
+              ? _nextChallenge
+              : ((currentToken.isNotEmpty && !_isValidating && !widget.isPaused)
+                  ? _submitAnswer
+                  : null),
+          primaryLabel: _isSubmitted
+              ? (_currentIdx + 1 < _challenges.length ? 'Next Challenge' : 'View Results')
+              : (_isValidating ? 'Checking...' : 'Check Answer'),
+          isNext: _isSubmitted,
+        ),
         child: GestureDetector(
           onTap: () {
             if (!_isSubmitted && !widget.isPaused) {
@@ -1037,86 +1102,6 @@ class _FlutterCompleteTheCodeState
                 ),
             ],
           ),
-        ),
-        controlsSlot: quickOptions.isEmpty
-            ? null
-            : Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'QUICK SUGGESTIONS',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.5,
-                        color: UnifiedGameColors.secondaryText(isDark),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: quickOptions.map((opt) {
-                        final isSelected = currentToken == opt;
-                        return InkWell(
-                          borderRadius: BorderRadius.circular(9),
-                          onTap: (_isSubmitted || _isValidating || widget.isPaused)
-                              ? null
-                              : () => setState(() => _textInputCtrl.text = opt),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: isSelected
-                                  ? UnifiedGameColors.primaryBtnBg(isDark)
-                                  : UnifiedGameColors.mutedSurface(isDark),
-                              borderRadius: BorderRadius.circular(9),
-                              border: Border.all(
-                                color: isSelected
-                                    ? UnifiedGameColors.primaryBtnBg(isDark)
-                                    : UnifiedGameColors.outline(isDark),
-                              ),
-                            ),
-                            child: Text(
-                              opt,
-                              style: TextStyle(
-                                fontFamily: 'monospace',
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w600,
-                                color: isSelected
-                                    ? UnifiedGameColors.primaryBtnFg(isDark)
-                                    : UnifiedGameColors.primaryText(isDark),
-                              ),
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                  ],
-                ),
-              ),
-        footerSlot: UnifiedGameActionFooter(
-          helperText: currentToken.isNotEmpty
-              ? 'Entered token: $currentToken'
-              : 'Tap the blank above to type your C# answer',
-          onReset: _isSubmitted
-              ? null
-              : () {
-                  setState(() => _textInputCtrl.clear());
-                  _inputFocusNode.requestFocus();
-                },
-          resetLabel: 'Clear',
-          resetEnabled: _textInputCtrl.text.isNotEmpty && !_isValidating && !widget.isPaused,
-          onPrimary: _isSubmitted
-              ? _nextChallenge
-              : ((currentToken.isNotEmpty && !_isValidating && !widget.isPaused)
-                  ? _submitAnswer
-                  : null),
-          primaryLabel: _isSubmitted
-              ? (_currentIdx + 1 < _challenges.length ? 'Next Challenge' : 'View Results')
-              : (_isValidating ? 'Checking...' : 'Check Answer'),
-          isNext: _isSubmitted,
         ),
       ),
       practiceGuide: const UnifiedPracticeGuideSection(

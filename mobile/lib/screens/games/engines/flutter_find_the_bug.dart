@@ -1,313 +1,429 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_colors.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../providers/game_provider.dart';
+import '../widgets/unified_game_widgets.dart';
 
-class FlutterFindTheBug extends StatefulWidget {
-  final void Function(int score, Map<String, dynamic> metadata) onGameOver;
-  final void Function(int score) onScoreUpdate;
+class FlutterFindTheBug extends ConsumerStatefulWidget {
+  final Function(int score, Map<String, dynamic> metadata) onGameOver;
+  final Function(int score) onScoreUpdate;
   final bool isPaused;
+  final String technology;
+  final String difficulty;
 
   const FlutterFindTheBug({
     super.key,
     required this.onGameOver,
     required this.onScoreUpdate,
-    required this.isPaused,
+    this.isPaused = false,
+    this.technology = 'all',
+    this.difficulty = 'All Levels',
   });
 
   @override
-  State<FlutterFindTheBug> createState() => _FlutterFindTheBugState();
+  ConsumerState<FlutterFindTheBug> createState() => _FlutterFindTheBugState();
 }
 
-class _FlutterFindTheBugState extends State<FlutterFindTheBug> {
-  int _challengeIdx = 0;
-  int? _selectedLine;
-  bool _isSubmitted = false;
-  int _score = 0;
-
-  static const List<Map<String, dynamic>> _challenges = [
+class _FlutterFindTheBugState extends ConsumerState<FlutterFindTheBug> {
+  static const List<Map<String, dynamic>> _fallbackChallenges = [
     {
-      'title': 'Off-By-One Array Traversal',
-      'language': 'JavaScript',
+      'id': 'ftb_js_1',
+      'technology': 'javascript',
+      'language': 'javascript',
+      'difficulty': 'Beginner',
+      'title': 'Off-By-One Array Iteration',
+      'description': 'Locate the line causing an undefined out-of-bounds access.',
       'lines': [
-        'function sumArray(numbers) {',
-        '    let total = 0;',
-        '    for (let i = 0; i <= numbers.length; i++) {',
-        '        total += numbers[i];',
-        '    }',
-        '    return total;',
+        'function sumScores(scores) {',
+        '  let total = 0;',
+        '  for (let i = 0; i <= scores.length; i++) {',
+        '    total += scores[i];',
+        '  }',
+        '  return total;',
         '}',
       ],
-      'bugLine': 3,
-      'explanation': 'Line 3 has i <= numbers.length. In 0-indexed arrays this accesses undefined at the end, yielding NaN.',
+      'bugLine': 2,
+      'fix': 'for (let i = 0; i < scores.length; i++) {',
+      'hints': 'Arrays are 0-indexed. Stopping condition should exclude scores.length.',
+      'explanation': 'Using <= iterates one index past the end, adding undefined to total (resulting in NaN).',
     },
     {
-      'title': 'Mutable Default Argument',
-      'language': 'Python',
+      'id': 'ftb_py_1',
+      'technology': 'python',
+      'language': 'python',
+      'difficulty': 'Intermediate',
+      'title': 'Mutable Default Argument Trap',
+      'description': 'Identify the line causing state leakage across function calls.',
       'lines': [
-        'def register_user(username, roles=[]):',
-        '    roles.append("member")',
-        '    return {"user": username, "roles": roles}',
-        '',
-        'u1 = register_user("alice")',
-        'u2 = register_user("bob")',
+        'def add_tag(tag, bucket=[]):',
+        '    cleaned = tag.strip().lower()',
+        '    if cleaned not in bucket:',
+        '        bucket.append(cleaned)',
+        '    return bucket',
+      ],
+      'bugLine': 0,
+      'fix': 'def add_tag(tag, bucket=None):',
+      'hints': 'Default expressions in Python def statements are evaluated once at definition time.',
+      'explanation': 'Using [] as a default parameter shares the same list across every call. Use None instead.',
+    },
+    {
+      'id': 'ftb_cs_1',
+      'technology': 'csharp',
+      'language': 'csharp',
+      'difficulty': 'Intermediate',
+      'title': 'String Null Comparison NullReference',
+      'description': 'Find the line that throws when username is null.',
+      'lines': [
+        'public bool IsAdmin(string? username) {',
+        '  if (username.Trim().ToLower() == "admin") {',
+        '    return true;',
+        '  }',
+        '  return false;',
+        '}',
       ],
       'bugLine': 1,
-      'explanation': 'Line 1 uses roles=[] as a default arg. In Python, defaults evaluate once at definition and are shared across calls.',
+      'fix': 'if (string.Equals(username?.Trim(), "admin", StringComparison.OrdinalIgnoreCase)) {',
+      'hints': 'Calling instance methods directly on a nullable string crashes when null is passed.',
+      'explanation': 'username can be null. Calling username.Trim() without ?. triggers NullReferenceException.',
+    },
+    {
+      'id': 'ftb_sql_1',
+      'technology': 'sql',
+      'language': 'sql',
+      'difficulty': 'Advanced',
+      'title': 'Aggregate Predicate in WHERE Clause',
+      'description': 'Identify the invalid SQL filtering clause.',
+      'lines': [
+        'SELECT department_id, COUNT(*) AS staff_count',
+        'FROM employees',
+        'WHERE COUNT(*) > 5',
+        'GROUP BY department_id',
+        'ORDER BY staff_count DESC;',
+      ],
+      'bugLine': 2,
+      'fix': 'HAVING COUNT(*) > 5',
+      'hints': 'Aggregate filters run after grouping, not per-row.',
+      'explanation': 'WHERE filters individual rows before GROUP BY. Aggregate conditions belong in HAVING.',
     },
   ];
 
-  void _submitLine() {
-    if (_selectedLine == null || _isSubmitted || widget.isPaused) return;
+  bool _isLoading = true;
+  bool _isValidating = false;
+  List<Map<String, dynamic>> _challenges = [];
+  int _idx = 0;
+  int? _selectedLine;
+  bool _submitted = false;
+  bool _isCorrect = false;
+  int _score = 0;
+  int _correctCount = 0;
+  int _streak = 0;
+  String? _verifiedFix;
+  String? _verifiedExplanation;
 
-    final challenge = _challenges[_challengeIdx];
-    final isMatch = _selectedLine == challenge['bugLine'];
+  @override
+  void initState() {
+    super.initState();
+    _loadChallenges();
+  }
 
+  Future<void> _loadChallenges() async {
+    setState(() => _isLoading = true);
+    List<Map<String, dynamic>> fetched = [];
+    try {
+      fetched = await ref.read(gameRepositoryProvider).getChallenges(
+            'find-the-bug',
+            technology: widget.technology != 'all' ? widget.technology : null,
+            difficulty: widget.difficulty != 'All Levels' ? widget.difficulty : null,
+          );
+    } catch (_) {}
+
+    final normalized = <Map<String, dynamic>>[];
+    for (final raw in fetched) {
+      final rawCode = (raw['code'] ?? '').toString();
+      final lines = raw['lines'] is List
+          ? (raw['lines'] as List).map((e) => e.toString()).toList()
+          : (rawCode.isNotEmpty ? rawCode.split('\n') : <String>[]);
+      if (lines.isEmpty) continue;
+      normalized.add({
+        ...raw,
+        'id': (raw['id'] ?? raw['_id'] ?? 'ftb_${normalized.length}').toString(),
+        'lines': lines,
+        'bugLine': (raw['bugLine'] is num)
+            ? (raw['bugLine'] as num).toInt()
+            : ((raw['answer'] is num) ? (raw['answer'] as num).toInt() : 0),
+      });
+    }
+
+    if (normalized.isEmpty) {
+      final filtered = _fallbackChallenges.where((c) {
+        final lang = (c['technology'] ?? c['language'] ?? '').toString().toLowerCase();
+        final diff = (c['difficulty'] ?? 'Beginner').toString().toLowerCase();
+        final techOk = widget.technology == 'all' || lang == widget.technology.toLowerCase();
+        final diffOk = widget.difficulty == 'All Levels' || diff == widget.difficulty.toLowerCase();
+        return techOk && diffOk;
+      }).toList();
+      normalized.addAll(filtered.isNotEmpty ? filtered : _fallbackChallenges);
+    }
+
+    if (!mounted) return;
     setState(() {
-      _isSubmitted = true;
-      if (isMatch) {
-        _score += 250;
-        widget.onScoreUpdate(_score);
-      }
+      _challenges = normalized;
+      _idx = 0;
+      _selectedLine = null;
+      _submitted = false;
+      _isCorrect = false;
+      _isLoading = false;
     });
   }
 
+  Future<void> _checkSelection() async {
+    if (_selectedLine == null || _submitted || _isValidating || widget.isPaused) return;
+    final challenge = _challenges[_idx];
+    final id = (challenge['id'] ?? '').toString();
+    setState(() => _isValidating = true);
+
+    bool correct = false;
+    String? fix = challenge['fix']?.toString();
+    String? explanation = challenge['explanation']?.toString();
+    int earnedPts = (challenge['points'] is num) ? (challenge['points'] as num).toInt() : 150;
+
+    try {
+      final res = await ref.read(gameRepositoryProvider).verifyChallenge(
+            'find-the-bug',
+            id,
+            _selectedLine,
+          );
+      if (res['success'] == true) {
+        correct = res['isCorrect'] == true;
+        if (res['fix'] != null) fix = res['fix'].toString();
+        if (res['explanation'] != null) explanation = res['explanation'].toString();
+        if (res['points'] is num && (res['points'] as num).toInt() > 0) {
+          earnedPts = (res['points'] as num).toInt();
+        }
+      } else {
+        correct = _selectedLine == (challenge['bugLine'] as int);
+      }
+    } catch (_) {
+      correct = _selectedLine == (challenge['bugLine'] as int);
+    }
+
+    if (!mounted) return;
+    setState(() {
+      _isValidating = false;
+      _submitted = true;
+      _isCorrect = correct;
+      _verifiedFix = fix;
+      _verifiedExplanation = explanation;
+      if (correct) {
+        _score += earnedPts;
+        _correctCount += 1;
+        _streak += 1;
+      } else {
+        _streak = 0;
+      }
+    });
+    if (correct) {
+      widget.onScoreUpdate(_score);
+    }
+  }
+
   void _nextChallenge() {
-    if (_challengeIdx + 1 < _challenges.length) {
+    if (_idx + 1 < _challenges.length) {
       setState(() {
-        _challengeIdx++;
+        _idx += 1;
         _selectedLine = null;
-        _isSubmitted = false;
+        _submitted = false;
+        _isCorrect = false;
+        _verifiedFix = null;
+        _verifiedExplanation = null;
       });
     } else {
-      widget.onGameOver(_score, {'bugsFound': _challenges.length});
+      final accuracy = _challenges.isEmpty ? 100 : ((_correctCount / _challenges.length) * 100).round();
+      widget.onGameOver(_score, {
+        'solved': _correctCount,
+        'total': _challenges.length,
+        'accuracy': accuracy,
+      });
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final challenge = _challenges[_challengeIdx];
-    final isMatch = _selectedLine == challenge['bugLine'];
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return SingleChildScrollView(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
-            padding: const EdgeInsets.all(16.0),
-            decoration: BoxDecoration(
-              color: context.cardBgColor,
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: context.borderColor),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: context.isDarkMode ? 0.3 : 0.05),
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: context.gameBadgeBgColor,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: context.gameBadgeBorderColor),
-                      ),
-                      child: Text(
-                        challenge['language'].toString().toUpperCase(),
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                          fontFamily: 'monospace',
-                          color: context.gameBadgeTextColor,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      'Bug ${_challengeIdx + 1} of ${_challenges.length}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: context.textSecondaryColor,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  challenge['title'],
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w900,
-                    color: context.textPrimaryColor,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Tap the line where the error or defect occurs:',
-                  style: TextStyle(fontSize: 12, color: context.textSecondaryColor),
-                ),
-                const SizedBox(height: 12),
-                Container(
-                  decoration: BoxDecoration(
-                    color: context.gameCodeBgColor,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: context.gameCodeBorderColor),
-                  ),
-                  padding: const EdgeInsets.all(10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: List.generate(
-                      (challenge['lines'] as List<String>).length,
-                      (idx) {
-                        final lineNum = idx + 1;
-                        final lineText = (challenge['lines'] as List<String>)[idx];
-                        final isSelected = _selectedLine == lineNum;
-                        final isTargetBug = _isSubmitted && lineNum == challenge['bugLine'];
+    if (_isLoading) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 42, horizontal: 20),
+        decoration: BoxDecoration(
+          color: UnifiedGameColors.cardBg(isDark),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: UnifiedGameColors.outline(isDark)),
+        ),
+        child: const Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircularProgressIndicator(color: UnifiedGameColors.headerBg),
+            SizedBox(height: 14),
+            Text('Loading bug scenarios...', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+          ],
+        ),
+      );
+    }
 
-                        Color bg = Colors.transparent;
-                        if (isTargetBug) {
-                          bg = Colors.red.withValues(alpha: 0.2);
-                        } else if (isSelected) {
-                          bg = Colors.indigo.withValues(alpha: 0.2);
-                        }
+    if (_challenges.isEmpty) {
+      return const Center(child: Text('No bug challenges available.'));
+    }
 
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 4),
-                          child: InkWell(
-                            onTap: _isSubmitted ? null : () => setState(() => _selectedLine = lineNum),
-                            borderRadius: BorderRadius.circular(8),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-                              decoration: BoxDecoration(
-                                color: bg,
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                  color: isTargetBug
-                                      ? Colors.red.withValues(alpha: 0.65)
-                                      : (isSelected
-                                          ? Colors.indigo.withValues(alpha: 0.65)
-                                          : Colors.transparent),
-                                ),
-                              ),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  SizedBox(
-                                    width: 24,
-                                    child: Text(
-                                      '$lineNum',
-                                      style: TextStyle(
-                                        color: context.textMutedColor,
-                                        fontFamily: 'monospace',
-                                        fontSize: 11.5,
-                                        height: 1.4,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      lineText.isEmpty ? ' ' : lineText,
-                                      softWrap: true,
-                                      style: TextStyle(
-                                        color: context.textPrimaryColor,
-                                        fontFamily: 'monospace',
-                                        fontSize: 12.5,
-                                        height: 1.4,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ),
-                                  if (isTargetBug) ...[
-                                    const SizedBox(width: 6),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                      decoration: BoxDecoration(
-                                        color: Colors.red.withValues(alpha: 0.15),
-                                        borderRadius: BorderRadius.circular(4),
-                                        border: Border.all(color: Colors.red.withValues(alpha: 0.5)),
-                                      ),
-                                      child: const Text(
-                                        'BUG',
-                                        style: TextStyle(color: Colors.red, fontSize: 10, fontWeight: FontWeight.bold),
-                                      ),
-                                    ),
-                                  ],
-                                ],
-                              ),
+    final challenge = _challenges[_idx];
+    final techKey = (challenge['technology'] ?? challenge['language'] ?? 'javascript').toString();
+    final techLabel = techKey.toUpperCase();
+    final diffLabel = (challenge['difficulty'] ?? widget.difficulty).toString();
+    final lines = (challenge['lines'] as List<dynamic>).map((e) => e.toString()).toList();
+    final bugLine = (challenge['bugLine'] as int? ?? 0);
+    final points = (challenge['points'] is num) ? (challenge['points'] as num).toInt() : 150;
+
+    return UnifiedResponsiveGameLayout(
+      infoCard: UnifiedChallengeInfoCard(
+        challengeNumber: _idx + 1,
+        totalChallenges: _challenges.length,
+        technologyLabel: techLabel,
+        difficultyLabel: diffLabel,
+        pointsReward: points,
+        streak: _streak,
+        title: (challenge['title'] ?? 'Find the Bug').toString(),
+        description: (challenge['description'] ?? 'Tap the exact line containing the defect.').toString(),
+        progressValue: (_idx + 1) / _challenges.length,
+        scoreLabel: 'SCORE: $_score pts',
+        metrics: [
+          GameMetricChip(label: 'FOUND', value: '$_correctCount/${_challenges.length}'),
+        ],
+        hint: challenge['hints']?.toString(),
+      ),
+      workspace: UnifiedDarkCodeWindow(
+        fileName: extensionForTech(techKey),
+        techLabel: techLabel,
+        modeLabel: 'Tap buggy line',
+        footerSlot: UnifiedGameActionFooter(
+          helperText: _selectedLine != null
+              ? 'Selected Line ${_selectedLine! + 1}'
+              : 'Tap any code line in the editor above to flag the bug',
+          onReset: _submitted ? null : () => setState(() => _selectedLine = null),
+          resetEnabled: _selectedLine != null && !_isValidating && !widget.isPaused,
+          onPrimary: _submitted
+              ? _nextChallenge
+              : ((_selectedLine != null && !_isValidating && !widget.isPaused)
+                  ? _checkSelection
+                  : null),
+          primaryLabel: _submitted
+              ? (_idx + 1 < _challenges.length ? 'Next Challenge' : 'Finish Round')
+              : (_isValidating ? 'Checking...' : 'Check Bug Line'),
+          isNext: _submitted,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (int i = 0; i < lines.length; i++)
+                    InkWell(
+                      onTap: (_submitted || _isValidating || widget.isPaused)
+                          ? null
+                          : () => setState(() => _selectedLine = i),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                        decoration: BoxDecoration(
+                          color: _submitted
+                              ? (i == bugLine
+                                  ? UnifiedGameColors.headerHover
+                                  : (_selectedLine == i
+                                      ? UnifiedGameColors.errorText.withValues(alpha: 0.45)
+                                      : Colors.transparent))
+                              : (_selectedLine == i
+                                  ? UnifiedGameColors.ideBorder
+                                  : Colors.transparent),
+                          border: Border(
+                            left: BorderSide(
+                              color: _submitted && i == bugLine
+                                  ? UnifiedGameColors.mintAccent
+                                  : (_selectedLine == i
+                                      ? UnifiedGameColors.goldAccent
+                                      : Colors.transparent),
+                              width: 3,
                             ),
                           ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-                if (_isSubmitted) ...[
-                  const SizedBox(height: 12),
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: isMatch ? Colors.green.withValues(alpha: 0.12) : Colors.red.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: (isMatch ? Colors.green : Colors.red).withValues(alpha: 0.4)),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          isMatch ? 'Correct Bug Spotted! (+250 pts)' : 'Wrong Line!',
-                          style: TextStyle(
-                            color: isMatch ? context.successColor : context.errorColor,
-                            fontWeight: FontWeight.w900,
-                            fontSize: 13,
-                          ),
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          challenge['explanation'],
-                          style: TextStyle(fontSize: 12, color: context.textSecondaryColor),
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 24,
+                              child: Text(
+                                '${i + 1}',
+                                textAlign: TextAlign.right,
+                                style: TextStyle(
+                                  fontFamily: 'monospace',
+                                  fontSize: 11,
+                                  fontWeight: (_selectedLine == i || (_submitted && i == bugLine))
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                  color: (_submitted && i == bugLine)
+                                      ? UnifiedGameColors.mintAccent
+                                      : UnifiedGameColors.ideMuted,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: RichText(
+                                  text: TextSpan(
+                                    style: const TextStyle(
+                                      fontFamily: 'monospace',
+                                      fontSize: 12.5,
+                                      color: UnifiedGameColors.ideText,
+                                    ),
+                                    children: highlightCodeSpans(lines[i]),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            if (_submitted && i == bugLine)
+                              const Icon(
+                                Icons.bug_report_rounded,
+                                size: 16,
+                                color: UnifiedGameColors.mintAccent,
+                              )
+                            else if (_selectedLine == i && !_submitted)
+                              const Icon(
+                                Icons.my_location_rounded,
+                                size: 15,
+                                color: UnifiedGameColors.goldAccent,
+                              ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
                 ],
-                const SizedBox(height: 14),
-                if (!_isSubmitted)
-                  FilledButton(
-                    onPressed: _selectedLine != null ? _submitLine : null,
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size(double.infinity, 46),
-                      backgroundColor: AppColors.gamePrimaryButton,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                    ),
-                    child: const Text('Submit Line', style: TextStyle(fontWeight: FontWeight.w900)),
-                  )
-                else
-                  FilledButton(
-                    onPressed: _nextChallenge,
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size(double.infinity, 46),
-                      backgroundColor: AppColors.gamePrimaryButton,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                    ),
-                    child: const Text('Next Challenge', style: TextStyle(fontWeight: FontWeight.w900)),
-                  ),
-              ],
+              ),
             ),
-          ),
+            if (_submitted)
+              UnifiedGameFeedbackBanner(
+                isCorrect: _isCorrect,
+                title: _isCorrect
+                    ? 'Bug Located on Line ${bugLine + 1}!'
+                    : 'Not Quite — Bug Was on Line ${bugLine + 1}',
+                message: _verifiedExplanation ?? '',
+                codeFix: _verifiedFix,
+              ),
+          ],
         ),
+      ),
+      practiceGuide: const UnifiedPracticeGuideSection(
+        slug: 'find-the-bug',
+        title: 'Find the Bug',
       ),
     );
   }

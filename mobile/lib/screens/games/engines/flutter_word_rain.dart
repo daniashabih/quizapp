@@ -1,55 +1,61 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_colors.dart';
+import '../widgets/unified_game_widgets.dart';
+
+class _FallingWord {
+  final String text;
+  final double xPercent;
+  double yPercent;
+
+  _FallingWord({
+    required this.text,
+    required this.xPercent,
+    required this.yPercent,
+  });
+}
 
 class FlutterWordRain extends StatefulWidget {
-  final void Function(int score, Map<String, dynamic> metadata) onGameOver;
-  final void Function(int score) onScoreUpdate;
+  final Function(int score, Map<String, dynamic> metadata) onGameOver;
+  final Function(int score) onScoreUpdate;
   final bool isPaused;
+  final String technology;
+  final String difficulty;
 
   const FlutterWordRain({
     super.key,
     required this.onGameOver,
     required this.onScoreUpdate,
-    required this.isPaused,
+    this.isPaused = false,
+    this.technology = 'all',
+    this.difficulty = 'All Levels',
   });
 
   @override
   State<FlutterWordRain> createState() => _FlutterWordRainState();
 }
 
-class _FallingWordItem {
-  final String id;
-  final String text;
-  double y; // 0.0 to 1.0 (top to bottom)
-  final double x; // 0.1 to 0.85
-  final double speed;
-
-  _FallingWordItem({
-    required this.id,
-    required this.text,
-    required this.y,
-    required this.x,
-    required this.speed,
-  });
-}
-
 class _FlutterWordRainState extends State<FlutterWordRain> {
-  final TextEditingController _inputController = TextEditingController();
-  final List<_FallingWordItem> _activeWords = [];
-  Timer? _gameTimer;
+  static const Map<String, List<String>> _techWords = {
+    'javascript': ['async', 'await', 'const', 'promise', 'closure', 'filter', 'map', 'fetch', 'reduce'],
+    'python': ['def', 'lambda', 'yield', 'asyncio', 'import', 'tuple', 'dict', 'comprehension'],
+    'csharp': ['class', 'record', 'public', 'static', 'await', 'linq', 'override', 'sealed'],
+    'sql': ['select', 'where', 'having', 'group', 'order', 'join', 'limit', 'index'],
+    'all': ['async', 'await', 'return', 'select', 'promise', 'lambda', 'class', 'struct', 'filter', 'yield'],
+  };
 
+  final TextEditingController _inputCtrl = TextEditingController();
+  final FocusNode _focusNode = FocusNode();
+  final List<_FallingWord> _activeWords = [];
+  final Random _rng = Random();
+
+  Timer? _loop;
+  int _tickCount = 0;
   int _score = 0;
-  int _lives = 3;
-  bool _isGameOver = false;
-
-  static const List<String> _wordPool = [
-    'async', 'await', 'const', 'let', 'class',
-    'function', 'promise', 'closure', 'stream', 'import',
-    'export', 'return', 'boolean', 'string', 'number',
-    'database', 'router', 'schema', 'module', 'syntax',
-  ];
+  int _lives = 5;
+  int _level = 1;
+  int _cleared = 0;
+  bool _ended = false;
 
   @override
   void initState() {
@@ -59,264 +65,258 @@ class _FlutterWordRainState extends State<FlutterWordRain> {
 
   @override
   void dispose() {
-    _gameTimer?.cancel();
-    _inputController.dispose();
+    _loop?.cancel();
+    _inputCtrl.dispose();
+    _focusNode.dispose();
     super.dispose();
   }
 
+  double get _baseSpeed {
+    final diff = widget.difficulty.toLowerCase();
+    final diffMult = diff == 'beginner' ? 0.72 : (diff == 'advanced' ? 1.35 : 1.0);
+    return (0.0085 + (_level * 0.0014)) * diffMult;
+  }
+
   void _startLoop() {
-    _gameTimer?.cancel();
-    int tick = 0;
-    _gameTimer = Timer.periodic(const Duration(milliseconds: 60), (timer) {
-      if (widget.isPaused || _isGameOver) return;
-      tick++;
+    _loop?.cancel();
+    _spawnWord();
+    _loop = Timer.periodic(const Duration(milliseconds: 50), (_) {
+      if (!mounted || widget.isPaused || _ended) return;
 
-      setState(() {
-        // Spawn every ~2.5s (40 ticks)
-        if (tick % 40 == 0 && _activeWords.length < 5) {
-          final word = _wordPool[Random().nextInt(_wordPool.length)];
-          _activeWords.add(
-            _FallingWordItem(
-              id: '${DateTime.now().millisecondsSinceEpoch}',
-              text: word,
-              y: 0.0,
-              x: 0.1 + (Random().nextDouble() * 0.65),
-              speed: 0.012 + (Random().nextDouble() * 0.008),
-            ),
-          );
+      _tickCount += 1;
+      final spawnInterval = max(24, 52 - (_level * 4));
+      if (_tickCount % spawnInterval == 0 && _activeWords.length < 6) {
+        _spawnWord();
+      }
+
+      bool changed = false;
+      final missed = <_FallingWord>[];
+      for (final word in _activeWords) {
+        word.yPercent += _baseSpeed;
+        changed = true;
+        if (word.yPercent >= 0.92) {
+          missed.add(word);
         }
+      }
 
-        // Update positions
-        final List<_FallingWordItem> toRemove = [];
-        for (var item in _activeWords) {
-          item.y += item.speed;
-          if (item.y >= 0.90) {
-            toRemove.add(item);
-            _lives--;
-          }
+      if (missed.isNotEmpty) {
+        for (final m in missed) {
+          _activeWords.remove(m);
         }
-
-        for (var item in toRemove) {
-          _activeWords.remove(item);
-        }
-
+        _lives = max(0, _lives - missed.length);
         if (_lives <= 0) {
-          _isGameOver = true;
-          _gameTimer?.cancel();
-          widget.onGameOver(_score, {'livesRemaining': 0});
+          _triggerGameOver();
+          return;
         }
-      });
+      }
+
+      if (changed) {
+        setState(() {});
+      }
     });
   }
 
-  void _onTextChanged(String val) {
-    if (_isGameOver || widget.isPaused) return;
+  void _spawnWord() {
+    final pool = _techWords[widget.technology.toLowerCase()] ?? _techWords['all']!;
+    final pick = pool[_rng.nextInt(pool.length)];
+    final x = 0.08 + _rng.nextDouble() * 0.64;
+    _activeWords.add(_FallingWord(text: pick, xPercent: x, yPercent: 0.04));
+  }
 
-    final query = val.trim().toLowerCase();
-    final matchIdx = _activeWords.indexWhere((w) => w.text == query);
+  void _onInputChanged(String val) {
+    if (widget.isPaused || _ended) return;
+    final clean = val.trim().toLowerCase();
+    if (clean.isEmpty) return;
 
-    if (matchIdx != -1) {
+    final hitIndex = _activeWords.indexWhere((w) => w.text.toLowerCase() == clean);
+    if (hitIndex != -1) {
+      final hit = _activeWords.removeAt(hitIndex);
+      _inputCtrl.clear();
       setState(() {
-        _activeWords.removeAt(matchIdx);
-        _score += 100;
-        _inputController.clear();
+        _cleared += 1;
+        _score += (hit.text.length * 10) + (_level * 5);
+        _level = 1 + (_cleared ~/ 6);
       });
       widget.onScoreUpdate(_score);
+      if (_activeWords.isEmpty) {
+        _spawnWord();
+      }
     }
   }
 
-  void _handleRestart() {
+  void _triggerGameOver() {
+    if (_ended) return;
+    _ended = true;
+    _loop?.cancel();
+    widget.onGameOver(_score, {
+      'cleared': _cleared,
+      'level': _level,
+      'accuracy': 100,
+    });
+  }
+
+  void _resetGame() {
     setState(() {
       _activeWords.clear();
+      _tickCount = 0;
       _score = 0;
-      _lives = 3;
-      _isGameOver = false;
-      _inputController.clear();
+      _lives = 5;
+      _level = 1;
+      _cleared = 0;
+      _ended = false;
+      _inputCtrl.clear();
     });
+    widget.onScoreUpdate(0);
     _startLoop();
   }
 
   @override
   Widget build(BuildContext context) {
-    final isKeyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 80;
-    final canvasHeight = isKeyboardOpen ? 165.0 : 220.0;
+    final techLabel = widget.technology == 'all' ? 'DEV KEYWORDS' : widget.technology.toUpperCase();
 
-    return SingleChildScrollView(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
-            padding: const EdgeInsets.all(16.0),
-            decoration: BoxDecoration(
-              color: context.cardBgColor,
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: context.borderColor),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: context.isDarkMode ? 0.3 : 0.05),
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: List.generate(3, (idx) {
-                        return Padding(
-                          padding: const EdgeInsets.only(right: 3),
-                          child: Icon(
-                            idx < _lives ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-                            color: const Color(0xFFC96155),
-                            size: 20,
-                          ),
-                        );
-                      }),
-                    ),
-                    Text(
-                      'Score: $_score',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w900,
-                        fontSize: 14,
-                        fontFamily: 'monospace',
-                        color: AppColors.gameScore,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                // Sky Canvas Container
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    final maxWordX = max(140.0, constraints.maxWidth - 95.0);
-                    return Container(
-                      height: canvasHeight,
-                      clipBehavior: Clip.hardEdge,
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF0F172A), Color(0xFF1E1B4B)],
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
+    return UnifiedResponsiveGameLayout(
+      infoCard: UnifiedChallengeInfoCard(
+        challengeNumber: _level,
+        totalChallenges: 10,
+        technologyLabel: techLabel,
+        difficultyLabel: widget.difficulty,
+        title: 'Keyword Word Rain',
+        description: 'Type falling developer keywords before they hit the terminal floor.',
+        progressLabel: 'Level $_level',
+        progressValue: ((_cleared % 6) / 6.0).clamp(0.05, 1.0),
+        scoreLabel: 'SCORE: $_score pts',
+        metrics: [
+          GameMetricChip(label: 'CLEARED', value: '$_cleared'),
+          GameMetricChip(label: 'LIVES', value: '$_lives / 5'),
+          GameMetricChip(label: 'LEVEL', value: '$_level'),
+        ],
+        hint: 'Match the exact lowercase keyword and press nothing extra — it auto-clears.',
+      ),
+      workspace: UnifiedDarkCodeWindow(
+        fileName: 'word_rain.sh',
+        techLabel: techLabel,
+        modeLabel: 'Live stream',
+        footerSlot: UnifiedGameActionFooter(
+          helperText: 'Cleared $_cleared keywords · $_lives lives remaining',
+          onReset: _resetGame,
+          resetLabel: 'Restart Rain',
+          resetEnabled: !widget.isPaused,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: List.generate(5, (i) {
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 4),
+                        child: Icon(
+                          Icons.favorite_rounded,
+                          size: 16,
+                          color: i < _lives
+                              ? UnifiedGameColors.errorSoft
+                              : UnifiedGameColors.ideMuted.withValues(alpha: 0.3),
                         ),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: context.borderColor),
-                      ),
-                      child: Stack(
-                        children: [
-                          // Danger Line at bottom
+                      );
+                    }),
+                  ),
+                  Text(
+                    'SPEED x$_level',
+                    style: const TextStyle(
+                      fontFamily: 'monospace',
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: UnifiedGameColors.mintAccent,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Container(
+                height: 250,
+                decoration: BoxDecoration(
+                  color: UnifiedGameColors.ideHeaderBg,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: UnifiedGameColors.ideBorder),
+                ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    return Stack(
+                      children: [
+                        for (final word in _activeWords)
                           Positioned(
-                            bottom: 0,
-                            left: 0,
-                            right: 0,
-                            height: 24,
+                            left: (constraints.maxWidth - 110) * word.xPercent.clamp(0.02, 0.85),
+                            top: (constraints.maxHeight - 36) * word.yPercent.clamp(0.02, 0.92),
                             child: Container(
-                              color: Colors.red.withValues(alpha: 0.2),
-                              alignment: Alignment.center,
-                              child: const Text(
-                                'DANGER ZONE',
-                                style: TextStyle(color: Colors.redAccent, fontSize: 10, fontWeight: FontWeight.bold),
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                              decoration: BoxDecoration(
+                                color: word.yPercent > 0.7
+                                    ? UnifiedGameColors.errorText
+                                    : UnifiedGameColors.headerHover,
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(
+                                  color: word.yPercent > 0.7
+                                      ? UnifiedGameColors.errorSoft
+                                      : UnifiedGameColors.mintAccent,
+                                ),
+                              ),
+                              child: Text(
+                                word.text,
+                                style: const TextStyle(
+                                  fontFamily: 'monospace',
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                ),
                               ),
                             ),
                           ),
-                          // Falling words
-                          ..._activeWords.map((item) {
-                            return Positioned(
-                              left: (item.x * maxWordX).clamp(8.0, maxWordX),
-                              top: item.y * (canvasHeight - 36),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: item.y > 0.65 ? const Color(0xFF991B1B) : const Color(0xFF6366F1),
-                                  borderRadius: BorderRadius.circular(8),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: (item.y > 0.65 ? Colors.red : Colors.indigo).withValues(alpha: 0.4),
-                                      blurRadius: 6,
-                                    ),
-                                  ],
-                                ),
-                                child: Text(
-                                  item.text,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontFamily: 'monospace',
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ),
-                            );
-                          }),
-                          if (_isGameOver)
-                            Container(
-                              color: Colors.black.withValues(alpha: 0.75),
-                              alignment: Alignment.center,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Text(
-                                    'GAME OVER',
-                                    style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.w900, fontSize: 22),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  FilledButton.icon(
-                                    onPressed: _handleRestart,
-                                    icon: const Icon(Icons.replay_rounded, size: 16),
-                                    label: const Text('Play Again'),
-                                    style: FilledButton.styleFrom(
-                                      minimumSize: const Size(0, 40),
-                                      backgroundColor: AppColors.gamePrimaryButton,
-                                      foregroundColor: Colors.white,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
+                      ],
                     );
                   },
                 ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: _inputController,
-                  enabled: !_isGameOver && !widget.isPaused,
-                  onChanged: _onTextChanged,
-                  style: TextStyle(
-                    color: context.textPrimaryColor,
-                    fontFamily: 'monospace',
-                    fontSize: 13,
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _inputCtrl,
+                focusNode: _focusNode,
+                enabled: !widget.isPaused && !_ended,
+                autocorrect: false,
+                enableSuggestions: false,
+                onChanged: _onInputChanged,
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  fontSize: 14,
+                  color: UnifiedGameColors.ideText,
+                ),
+                cursorColor: UnifiedGameColors.mintAccent,
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: UnifiedGameColors.ideBg,
+                  hintText: 'Type a falling keyword...',
+                  hintStyle: const TextStyle(color: UnifiedGameColors.ideMuted, fontSize: 12.5),
+                  prefixIcon: const Icon(Icons.terminal_rounded, color: UnifiedGameColors.mintAccent, size: 18),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: const BorderSide(color: UnifiedGameColors.ideBorder),
                   ),
-                  decoration: InputDecoration(
-                    hintText: 'Type falling keyword...',
-                    hintStyle: TextStyle(color: context.textMutedColor),
-                    filled: true,
-                    fillColor: context.cardBgColor,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: context.borderColor),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: context.borderColor),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: AppColors.gamePrimaryButton, width: 2),
-                    ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: const BorderSide(color: UnifiedGameColors.mintAccent, width: 1.5),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
+      ),
+      practiceGuide: const UnifiedPracticeGuideSection(
+        slug: 'word-rain',
+        title: 'Word Rain',
       ),
     );
   }

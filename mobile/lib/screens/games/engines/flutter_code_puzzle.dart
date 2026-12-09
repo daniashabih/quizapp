@@ -1,23 +1,28 @@
 import 'dart:convert';
+import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../providers/game_provider.dart';
-import '../../../../core/constants/app_colors.dart';
+import '../../../../repositories/game_repository.dart';
+import '../widgets/unified_game_widgets.dart';
 
 class FlutterCodePuzzle extends ConsumerStatefulWidget {
-  final void Function(int score, Map<String, dynamic> metadata) onGameOver;
-  final void Function(int score) onScoreUpdate;
+  final Function(int score, Map<String, dynamic> metadata) onGameOver;
+  final Function(int score) onScoreUpdate;
   final bool isPaused;
-  final bool isMuted;
+  final String technology;
+  final String difficulty;
+  final String gameSlug;
 
   const FlutterCodePuzzle({
     super.key,
     required this.onGameOver,
     required this.onScoreUpdate,
-    required this.isPaused,
-    this.isMuted = false,
+    this.isPaused = false,
+    this.technology = 'all',
+    this.difficulty = 'All Levels',
+    this.gameSlug = 'code-puzzle',
   });
 
   @override
@@ -25,869 +30,557 @@ class FlutterCodePuzzle extends ConsumerStatefulWidget {
 }
 
 class _FlutterCodePuzzleState extends ConsumerState<FlutterCodePuzzle> {
-  List<Map<String, dynamic>> _puzzles = [];
+  static const List<Map<String, dynamic>> _scrambleFallbacks = [
+    {
+      'id': 'cs_js_1',
+      'title': 'Async User Fetch Pipeline',
+      'language': 'javascript',
+      'technology': 'javascript',
+      'difficulty': 'Beginner',
+      'description': 'Arrange statements to fetch JSON user data safely.',
+      'blocks': [
+        'const response = await fetch("/api/users");',
+        'if (!response.ok) throw new Error("Failed");',
+        'const users = await response.json();',
+        'return users.filter(u => u.active);',
+      ],
+      'hints': 'Fetch the response first, validate status, parse JSON, then filter active records.',
+      'explanation': 'Network fetch responses must be checked and parsed before filtering results.',
+    },
+    {
+      'id': 'cs_py_1',
+      'title': 'Python Dictionary Frequency Count',
+      'language': 'python',
+      'technology': 'python',
+      'difficulty': 'Intermediate',
+      'description': 'Order statements to tally word frequencies cleanly.',
+      'blocks': [
+        'counts = {}',
+        'for word in words:',
+        '    counts[word] = counts.get(word, 0) + 1',
+        'return counts',
+      ],
+      'hints': 'Initialize counts before iterating over words.',
+      'explanation': 'Using dict.get(word, 0) safely increments word frequencies.',
+    },
+    {
+      'id': 'cs_dart_1',
+      'title': 'Dart Sorted Score Filter',
+      'language': 'dart',
+      'technology': 'dart',
+      'difficulty': 'Intermediate',
+      'description': 'Arrange Dart collection statements to sort passing scores descending.',
+      'blocks': [
+        'final passing = scores.where((s) => s >= 60).toList();',
+        'passing.sort((a, b) => b.compareTo(a));',
+        'return passing.take(3).toList();',
+      ],
+      'hints': 'Filter passing scores into a mutable list before sorting.',
+      'explanation': 'List.sort mutates the list in place, so calling .toList() first is required.',
+    },
+  ];
+
   bool _isLoading = true;
+  bool _isValidating = false;
+  List<Map<String, dynamic>> _puzzles = [];
   int _puzzleIdx = 0;
   List<String> _blocks = [];
-  List<String> _initialScrambledBlocks = [];
   bool? _isCorrect;
   bool _isRevealed = false;
-  int _score = 0;
+  int _attempts = 0;
+  int _totalScore = 0;
+  int _solvedCount = 0;
   int _streak = 0;
-  int _pointsAwarded = 0;
-  bool _showHint = false;
-  bool _isValidating = false;
-  String _feedbackExplanation = '';
-  List<dynamic>? _revealedSolution;
-  final Set<String> _solvedPuzzleIds = {};
+  int _hintsUsed = 0;
+  String? _feedbackExplanation;
+  final Map<int, bool> _levelResults = {};
+  final Random _rng = Random();
+
+  String get _prefsKey => 'hangbug_game_progress_${widget.gameSlug}';
 
   @override
   void initState() {
     super.initState();
-    _initGame();
+    _loadChallenges();
   }
 
-  Future<void> _initGame() async {
+  Future<void> _loadChallenges() async {
     setState(() => _isLoading = true);
-    final repo = ref.read(gameRepositoryProvider);
 
-    List<Map<String, dynamic>> loaded = [];
+    List<Map<String, dynamic>> list = [];
     try {
-      loaded = await repo.getChallenges('code-puzzle');
+      list = await ref.read(gameRepositoryProvider).getChallenges(
+            widget.gameSlug,
+            technology: widget.technology != 'all' ? widget.technology : null,
+            difficulty: widget.difficulty != 'All Levels' ? widget.difficulty : null,
+          );
     } catch (_) {}
 
-    if (loaded.isEmpty) {
-      loaded = [
-        {
-          'id': 'cp_1',
-          'title': 'Filter & Map Evens Squared',
-          'language': 'javascript',
-          'difficulty': 'Beginner',
-          'description': 'Arrange blocks to filter even numbers and calculate their squares.',
-          'blocks': [
-            'return squared;',
-            'const numbers = [1, 2, 3, 4, 5, 6];',
-            'const squared = evens.map(n => n * n);',
-            'const evens = numbers.filter(n => n % 2 === 0);',
-          ],
-          'hints': 'Variables must be initialized before they can be referenced in .filter() and .map() pipeline.',
-          'explanation': 'Variables must be initialized before they can be referenced in .filter() and .map() pipeline.',
-        },
-        {
-          'id': 'cp_2',
-          'title': 'Python Fibonacci Generator',
-          'language': 'python',
-          'difficulty': 'Intermediate',
-          'description': 'Order statements to produce a Fibonacci list of length n.',
-          'blocks': [
-            'return fib',
-            'def get_fib(n):',
-            '    for _ in range(2, n):',
-            '        fib.append(fib[-1] + fib[-2])',
-            '    fib = [0, 1]',
-          ],
-          'hints': 'The function header defines scope, seed list is created, iterative loop appends sum, then list is returned.',
-          'explanation': 'The function header defines scope, seed list is created, iterative loop appends sum, then list is returned.',
-        },
-        {
-          'id': 'cp_3',
-          'title': 'SQL Top Department Salaries',
-          'language': 'sql',
-          'difficulty': 'Advanced',
-          'description': 'Arrange clauses to aggregate average department salaries above 50k.',
-          'blocks': [
-            'LIMIT 5;',
-            'SELECT department, AVG(salary) AS avg_sal',
-            'HAVING AVG(salary) > 50000',
-            'FROM employees',
-            'ORDER BY avg_sal DESC',
-            'GROUP BY department',
-          ],
-          'hints': 'SQL grammar requires SELECT, FROM, GROUP BY, HAVING, ORDER BY, and finally LIMIT.',
-          'explanation': 'SQL grammar requires SELECT, FROM, GROUP BY, HAVING, ORDER BY, and finally LIMIT.',
-        },
-        {
-          'id': 'cp_4',
-          'title': 'HTML Semantic Card Structure',
-          'language': 'html',
-          'difficulty': 'Beginner',
-          'description': 'Arrange HTML elements into a semantic card layout.',
-          'blocks': [
-            '  </div>',
-            '  <img src="avatar.jpg" alt="Profile" />',
-            '<article class="user-card">',
-            '  <div class="user-info">',
-            '    <h3>Alex Rivera</h3>',
-            '</article>',
-          ],
-          'hints': 'HTML tags must open and close symmetrically, nesting the heading within the info wrapper.',
-          'explanation': 'HTML tags must open and close symmetrically, nesting the heading within the info wrapper.',
-        },
+    if (list.isEmpty) {
+      final rawPool = [
+        ...GameRepository.fallbackCodePuzzles,
+        ..._scrambleFallbacks,
       ];
+      list = rawPool.where((p) {
+        final lang = (p['technology'] ?? p['language'] ?? '').toString().toLowerCase();
+        final diff = (p['difficulty'] ?? 'Beginner').toString().toLowerCase();
+        final techOk = widget.technology == 'all' || lang == widget.technology.toLowerCase();
+        final diffOk = widget.difficulty == 'All Levels' || diff == widget.difficulty.toLowerCase();
+        return techOk && diffOk;
+      }).toList();
+      if (list.isEmpty) {
+        list = List<Map<String, dynamic>>.from(
+          widget.gameSlug == 'code-scramble'
+              ? _scrambleFallbacks
+              : GameRepository.fallbackCodePuzzles,
+        );
+      }
     }
+
+    int startIdx = 0;
+    int savedScore = 0;
+    int savedStreak = 0;
+    int savedSolved = 0;
+    int savedHints = 0;
+    List<String>? savedOrder;
+
+    try {
+      Map<String, dynamic>? saved =
+          await ref.read(gameRepositoryProvider).getProgress(widget.gameSlug);
+      if (saved == null) {
+        final prefs = await SharedPreferences.getInstance();
+        final raw = prefs.getString(_prefsKey);
+        if (raw != null && raw.isNotEmpty) {
+          saved = jsonDecode(raw) as Map<String, dynamic>;
+        }
+      }
+      if (saved != null &&
+          (saved['puzzleIdx'] as num?)?.toInt() != null &&
+          (saved['puzzleIdx'] as num).toInt() < list.length) {
+        startIdx = (saved['puzzleIdx'] as num).toInt();
+        savedScore = (saved['totalScore'] as num?)?.toInt() ?? 0;
+        savedStreak = (saved['streak'] as num?)?.toInt() ?? 0;
+        savedSolved = (saved['solvedCount'] as num?)?.toInt() ?? 0;
+        savedHints = (saved['hintsUsed'] as num?)?.toInt() ?? 0;
+        if (saved['levelResults'] is Map) {
+          (saved['levelResults'] as Map).forEach((k, v) {
+            final ki = int.tryParse(k.toString());
+            if (ki != null && v is bool) _levelResults[ki] = v;
+          });
+        }
+        if (saved['currentBlocks'] is List) {
+          savedOrder = (saved['currentBlocks'] as List).map((e) => e.toString()).toList();
+        }
+      }
+    } catch (_) {}
 
     if (!mounted) return;
-    _puzzles = loaded;
-
-    // Check for saved active progress
-    try {
-      Map<String, dynamic>? progress = await repo.getProgress('code-puzzle');
-      if (progress == null) {
-        final prefs = await SharedPreferences.getInstance();
-        final local = prefs.getString('hangbug_game_progress_code-puzzle');
-        if (local != null) {
-          progress = jsonDecode(local) as Map<String, dynamic>;
-        }
-      }
-
-      if (progress != null && progress['puzzleIndex'] != null) {
-        final savedIdx = (progress['puzzleIndex'] as num).toInt();
-        if (savedIdx < _puzzles.length) {
-          _puzzleIdx = savedIdx;
-          _score = (progress['score'] as num?)?.toInt() ?? 0;
-          _streak = (progress['streak'] as num?)?.toInt() ?? 0;
-          final completed = progress['completedPuzzles'] as List?;
-          if (completed != null) {
-            _solvedPuzzleIds.addAll(completed.map((e) => e.toString()));
-          }
-          widget.onScoreUpdate(_score);
-
-          if (progress['currentBlocks'] is List && (progress['currentBlocks'] as List).isNotEmpty) {
-            final savedBlocks = List<String>.from(progress['currentBlocks']);
-            setState(() {
-              _blocks = savedBlocks;
-              _initialScrambledBlocks = List<String>.from(savedBlocks);
-              _isLoading = false;
-            });
-            return;
-          }
-        }
-      }
-    } catch (_) {}
-
-    _loadCurrentPuzzle();
-  }
-
-  void _loadCurrentPuzzle() {
-    if (_puzzles.isEmpty) return;
-    final puzzle = _puzzles[_puzzleIdx];
-
-    List<String> rawBlocks = [];
-    if (puzzle['blocks'] is List) {
-      rawBlocks = List<String>.from(puzzle['blocks']);
-    } else if (puzzle['content'] != null) {
-      try {
-        final parsed = puzzle['content'] is String ? jsonDecode(puzzle['content']) : puzzle['content'];
-        rawBlocks = List<String>.from(parsed['blocks'] ?? parsed['shuffledBlocks'] ?? []);
-      } catch (_) {}
-    }
-
-    if (rawBlocks.isEmpty) {
-      rawBlocks = ['statement 1', 'statement 2', 'statement 3'];
-    }
-
-    final shuffled = List<String>.from(rawBlocks)..shuffle();
-
     setState(() {
-      _blocks = shuffled;
-      _initialScrambledBlocks = List<String>.from(shuffled);
-      _isCorrect = null;
-      _isRevealed = false;
-      _showHint = false;
-      _feedbackExplanation = '';
-      _revealedSolution = null;
+      _puzzles = list;
+      _puzzleIdx = startIdx;
+      _totalScore = savedScore;
+      _streak = savedStreak;
+      _solvedCount = savedSolved;
+      _hintsUsed = savedHints;
       _isLoading = false;
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onScoreUpdate(_totalScore);
+    });
+    _initPuzzle(startIdx, customBlocks: savedOrder);
   }
 
-  void _playFeedback() {
-    if (!widget.isMuted) {
-      HapticFeedback.selectionClick();
+  List<String> _nonIdentityShuffle(List<String> source) {
+    final copy = List<String>.from(source);
+    if (copy.length < 2) return copy;
+    for (int tries = 0; tries < 6; tries++) {
+      copy.shuffle(_rng);
+      bool identical = true;
+      for (int i = 0; i < copy.length; i++) {
+        if (copy[i] != source[i]) {
+          identical = false;
+          break;
+        }
+      }
+      if (!identical) return copy;
     }
+    final first = copy.removeAt(0);
+    copy.add(first);
+    return copy;
   }
 
-  void _moveBlock(int from, int to) {
-    if (widget.isPaused || _isCorrect == true || _isValidating) return;
-    if (to < 0 || to >= _blocks.length) return;
-
+  void _initPuzzle(int idx, {List<String>? customBlocks}) {
+    if (_puzzles.isEmpty || idx >= _puzzles.length) return;
+    final p = _puzzles[idx];
+    final rawBlocks =
+        (p['blocks'] as List<dynamic>? ?? const []).map((e) => e.toString()).toList();
     setState(() {
-      final item = _blocks.removeAt(from);
-      _blocks.insert(to, item);
+      _puzzleIdx = idx;
+      _blocks = (customBlocks != null && customBlocks.isNotEmpty)
+          ? customBlocks
+          : _nonIdentityShuffle(rawBlocks);
       _isCorrect = null;
       _isRevealed = false;
+      _attempts = 0;
+      _feedbackExplanation = null;
     });
+  }
 
-    _playFeedback();
-    _saveProgress();
+  Future<void> _persistProgress() async {
+    final payload = {
+      'puzzleIdx': _puzzleIdx,
+      'totalScore': _totalScore,
+      'streak': _streak,
+      'solvedCount': _solvedCount,
+      'hintsUsed': _hintsUsed,
+      'levelResults': _levelResults.map((k, v) => MapEntry(k.toString(), v)),
+      'currentBlocks': _blocks,
+    };
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_prefsKey, jsonEncode(payload));
+      await ref.read(gameRepositoryProvider).saveProgress(widget.gameSlug, payload);
+    } catch (_) {}
+  }
+
+  void _moveBlock(int oldIndex, int newIndex) {
+    if (widget.isPaused || _isCorrect == true || _isValidating) return;
+    setState(() {
+      if (newIndex > oldIndex) newIndex -= 1;
+      final item = _blocks.removeAt(oldIndex);
+      _blocks.insert(newIndex, item);
+      _isCorrect = null;
+    });
+    _persistProgress();
+  }
+
+  void _stepBlock(int index, int delta) {
+    final target = index + delta;
+    if (target < 0 || target >= _blocks.length) return;
+    if (widget.isPaused || _isCorrect == true || _isValidating) return;
+    setState(() {
+      final item = _blocks[index];
+      _blocks[index] = _blocks[target];
+      _blocks[target] = item;
+      _isCorrect = null;
+    });
+    _persistProgress();
   }
 
   void _handleReset() {
     if (widget.isPaused || _isCorrect == true || _isValidating) return;
-    setState(() {
-      _blocks = List<String>.from(_initialScrambledBlocks);
-      _isCorrect = null;
-      _isRevealed = false;
-    });
-    _playFeedback();
-    _saveProgress();
+    _initPuzzle(_puzzleIdx);
+    _persistProgress();
   }
 
-  Future<void> _saveProgress() async {
-    final payload = {
-      'puzzleIndex': _puzzleIdx,
-      'score': _score,
-      'streak': _streak,
-      'completedPuzzles': _solvedPuzzleIds.toList(),
-      'currentBlocks': _blocks,
-    };
+  Future<void> _handleRevealSolution() async {
+    if (_puzzles.isEmpty || _isValidating) return;
+    final current = _puzzles[_puzzleIdx];
+    final id = (current['id'] ?? current['_id'] ?? '').toString();
+    setState(() => _isValidating = true);
 
+    List<String>? solution;
     try {
-      ref.read(gameRepositoryProvider).saveProgress('code-puzzle', payload);
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('hangbug_game_progress_code-puzzle', jsonEncode(payload));
+      final res = await ref.read(gameRepositoryProvider).verifyChallenge(
+            widget.gameSlug,
+            id,
+            _blocks,
+          );
+      if (res['solution'] is List) {
+        solution = (res['solution'] as List).map((e) => e.toString()).toList();
+      }
     } catch (_) {}
+
+    if (solution == null && current['solution'] is List) {
+      solution = (current['solution'] as List).map((e) => e.toString()).toList();
+    }
+
+    if (!mounted) return;
+    setState(() {
+      _isValidating = false;
+      if (solution != null && solution.isNotEmpty) {
+        _blocks = solution;
+        _isRevealed = true;
+      }
+    });
   }
 
   Future<void> _checkAnswer() async {
-    if (widget.isPaused || _isCorrect == true || _isValidating) return;
+    if (widget.isPaused || _isCorrect == true || _isValidating || _puzzles.isEmpty) return;
 
-    final puzzle = _puzzles[_puzzleIdx];
-    final puzzleId = (puzzle['id'] ?? 'cp_${_puzzleIdx + 1}').toString();
+    final current = _puzzles[_puzzleIdx];
+    final id = (current['id'] ?? current['_id'] ?? '').toString();
+    setState(() {
+      _isValidating = true;
+      _attempts += 1;
+    });
 
-    // Prevent duplicate scoring for already solved puzzle
-    if (_solvedPuzzleIds.contains(puzzleId)) return;
-
-    setState(() => _isValidating = true);
-
+    bool matched = false;
+    String? explanation;
     try {
-      final repo = ref.read(gameRepositoryProvider);
-      final res = await repo.verifyChallenge('code-puzzle', puzzleId, _blocks);
-
-      if (res['isCorrect'] == true) {
-        if (!widget.isMuted) {
-          HapticFeedback.mediumImpact();
-        }
-
-        final diff = (puzzle['difficulty'] ?? 'Beginner').toString();
-        final basePoints = (res['points'] as num?)?.toInt() ?? (diff == 'Advanced' ? 300 : diff == 'Intermediate' ? 200 : 100);
-        final streakBonus = _streak * 20;
-        final totalEarned = basePoints + streakBonus;
-
-        final newScore = _score + totalEarned;
-        final newStreak = _streak + 1;
-        _solvedPuzzleIds.add(puzzleId);
-
-        setState(() {
-          _isCorrect = true;
-          _score = newScore;
-          _streak = newStreak;
-          _pointsAwarded = totalEarned;
-          _feedbackExplanation = res['explanation']?.toString() ?? puzzle['explanation']?.toString() ?? 'Logical sequence verified!';
-        });
-
-        widget.onScoreUpdate(newScore);
-
-        // Advance to next puzzle or finish
-        final nextIdx = _puzzleIdx + 1;
-        final progressPayload = {
-          'puzzleIndex': nextIdx,
-          'score': newScore,
-          'streak': newStreak,
-          'completedPuzzles': _solvedPuzzleIds.toList(),
-          'currentBlocks': null,
-        };
-        repo.saveProgress('code-puzzle', progressPayload);
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('hangbug_game_progress_code-puzzle', jsonEncode(progressPayload));
-
-        Future.delayed(const Duration(milliseconds: 1800), () {
-          if (!mounted) return;
-          if (nextIdx < _puzzles.length) {
-            setState(() {
-              _puzzleIdx = nextIdx;
-              _loadCurrentPuzzle();
-            });
-          } else {
-            // Completed all puzzles
-            repo.clearProgress('code-puzzle');
-            prefs.remove('hangbug_game_progress_code-puzzle');
-            widget.onGameOver(newScore, {'puzzlesSolved': _puzzles.length});
-          }
-        });
+      final res = await ref.read(gameRepositoryProvider).verifyChallenge(
+            widget.gameSlug,
+            id,
+            _blocks,
+          );
+      if (res['success'] == true) {
+        matched = res['isCorrect'] == true;
+        explanation = res['explanation']?.toString();
       } else {
-        if (!widget.isMuted) {
-          HapticFeedback.heavyImpact();
-        }
-        setState(() {
-          _isCorrect = false;
-          _streak = 0;
-          if (res['solution'] != null) {
-            _revealedSolution = res['solution'] is List ? res['solution'] : null;
-          }
-        });
+        matched = _localVerify(current);
       }
     } catch (_) {
+      matched = _localVerify(current);
+    }
+
+    if (!mounted) return;
+
+    if (matched) {
+      final basePts = (current['points'] is num) ? (current['points'] as num).toInt() : 200;
+      final earned = _isRevealed ? 0 : (basePts - (_attempts > 1 ? 30 : 0)).clamp(50, 300);
       setState(() {
+        _isValidating = false;
+        _isCorrect = true;
+        _totalScore += earned;
+        _solvedCount += 1;
+        _streak += 1;
+        _levelResults[_puzzleIdx] = true;
+        _feedbackExplanation = explanation ?? (current['explanation'] ?? '').toString();
+      });
+      widget.onScoreUpdate(_totalScore);
+      await _persistProgress();
+    } else {
+      setState(() {
+        _isValidating = false;
         _isCorrect = false;
         _streak = 0;
+        _feedbackExplanation = 'Order does not match execution flow. Adjust blocks or tap Reveal.';
       });
-    } finally {
-      if (mounted) {
-        setState(() => _isValidating = false);
-      }
     }
   }
 
-  void _handleRevealSolution() {
-    if (_revealedSolution != null && _revealedSolution is List) {
-      setState(() {
-        _blocks = _revealedSolution!.map((e) => e.toString()).toList();
-        _isRevealed = true;
-      });
+  bool _localVerify(Map<String, dynamic> current) {
+    if (current['solution'] is List) {
+      final expected = (current['solution'] as List).map((e) => e.toString().trim()).toList();
+      if (expected.length != _blocks.length) return false;
+      for (int i = 0; i < expected.length; i++) {
+        if (expected[i] != _blocks[i].trim()) return false;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  Future<void> _handleNext() async {
+    if (_puzzleIdx + 1 < _puzzles.length) {
+      _initPuzzle(_puzzleIdx + 1);
+      await _persistProgress();
     } else {
-      final puzzle = _puzzles[_puzzleIdx];
-      if (puzzle['solution'] != null) {
-        try {
-          final parsed = puzzle['solution'] is String ? jsonDecode(puzzle['solution']) : puzzle['solution'];
-          if (parsed is List) {
-            setState(() {
-              _blocks = parsed.map((e) => e.toString()).toList();
-              _isRevealed = true;
-            });
-          }
-        } catch (_) {}
-      }
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.remove(_prefsKey);
+        await ref.read(gameRepositoryProvider).clearProgress(widget.gameSlug);
+      } catch (_) {}
+      final pct = _puzzles.isEmpty ? 100 : ((_solvedCount / _puzzles.length) * 100).round();
+      widget.onGameOver(_totalScore, {
+        'solved': _solvedCount,
+        'total': _puzzles.length,
+        'accuracy': pct,
+        'hintsUsed': _hintsUsed,
+      });
     }
-  }
-
-  Widget _buildReorderIconButton({
-    required BuildContext context,
-    required IconData icon,
-    required String tooltip,
-    required VoidCallback? onPressed,
-  }) {
-    final enabled = onPressed != null;
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: enabled
-            ? context.cardBgColor
-            : context.mutedBgColor.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(8),
-        child: InkWell(
-          onTap: onPressed,
-          borderRadius: BorderRadius.circular(8),
-          child: Container(
-            width: 30,
-            height: 30,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(
-                color: enabled
-                    ? context.borderColor
-                    : context.borderColor.withValues(alpha: 0.35),
-              ),
-            ),
-            child: Icon(
-              icon,
-              size: 18,
-              color: enabled
-                  ? context.textPrimaryColor
-                  : context.textMutedColor.withValues(alpha: 0.4),
-            ),
-          ),
-        ),
-      ),
-    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isScramble = widget.gameSlug == 'code-scramble';
+    final gameTitle = isScramble ? 'Code Scramble' : 'Code Puzzle';
+
     if (_isLoading) {
-      return const Center(
-        child: Column(
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 42, horizontal: 20),
+        decoration: BoxDecoration(
+          color: UnifiedGameColors.cardBg(isDark),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: UnifiedGameColors.outline(isDark)),
+        ),
+        child: const Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            CircularProgressIndicator(),
-            SizedBox(height: 12),
-            Text('Loading Code Puzzle challenge...', style: TextStyle(fontSize: 12, color: Colors.grey)),
+            CircularProgressIndicator(color: UnifiedGameColors.headerBg),
+            SizedBox(height: 14),
+            Text('Loading code blocks...', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
           ],
         ),
       );
     }
 
     if (_puzzles.isEmpty) {
-      return const Center(child: Text('No puzzle challenges available.'));
+      return const Center(child: Text('No code puzzles available for this filter.'));
     }
 
-    final puzzle = _puzzles[_puzzleIdx];
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final current = _puzzles[_puzzleIdx];
+    final techKey = (current['technology'] ?? current['language'] ?? 'javascript').toString();
+    final techLabel = techKey.toUpperCase();
+    final diffLabel = (current['difficulty'] ?? widget.difficulty).toString();
+    final fileName = extensionForTech(techKey);
+    final points = (current['points'] is num) ? (current['points'] as num).toInt() : 200;
+    final progress = (_puzzleIdx + 1) / _puzzles.length;
 
-    return SingleChildScrollView(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
-            padding: const EdgeInsets.all(16.0),
-            decoration: BoxDecoration(
-              color: context.cardBgColor,
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: context.borderColor),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Top Metadata Row (Language + Counter on left, Difficulty + Streak on right)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                          decoration: BoxDecoration(
-                            color: context.gameBadgeBgColor,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: context.gameBadgeBorderColor),
-                          ),
-                          child: Text(
-                            (puzzle['language'] ?? 'code').toString().toUpperCase(),
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
-                              fontFamily: 'monospace',
-                              color: context.gameBadgeTextColor,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          'Puzzle ${_puzzleIdx + 1} of ${_puzzles.length}',
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: context.textSecondaryColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              'DIFFICULTY',
-                              style: TextStyle(
-                                fontSize: 8.5,
-                                fontWeight: FontWeight.w800,
-                                color: context.textMutedColor,
-                              ),
-                            ),
-                            Text(
-                              puzzle['difficulty'] ?? 'Beginner',
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.amber,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Container(
-                          height: 22,
-                          width: 1,
-                          margin: const EdgeInsets.symmetric(horizontal: 8),
-                          color: context.gameCodeBorderColor,
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              'STREAK',
-                              style: TextStyle(
-                                fontSize: 8.5,
-                                fontWeight: FontWeight.w800,
-                                color: context.textMutedColor,
-                              ),
-                            ),
-                            Text(
-                              '$_streak🔥',
-                              style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w900,
-                                color: Color(0xFF10B981),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 10),
-
-                // Full-width Title & Description
-                Text(
-                  puzzle['title'] ?? 'Code Challenge',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w900,
-                    color: context.textPrimaryColor,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  puzzle['description'] ?? 'Arrange statements into correct logical sequence.',
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.35,
-                    color: context.textSecondaryColor,
-                  ),
-                ),
-
-                const SizedBox(height: 12),
-
-                // Instruction & Hint Banner
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    return UnifiedResponsiveGameLayout(
+      infoCard: UnifiedChallengeInfoCard(
+        challengeNumber: _puzzleIdx + 1,
+        totalChallenges: _puzzles.length,
+        technologyLabel: techLabel,
+        difficultyLabel: diffLabel,
+        pointsReward: points,
+        streak: _streak,
+        title: (current['title'] ?? gameTitle).toString(),
+        description: (current['description'] ?? 'Arrange the code blocks in exact execution order.').toString(),
+        progressValue: progress,
+        scoreLabel: 'SCORE: $_totalScore pts',
+        metrics: [
+          GameMetricChip(label: 'SOLVED', value: '$_solvedCount/${_puzzles.length}'),
+          GameMetricChip(label: 'ATTEMPTS', value: '$_attempts'),
+        ],
+        hint: current['hints']?.toString(),
+      ),
+      workspace: UnifiedDarkCodeWindow(
+        fileName: fileName,
+        techLabel: techLabel,
+        modeLabel: isScramble ? 'Unscramble lines' : 'Order blocks',
+        footerSlot: UnifiedGameActionFooter(
+          helperText: _isCorrect == true
+              ? 'Ready for the next puzzle'
+              : 'Drag blocks or use arrows to arrange lines top-to-bottom',
+          onReset: _isCorrect == true ? null : _handleReset,
+          resetEnabled: _isCorrect != true && !widget.isPaused && !_isValidating,
+          onPrimary: _isCorrect == true
+              ? _handleNext
+              : ((widget.isPaused || _isValidating) ? null : _checkAnswer),
+          primaryLabel: _isCorrect == true
+              ? (_puzzleIdx + 1 < _puzzles.length ? 'Next Challenge' : 'Finish Round')
+              : (_isValidating ? 'Checking...' : 'Check Solution'),
+          isNext: _isCorrect == true,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ReorderableListView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(14),
+              buildDefaultDragHandles: false,
+              itemCount: _blocks.length,
+              onReorder: _moveBlock,
+              itemBuilder: (context, index) {
+                final line = _blocks[index];
+                return Container(
+                  key: ValueKey('block_${_puzzleIdx}_${index}_$line'),
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                   decoration: BoxDecoration(
-                    color: context.gameHintBgColor,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: context.gameHintBorderColor),
+                    color: _isCorrect == true
+                        ? UnifiedGameColors.headerHover
+                        : UnifiedGameColors.ideHeaderBg,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: _isCorrect == true
+                          ? UnifiedGameColors.mintAccent
+                          : UnifiedGameColors.ideBorder,
+                    ),
                   ),
                   child: Row(
                     children: [
-                      Expanded(
+                      ReorderableDragStartListener(
+                        index: index,
+                        child: const Icon(
+                          Icons.drag_indicator_rounded,
+                          size: 18,
+                          color: UnifiedGameColors.ideMuted,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      SizedBox(
+                        width: 20,
                         child: Text(
-                          'Use the arrows to rearrange statements in the correct logical sequence.',
-                          style: TextStyle(
+                          '${index + 1}',
+                          style: const TextStyle(
+                            fontFamily: 'monospace',
                             fontSize: 11,
-                            height: 1.3,
-                            color: context.gameHintTextColor,
-                            fontWeight: FontWeight.w600,
+                            color: UnifiedGameColors.ideMuted,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: RichText(
+                            text: TextSpan(
+                              style: const TextStyle(
+                                fontFamily: 'monospace',
+                                fontSize: 12.5,
+                                color: UnifiedGameColors.ideText,
+                              ),
+                              children: highlightCodeSpans(line),
+                            ),
                           ),
                         ),
                       ),
                       const SizedBox(width: 6),
-                      TextButton.icon(
-                        style: TextButton.styleFrom(
-                          visualDensity: VisualDensity.compact,
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          minimumSize: Size.zero,
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      InkWell(
+                        onTap: index > 0 ? () => _stepBlock(index, -1) : null,
+                        borderRadius: BorderRadius.circular(6),
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: Icon(
+                            Icons.arrow_upward_rounded,
+                            size: 15,
+                            color: index > 0
+                                ? UnifiedGameColors.mintAccent
+                                : UnifiedGameColors.ideMuted.withValues(alpha: 0.35),
+                          ),
                         ),
-                        onPressed: () => setState(() => _showHint = !_showHint),
-                        icon: Icon(
-                          _showHint ? Icons.visibility_off_outlined : Icons.help_outline_rounded,
-                          size: 14,
-                          color: context.gameHintTextColor,
-                        ),
-                        label: Text(
-                          _showHint ? 'Hide' : 'Hint',
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w800,
-                            color: context.gameHintTextColor,
+                      ),
+                      InkWell(
+                        onTap: index + 1 < _blocks.length ? () => _stepBlock(index, 1) : null,
+                        borderRadius: BorderRadius.circular(6),
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: Icon(
+                            Icons.arrow_downward_rounded,
+                            size: 15,
+                            color: index + 1 < _blocks.length
+                                ? UnifiedGameColors.mintAccent
+                                : UnifiedGameColors.ideMuted.withValues(alpha: 0.35),
                           ),
                         ),
                       ),
                     ],
                   ),
-                ),
-
-                if (_showHint) ...[
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: Colors.amber.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.amber.withValues(alpha: 0.35)),
-                    ),
-                    child: Text(
-                      '💡 Hint: ${puzzle['hints'] ?? puzzle['explanation'] ?? 'Variables must be defined before use.'}',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        height: 1.35,
-                        color: isDark ? Colors.amberAccent : const Color(0xFFB45309),
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
-
-                const SizedBox(height: 12),
-
-                // Reorderable Code Blocks (Wrapped multi-line code + compact controls)
-                ...List.generate(_blocks.length, (idx) {
-                  final line = _blocks[idx];
-                  final isItemCorrect = _isCorrect == true;
-                  final isItemIncorrect = _isCorrect == false;
-
-                  return Container(
-                    margin: const EdgeInsets.only(bottom: 8),
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: isItemCorrect
-                          ? Colors.green.withValues(alpha: 0.15)
-                          : isItemIncorrect
-                              ? Colors.red.withValues(alpha: 0.15)
-                              : context.gameCodeBgColor,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: isItemCorrect
-                            ? Colors.green.withValues(alpha: 0.65)
-                            : isItemIncorrect
-                                ? Colors.red.withValues(alpha: 0.65)
-                                : context.gameCodeBorderColor,
-                      ),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 22,
-                          height: 22,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: context.mutedBgColor,
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: context.borderColor),
-                          ),
-                          child: Text(
-                            '${idx + 1}',
-                            style: TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w800,
-                              fontFamily: 'monospace',
-                              color: context.textSecondaryColor,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            line,
-                            softWrap: true,
-                            style: TextStyle(
-                              fontFamily: 'monospace',
-                              fontSize: 12.5,
-                              height: 1.38,
-                              fontWeight: FontWeight.w600,
-                              color: context.textPrimaryColor,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _buildReorderIconButton(
-                              context: context,
-                              icon: Icons.keyboard_arrow_up_rounded,
-                              tooltip: 'Move Up',
-                              onPressed: (idx == 0 ||
-                                      widget.isPaused ||
-                                      _isCorrect == true ||
-                                      _isValidating)
-                                  ? null
-                                  : () => _moveBlock(idx, idx - 1),
-                            ),
-                            const SizedBox(width: 4),
-                            _buildReorderIconButton(
-                              context: context,
-                              icon: Icons.keyboard_arrow_down_rounded,
-                              tooltip: 'Move Down',
-                              onPressed: (idx == _blocks.length - 1 ||
-                                      widget.isPaused ||
-                                      _isCorrect == true ||
-                                      _isValidating)
-                                  ? null
-                                  : () => _moveBlock(idx, idx + 1),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  );
-                }),
-
-                // Feedback Banner
-                if (_isCorrect == true) ...[
-                  const SizedBox(height: 6),
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.green.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: Colors.green.withValues(alpha: 0.4)),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.check_circle_rounded, color: Colors.green, size: 22),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Correct Arrangement! +$_pointsAwarded pts${_streak > 1 ? " ($_streak x Streak!)" : ""}',
-                                style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Colors.green),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                _feedbackExplanation,
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: isDark ? Colors.greenAccent : const Color(0xFF15803D),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-
-                if (_isCorrect == false) ...[
-                  const SizedBox(height: 6),
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.red.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: Colors.red.withValues(alpha: 0.4)),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.cancel_rounded, color: Colors.red, size: 22),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                'Not quite right yet.',
-                                style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Colors.red),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                'Check the logical execution flow and try again.',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: isDark ? Colors.redAccent : const Color(0xFFC96155),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        if (_revealedSolution != null)
-                          TextButton(
-                            onPressed: _handleRevealSolution,
-                            style: TextButton.styleFrom(
-                              backgroundColor: Colors.red.withValues(alpha: 0.2),
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                              minimumSize: Size.zero,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                            ),
-                            child: const Text(
-                              'Reveal',
-                              style: TextStyle(color: Colors.red, fontSize: 11, fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-
-                if (_isRevealed) ...[
-                  const SizedBox(height: 6),
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.amber.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: Colors.amber.withValues(alpha: 0.4)),
-                    ),
-                    child: const Row(
-                      children: [
-                        Icon(Icons.lightbulb_outline_rounded, color: Colors.amber, size: 20),
-                        SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            'Solution Revealed. Study the order above, then tap Reset to practice.',
-                            style: TextStyle(fontSize: 11, color: Colors.amber, fontWeight: FontWeight.bold),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-
-                const SizedBox(height: 14),
-
-                // Bottom Actions Bar: Reset & Check Answer (Explicit minimumSize avoids Row infinite width constraint crash)
-                Row(
-                  children: [
-                    OutlinedButton.icon(
-                      onPressed: (widget.isPaused || _isCorrect == true || _isValidating)
-                          ? null
-                          : _handleReset,
-                      icon: const Icon(Icons.replay_rounded, size: 16),
-                      label: const Text('Reset'),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(0, 44),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: FilledButton.icon(
-                        onPressed: (widget.isPaused || _isCorrect == true || _isValidating)
-                            ? null
-                            : _checkAnswer,
-                        icon: _isValidating
-                            ? const SizedBox(
-                                width: 14,
-                                height: 14,
-                                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                              )
-                            : const Icon(Icons.auto_awesome_rounded, size: 16),
-                        label: Text(
-                          _isValidating ? 'Checking...' : 'Check Answer',
-                          style: const TextStyle(fontWeight: FontWeight.w800),
-                        ),
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size(0, 44),
-                          backgroundColor: AppColors.gamePrimaryButton,
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
-                          elevation: 2,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+                );
+              },
             ),
-          ),
+            if (_isCorrect != null)
+              UnifiedGameFeedbackBanner(
+                isCorrect: _isCorrect == true,
+                title: _isCorrect == true
+                    ? (_isRevealed ? 'Solution Verified!' : 'Sequence Validated!')
+                    : 'Sequence Out of Order',
+                message: _feedbackExplanation ?? '',
+                actionLabel: (_isCorrect == false && !_isRevealed) ? 'Reveal' : null,
+                onAction: (_isCorrect == false && !_isRevealed) ? _handleRevealSolution : null,
+              ),
+          ],
         ),
+      ),
+      practiceGuide: UnifiedPracticeGuideSection(
+        slug: widget.gameSlug,
+        title: gameTitle,
       ),
     );
   }
