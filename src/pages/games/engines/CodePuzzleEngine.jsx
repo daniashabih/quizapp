@@ -114,6 +114,11 @@ export const CodePuzzleEngine = ({
     const [revealedSolution, setRevealedSolution] = useState(null);
     const [solvedPuzzleIds, setSolvedPuzzleIds] = useState(new Set());
     const [draggedIdx, setDraggedIdx] = useState(null);
+    const onScoreUpdateRef = React.useRef(onScoreUpdate);
+
+    useEffect(() => {
+        onScoreUpdateRef.current = onScoreUpdate;
+    }, [onScoreUpdate]);
 
     useEffect(() => {
         if (typeof isMuted === 'boolean') {
@@ -190,7 +195,7 @@ export const CodePuzzleEngine = ({
                         setScore(savedScore);
                         setStreak(savedStreak);
                         setSolvedPuzzleIds(solvedSet);
-                        if (onScoreUpdate) onScoreUpdate(savedScore);
+                        if (onScoreUpdateRef.current) onScoreUpdateRef.current(savedScore);
 
                         if (Array.isArray(saved.currentBlocks) && saved.currentBlocks.length > 0) {
                             setBlocks(saved.currentBlocks);

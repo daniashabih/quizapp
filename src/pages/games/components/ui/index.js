@@ -1,4 +1,4 @@
-export { GameHeader, getGameIconComponent } from './GameHeader';
+export { GameHeader } from './GameHeader';
 export { GameToolbar } from './GameToolbar';
 export { GameLayout } from './GameLayout';
 export { ChallengeInfoPanel } from './ChallengeInfoPanel';
