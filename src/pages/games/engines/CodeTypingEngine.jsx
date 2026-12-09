@@ -1,8 +1,16 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Keyboard, CheckCircle2, RotateCcw, ArrowRight, Sparkles } from 'lucide-react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { Keyboard } from 'lucide-react';
+import gameAudio from '../../../utils/gameAudio';
+import { getExtensionForTech } from '../utils/codeHighlighter';
+import {
+    GameLayout,
+    ChallengeInfoPanel,
+    GameWorkspace,
+    GameFeedback,
+    GameActionButtons
+} from '../components/ui';
 
 const ALL_CODE_SNIPPETS = [
-    // JavaScript
     {
         id: 'ct_js_1',
         technology: 'javascript',
@@ -10,18 +18,8 @@ const ALL_CODE_SNIPPETS = [
         difficulty: 'Beginner',
         language: 'javascript',
         title: 'Binary Search Function',
-        code: `function binarySearch(arr, target) {
-    let low = 0, high = arr.length - 1;
-    while (low <= high) {
-        const mid = Math.floor((low + high) / 2);
-        if (arr[mid] === target) return mid;
-        if (arr[mid] < target) low = mid + 1;
-        else high = mid - 1;
-    }
-    return -1;
-}`
+        code: `function binarySearch(arr, target) {\n    let low = 0, high = arr.length - 1;\n    while (low <= high) {\n        const mid = Math.floor((low + high) / 2);\n        if (arr[mid] === target) return mid;\n        if (arr[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return -1;\n}`
     },
-    // Python
     {
         id: 'ct_py_1',
         technology: 'python',
@@ -29,20 +27,8 @@ const ALL_CODE_SNIPPETS = [
         difficulty: 'Intermediate',
         language: 'python',
         title: 'Python Decorator Wrapper',
-        code: `import time
-from functools import wraps
-
-def time_it(func):
-    @wraps(func)
-    def wrapper(*args, **kwargs):
-        start = time.perf_counter()
-        result = func(*args, **kwargs)
-        duration = time.perf_counter() - start
-        print(f"Elapsed: {duration:.4f}s")
-        return result
-    return wrapper`
+        code: `import time\nfrom functools import wraps\n\ndef time_it(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = func(*args, **kwargs)\n        duration = time.perf_counter() - start\n        print(f"Elapsed: {duration:.4f}s")\n        return result\n    return wrapper`
     },
-    // SQL / MySQL
     {
         id: 'ct_sql_1',
         technology: 'sql',
@@ -50,12 +36,7 @@ def time_it(func):
         difficulty: 'Intermediate',
         language: 'sql',
         title: 'Aggregated Revenue Query',
-        code: `SELECT department, SUM(amount) AS total_revenue
-FROM sales
-WHERE transaction_date >= '2026-01-01'
-GROUP BY department
-HAVING SUM(amount) > 10000
-ORDER BY total_revenue DESC;`
+        code: `SELECT department, SUM(amount) AS total_revenue\nFROM sales\nWHERE transaction_date >= '2026-01-01'\nGROUP BY department\nHAVING SUM(amount) > 10000\nORDER BY total_revenue DESC;`
     },
     {
         id: 'ct_mysql_1',
@@ -64,13 +45,8 @@ ORDER BY total_revenue DESC;`
         difficulty: 'Beginner',
         language: 'sql',
         title: 'User Authentication Query',
-        code: `SELECT id, username, email, role
-FROM users
-WHERE email = 'dev@hangbug.com'
-  AND is_active = 1
-LIMIT 1;`
+        code: `SELECT id, username, email, role\nFROM users\nWHERE email = 'dev@hangbug.com'\n  AND is_active = 1\nLIMIT 1;`
     },
-    // React
     {
         id: 'ct_react_1',
         technology: 'react',
@@ -78,21 +54,8 @@ LIMIT 1;`
         difficulty: 'Beginner',
         language: 'javascript',
         title: 'React Custom Fetch Hook',
-        code: `import { useState, useEffect } from 'react';
-
-export function useFetch(url) {
-    const [data, setData] = useState(null);
-    useEffect(() => {
-        let isMounted = true;
-        fetch(url)
-            .then(res => res.json())
-            .then(json => { if (isMounted) setData(json); });
-        return () => { isMounted = false; };
-    }, [url]);
-    return data;
-}`
+        code: `import { useState, useEffect } from 'react';\n\nexport function useFetch(url) {\n    const [data, setData] = useState(null);\n    useEffect(() => {\n        let isMounted = true;\n        fetch(url)\n            .then(res => res.json())\n            .then(json => { if (isMounted) setData(json); });\n        return () => { isMounted = false; };\n    }, [url]);\n    return data;\n}`
     },
-    // HTML
     {
         id: 'ct_html_1',
         technology: 'html',
@@ -100,15 +63,8 @@ export function useFetch(url) {
         difficulty: 'Beginner',
         language: 'html',
         title: 'Semantic Article Markup',
-        code: `<article class="post-card">
-  <header>
-    <h2>Mastering Web Dev</h2>
-    <time datetime="2026-11-03">Nov 2026</time>
-  </header>
-  <p>Practice writing semantic accessible HTML5.</p>
-</article>`
+        code: `<article class="post-card">\n  <header>\n    <h2>Mastering Web Dev</h2>\n    <time datetime="2026-11-03">Nov 2026</time>\n  </header>\n  <p>Practice writing semantic accessible HTML5.</p>\n</article>`
     },
-    // CSS
     {
         id: 'ct_css_1',
         technology: 'css',
@@ -116,15 +72,8 @@ export function useFetch(url) {
         difficulty: 'Beginner',
         language: 'css',
         title: 'Centering Flexbox Container',
-        code: `.container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    gap: 1.5rem;
-}`
+        code: `.container {\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    min-height: 100vh;\n    gap: 1.5rem;\n}`
     },
-    // PHP
     {
         id: 'ct_php_1',
         technology: 'php',
@@ -132,15 +81,8 @@ export function useFetch(url) {
         difficulty: 'Beginner',
         language: 'php',
         title: 'PHP PDO Prepared Statement',
-        code: `<?php
-$stmt = $pdo->prepare('SELECT id, name FROM users WHERE email = :email');
-$stmt->execute(['email' => $email]);
-$user = $stmt->fetch();
-if ($user && password_verify($password, $user['password'])) {
-    session_start();
-}`
+        code: `<?php\n$stmt = $pdo->prepare('SELECT id, name FROM users WHERE email = :email');\n$stmt->execute(['email' => $email]);\n$user = $stmt->fetch();\nif ($user && password_verify($password, $user['password'])) {\n    session_start();\n}`
     },
-    // Laravel
     {
         id: 'ct_laravel_1',
         technology: 'laravel',
@@ -148,16 +90,8 @@ if ($user && password_verify($password, $user['password'])) {
         difficulty: 'Intermediate',
         language: 'php',
         title: 'Laravel Eloquent Query Scope',
-        code: `class User extends Authenticatable
-{
-    public function scopeActive($query)
-    {
-        return $query->where('is_active', true)
-                     ->whereNotNull('email_verified_at');
-    }
-}`
+        code: `class User extends Authenticatable\n{\n    public function scopeActive($query)\n    {\n        return $query->where('is_active', true)\n                     ->whereNotNull('email_verified_at');\n    }\n}`
     },
-    // Flutter
     {
         id: 'ct_flutter_1',
         technology: 'flutter',
@@ -165,24 +99,8 @@ if ($user && password_verify($password, $user['password'])) {
         difficulty: 'Beginner',
         language: 'dart',
         title: 'Flutter Stateless Card Widget',
-        code: `class TechBadge extends StatelessWidget {
-  final String label;
-  const TechBadge({super.key, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: Colors.emerald,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(label),
-    );
-  }
-}`
+        code: `class TechBadge extends StatelessWidget {\n  final String label;\n  const TechBadge({super.key, required this.label});\n\n  @override\n  Widget build(BuildContext context) {\n    return Container(\n      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),\n      child: Text(label),\n    );\n  }\n}`
     },
-    // Dart
     {
         id: 'ct_dart_1',
         technology: 'dart',
@@ -190,14 +108,8 @@ if ($user && password_verify($password, $user['password'])) {
         difficulty: 'Intermediate',
         language: 'dart',
         title: 'Dart Stream Transformer',
-        code: `Stream<int> countStream(int max) async* {
-  for (int i = 1; i <= max; i++) {
-    await Future.delayed(const Duration(milliseconds: 100));
-    yield i;
-  }
-}`
+        code: `Stream<int> countStream(int max) async* {\n  for (int i = 1; i <= max; i++) {\n    await Future.delayed(const Duration(milliseconds: 100));\n    yield i;\n  }\n}`
     },
-    // Node.js
     {
         id: 'ct_node_1',
         technology: 'nodejs',
@@ -205,16 +117,8 @@ if ($user && password_verify($password, $user['password'])) {
         difficulty: 'Beginner',
         language: 'javascript',
         title: 'Node HTTP Stream Response',
-        code: `import { createReadStream } from 'node:fs';
-import { createServer } from 'node:http';
-
-const server = createServer((req, res) => {
-    res.writeHead(200, { 'Content-Type': 'text/plain' });
-    createReadStream('file.txt').pipe(res);
-});
-server.listen(3000);`
+        code: `import { createReadStream } from 'node:fs';\nimport { createServer } from 'node:http';\n\nconst server = createServer((req, res) => {\n    res.writeHead(200, { 'Content-Type': 'text/plain' });\n    createReadStream('file.txt').pipe(res);\n});\nserver.listen(3000);`
     },
-    // MongoDB
     {
         id: 'ct_mongo_1',
         technology: 'mongodb',
@@ -222,14 +126,8 @@ server.listen(3000);`
         difficulty: 'Intermediate',
         language: 'javascript',
         title: 'MongoDB Aggregation Pipeline',
-        code: `db.orders.aggregate([
-  { $match: { status: 'completed' } },
-  { $group: { _id: '$customerId', totalSpent: { $sum: '$amount' } } },
-  { $sort: { totalSpent: -1 } },
-  { $limit: 10 }
-]);`
+        code: `db.orders.aggregate([\n  { $match: { status: 'completed' } },\n  { $group: { _id: '$customerId', totalSpent: { $sum: '$amount' } } },\n  { $sort: { totalSpent: -1 } },\n  { $limit: 10 }\n]);`
     },
-    // C# (C-Sharp)
     {
         id: 'ct_csharp_1',
         technology: 'csharp',
@@ -237,18 +135,7 @@ server.listen(3000);`
         difficulty: 'Beginner',
         language: 'csharp',
         title: 'C# Binary Search Algorithm',
-        code: `public static int BinarySearch(int[] arr, int target)
-{
-    int low = 0, high = arr.Length - 1;
-    while (low <= high)
-    {
-        int mid = low + (high - low) / 2;
-        if (arr[mid] == target) return mid;
-        if (arr[mid] < target) low = mid + 1;
-        else high = mid - 1;
-    }
-    return -1;
-}`
+        code: `public static int BinarySearch(int[] arr, int target)\n{\n    int low = 0, high = arr.Length - 1;\n    while (low <= high)\n    {\n        int mid = low + (high - low) / 2;\n        if (arr[mid] == target) return mid;\n        if (arr[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return -1;\n}`
     },
     {
         id: 'ct_csharp_2',
@@ -257,21 +144,7 @@ server.listen(3000);`
         difficulty: 'Intermediate',
         language: 'csharp',
         title: 'C# Generic Thread-Safe Cache',
-        code: `public class MemoryCache<TKey, TValue> where TKey : notnull
-{
-    private readonly Dictionary<TKey, TValue> _store = new();
-    private readonly object _lock = new();
-
-    public void Set(TKey key, TValue value)
-    {
-        lock (_lock) { _store[key] = value; }
-    }
-
-    public bool TryGet(TKey key, out TValue? val)
-    {
-        lock (_lock) { return _store.TryGetValue(key, out val); }
-    }
-}`
+        code: `public class MemoryCache<TKey, TValue> where TKey : notnull\n{\n    private readonly Dictionary<TKey, TValue> _store = new();\n    private readonly object _lock = new();\n\n    public void Set(TKey key, TValue value)\n    {\n        lock (_lock) { _store[key] = value; }\n    }\n}`
     },
     {
         id: 'ct_csharp_3',
@@ -280,40 +153,53 @@ server.listen(3000);`
         difficulty: 'Advanced',
         language: 'csharp',
         title: 'C# Asynchronous Generic Repository',
-        code: `public interface IRepository<T> where T : class
-{
-    Task<T?> GetByIdAsync(int id, CancellationToken ct = default);
-    Task AddAsync(T entity, CancellationToken ct = default);
-    Task<IReadOnlyList<T>> ListAsync(Expression<Func<T, bool>> predicate);
-}`
+        code: `public interface IRepository<T> where T : class\n{\n    Task<T?> GetByIdAsync(int id, CancellationToken ct = default);\n    Task AddAsync(T entity, CancellationToken ct = default);\n    Task<IReadOnlyList<T>> ListAsync(Expression<Func<T, bool>> predicate);\n}`
     }
 ];
 
-export const CodeTypingEngine = ({ onGameOver, onScoreUpdate, isPaused, technology, difficulty }) => {
+export const CodeTypingEngine = ({
+    onGameOver,
+    onScoreUpdate,
+    isPaused,
+    isMuted,
+    technology,
+    difficulty,
+    sidebarExtras = null
+}) => {
     const [snippetIdx, setSnippetIdx] = useState(0);
     const [typed, setTyped] = useState('');
     const [startTime, setStartTime] = useState(null);
     const [wpm, setWpm] = useState(0);
     const [accuracy, setAccuracy] = useState(100);
+    const [score, setScore] = useState(0);
     const [isFinished, setIsFinished] = useState(false);
 
     const inputRef = useRef(null);
 
-    // Filter snippets by technology and difficulty if specified
-    const filteredSnippets = React.useMemo(() => {
-        if (!technology || technology === 'all') {
-            return ALL_CODE_SNIPPETS;
+    useEffect(() => {
+        if (typeof isMuted === 'boolean') {
+            gameAudio.setMuted(isMuted);
         }
-        const matched = ALL_CODE_SNIPPETS.filter(s =>
-            s.technology.toLowerCase() === technology.toLowerCase() &&
-            (!difficulty || difficulty === 'All Levels' || s.difficulty.toLowerCase() === difficulty.toLowerCase())
-        );
+    }, [isMuted]);
+
+    const filteredSnippets = useMemo(() => {
+        const hasTech = technology && technology !== 'all';
+        const hasDiff = difficulty && difficulty !== 'All Levels';
+        const matched = ALL_CODE_SNIPPETS.filter(s => {
+            const techOk = !hasTech || s.technology.toLowerCase() === technology.toLowerCase();
+            const diffOk = !hasDiff || s.difficulty.toLowerCase() === difficulty.toLowerCase();
+            return techOk && diffOk;
+        });
         if (matched.length > 0) return matched;
-        const techOnly = ALL_CODE_SNIPPETS.filter(s => s.technology.toLowerCase() === technology.toLowerCase());
-        return techOnly.length > 0 ? techOnly : ALL_CODE_SNIPPETS;
+        if (hasTech) {
+            const techOnly = ALL_CODE_SNIPPETS.filter(s => s.technology.toLowerCase() === technology.toLowerCase());
+            if (techOnly.length > 0) return techOnly;
+        }
+        return ALL_CODE_SNIPPETS;
     }, [technology, difficulty]);
 
-    const currentSnippet = filteredSnippets[snippetIdx] || filteredSnippets[0] || ALL_CODE_SNIPPETS[0];
+    const safeIdx = snippetIdx < filteredSnippets.length ? snippetIdx : 0;
+    const currentSnippet = filteredSnippets[safeIdx] || ALL_CODE_SNIPPETS[0];
     const targetCode = currentSnippet.code;
 
     useEffect(() => {
@@ -323,7 +209,7 @@ export const CodeTypingEngine = ({ onGameOver, onScoreUpdate, isPaused, technolo
         setAccuracy(100);
         setIsFinished(false);
         if (inputRef.current) inputRef.current.focus();
-    }, [snippetIdx, technology, difficulty]);
+    }, [safeIdx, technology, difficulty]);
 
     useEffect(() => {
         if (!startTime || isFinished || isPaused) return;
@@ -339,14 +225,11 @@ export const CodeTypingEngine = ({ onGameOver, onScoreUpdate, isPaused, technolo
         return () => clearInterval(interval);
     }, [startTime, typed, isFinished, isPaused]);
 
-    const handleChange = (e) => {
+    const applyValue = (val) => {
         if (isFinished || isPaused) return;
-        const val = e.target.value;
-
         if (!startTime && val.length > 0) {
             setStartTime(Date.now());
         }
-
         setTyped(val);
 
         let correctCount = 0;
@@ -358,12 +241,14 @@ export const CodeTypingEngine = ({ onGameOver, onScoreUpdate, isPaused, technolo
 
         if (val.length >= targetCode.length) {
             setIsFinished(true);
-            const elapsedMins = (Date.now() - (startTime || Date.now())) / 60000;
+            const elapsedMins = Math.max(0.01, (Date.now() - (startTime || Date.now())) / 60000);
             const wordsCount = targetCode.split(/\s+/).length;
-            const finalWpm = Math.max(1, Math.round(wordsCount / (elapsedMins || 0.01)));
+            const finalWpm = Math.max(1, Math.round(wordsCount / elapsedMins));
             const finalScore = Math.round(finalWpm * 15 * (acc / 100));
 
             setWpm(finalWpm);
+            setScore(finalScore);
+            gameAudio.playSuccess();
             if (onScoreUpdate) onScoreUpdate(finalScore);
             if (onGameOver) {
                 onGameOver({
@@ -380,119 +265,138 @@ export const CodeTypingEngine = ({ onGameOver, onScoreUpdate, isPaused, technolo
         }
     };
 
+    const handleKeyDown = (e) => {
+        if (isFinished || isPaused) return;
+        if (e.key === 'Tab') {
+            e.preventDefault();
+            const remaining = targetCode.slice(typed.length);
+            const spacesMatch = remaining.match(/^ +/);
+            const indent = spacesMatch ? spacesMatch[0] : '    ';
+            applyValue(typed + indent);
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            const remaining = targetCode.slice(typed.length);
+            const newlineIndent = remaining.match(/^\n( *)/);
+            const addition = newlineIndent ? `\n${newlineIndent[1]}` : '\n';
+            applyValue(typed + addition);
+        }
+    };
+
+    const resetSnippet = () => {
+        setTyped('');
+        setStartTime(null);
+        setWpm(0);
+        setAccuracy(100);
+        setIsFinished(false);
+        inputRef.current?.focus();
+    };
+
+    const fileLabel = getExtensionForTech(currentSnippet.technology || currentSnippet.language, 'snippet.code');
+    const progressPercent = targetCode.length > 0 ? Math.min(100, Math.round((typed.length / targetCode.length) * 100)) : 0;
+
     return (
-        <div className="flex flex-col gap-5 p-4 sm:p-6 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl shadow-xl max-w-3xl mx-auto w-full">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--card-border)]">
-                <div>
-                    <div className="flex items-center gap-2 mb-1">
-                        <span className="game-tech-badge flex items-center gap-1">
-                            <Keyboard size={12} /> {currentSnippet.technologyName || currentSnippet.language}
-                        </span>
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                            {currentSnippet.difficulty || difficulty || 'All Levels'}
-                        </span>
-                        <span className="text-xs font-semibold text-[var(--foreground-muted)]">
-                            Snippet {snippetIdx + 1} of {filteredSnippets.length}
+        <GameLayout
+            motionKey={currentSnippet.id || safeIdx}
+            sidebarExtras={sidebarExtras}
+            ariaLabel="Code typing editor"
+            infoPanel={
+                <ChallengeInfoPanel
+                    challengeNumber={safeIdx + 1}
+                    totalChallenges={filteredSnippets.length}
+                    technologySlug={currentSnippet.technology}
+                    technologyName={currentSnippet.technologyName || currentSnippet.language}
+                    difficulty={currentSnippet.difficulty || difficulty || 'All Levels'}
+                    points={null}
+                    title={currentSnippet.title}
+                    description="Click inside the code window and type the snippet character-for-character. Press Tab or Enter for smart indentation."
+                    progressLabel="Snippet"
+                    progressPercent={progressPercent}
+                    score={score}
+                    scoreLabel={`${typed.length} / ${targetCode.length} chars`}
+                    metrics={[
+                        { label: 'Speed', value: `${wpm} WPM` },
+                        { label: 'Accuracy', value: `${accuracy}%` },
+                        { label: 'Progress', value: `${progressPercent}%` }
+                    ]}
+                />
+            }
+        >
+            <GameWorkspace
+                fileName={fileLabel}
+                techLabel={currentSnippet.technologyName || currentSnippet.language}
+                modeLabel="Click code & type"
+                headerIcon={Keyboard}
+                onBodyClick={() => inputRef.current?.focus()}
+                bodyClassName="cursor-text relative"
+                controlsSlot={
+                    <div className="px-5 py-3 bg-[#F8FAF6] dark:bg-[#141816] border-t border-[#C0C9C3] dark:border-[#404944] text-xs text-[#404944] dark:text-[#C0C9C3] flex items-center justify-between gap-2">
+                        <span>Click the dark editor above and type directly (Tab &amp; Enter supported).</span>
+                        <span className="font-mono font-bold text-[#003224] dark:text-[#99D3BA] shrink-0">
+                            {wpm} WPM · {accuracy}%
                         </span>
                     </div>
-                    <h2 className="text-lg font-black text-[var(--foreground)]">{currentSnippet.title}</h2>
-                    <p className="text-xs text-[var(--foreground-muted)]">Practice authentic syntax, indentation, and developer muscle memory.</p>
-                </div>
-
-                <div className="flex items-center gap-4">
-                    <div className="text-right">
-                        <span className="text-[10px] uppercase font-bold text-[var(--foreground-muted)] block">Speed</span>
-                        <span className="text-base font-black text-emerald-600 dark:text-emerald-400">{wpm} WPM</span>
-                    </div>
-                    <div className="text-right pl-3 border-l border-[var(--card-border)]">
-                        <span className="text-[10px] uppercase font-bold text-[var(--foreground-muted)] block">Accuracy</span>
-                        <span className="text-base font-black text-amber-600 dark:text-amber-400">{accuracy}%</span>
-                    </div>
-                </div>
-            </div>
-
-            {/* Syntax Reference Code Display with live character highlights */}
-            <div
-                onClick={() => inputRef.current?.focus()}
-                className="game-code-container relative p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto select-none cursor-text min-h-[160px] shadow-xs"
+                }
+                footerSlot={
+                    <GameActionButtons
+                        helperText={`${typed.length} / ${targetCode.length} characters`}
+                        onReset={resetSnippet}
+                        resetLabel="Reset Snippet"
+                        onPrimary={isFinished && safeIdx + 1 < filteredSnippets.length ? () => setSnippetIdx(prev => prev + 1) : null}
+                        primaryLabel="Next Snippet"
+                        isNextState={true}
+                    />
+                }
             >
-                <pre className="whitespace-pre">
-                    {targetCode.split('').map((char, i) => {
-                        let color = 'text-stone-400 dark:text-stone-500';
-                        let isCurrent = i === typed.length;
+                <div className="p-5 font-mono text-xs sm:text-sm leading-6 overflow-x-auto select-none min-h-[200px]">
+                    <pre className="whitespace-pre m-0">
+                        {targetCode.split('').map((char, i) => {
+                            let color = 'text-[#7EB7A0]/60';
+                            const isCurrent = i === typed.length;
 
-                        if (i < typed.length) {
-                            color = typed[i] === char
-                                ? 'text-emerald-600 dark:text-emerald-400 font-bold'
-                                : 'text-rose-600 dark:text-rose-400 bg-rose-500/20 font-bold underline';
-                        }
+                            if (i < typed.length) {
+                                color = typed[i] === char
+                                    ? 'text-[#99D3BA] font-bold'
+                                    : 'text-[#FFDAD6] bg-[#93000A]/75 font-bold underline';
+                            }
 
-                        return (
-                            <span
-                                key={i}
-                                className={`${color} ${isCurrent ? 'border-b-2 border-indigo-500 animate-pulse bg-indigo-500/10' : ''}`}
-                            >
-                                {char}
-                            </span>
-                        );
-                    })}
-                </pre>
-            </div>
-
-            {/* Invisible native input for keyboard capture */}
-            <textarea
-                ref={inputRef}
-                value={typed}
-                onChange={handleChange}
-                disabled={isFinished || isPaused}
-                rows={1}
-                className="opacity-0 absolute -z-10"
-                autoCapitalize="none"
-                autoComplete="off"
-                autoCorrect="off"
-                spellCheck="false"
-            />
-
-            {/* Completion Banner */}
-            {isFinished && (
-                <div className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-800 dark:text-emerald-300 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <CheckCircle2 size={24} className="shrink-0 text-emerald-600 dark:text-emerald-400" />
-                        <div>
-                            <p className="font-black text-sm text-emerald-900 dark:text-emerald-200">Snippet Completed!</p>
-                            <p className="text-xs text-emerald-800/80 dark:text-emerald-300/80 mt-0.5">{wpm} WPM with {accuracy}% accuracy.</p>
-                        </div>
-                    </div>
-                    {snippetIdx + 1 < filteredSnippets.length && (
-                        <button
-                            onClick={() => setSnippetIdx(prev => prev + 1)}
-                            className="game-btn-primary"
-                        >
-                            Next Snippet <ArrowRight size={14} />
-                        </button>
-                    )}
+                            return (
+                                <span
+                                    key={i}
+                                    className={`${color} ${isCurrent ? 'border-b-2 border-[#99D3BA] bg-[#15503E]' : ''}`}
+                                >
+                                    {char === '\n' && isCurrent ? '↵\n' : char}
+                                </span>
+                            );
+                        })}
+                    </pre>
                 </div>
-            )}
 
-            <div className="flex items-center justify-between pt-2">
-                <span className="text-xs text-[var(--foreground-muted)] font-medium">
-                    {typed.length} / {targetCode.length} characters
-                </span>
-                <button
-                    onClick={() => {
-                        setTyped('');
-                        setStartTime(null);
-                        setWpm(0);
-                        setAccuracy(100);
-                        setIsFinished(false);
-                        inputRef.current?.focus();
-                    }}
-                    className="game-btn-secondary"
-                >
-                    <RotateCcw size={14} /> Reset Snippet
-                </button>
-            </div>
-        </div>
+                <textarea
+                    ref={inputRef}
+                    value={typed}
+                    onChange={(e) => applyValue(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    disabled={isFinished || isPaused}
+                    rows={1}
+                    aria-label="Code typing hidden input"
+                    className="opacity-0 absolute inset-0 w-full h-full cursor-text resize-none"
+                    autoCapitalize="none"
+                    autoComplete="off"
+                    autoCorrect="off"
+                    spellCheck="false"
+                />
+
+                {isFinished && (
+                    <div className="px-5 pb-5 relative z-10">
+                        <GameFeedback
+                            status="correct"
+                            title={`Snippet Completed! (+${score} pts)`}
+                            message={`Typed at ${wpm} WPM with ${accuracy}% accuracy.`}
+                        />
+                    </div>
+                )}
+            </GameWorkspace>
+        </GameLayout>
     );
 };
 

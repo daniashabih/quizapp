@@ -1,5 +1,13 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Timer, CheckCircle2, RotateCcw, Flame, Trophy } from 'lucide-react';
+import { Timer } from 'lucide-react';
+import gameAudio from '../../../utils/gameAudio';
+import {
+    GameLayout,
+    ChallengeInfoPanel,
+    GameWorkspace,
+    GameFeedback,
+    GameActionButtons
+} from '../components/ui';
 
 const TECH_WORD_BANKS = {
     react: [
@@ -23,12 +31,17 @@ const TECH_WORD_BANKS = {
         'mutable', 'immutable', 'iteration', 'recursion', 'assertion',
         'exception', 'finally', 'with', 'contextmanager', 'slice'
     ],
+    csharp: [
+        'namespace', 'interface', 'abstract', 'override', 'virtual',
+        'sealed', 'readonly', 'record', 'struct', 'delegate',
+        'async', 'await', 'linq', 'enumerable', 'dictionary',
+        'nullable', 'generics', 'exception', 'finally', 'dispose'
+    ],
     php: [
         'artisan', 'eloquent', 'migration', 'blade', 'controller',
         'middleware', 'facade', 'provider', 'composer', 'namespace',
         'request', 'response', 'session', 'cookie', 'validation',
-        'trait', 'interface', 'abstract', 'constructor', 'property',
-        'typed', 'match', 'nullsafe', 'attribute', 'autoload'
+        'trait', 'interface', 'abstract', 'constructor', 'property'
     ],
     laravel: [
         'artisan', 'eloquent', 'migration', 'blade', 'controller',
@@ -40,8 +53,7 @@ const TECH_WORD_BANKS = {
         'select', 'insert', 'update', 'delete', 'where',
         'groupby', 'orderby', 'having', 'innerjoin', 'leftjoin',
         'primarykey', 'foreignkey', 'cascade', 'index', 'unique',
-        'database', 'schema', 'table', 'column', 'aggregate',
-        'count', 'average', 'maximum', 'minimum', 'distinct'
+        'database', 'schema', 'table', 'column', 'aggregate'
     ],
     mysql: [
         'select', 'insert', 'update', 'delete', 'where',
@@ -58,26 +70,27 @@ const TECH_WORD_BANKS = {
     flutter: [
         'widget', 'stateless', 'stateful', 'buildcontext', 'setstate',
         'scaffold', 'appbar', 'listview', 'column', 'row',
-        'container', 'futurebuilder', 'streambuilder', 'navigator', 'route',
-        'inherited', 'renderobject', 'animatedcontainer', 'hero', 'gesture'
+        'container', 'futurebuilder', 'streambuilder', 'navigator', 'route'
     ],
     dart: [
         'widget', 'stateless', 'stateful', 'future', 'stream',
         'nullsafety', 'pattern', 'records', 'extension', 'mixin',
-        'isolate', 'async', 'await', 'cascade', 'typedef',
-        'duration', 'iterable', 'pubspec', 'analyze', 'compile'
+        'isolate', 'async', 'await', 'cascade', 'typedef'
     ],
     html: [
         'doctype', 'article', 'section', 'nav', 'header',
         'footer', 'canvas', 'iframe', 'button', 'input',
-        'textarea', 'select', 'option', 'form', 'label',
-        'table', 'thead', 'tbody', 'anchor', 'paragraph'
+        'textarea', 'select', 'option', 'form', 'label'
     ],
     css: [
         'flexbox', 'grid', 'margin', 'padding', 'border',
         'display', 'position', 'absolute', 'relative', 'fixed',
-        'zindex', 'opacity', 'transition', 'animation', 'transform',
-        'rem', 'em', 'vh', 'vw', 'mediaquery'
+        'zindex', 'opacity', 'transition', 'animation', 'transform'
+    ],
+    'agile-devops': [
+        'scrum', 'sprint', 'kanban', 'backlog', 'retrospective',
+        'pipeline', 'docker', 'kubernetes', 'terraform', 'ci',
+        'cd', 'deployment', 'rollback', 'monitoring', 'telemetry'
     ]
 };
 
@@ -94,7 +107,15 @@ const DEFAULT_WORD_BANK = [
     'iteration', 'recursion', 'algorithm', 'complexity', 'lambda'
 ];
 
-export const SixtySecondChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused, technology, difficulty }) => {
+export const SixtySecondChallengeEngine = ({
+    onGameOver,
+    onScoreUpdate,
+    isPaused,
+    isMuted,
+    technology,
+    difficulty,
+    sidebarExtras = null
+}) => {
     const [timeLeft, setTimeLeft] = useState(60);
     const [isActive, setIsActive] = useState(false);
     const [isFinished, setIsFinished] = useState(false);
@@ -102,17 +123,31 @@ export const SixtySecondChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused
     const [inputValue, setInputValue] = useState('');
     const [correctWords, setCorrectWords] = useState(0);
     const [errors, setErrors] = useState(0);
+    const [score, setScore] = useState(0);
 
     const inputRef = useRef(null);
 
-    const wordBank = useMemo(() => {
-        if (!technology || technology === 'all') {
-            return DEFAULT_WORD_BANK;
+    useEffect(() => {
+        if (typeof isMuted === 'boolean') {
+            gameAudio.setMuted(isMuted);
         }
-        return TECH_WORD_BANKS[technology.toLowerCase()] || DEFAULT_WORD_BANK;
-    }, [technology]);
+    }, [isMuted]);
 
-    // Countdown timer
+    const wordBank = useMemo(() => {
+        const base = (!technology || technology === 'all')
+            ? DEFAULT_WORD_BANK
+            : (TECH_WORD_BANKS[technology.toLowerCase()] || DEFAULT_WORD_BANK);
+        if (difficulty === 'Beginner') {
+            const shortWords = base.filter(w => w.length <= 7);
+            return shortWords.length >= 6 ? shortWords : base;
+        }
+        if (difficulty === 'Advanced') {
+            const longWords = base.filter(w => w.length >= 7);
+            return longWords.length >= 6 ? longWords : base;
+        }
+        return base;
+    }, [technology, difficulty]);
+
     useEffect(() => {
         if (!isActive || isFinished || isPaused) return;
 
@@ -123,6 +158,8 @@ export const SixtySecondChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused
             const finalWpm = correctWords;
             const accuracy = Math.round((correctWords / (correctWords + errors || 1)) * 100);
             const finalScore = finalWpm * 10;
+            setScore(finalScore);
+            gameAudio.playGameOver();
 
             if (onScoreUpdate) onScoreUpdate(finalScore);
             if (onGameOver) {
@@ -157,9 +194,15 @@ export const SixtySecondChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused
 
             const targetWord = wordBank[currentWordIdx % wordBank.length].toLowerCase();
             if (typedWord === targetWord) {
-                setCorrectWords(c => c + 1);
+                const nextCorrect = correctWords + 1;
+                const nextScore = nextCorrect * 10;
+                setCorrectWords(nextCorrect);
+                setScore(nextScore);
+                gameAudio.playMove();
+                if (onScoreUpdate) onScoreUpdate(nextScore);
             } else {
                 setErrors(er => er + 1);
+                gameAudio.playError();
             }
 
             setInputValue('');
@@ -175,6 +218,7 @@ export const SixtySecondChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused
         setInputValue('');
         setCorrectWords(0);
         setErrors(0);
+        setScore(0);
         if (inputRef.current) inputRef.current.focus();
     };
 
@@ -184,53 +228,12 @@ export const SixtySecondChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused
         wordBank[(currentWordIdx + 2) % wordBank.length],
         wordBank[(currentWordIdx + 3) % wordBank.length]
     ];
+    const accuracyPct = correctWords + errors > 0 ? Math.round((correctWords / (correctWords + errors)) * 100) : 100;
+    const techKey = technology && technology !== 'all' ? technology.toLowerCase() : 'general';
+    const techDisplay = technology && technology !== 'all' ? technology.toUpperCase() : 'General';
 
-    return (
-        <div className="flex flex-col gap-5 p-4 sm:p-6 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl shadow-xl max-w-3xl mx-auto w-full">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--card-border)]">
-                <div>
-                    <div className="flex items-center gap-2 mb-1">
-                        <span className="game-tech-badge flex items-center gap-1">
-                            <Timer size={12} /> {technology && technology !== 'all' ? technology.toUpperCase() : 'General'}
-                        </span>
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                            {difficulty || 'All Levels'}
-                        </span>
-                        <span className="text-xs font-semibold text-[var(--foreground-muted)]">
-                            Speed Sprint
-                        </span>
-                    </div>
-                    <h2 className="text-lg font-black text-[var(--foreground)]">60-Second Developer Challenge</h2>
-                    <p className="text-xs text-[var(--foreground-muted)]">Type as many programming keywords as possible before the timer reaches 0.</p>
-                </div>
-
-                <div className="flex items-center gap-4">
-                    <div className="text-right">
-                        <span className="text-[10px] uppercase font-bold text-[var(--foreground-muted)] block">Time Remaining</span>
-                        <span className={`text-xl font-black ${timeLeft <= 10 ? 'text-rose-500 animate-pulse' : 'text-amber-400'}`}>
-                            {timeLeft}s
-                        </span>
-                    </div>
-                    <div className="text-right pl-3 border-l border-[var(--card-border)]">
-                        <span className="text-[10px] uppercase font-bold text-[var(--foreground-muted)] block">Words</span>
-                        <span className="text-xl font-mono font-black text-emerald-600 dark:text-emerald-400">{correctWords}</span>
-                    </div>
-                </div>
-            </div>
-
-            {/* Target Word Stream */}
-            <div className="game-code-container p-6 flex items-center justify-center gap-4 select-none overflow-hidden shadow-xs">
-                <span className="text-2xl sm:text-3xl font-mono font-black text-indigo-900 dark:text-indigo-200 px-4 py-1.5 rounded-xl bg-[var(--game-badge-bg)] border border-[var(--game-badge-border)]">
-                    {currentWord}
-                </span>
-                {upcomingWords.map((w, idx) => (
-                    <span key={idx} className="text-lg sm:text-xl font-mono text-[var(--foreground-muted)] hidden sm:inline opacity-60">
-                        {w}
-                    </span>
-                ))}
-            </div>
-
-            {/* Input Box */}
+    const inputBarSlot = (
+        <div className="px-5 py-4 bg-[#F8FAF6] dark:bg-[#141816] border-t border-[#C0C9C3] dark:border-[#404944]">
             <input
                 ref={inputRef}
                 type="text"
@@ -238,47 +241,88 @@ export const SixtySecondChallengeEngine = ({ onGameOver, onScoreUpdate, isPaused
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={handleKeyDown}
                 disabled={isFinished || isPaused}
-                placeholder={isActive ? "Type word and press Spacebar..." : "Start typing to begin 60s countdown..."}
-                className="w-full px-5 py-4 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] text-base font-mono text-center text-[var(--foreground)] focus:outline-hidden focus:border-indigo-500 transition-all shadow-xs"
+                aria-label="60 second word sprint input"
+                placeholder={isActive ? 'Type word and press Spacebar...' : 'Start typing to begin 60s countdown...'}
+                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] text-base font-mono text-center text-[#191C1B] dark:text-[#E1E3E0] focus:outline-none focus:ring-2 focus:ring-[#003224] dark:focus:ring-[#99D3BA]"
                 autoComplete="off"
                 autoCorrect="off"
                 spellCheck="false"
                 autoFocus
             />
-
-            {/* Results */}
-            {isFinished && (
-                <div className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-800 dark:text-emerald-300 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                        <Trophy size={24} className="text-amber-400 shrink-0" />
-                        <div>
-                            <p className="font-black text-sm">Sprint Completed! Final: {correctWords} WPM</p>
-                            <p className="text-xs text-emerald-800/80 dark:text-emerald-300/80 mt-0.5">
-                                Errors: {errors} | Accuracy: {Math.round((correctWords / (correctWords + errors || 1)) * 100)}%
-                            </p>
-                        </div>
-                    </div>
-                    <button
-                        onClick={handleRestart}
-                        className="game-btn-primary"
-                    >
-                        Try Again
-                    </button>
-                </div>
-            )}
-
-            <div className="flex items-center justify-between pt-1">
-                <span className="text-xs text-[var(--foreground-muted)]">
-                    Press <kbd className="px-1.5 py-0.5 rounded bg-[var(--muted-bg)] border border-[var(--card-border)]">Space</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-[var(--muted-bg)] border-[var(--card-border)]">Enter</kbd> to submit word
-                </span>
-                <button
-                    onClick={handleRestart}
-                    className="game-btn-secondary"
-                >
-                    <RotateCcw size={14} /> Reset
-                </button>
-            </div>
         </div>
+    );
+
+    return (
+        <GameLayout
+            motionKey={`${techKey}_${difficulty}`}
+            sidebarExtras={sidebarExtras}
+            ariaLabel="60 second sprint workspace"
+            infoPanel={
+                <ChallengeInfoPanel
+                    challengeNumber={60 - timeLeft}
+                    totalChallenges={60}
+                    technologySlug={techKey}
+                    technologyName={techDisplay}
+                    difficulty={difficulty || 'All Levels'}
+                    points={null}
+                    title="60-Second Developer Challenge"
+                    description="Type as many programming keywords as possible before the 60-second sprint timer reaches zero."
+                    progressLabel="Time Elapsed"
+                    progressPercent={Math.round(((60 - timeLeft) / 60) * 100)}
+                    score={score}
+                    scoreLabel={`${timeLeft}s left`}
+                    metrics={[
+                        { label: 'Time Left', value: `${timeLeft}s`, valueClassName: timeLeft <= 10 ? 'text-[#BA1A1A] dark:text-[#FFB4AB]' : undefined },
+                        { label: 'Words', value: correctWords },
+                        { label: 'Accuracy', value: `${accuracyPct}%` }
+                    ]}
+                />
+            }
+        >
+            <GameWorkspace
+                fileName="sprint_60s.sh"
+                techLabel={techDisplay}
+                modeLabel={`${timeLeft}s remaining`}
+                headerIcon={Timer}
+                onBodyClick={() => inputRef.current?.focus()}
+                bodyClassName="cursor-text"
+                controlsSlot={inputBarSlot}
+                footerSlot={
+                    <GameActionButtons
+                        helperText={
+                            <span>
+                                Press <kbd className="px-1.5 py-0.5 rounded bg-[#EDEEEB] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944] font-mono">Space</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-[#EDEEEB] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944] font-mono">Enter</kbd> to submit word
+                            </span>
+                        }
+                        onReset={handleRestart}
+                        resetLabel="Reset Sprint"
+                        onPrimary={isFinished ? handleRestart : null}
+                        primaryLabel="Try Again"
+                    />
+                }
+            >
+                <div className="p-6 sm:p-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4 select-none min-h-[160px]">
+                    <span className="text-2xl sm:text-3xl font-mono font-bold text-[#99D3BA] px-4 py-2 rounded-xl bg-[#15503E] border border-[#99D3BA]">
+                        {currentWord}
+                    </span>
+                    {upcomingWords.map((w, idx) => (
+                        <span key={idx} className="text-lg sm:text-xl font-mono text-[#7EB7A0]/55">
+                            {w}
+                        </span>
+                    ))}
+                </div>
+
+                {isFinished && (
+                    <div className="px-5 pb-5">
+                        <GameFeedback
+                            status="correct"
+                            title={`Sprint Completed! ${correctWords} WPM (+${score} pts)`}
+                            message={`Correct words: ${correctWords} · Errors: ${errors} · Accuracy: ${accuracyPct}%`}
+                        />
+                    </div>
+                )}
+            </GameWorkspace>
+        </GameLayout>
     );
 };
 

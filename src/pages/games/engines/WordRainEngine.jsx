@@ -1,7 +1,24 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { CloudRain, Heart, RotateCcw, Sparkles, Trophy } from 'lucide-react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { CloudRain, Heart, Trophy } from 'lucide-react';
+import gameAudio from '../../../utils/gameAudio';
+import {
+    GameLayout,
+    ChallengeInfoPanel,
+    GameWorkspace,
+    GameActionButtons
+} from '../components/ui';
 
-const WORDS_POOL = [
+const TECH_WORDS_POOL = {
+    javascript: ['async', 'await', 'const', 'closure', 'promise', 'resolve', 'reject', 'hoist', 'prototype', 'spread', 'currying', 'debounce'],
+    python: ['lambda', 'yield', 'generator', 'decorator', 'tuple', 'dunder', 'comprehension', 'slice', 'import', 'finally', 'assert', 'context'],
+    csharp: ['namespace', 'interface', 'override', 'sealed', 'record', 'async', 'await', 'linq', 'delegate', 'nullable', 'struct', 'generics'],
+    react: ['usestate', 'useeffect', 'usememo', 'useref', 'fragment', 'suspense', 'portal', 'props', 'render', 'context', 'reducer', 'hydrate'],
+    sql: ['select', 'where', 'having', 'groupby', 'orderby', 'innerjoin', 'leftjoin', 'primary', 'foreign', 'cascade', 'index', 'distinct'],
+    flutter: ['widget', 'stateful', 'stateless', 'scaffold', 'listview', 'future', 'stream', 'context', 'navigator', 'pubspec', 'build', 'container'],
+    'agile-devops': ['scrum', 'sprint', 'kanban', 'backlog', 'pipeline', 'docker', 'deploy', 'rollback', 'canary', 'cluster', 'monitor', 'release']
+};
+
+const DEFAULT_WORDS_POOL = [
     'async', 'await', 'const', 'let', 'var', 'class',
     'import', 'export', 'return', 'yield', 'lambda',
     'boolean', 'number', 'string', 'symbol', 'bigint',
@@ -11,31 +28,70 @@ const WORDS_POOL = [
     'database', 'primary', 'foreign', 'relation', 'index'
 ];
 
-export const WordRainEngine = ({ onGameOver, onScoreUpdate, isPaused }) => {
+export const WordRainEngine = ({
+    onGameOver,
+    onScoreUpdate,
+    isPaused,
+    isMuted,
+    technology,
+    difficulty,
+    sidebarExtras = null
+}) => {
     const [fallingWords, setFallingWords] = useState([]);
     const [typed, setTyped] = useState('');
     const [score, setScore] = useState(0);
+    const [wordsCleared, setWordsCleared] = useState(0);
     const [lives, setLives] = useState(3);
     const [isGameOver, setIsGameOver] = useState(false);
     const [missedCount, setMissedCount] = useState(0);
 
     const inputRef = useRef(null);
-    const lastSpawnRef = useRef(Date.now());
+    const lastSpawnRef = useRef(0);
     const scoreRef = useRef(0);
-    scoreRef.current = score;
+    const missedRef = useRef(0);
 
-    // Game loop for falling animation and spawning
+    useEffect(() => {
+        if (typeof isMuted === 'boolean') {
+            gameAudio.setMuted(isMuted);
+        }
+    }, [isMuted]);
+
+    useEffect(() => {
+        scoreRef.current = score;
+    }, [score]);
+
+    useEffect(() => {
+        missedRef.current = missedCount;
+    }, [missedCount]);
+
+    const wordsPool = useMemo(() => {
+        if (technology && technology !== 'all' && TECH_WORDS_POOL[technology.toLowerCase()]) {
+            return TECH_WORDS_POOL[technology.toLowerCase()];
+        }
+        return DEFAULT_WORDS_POOL;
+    }, [technology]);
+
+    const speedSettings = useMemo(() => {
+        const diff = String(difficulty || 'All Levels').toLowerCase();
+        if (diff === 'beginner') return { spawnMs: 2500, baseSpeed: 0.55, variance: 0.35 };
+        if (diff === 'advanced') return { spawnMs: 1650, baseSpeed: 1.15, variance: 0.55 };
+        return { spawnMs: 2100, baseSpeed: 0.8, variance: 0.45 };
+    }, [difficulty]);
+
+    useEffect(() => {
+        lastSpawnRef.current = Date.now();
+    }, []);
+
     useEffect(() => {
         if (isPaused || isGameOver) return;
 
         const loop = setInterval(() => {
             const now = Date.now();
 
-            // Spawn new word every 2.2 seconds
-            if (now - lastSpawnRef.current > 2200) {
+            if (now - lastSpawnRef.current > speedSettings.spawnMs) {
                 lastSpawnRef.current = now;
-                const randomWord = WORDS_POOL[Math.floor(Math.random() * WORDS_POOL.length)];
-                const randomLeft = 10 + Math.random() * 75; // percentage 10% to 85%
+                const randomWord = wordsPool[Math.floor(Math.random() * wordsPool.length)];
+                const randomLeft = 8 + Math.random() * 72;
 
                 setFallingWords(prev => [
                     ...prev,
@@ -44,20 +100,18 @@ export const WordRainEngine = ({ onGameOver, onScoreUpdate, isPaused }) => {
                         text: randomWord,
                         x: randomLeft,
                         y: 0,
-                        speed: 0.8 + Math.random() * 0.5
+                        speed: speedSettings.baseSpeed + Math.random() * speedSettings.variance
                     }
                 ]);
             }
 
-            // Move falling words down
             setFallingWords(prev => {
                 const nextWords = [];
                 let lostLives = 0;
 
                 prev.forEach(w => {
                     const nextY = w.y + w.speed;
-                    if (nextY >= 88) {
-                        // Word reached bottom! Missed!
+                    if (nextY >= 86) {
                         lostLives++;
                     } else {
                         nextWords.push({ ...w, y: nextY });
@@ -65,16 +119,19 @@ export const WordRainEngine = ({ onGameOver, onScoreUpdate, isPaused }) => {
                 });
 
                 if (lostLives > 0) {
-                    setMissedCount(m => m + lostLives);
+                    const updatedMissed = missedRef.current + lostLives;
+                    setMissedCount(updatedMissed);
+                    gameAudio.playError();
                     setLives(l => {
                         const newLives = l - lostLives;
                         if (newLives <= 0) {
                             setIsGameOver(true);
+                            gameAudio.playGameOver();
                             if (onGameOver) {
                                 onGameOver({
                                     score: scoreRef.current,
-                                    accuracy: 85,
-                                    metadata: { missedCount: missedCount + lostLives }
+                                    accuracy: Math.max(10, Math.round((wordsCleared / Math.max(1, wordsCleared + updatedMissed)) * 100)),
+                                    metadata: { missedCount: updatedMissed, wordsCleared, technology }
                                 });
                             }
                             return 0;
@@ -88,22 +145,22 @@ export const WordRainEngine = ({ onGameOver, onScoreUpdate, isPaused }) => {
         }, 50);
 
         return () => clearInterval(loop);
-    }, [isPaused, isGameOver, missedCount, onGameOver]);
+    }, [isPaused, isGameOver, onGameOver, speedSettings, wordsPool, wordsCleared, technology]);
 
-    // Check typed word against falling words
     const handleChange = (e) => {
         if (isPaused || isGameOver) return;
         const val = e.target.value.toLowerCase().trim();
         setTyped(val);
 
-        // Check if val matches any falling word
         const matchIdx = fallingWords.findIndex(w => w.text === val);
         if (matchIdx !== -1) {
-            // Destroy word!
+            const matchedWord = fallingWords[matchIdx];
             setFallingWords(prev => prev.filter((_, idx) => idx !== matchIdx));
             setTyped('');
+            setWordsCleared(c => c + 1);
+            gameAudio.playSuccess();
 
-            const points = 100 + Math.round(100 - (fallingWords[matchIdx]?.y || 0));
+            const points = 100 + Math.round(100 - (matchedWord?.y || 0));
             setScore(prev => {
                 const newScore = prev + points;
                 if (onScoreUpdate) onScoreUpdate(newScore);
@@ -116,115 +173,145 @@ export const WordRainEngine = ({ onGameOver, onScoreUpdate, isPaused }) => {
         setFallingWords([]);
         setTyped('');
         setScore(0);
+        setWordsCleared(0);
         setLives(3);
         setMissedCount(0);
         setIsGameOver(false);
         lastSpawnRef.current = Date.now();
+        if (onScoreUpdate) onScoreUpdate(0);
         if (inputRef.current) inputRef.current.focus();
     };
 
-    return (
-        <div className="flex flex-col gap-4 p-4 sm:p-6 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl shadow-xl max-w-3xl mx-auto w-full select-none">
-            {/* Header info */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
-                <div>
-                    <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider game-tech-badge flex items-center gap-1">
-                            <CloudRain size={12} /> Word Rain
-                        </span>
-                    </div>
-                    <h2 className="text-lg font-black text-[var(--foreground)]">Word Rain Arcade</h2>
-                    <p className="text-xs text-[var(--foreground-muted)]">Type programming keywords before they touch the ground!</p>
-                </div>
+    const techKey = technology && technology !== 'all' ? technology.toLowerCase() : 'general';
+    const techDisplay = technology && technology !== 'all' ? technology.toUpperCase() : 'Keywords';
+    const accuracyPct = wordsCleared + missedCount > 0
+        ? Math.round((wordsCleared / (wordsCleared + missedCount)) * 100)
+        : 100;
 
-                <div className="flex items-center gap-4">
-                    {/* Lives */}
-                    <div className="flex items-center gap-1">
-                        {[1, 2, 3].map(heart => (
-                            <Heart
-                                key={heart}
-                                size={18}
-                                className={heart <= lives ? 'text-rose-500 fill-rose-500 animate-pulse' : 'text-slate-600'}
-                            />
-                        ))}
-                    </div>
-                    <div className="text-right pl-3 border-l border-[var(--card-border)]">
-                        <span className="text-[10px] uppercase font-bold text-[var(--foreground-muted)] block">Score</span>
-                        <span className="text-base font-black text-emerald-600 dark:text-emerald-400">{score}</span>
-                    </div>
-                </div>
-            </div>
+    const livesBadge = (
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F2F4F1] dark:bg-[#1D201F] border border-[#C0C9C3] dark:border-[#404944]">
+            {[1, 2, 3].map(h => (
+                <Heart
+                    key={h}
+                    size={12}
+                    className={h <= lives ? 'text-[#BA1A1A] fill-[#BA1A1A]' : 'text-[#C0C9C3] dark:text-[#404944]'}
+                />
+            ))}
+        </span>
+    );
 
-            {/* Falling Words Canvas Sky */}
-            <div
-                onClick={() => inputRef.current?.focus()}
-                className="relative h-72 sm:h-80 rounded-2xl bg-gradient-to-b from-slate-950 via-slate-900 to-indigo-950 border border-white/10 overflow-hidden shadow-inner cursor-text"
-            >
-                {/* Danger Floor Zone */}
-                <div className="absolute bottom-0 left-0 right-0 h-9 bg-rose-500/10 border-t border-rose-500/30 flex items-center justify-center text-[10px] font-mono text-rose-300 font-bold uppercase tracking-wider">
-                    CRITICAL DANGER ZONE
-                </div>
-
-                {/* Words */}
-                {fallingWords.map((word) => (
-                    <div
-                        key={word.id}
-                        style={{
-                            left: `${word.x}%`,
-                            top: `${word.y}%`
-                        }}
-                        className={`absolute font-mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded-lg border shadow-lg transition-transform ${
-                            word.y > 65
-                                ? 'bg-rose-950/80 border-rose-500 text-rose-300 animate-bounce'
-                                : 'bg-purple-950/80 border-purple-400/60 text-purple-200'
-                        }`}
-                    >
-                        {word.text}
-                    </div>
-                ))}
-
-                {isGameOver && (
-                    <div className="absolute inset-0 bg-black/80 backdrop-blur-xs flex flex-col items-center justify-center gap-3">
-                        <Trophy size={36} className="text-amber-400" />
-                        <h3 className="text-xl font-black text-white">Arcade Run Over</h3>
-                        <p className="text-xs text-slate-300">Final Score: {score} | Missed: {missedCount}</p>
-                        <button
-                            onClick={handleRestart}
-                            className="game-btn-primary"
-                        >
-                            Play Again
-                        </button>
-                    </div>
-                )}
-            </div>
-
-            {/* Input Bar */}
+    const inputSlot = (
+        <div className="px-5 py-4 bg-[#F8FAF6] dark:bg-[#141816] border-t border-[#C0C9C3] dark:border-[#404944]">
             <input
                 ref={inputRef}
                 type="text"
                 value={typed}
                 onChange={handleChange}
                 disabled={isGameOver || isPaused}
-                placeholder="Type the lowest word to destroy it..."
-                className="w-full px-5 py-3 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] text-center text-sm font-mono text-[var(--foreground)] focus:outline-hidden focus:border-indigo-500 transition-all shadow-xs"
+                aria-label="Type falling keyword"
+                placeholder="Type any falling keyword to clear it..."
+                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#191C1B] border border-[#C0C9C3] dark:border-[#404944] text-center text-sm font-mono text-[#191C1B] dark:text-[#E1E3E0] focus:outline-none focus:ring-2 focus:ring-[#003224] dark:focus:ring-[#99D3BA]"
                 autoComplete="off"
                 autoCorrect="off"
                 spellCheck="false"
                 autoFocus
             />
-
-            <div className="flex items-center justify-between pt-1">
-                <span className="text-xs text-[var(--foreground-muted)]">
-                    Active Words in Sky: {fallingWords.length}
-                </span>
-                <button
-                    onClick={handleRestart}
-                    className="game-btn-secondary"
-                >
-                    <RotateCcw size={14} /> Restart Rain
-                </button>
-            </div>
         </div>
+    );
+
+    return (
+        <GameLayout
+            motionKey={`${techKey}_${difficulty}`}
+            sidebarExtras={sidebarExtras}
+            ariaLabel="Word rain arcade workspace"
+            infoPanel={
+                <ChallengeInfoPanel
+                    challengeNumber={wordsCleared}
+                    totalChallenges={Math.max(10, wordsCleared + 3)}
+                    technologySlug={techKey}
+                    technologyName={techDisplay}
+                    difficulty={difficulty || 'All Levels'}
+                    points={100}
+                    statusBadge={livesBadge}
+                    title="Word Rain Arcade"
+                    description="Programming keywords rain down from above—type them accurately before they cross the danger line!"
+                    progressLabel="Words Cleared"
+                    progressPercent={Math.min(100, wordsCleared * 10)}
+                    score={score}
+                    metrics={[
+                        { label: 'Cleared', value: wordsCleared },
+                        { label: 'Missed', value: missedCount, valueClassName: missedCount > 0 ? 'text-[#BA1A1A] dark:text-[#FFB4AB]' : undefined },
+                        { label: 'Accuracy', value: `${accuracyPct}%` }
+                    ]}
+                />
+            }
+        >
+            <GameWorkspace
+                fileName="word_rain.sh"
+                techLabel={techDisplay}
+                modeLabel={`${lives} ${lives === 1 ? 'life' : 'lives'} left`}
+                headerIcon={CloudRain}
+                onBodyClick={() => inputRef.current?.focus()}
+                bodyClassName="cursor-text"
+                controlsSlot={inputSlot}
+                footerSlot={
+                    <GameActionButtons
+                        helperText={`Active words in sky: ${fallingWords.length} · ${wordsCleared} cleared`}
+                        onReset={handleRestart}
+                        resetLabel="Restart Rain"
+                    />
+                }
+            >
+                <div className="relative h-72 sm:h-80 bg-gradient-to-b from-[#0C1512] via-[#0F1F1A] to-[#15221D] overflow-hidden select-none">
+                    <div className="absolute bottom-0 left-0 right-0 h-9 bg-[#BA1A1A]/20 border-t border-[#FFB4AB]/40 flex items-center justify-center text-[10px] font-mono text-[#FFDAD6] font-bold uppercase tracking-wider">
+                        CRITICAL DANGER ZONE
+                    </div>
+
+                    {fallingWords.map((word) => {
+                        const isMatchedPrefix = typed.length > 0 && word.text.startsWith(typed);
+                        return (
+                            <div
+                                key={word.id}
+                                style={{ left: `${word.x}%`, top: `${word.y}%` }}
+                                className={`absolute font-mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded-lg border shadow-md transition-colors ${
+                                    word.y > 65
+                                        ? 'bg-[#65322C] border-[#FFB4AB] text-[#FFDAD6]'
+                                        : isMatchedPrefix
+                                        ? 'bg-[#0C4A38] border-[#99D3BA] text-white'
+                                        : 'bg-[#15221D] border-[#263C34] text-[#99D3BA]'
+                                }`}
+                            >
+                                {isMatchedPrefix ? (
+                                    <>
+                                        <span className="text-[#F4C983] underline">{word.text.slice(0, typed.length)}</span>
+                                        <span>{word.text.slice(typed.length)}</span>
+                                    </>
+                                ) : (
+                                    word.text
+                                )}
+                            </div>
+                        );
+                    })}
+
+                    {isGameOver && (
+                        <div className="absolute inset-0 bg-black/80 backdrop-blur-xs flex flex-col items-center justify-center gap-3 p-4 text-center">
+                            <Trophy size={36} className="text-[#F4C983]" />
+                            <h3 className="text-xl font-bold text-white">Arcade Run Over</h3>
+                            <p className="text-xs text-[#C2FDE4]">
+                                Final Score: {score} · Cleared: {wordsCleared} · Missed: {missedCount}
+                            </p>
+                            <button
+                                type="button"
+                                onClick={handleRestart}
+                                className="px-5 py-2.5 rounded-lg bg-[#99D3BA] text-[#003829] font-bold text-xs cursor-pointer hover:opacity-90 transition-opacity"
+                            >
+                                Play Again
+                            </button>
+                        </div>
+                    )}
+                </div>
+            </GameWorkspace>
+        </GameLayout>
     );
 };
 
