@@ -67,6 +67,30 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     return 'backend';
   }
 
+  bool _matchesDomain(CategoryModel cat, String domainId) {
+    if (domainId == 'all') return true;
+    if (_classifyDomain(cat) == domainId) return true;
+    final text = cat.name.toLowerCase();
+    final isCombined = RegExp(r',|&|\band\b').hasMatch(text);
+    if (!isCombined) return false;
+    switch (domainId) {
+      case 'mobile':
+        return RegExp(r'flutter|dart|android|ios|mobile').hasMatch(text);
+      case 'cloud':
+        return RegExp(r'azure|aws|docker|devops|agile|git|excel|power bi|powerbi|analytics')
+            .hasMatch(text);
+      case 'databases':
+        return RegExp(r'sql|mysql|mongo|postgres|database').hasMatch(text);
+      case 'frontend':
+        return RegExp(r'html|css|react|material|angular|vue|next|tailwind|bootstrap|seo|javascript|typescript')
+            .hasMatch(text);
+      case 'backend':
+        return RegExp(r'node|express|php|laravel|python|django|c#|csharp').hasMatch(text);
+      default:
+        return false;
+    }
+  }
+
   @override
   void dispose() {
     _searchController.dispose();
@@ -631,15 +655,13 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                       (d) =>
                           d['id'] == 'all' ||
                           activeCategories.any(
-                            (c) => _classifyDomain(c) == d['id'],
+                            (c) => _matchesDomain(c, d['id']!),
                           ),
                     )
                     .toList();
                 final filtered = activeCategories
                     .where(
-                      (c) =>
-                          _selectedDomain == 'all' ||
-                          _classifyDomain(c) == _selectedDomain,
+                      (c) => _matchesDomain(c, _selectedDomain),
                     )
                     .where((c) {
                       if (q.isEmpty) return true;
@@ -670,7 +692,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                           q == 'ms azure' ||
                           q == 'windows azure' ||
                           q == 'azure';
-                      if (isAzureQuery && name == 'azure') return true;
+                      if (isAzureQuery &&
+                          (name == 'azure' || name.contains('azure'))) {
+                        return true;
+                      }
                       final isAgileDevOpsQuery =
                           q == 'agile and devops' ||
                           q == 'agile & devops' ||
@@ -682,7 +707,8 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                           q == 'cicd';
                       if (isAgileDevOpsQuery &&
                           (name == 'agile & devops' ||
-                              name == 'agile and devops')) {
+                              name == 'agile and devops' ||
+                              name.contains('agile'))) {
                         return true;
                       }
                       return name.contains(q);

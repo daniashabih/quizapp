@@ -55,6 +55,20 @@ function classifyTechnologyDomain(cat) {
     return 'backend';
 }
 
+function matchesTechnologyDomain(cat, domainId) {
+    if (domainId === 'all') return true;
+    if (classifyTechnologyDomain(cat) === domainId) return true;
+    const text = `${cat?.name || ''} ${cat?.slug || ''}`.toLowerCase();
+    const isCombined = /,|&|\band\b/.test(text);
+    if (!isCombined) return false;
+    if (domainId === 'mobile') return /flutter|dart|android|ios|mobile/.test(text);
+    if (domainId === 'cloud') return /azure|aws|docker|devops|agile|git|cloud/.test(text);
+    if (domainId === 'databases') return /sql|mysql|mongo|postgres|database/.test(text);
+    if (domainId === 'frontend') return /html|css|react|material|angular|vue|next|tailwind|bootstrap|seo|javascript|typescript/.test(text);
+    if (domainId === 'backend') return /node|express|php|laravel|python|django|c#|csharp/.test(text);
+    return false;
+}
+
 function formatTimeAgo(date) {
     if (!date) return 'Recently';
     const now = new Date();
@@ -318,10 +332,10 @@ export default function Technologies() {
     const activeCategories = safeCategories
         .filter(c => c && c.isEnabled !== false && Number(c.questionCount || 0) > 0);
     const availableDomains = DOMAIN_FILTERS.filter(
-        d => d.id === 'all' || activeCategories.some(c => classifyTechnologyDomain(c) === d.id)
+        d => d.id === 'all' || activeCategories.some(c => matchesTechnologyDomain(c, d.id))
     );
     const filtered = activeCategories
-        .filter(c => selectedDomain === 'all' || classifyTechnologyDomain(c) === selectedDomain)
+        .filter(c => matchesTechnologyDomain(c, selectedDomain))
         .filter(c => {
             const q = searchQuery.toLowerCase().trim();
             if (!q) return true;
@@ -339,9 +353,9 @@ export default function Technologies() {
             const isMongoDbQuery = q === 'mongo db' || q === 'mongodb' || q === 'mongo';
             if (isMongoDbQuery && (name === 'mongodb' || slug === 'mongodb')) return true;
             const isAzureQuery = q === 'microsoft azure' || q === 'ms azure' || q === 'windows azure' || q === 'azure';
-            if (isAzureQuery && (name === 'azure' || slug === 'azure')) return true;
+            if (isAzureQuery && (name === 'azure' || name.includes('azure') || slug === 'azure')) return true;
             const isAgileDevOpsQuery = q === 'agile and devops' || q === 'agile & devops' || q === 'agile devops' || q === 'agile' || q === 'devops' || q === 'scrum' || q === 'ci/cd' || q === 'cicd';
-            if (isAgileDevOpsQuery && (name === 'agile & devops' || name === 'agile and devops' || slug === 'agile-devops')) return true;
+            if (isAgileDevOpsQuery && (name === 'agile & devops' || name === 'agile and devops' || name.includes('agile') || slug === 'agile-devops')) return true;
             return name.includes(q) || slug.includes(q);
         });
 

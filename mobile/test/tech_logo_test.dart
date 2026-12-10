@@ -44,6 +44,7 @@ void main() {
     'C#',
     'HTML & CSS',
     'Material UI',
+    'Dart, Azure, Agile',
   ];
 
   group('TechLogoRegistry', () {
@@ -68,6 +69,12 @@ void main() {
             .map((e) => e.id)
             .toList(),
         equals(['php', 'xml', 'json', 'laravel', 'mysql', 'javascript']),
+      );
+      expect(
+        TechLogoRegistry.resolve('Dart, Azure, Agile')
+            .map((e) => e.id)
+            .toList(),
+        equals(['dart', 'azure', 'devops']),
       );
       expect(
         TechLogoRegistry.resolve('Microsoft Azure').map((e) => e.id).toList(),
@@ -140,6 +147,40 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(find.byType(SvgPicture), findsNWidgets(9)); // 6 + 2 + 1
         expect(find.byIcon(Icons.code_rounded), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'renders Dart, Azure, Agile 3-logo cluster cleanly at 360dp width',
+      (tester) async {
+        tester.view.physicalSize = const Size(360, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: ThemeMode.light,
+            home: const Scaffold(
+              body: Row(
+                children: [
+                  TechLogoWidget(name: 'Dart, Azure, Agile', size: 44),
+                  SizedBox(width: 12),
+                  Expanded(child: Text('Dart, Azure, Agile')),
+                ],
+              ),
+            ),
+          ),
+        );
+
+        await tester.pump();
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(SvgPicture), findsNWidgets(3));
       },
     );
   });

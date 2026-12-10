@@ -168,7 +168,9 @@ function resolveQuestionTechnologies(category, questionText = '') {
             xml: /\b(xml|dtd|xsd|xpath|xslt|cdata|well-formed)\b/i,
             json: /\b(json|json\.stringify|json\.parse|key-value pair|application\/json)\b/i,
             flutter: /\b(flutter|widget|statelesswidget|statefulwidget|scaffold|buildcontext|pubspec)\b/i,
-            dart: /\b(dart|future<|stream<|mixin|late |final |null safety|async\*)\b/i,
+            dart: /\b(dart|dart:core|dart:io|dart:convert|pubspec|future<|stream<|mixin|late |final |const |null safety|async\*|jsondecode)\b/i,
+            azure: /\b(azure|cloud service|app service|blob storage|cosmos db|arm template|resource group|entra|active directory|functions|logic apps)\b/i,
+            'agile & devops': /\b(agile|scrum|sprint|kanban|backlog|retrospective|devops|ci\/cd|continuous integration|continuous delivery)\b/i,
             csharp: /\b(c#|csharp|\.net|linq|namespace|ienumerable|async task|delegate)\b/i,
             wordpress: /\b(wordpress|wp-admin|wp-content|gutenberg|shortcode|register_post_type|wp_query|woocommerce|yoast)\b/i
         };

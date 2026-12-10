@@ -1,0 +1,173 @@
+{
+  "category": "Dart, Azure, Agile",
+  "session": 1,
+  "title": "Session 1",
+  "totalQuestions": 15,
+  "questions": [
+    {
+      "questionText": "Which of the following statements are true?\na. An identifier can have set of characters\nb. An identifier cannot contain any spaces\nc. An identifier can be duplicated\nd. Identifiers can have special characters",
+      "options": [
+        "a, b, and c",
+        "a, c, and d",
+        "a, b, and d",
+        "b, c, and d"
+      ],
+      "correctAnswer": "a, b, and d",
+      "explanation": "In Dart, an identifier consists of a sequence of characters (letters and digits), cannot contain spaces, and may include the special characters $ and _. Identifiers must be unique within the same scope and cannot be duplicated."
+    },
+    {
+      "questionText": "Which keyword makes the variable constant from compile-time only?",
+      "options": [
+        "final",
+        "const",
+        "final and const",
+        "All of these"
+      ],
+      "correctAnswer": "const",
+      "explanation": "The const keyword creates a compile-time constant whose value must be known and frozen at compile time, whereas a final variable is initialized once at runtime."
+    },
+    {
+      "questionText": "A Dart code can be exported into libraries while the code is written with _______.",
+      "options": [
+        "wrong namespace",
+        "correct namespace",
+        "only interfaces",
+        "only objects"
+      ],
+      "correctAnswer": "correct namespace",
+      "explanation": "Dart code can be modularized and exported into reusable libraries when written with the correct namespace, and then imported into other applications using the import statement."
+    },
+    {
+      "questionText": "The keyword ________ is used to inherit the properties from parent class to child class.",
+      "options": [
+        "Extends",
+        "implements",
+        "class",
+        "get"
+      ],
+      "correctAnswer": "Extends",
+      "explanation": "In Dart OOP, the extends keyword allows a child (subclass) to inherit properties and methods from a parent (superclass), whereas implements requires the class to redefine all members of an interface."
+    },
+    {
+      "questionText": "Which file includes metadata in Dart applications?",
+      "options": [
+        "pubspec.yaml",
+        "dart:io",
+        "pubspec",
+        "None of these"
+      ],
+      "correctAnswer": "pubspec.yaml",
+      "explanation": "Every Dart and Flutter package/application uses a pubspec.yaml file to store project metadata (name, description, version), Dart SDK constraints, and package dependencies."
+    },
+    {
+      "questionText": "The _______ keyword holds the currently running function until the result is ready.",
+      "options": [
+        "await",
+        "delayed",
+        "future",
+        "async"
+      ],
+      "correctAnswer": "await",
+      "explanation": "Inside an async function, the await keyword pauses execution of that function until the awaited Future completes and returns its result."
+    },
+    {
+      "questionText": "_______ represent real-world objects and make the most of the type system.",
+      "options": [
+        "Dart Class",
+        "Object Class",
+        "Model Class",
+        "Product class"
+      ],
+      "correctAnswer": "Model Class",
+      "explanation": "In Dart JSON serialization and application architecture, Model classes represent real-world domain objects and leverage Dart's static type system for compile-time safety."
+    },
+    {
+      "questionText": "_______ methods are used to initialize an object.",
+      "options": [
+        "Getter",
+        "Setter",
+        "Instance",
+        "Constructors"
+      ],
+      "correctAnswer": "Constructors",
+      "explanation": "Constructors are special methods sharing the class name that are invoked automatically when an instance is created to initialize the object."
+    },
+    {
+      "questionText": "The values of a list are separated from one another by using _______.",
+      "options": [
+        "square braces",
+        "square brackets",
+        "commas",
+        "flower braces"
+      ],
+      "correctAnswer": "commas",
+      "explanation": "While a Dart List literal is enclosed in square brackets [ ], the individual elements (values) inside the list are separated from one another using commas (,)."
+    },
+    {
+      "questionText": "_______ packages are built based on the Dart core library that helps in adding missing features and functionalities.",
+      "options": [
+        "Dart Core",
+        "Dart Core Library",
+        "Stack trace",
+        "Plugin"
+      ],
+      "correctAnswer": "Dart Core",
+      "explanation": "Dart Core packages (such as collection, async, and io) expand upon built-in Dart core libraries to add extra utility functions, classes, and missing high-level features."
+    },
+    {
+      "questionText": "Why does a dart:core library provides a List class?",
+      "options": [
+        "To enables creation and modification of a list",
+        "To specify the size of the list",
+        "To specify the runtime of the list",
+        "All of these"
+      ],
+      "correctAnswer": "To enables creation and modification of a list",
+      "explanation": "The built-in dart:core library provides the List class to enable the creation, indexing, and modification/manipulation of ordered collections (arrays) of objects."
+    },
+    {
+      "questionText": "Which variable does not contain any predefined data type?",
+      "options": [
+        "dynamic variable",
+        "static variable",
+        "const",
+        "varchar"
+      ],
+      "correctAnswer": "dynamic variable",
+      "explanation": "A variable declared with the dynamic keyword in Dart is not restricted to a predefined static data type and can hold or be reassigned values of any type at runtime."
+    },
+    {
+      "questionText": "What is used to parse JSON data?",
+      "options": [
+        "Constructor",
+        "Collection",
+        "Keyword",
+        "Function"
+      ],
+      "correctAnswer": "Constructor",
+      "explanation": "In Dart type-safe JSON parsing, a factory constructor (conventionally named Model.fromJson) is used to parse decoded JSON map data, validate fields, and return a strongly-typed model instance."
+    },
+    {
+      "questionText": "Which of the following statements is true with respect to while loop?",
+      "options": [
+        "while loop will execute a block of statement until the condition is true.",
+        "while loop executes the loop statement first and then, checks the given condition.",
+        "while loop statements are executed as per current iteration, the next element is fetched from the iterator, and then, it iterates for another round.",
+        "All of these"
+      ],
+      "correctAnswer": "while loop will execute a block of statement until the condition is true.",
+      "explanation": "A while loop is a pre-test loop that evaluates its condition before each iteration and continues executing the statement block as long as (while) the condition remains true. Executing the body before checking the condition describes do-while, and fetching from an iterator describes for...in."
+    },
+    {
+      "questionText": "Which package adds more functions and classes to make collections easier?",
+      "options": [
+        "async",
+        "sync",
+        "collection",
+        "User-defined"
+      ],
+      "correctAnswer": "collection",
+      "explanation": "The official collection package (package:collection) expands dart:collection with additional data structures (such as PriorityQueue), equality helpers, and extension functions that make working with collections easier."
+    }
+  ]
+}

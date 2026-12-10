@@ -49,6 +49,7 @@ const SEEDED_AND_PROMPT_CATEGORIES = [
     'C#',
     'HTML & CSS',
     'Material UI',
+    'Dart, Azure, Agile',
 ];
 
 test('1. All catalog SVG assets exist on both Web and Flutter with clean inline SVG geometry', () => {
@@ -95,6 +96,10 @@ test('2. Every seeded and multi-tech Hangbug category resolves to official brand
     assert.deepEqual(
         resolveTechLogos('PHP, XML JSON, Laravel, MySQL, JavaScript').map((l) => l.id),
         ['php', 'xml', 'json', 'laravel', 'mysql', 'javascript']
+    );
+    assert.deepEqual(
+        resolveTechLogos('Dart, Azure, Agile').map((l) => l.id),
+        ['dart', 'azure', 'devops']
     );
     assert.deepEqual(
         resolveTechLogos('Microsoft Azure').map((l) => l.id),

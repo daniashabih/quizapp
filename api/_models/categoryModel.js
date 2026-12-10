@@ -66,7 +66,9 @@ const DEFAULT_CATEGORIES = [
     'Laravel', 'Python', 'Django', 'Flutter', 'Dart', 'Git', 'GitHub',
     'Tailwind CSS', 'Bootstrap', 'WordPress', 'Docker', 'Agile & DevOps',
     'Azure', 'SEO', 'Power BI', 'Excel', 'C#', 'Material UI',
-    'PHP, XML JSON, Laravel, MySQL, JavaScript'
+    'PHP, XML JSON, Laravel, MySQL, JavaScript',
+    'Material UI, MongoDB, ReactJS',
+    'Dart, Azure, Agile'
 ];
 
 const Category = {
