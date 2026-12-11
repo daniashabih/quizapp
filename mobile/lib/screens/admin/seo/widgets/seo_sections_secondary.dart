@@ -587,6 +587,11 @@ class _SeoTechnicalTabState extends State<SeoTechnicalTab> {
                   .map((e) => e.toString())
                   .where((e) => e.isNotEmpty)
                   .toList();
+          final allowedTrainingBots =
+              (map['allowedTrainingBots'] as List? ?? [])
+                  .map((e) => e.toString())
+                  .where((e) => e.isNotEmpty)
+                  .toList();
           final affectedUrls = (map['affectedUrls'] as List? ?? [])
               .whereType<Map>()
               .map((e) => {
@@ -684,6 +689,17 @@ class _SeoTechnicalTabState extends State<SeoTechnicalTab> {
                     style: TextStyle(
                       fontSize: 11,
                       color: SeoColors.textMuted(context),
+                    ),
+                  ),
+                ],
+                if (allowedTrainingBots.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    'Allowed AI Model Crawlers: ${allowedTrainingBots.join(', ')}',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: SeoColors.primaryBrand(context),
                     ),
                   ),
                 ],

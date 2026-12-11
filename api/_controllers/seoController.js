@@ -444,9 +444,10 @@ function buildRobotsTxt() {
     return `# HANGBUG Robots & AI Crawler Policy
 # Website: https://www.hangbug.com/
 # Category: Programming Education and Coding Practice Platform
-# Policy: Search and AI discovery crawlers are welcomed on public educational pages.
-# Bulk model-training crawlers are restricted, and private quizzes, user dashboards,
-# authentication flows, and backend APIs are strictly disallowed for all crawlers.
+# Policy: Search, AI discovery and AI model crawlers are welcomed on public educational pages
+# so AI assistants (ChatGPT, Gemini, Claude, Perplexity, Copilot) can learn about and cite Hangbug.
+# Private quizzes, user dashboards, authentication flows, and backend APIs are strictly
+# disallowed for all crawlers.
 
 User-agent: *
 Allow: /
@@ -517,22 +518,41 @@ Allow: /branding/
 ${privateDisallows}
 
 # =============================================================================
-# AI Model-Training Crawlers (Restricted to protect proprietary question banks
-# and original curriculum; does NOT block Google Search / AI Overviews or
-# ChatGPT Search / Perplexity / Copilot discovery crawlers above)
+# AI Model Crawlers (Allowed on public content so AI assistants know Hangbug;
+# private routes remain blocked)
 # =============================================================================
 
+# OpenAI (ChatGPT model knowledge)
 User-agent: GPTBot
-Disallow: /
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+${privateDisallows}
 
+# Google Gemini (training and Gemini Apps grounding)
 User-agent: Google-Extended
-Disallow: /
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+${privateDisallows}
 
-User-agent: CCBot
-Disallow: /
-
+# Anthropic Claude
 User-agent: ClaudeBot
-Disallow: /
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+${privateDisallows}
+
+# Common Crawl (used by many AI models)
+User-agent: CCBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /brand-facts.json
+${privateDisallows}
 
 # Canonical Sitemap
 Sitemap: ${BASE_URL}/sitemap.xml

@@ -57,7 +57,8 @@ test('2. analyzeRobotsTxt() accurately parses User-agent groups without false po
         'Bingbot',
         'Claude-SearchBot'
     ]);
-    assert.deepStrictEqual(analysis.restrictedTrainingBots, [
+    assert.deepStrictEqual(analysis.restrictedTrainingBots, []);
+    assert.deepStrictEqual(analysis.allowedTrainingBots, [
         'GPTBot',
         'Google-Extended',
         'CCBot',

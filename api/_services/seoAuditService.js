@@ -666,6 +666,7 @@ function analyzeRobotsTxt(robotsText = '') {
     const restrictedTrainingBots = AI_TRAINING_BOTS.filter(bot =>
         isRootDisallowedForRules(getEffectiveRobotsRules(groups, bot))
     );
+    const allowedTrainingBots = AI_TRAINING_BOTS.filter(bot => !restrictedTrainingBots.includes(bot));
     const blockedAiBots = [...blockedAiSearchBots, ...restrictedTrainingBots];
 
     return {
@@ -680,6 +681,7 @@ function analyzeRobotsTxt(robotsText = '') {
         allowedAiSearchBots,
         blockedAiSearchBots,
         restrictedTrainingBots,
+        allowedTrainingBots,
         blockedAiBots,
         valid: text.length > 0 && hasUserAgent && hasSitemapDirective && !blocksRoot && disallowsAdmin && disallowsApi,
         rawSnippet: text.slice(0, 1200)
@@ -1479,7 +1481,9 @@ async function runFullSeoAudit({ domain = DEFAULT_DOMAIN, config = null, gscData
     } else {
         const trainingSummary = robotsAnalysis.restrictedTrainingBots.length > 0
             ? `, restricts bulk model-training crawlers (${robotsAnalysis.restrictedTrainingBots.join(', ')})`
-            : '';
+            : (robotsAnalysis.allowedTrainingBots.length > 0
+                ? `, allows AI model crawlers (${robotsAnalysis.allowedTrainingBots.join(', ')}) on public pages`
+                : '');
         issues.push(buildIssue({
             id: 'robots_txt_passed',
             title: 'Robots.txt Properly Protects Private Areas & Links Sitemap',
@@ -1873,7 +1877,7 @@ async function runFullSeoAudit({ domain = DEFAULT_DOMAIN, config = null, gscData
             explanation: robotsAnalysis.valid
                 ? (robotsAnalysis.restrictedTrainingBots.length > 0
                     ? `robots.txt allows public search & AI discovery crawling, protects private dashboards/APIs, intentionally restricts bulk model-training bots (${robotsAnalysis.restrictedTrainingBots.join(', ')}), and points to sitemap.xml.`
-                    : 'robots.txt allows public crawling, protects private dashboards/APIs, and points to sitemap.xml.')
+                    : `robots.txt allows public search, AI discovery and AI model crawling${robotsAnalysis.allowedTrainingBots.length > 0 ? ` (${robotsAnalysis.allowedTrainingBots.join(', ')})` : ''}, protects private dashboards/APIs, and points to sitemap.xml.`)
                 : 'robots.txt requires review to ensure proper User-agent: *, Disallow, and Sitemap directives.'
         },
         mobileUsability: {
@@ -2021,7 +2025,7 @@ async function runFullSeoAudit({ domain = DEFAULT_DOMAIN, config = null, gscData
                 : robotsAnalysis.blockedAiSearchBots.length === 0
                     ? (robotsAnalysis.restrictedTrainingBots.length > 0
                         ? `Search & AI discovery bots (${robotsAnalysis.allowedAiSearchBots.join(', ')}) are permitted on public routes; bulk model-training crawlers (${robotsAnalysis.restrictedTrainingBots.join(', ')}) are intentionally restricted.`
-                        : `Search & AI discovery bots (${robotsAnalysis.allowedAiSearchBots.join(', ')}) are permitted on public routes.`)
+                        : `Search & AI discovery bots (${robotsAnalysis.allowedAiSearchBots.join(', ')}) and AI model crawlers (${robotsAnalysis.allowedTrainingBots.join(', ')}) are permitted on public routes.`)
                     : `Blocked AI search discovery bots: ${robotsAnalysis.blockedAiSearchBots.join(', ')}`
         },
         {

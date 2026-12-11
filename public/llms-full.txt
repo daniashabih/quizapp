@@ -32,9 +32,9 @@ HANGBUG is an educational programming quiz and coding practice platform. It is n
 
 ## Explicit AI Crawler & Privacy Policy
 
-Hangbug distinguishes search/retrieval discovery crawlers from bulk model-training crawlers in `https://www.hangbug.com/robots.txt`:
+Hangbug welcomes search, AI discovery and AI model crawlers on its public educational pages in `https://www.hangbug.com/robots.txt`:
 - **Allowed on public educational pages:** Search and AI discovery crawlers including `Googlebot`, `Bingbot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, and `Claude-SearchBot`.
-- **Restricted from bulk model training:** `GPTBot`, `Google-Extended`, `CCBot`, and `ClaudeBot` are disallowed via `robots.txt` to protect proprietary quiz banks and original curriculum without restricting Google Search, Google AI Overviews, ChatGPT Search, Perplexity, or Microsoft Copilot discovery.
+- **AI model crawlers also allowed on public pages:** `GPTBot` (OpenAI/ChatGPT), `Google-Extended` (Google Gemini), `ClaudeBot` (Anthropic Claude), and `CCBot` (Common Crawl) may crawl public learning content so AI assistants can accurately describe and cite Hangbug.
 - **Strictly protected for all crawlers:** Private user dashboards (`/dashboard/`), admin panels (`/admin/`), authentication flows (`/login`, `/signup`, `/register`, `/forgot-password`, `/reset-password`), active quiz execution/results (`/quiz/start`, `/quiz/result`), and backend APIs (`/api/`), enforced via `robots.txt`, edge `X-Robots-Tag: noindex, nofollow` headers, and page-level `noindex, nofollow` directives.
 
 ## Published Technology Quiz Tracks (32 Active Tracks)

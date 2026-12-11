@@ -195,10 +195,15 @@ test('5. GEO AI Crawler Accessibility Policy distinguishes search discovery vs. 
         assert.ok(match[0].includes('Disallow: /quiz/start'), `${bot} must be disallowed from /quiz/start`);
     }
 
-    // Bulk model-training crawlers explicitly restricted
-    for (const trainingBot of ['GPTBot', 'Google-Extended', 'CCBot', 'ClaudeBot']) {
-        const blockRegex = new RegExp(`User-agent: ${trainingBot}\\r?\\nDisallow: /`);
-        assert.ok(blockRegex.test(publicRobots), `robots.txt must explicitly restrict model-training crawler ${trainingBot}`);
+    // AI model crawlers allowed on public content (so AI assistants know Hangbug) but kept out of private routes
+    for (const modelBot of ['GPTBot', 'Google-Extended', 'CCBot', 'ClaudeBot']) {
+        const blockRegex = new RegExp(`User-agent: ${modelBot}[\\s\\S]*?(?=\\nUser-agent:|\\n# Canonical Sitemap|$)`);
+        const match = publicRobots.match(blockRegex);
+        assert.ok(match, `robots.txt must declare explicit policy for ${modelBot}`);
+        assert.ok(match[0].includes('Allow: /'), `${modelBot} must be allowed on public pages`);
+        assert.ok(!/\nDisallow: \/\r?\n/.test(match[0] + '\n'), `${modelBot} must not be blocked from the whole site`);
+        assert.ok(match[0].includes('Disallow: /api/'), `${modelBot} must be disallowed from /api/`);
+        assert.ok(match[0].includes('Disallow: /dashboard/'), `${modelBot} must be disallowed from /dashboard/`);
     }
 
     // Server header protection for /api/*

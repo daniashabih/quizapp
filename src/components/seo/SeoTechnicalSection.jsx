@@ -341,6 +341,9 @@ export default function SeoTechnicalSection({ data, domain, onDataUpdated }) {
                     : []),
                 ...(Array.isArray(tech.robotsTxt?.restrictedTrainingBots) && tech.robotsTxt.restrictedTrainingBots.length > 0
                     ? [{ url: 'Model-Training Bots', detail: `Restricted: ${tech.robotsTxt.restrictedTrainingBots.join(', ')}` }]
+                    : []),
+                ...(Array.isArray(tech.robotsTxt?.allowedTrainingBots) && tech.robotsTxt.allowedTrainingBots.length > 0
+                    ? [{ url: 'AI Model Crawlers', detail: `Allowed: ${tech.robotsTxt.allowedTrainingBots.join(', ')}` }]
                     : [])
             ]
         },

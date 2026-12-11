@@ -63,7 +63,8 @@ test('2. analyzeRobotsTxt() scopes rules per User-agent group without false-posi
         'Bingbot',
         'Claude-SearchBot'
     ]);
-    assert.deepStrictEqual(analysis.restrictedTrainingBots, [
+    assert.deepStrictEqual(analysis.restrictedTrainingBots, []);
+    assert.deepStrictEqual(analysis.allowedTrainingBots, [
         'GPTBot',
         'Google-Extended',
         'CCBot',
