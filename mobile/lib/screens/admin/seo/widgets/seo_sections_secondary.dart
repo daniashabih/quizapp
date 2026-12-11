@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../models/seo_dashboard_model.dart';
 import 'seo_charts.dart';
@@ -745,6 +746,13 @@ class _SeoBacklinksTabState extends State<SeoBacklinksTab> {
   bool _clearing = false;
   bool _testingOpr = false;
   String _gscSubTab = 'domains';
+  String _opportunityFilter = 'all';
+
+  Future<void> _openPublishingUrl(String rawUrl) async {
+    final uri = Uri.tryParse(rawUrl);
+    if (uri == null) return;
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
 
   @override
   void dispose() {
@@ -917,6 +925,29 @@ class _SeoBacklinksTabState extends State<SeoBacklinksTab> {
     final gscImport = bl['gscLinksImport'] as Map<String, dynamic>? ?? {};
     final explanations =
         bl['metricExplanations'] as Map<String, dynamic>? ?? {};
+    final publishingOpportunities =
+        bl['publishingOpportunities'] as Map<String, dynamic>? ?? {};
+    final rawOpportunities =
+        (publishingOpportunities['items'] as List? ?? [])
+            .whereType<Map<String, dynamic>>()
+            .toList();
+    final filteredOpportunities = rawOpportunities.where((item) {
+      final kind = item['kind']?.toString() ?? '';
+      if (_opportunityFilter == 'articles') {
+        return kind == 'article' || kind == 'editorial_article';
+      }
+      if (_opportunityFilter == 'communities') {
+        return kind == 'community' ||
+            kind == 'code_resource' ||
+            kind == 'answer';
+      }
+      if (_opportunityFilter == 'channels') {
+        return kind == 'newsletter' ||
+            kind == 'owned_blog' ||
+            kind == 'curation';
+      }
+      return true;
+    }).toList();
 
     final connectionStatus = opr['connectionStatus']?.toString() ??
         bl['connectionStatus']?.toString() ??
@@ -1454,6 +1485,174 @@ class _SeoBacklinksTabState extends State<SeoBacklinksTab> {
             ],
           ),
         ),
+        if (rawOpportunities.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: SeoColors.cardBg(context),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: SeoColors.border(context)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        'Curated Publishing & Digital PR Opportunities',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    SeoStatusBadge(
+                      status: '${rawOpportunities.length} Planned',
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  publishingOpportunities['disclosure']?.toString() ??
+                      'Proposed developer & education destinations tailored to Hangbug tracks—not acquired backlinks.',
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    height: 1.35,
+                    color: SeoColors.textMuted(context),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (final filter in const [
+                        {'id': 'all', 'label': 'All'},
+                        {'id': 'articles', 'label': 'Articles'},
+                        {'id': 'communities', 'label': 'Code & Communities'},
+                        {'id': 'channels', 'label': 'Newsletters & Blogs'},
+                      ])
+                        Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: ChoiceChip(
+                            label: Text(filter['label']!),
+                            selected: _opportunityFilter == filter['id'],
+                            selectedColor: SeoColors.primaryDarkGreen,
+                            labelStyle: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              color: _opportunityFilter == filter['id']
+                                  ? Colors.white
+                                  : SeoColors.textPrimary(context),
+                            ),
+                            onSelected: (_) => setState(
+                              () => _opportunityFilter = filter['id']!,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                ...filteredOpportunities.map((item) {
+                  final cost = item['costStatus']?.toString() ?? '';
+                  final costLabel = cost == 'free_basic'
+                      ? 'Free'
+                      : cost == 'conditional_free'
+                          ? 'Free (Review Terms)'
+                          : 'Recheck Terms';
+                  final kindLabel = (item['kind']?.toString() ?? 'article')
+                      .replaceAll('_', ' ')
+                      .toUpperCase();
+                  final postingUrl = item['postingUrl']?.toString() ?? '';
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: SeoColors.scaffoldBg(context),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: SeoColors.border(context)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                item['name']?.toString() ?? '',
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              '$kindLabel · $costLabel',
+                              style: TextStyle(
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w700,
+                                color: SeoColors.primaryBrand(context),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          item['suggestedTitle']?.toString() ?? '',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Target: ${item['targetPath'] ?? '/'}',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: SeoColors.primaryBrand(context),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          item['linkGuidance']?.toString() ?? '',
+                          style: TextStyle(
+                            fontSize: 11,
+                            height: 1.35,
+                            color: SeoColors.textMuted(context),
+                          ),
+                        ),
+                        if (postingUrl.isNotEmpty) ...[
+                          const SizedBox(height: 6),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton.icon(
+                              onPressed: () => _openPublishingUrl(postingUrl),
+                              icon: const Icon(
+                                Icons.open_in_new_rounded,
+                                size: 14,
+                              ),
+                              label: const Text(
+                                'Open Publishing Page',
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  );
+                }),
+              ],
+            ),
+          ),
+        ],
       ],
     );
   }

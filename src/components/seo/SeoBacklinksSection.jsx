@@ -288,12 +288,29 @@ export default function SeoBacklinksSection({ data, domain, onDataUpdated, onNav
     const [historyRange, setHistoryRange] = useState('24m');
     const [showHistoryTable, setShowHistoryTable] = useState(false);
     const [activeGscTab, setActiveGscTab] = useState('domains');
+    const [opportunityFilter, setOpportunityFilter] = useState('all');
     const fileInputRef = useRef(null);
 
     const backlinks = data?.backlinks || {};
     const opr = backlinks.openPageRank || {};
     const gscImport = backlinks.gscLinksImport || {};
     const explanations = backlinks.metricExplanations || {};
+    const publishingOpportunities = backlinks.publishingOpportunities || {};
+    const opportunityItems = useMemo(
+        () => (Array.isArray(publishingOpportunities.items) ? publishingOpportunities.items : []),
+        [publishingOpportunities.items]
+    );
+
+    const filteredOpportunities = useMemo(() => {
+        if (opportunityFilter === 'all') return opportunityItems;
+        if (opportunityFilter === 'articles') {
+            return opportunityItems.filter((item) => ['article', 'editorial_article'].includes(item.kind));
+        }
+        if (opportunityFilter === 'communities') {
+            return opportunityItems.filter((item) => ['community', 'code_resource', 'answer'].includes(item.kind));
+        }
+        return opportunityItems.filter((item) => ['newsletter', 'owned_blog', 'curation'].includes(item.kind));
+    }, [opportunityItems, opportunityFilter]);
 
     const connectionStatus = opr.connectionStatus || backlinks.connectionStatus || 'Not Configured';
     const isOprConnected = connectionStatus === 'Connected' && Boolean(opr.connected);
@@ -1185,6 +1202,101 @@ export default function SeoBacklinksSection({ data, domain, onDataUpdated, onNav
                     </div>
                 )}
             </section>
+
+            {/* 4. Curated Developer Publishing & Digital PR Opportunities (BeyondSEO Plan) */}
+            {opportunityItems.length > 0 && (
+                <section className="bg-white dark:bg-[#18221E] rounded-2xl border border-[#E4EAE6] dark:border-[#2A3832] p-5 space-y-4 shadow-[0_1px_3px_rgba(25,61,53,0.04)]">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h3 className="text-base font-display font-bold text-[#17221F] dark:text-[#F3F6F4]">
+                                    Curated Developer Publishing &amp; Digital PR Opportunities
+                                </h3>
+                                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-[#E5F2EC] text-[#193D35] border-[#BBE0CE] dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
+                                    {opportunityItems.length} Planned Sources
+                                </span>
+                            </div>
+                            <p className="text-xs text-[#75817C] dark:text-[#8FA69C] mt-1">
+                                {publishingOpportunities.disclosure || 'Proposed editorial and community destinations tailored to Hangbug tracks—not acquired backlinks.'}
+                            </p>
+                        </div>
+
+                        <div className="flex flex-wrap gap-1.5 text-xs shrink-0">
+                            {[
+                                { id: 'all', label: `All (${opportunityItems.length})` },
+                                { id: 'articles', label: 'Articles' },
+                                { id: 'communities', label: 'Code & Communities' },
+                                { id: 'channels', label: 'Newsletters & Blogs' }
+                            ].map((tab) => (
+                                <button
+                                    key={tab.id}
+                                    type="button"
+                                    onClick={() => setOpportunityFilter(tab.id)}
+                                    className={`px-3 py-1.5 rounded-xl font-semibold border transition-colors cursor-pointer ${
+                                        opportunityFilter === tab.id
+                                            ? 'bg-[#193D35] text-white border-[#193D35]'
+                                            : 'bg-[#F7F8F6] dark:bg-[#141D19] text-[#17221F] dark:text-[#F3F6F4] border-[#E4EAE6] dark:border-[#2A3832] hover:border-[#2F806B]'
+                                    }`}
+                                >
+                                    {tab.label}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        {filteredOpportunities.map((item) => (
+                            <div
+                                key={item.id}
+                                className="p-4 rounded-xl bg-[#F7F8F6] dark:bg-[#141D19] border border-[#E4EAE6] dark:border-[#2A3832] flex flex-col justify-between gap-3"
+                            >
+                                <div className="space-y-2">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <span className="font-display font-bold text-sm text-[#17221F] dark:text-[#F3F6F4]">
+                                            {item.name}
+                                        </span>
+                                        <div className="flex items-center gap-1.5 text-[10px] font-semibold">
+                                            <span className="px-2 py-0.5 rounded-full bg-white dark:bg-[#18221E] border border-[#E4EAE6] dark:border-[#2A3832] text-[#193D35] dark:text-emerald-300 uppercase">
+                                                {String(item.kind || 'article').replace('_', ' ')}
+                                            </span>
+                                            <span className="px-2 py-0.5 rounded-full bg-[#E5F2EC] text-[#193D35] border border-[#BBE0CE] dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
+                                                {item.costStatus === 'free_basic' ? 'Free' : item.costStatus === 'conditional_free' ? 'Free (Review Terms)' : 'Recheck Terms'}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <p className="text-xs font-semibold text-[#17221F] dark:text-[#F3F6F4] leading-snug">
+                                        {item.suggestedTitle}
+                                    </p>
+
+                                    <p className="text-[11px] font-mono text-[#2F806B] dark:text-emerald-300">
+                                        Target: {item.targetPath}
+                                    </p>
+
+                                    <p className="text-[11px] text-[#75817C] dark:text-[#8FA69C] leading-relaxed">
+                                        {item.linkGuidance}
+                                    </p>
+                                </div>
+
+                                <div className="pt-2 border-t border-[#E4EAE6] dark:border-[#2A3832] flex items-center justify-between gap-2 text-[11px]">
+                                    <span className="text-[#75817C] dark:text-[#8FA69C] truncate" title={item.eligibility}>
+                                        {item.eligibility}
+                                    </span>
+                                    <a
+                                        href={item.postingUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 font-semibold text-[#193D35] dark:text-emerald-300 hover:underline shrink-0"
+                                    >
+                                        <span>Open Publishing Page</span>
+                                        <ExternalLink size={11} />
+                                    </a>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            )}
         </div>
     );
 }

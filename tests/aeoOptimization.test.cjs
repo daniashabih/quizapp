@@ -53,10 +53,21 @@ test('1. AEO Content Strategy: All required technology and voice-search question
         'how-can-i-test-my-javascript-knowledge',
         'where-can-i-practice-html-questions',
         'how-can-beginners-improve-coding-skills',
-        'best-ways-to-prepare-for-programming-interviews'
+        'best-ways-to-prepare-for-programming-interviews',
+        // React, Python, MongoDB, Flutter/Dart, Node.js
+        'what-is-react',
+        'difference-between-props-and-state-in-react',
+        'what-is-python',
+        'difference-between-list-and-tuple-in-python',
+        'what-is-mongodb',
+        'difference-between-sql-and-nosql',
+        'what-is-flutter-and-dart',
+        'difference-between-stateless-and-stateful-widget-in-flutter',
+        'what-is-nodejs',
+        'what-is-rest-api'
     ];
 
-    assert.strictEqual(AEO_QUESTIONS.length, 23, 'Expected 23 canonical AEO question guides');
+    assert.strictEqual(AEO_QUESTIONS.length, 33, 'Expected 33 canonical AEO question guides');
 
     for (const slug of requiredSlugs) {
         const q = getAeoQuestionBySlug(slug);
@@ -283,7 +294,7 @@ test('5. AEO Crawlability, Sitemap, llms.txt, Express SSR, and REST API verifica
         assert.strictEqual(apiListRes.status, 200);
         const apiList = JSON.parse(apiListRes.body);
         assert.strictEqual(apiList.success, true);
-        assert.strictEqual(apiList.total, 23);
+        assert.strictEqual(apiList.total, 33);
 
         const apiDetailRes = await get('/api/aeo/questions/what-is-flexbox');
         assert.strictEqual(apiDetailRes.status, 200);

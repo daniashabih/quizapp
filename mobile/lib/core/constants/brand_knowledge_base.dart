@@ -45,8 +45,8 @@ class BrandKnowledgeBase {
       'Programming Education and Coding Practice Platform';
   static const String websiteUrl = 'https://www.hangbug.com/';
   static const String supportEmail = 'support@hangbug.com';
-  static const String lastUpdatedDate = '2026-12-04';
-  static const String lastUpdatedLabel = 'December 4, 2026';
+  static const String lastUpdatedDate = '2026-12-11';
+  static const String lastUpdatedLabel = 'December 11, 2026';
 
   static const String brandDescription =
       'HANGBUG is a programming quiz and coding practice platform where developers, students and technology enthusiasts can test their knowledge, practice programming concepts and challenge themselves through interactive learning experiences.';
@@ -73,11 +73,11 @@ class BrandKnowledgeBase {
     ),
     BrandFactItem(
       label: 'Quiz Format',
-      value: '17 published tracks · Session-based MCQs with instant explanations & saved progress',
+      value: '32 published tracks · Session-based MCQs with instant explanations & saved progress',
     ),
     BrandFactItem(
       label: 'Learning Resources',
-      value: 'Study guides, 23 direct-answer Q&A pages & 14+ interactive coding/typing games',
+      value: 'Study guides, 33 direct-answer Q&A pages & 20 interactive coding/typing games',
     ),
     BrandFactItem(
       label: 'Certificates',
@@ -95,70 +95,70 @@ class BrandKnowledgeBase {
       summary:
           'Variables, control flow, functions, OOP principles, algorithmic tracing, and debugging logic.',
       availabilityNote:
-          'Active across interactive coding games and multi-language quizzes.',
+          'Active Programming Fundamentals quiz track, interactive coding games, and interview Q&A guides.',
       inAppRoute: '/games',
-      webPath: '/blog',
+      webPath: '/technologies/programming-fundamentals',
     ),
     TopicResourceItem(
       title: 'HTML & CSS',
       summary:
-          'Semantic HTML5 structure, forms, accessibility, selectors, Flexbox, and CSS Grid layouts.',
+          'Semantic HTML5 structure, forms, accessibility, selectors, Flexbox, CSS Grid, Tailwind CSS, and Bootstrap.',
       availabilityNote:
-          'Active HTML quiz track plus beginner HTML & CSS tutorials.',
+          'Active HTML, CSS, Tailwind CSS & Bootstrap quiz tracks plus tutorials and Q&A guides.',
       inAppRoute: '/explore',
-      webPath: '/blog/html-tutorial-for-beginners',
+      webPath: '/technologies/css',
     ),
     TopicResourceItem(
       title: 'JavaScript & Web Development',
       summary:
-          'ES6+ syntax, closures, Promises, async/await, DOM scripting, React.js, Material UI, and Node.js.',
+          'ES6+ syntax, TypeScript, React.js, Next.js, Angular, Vue.js, Material UI, Node.js/Express, and technical SEO.',
       availabilityNote:
-          'Active JavaScript, React.js, Material UI, and Node.js quiz tracks plus tutorials.',
+          'Active JS, TypeScript, React, Next.js, Angular, Vue.js, Material UI, Node.js & SEO quiz tracks.',
       inAppRoute: '/explore',
       webPath: '/blog/javascript-fundamentals-beginners-guide',
     ),
     TopicResourceItem(
-      title: 'PHP & Laravel',
+      title: 'PHP, Laravel & Backend',
       summary:
-          'Server-side PHP fundamentals, form validation, Laravel routing, Blade templates, and Eloquent MVC.',
+          'Server-side PHP 8, Laravel MVC and Eloquent ORM, Python, Django, and WordPress fundamentals.',
       availabilityNote:
-          'Active PHP & combined Laravel quiz tracks plus PHP and Laravel guides.',
+          'Active PHP, Laravel, Python, Django & WordPress quiz tracks plus tutorials and Q&A.',
       inAppRoute: '/explore',
       webPath: '/blog/laravel-basics-mvc-architecture',
     ),
     TopicResourceItem(
-      title: 'MySQL & Databases',
+      title: 'SQL, MySQL & Databases',
       summary:
-          'Relational schema design, JOINs, SQL Server T-SQL, and MongoDB document queries.',
+          'ANSI SQL, MySQL JOINs, SQL Server T-SQL, and MongoDB document queries & aggregation pipelines.',
       availabilityNote:
-          'Active SQL Server, MongoDB, and MySQL quiz coverage plus SQL Challenge game.',
+          'Active SQL, MySQL, SQL Server & MongoDB quiz tracks plus SQL Challenge game.',
       inAppRoute: '/explore',
       webPath: '/games/sql-challenge',
     ),
     TopicResourceItem(
       title: 'Flutter & Dart',
       summary:
-          'Dart language syntax, null safety, widget trees, state management, and cross-platform Android UI.',
+          'Dart language syntax, sound null safety, widget trees, state management, and cross-platform Android UI.',
       availabilityNote:
-          'Active Dart quiz track (400 questions) plus Flutter & Dart developer guide.',
+          'Active Flutter & Dart quiz tracks plus Flutter & Dart developer guides and Q&A.',
       inAppRoute: '/explore',
-      webPath: '/blog/flutter-dart-mobile-app-development',
+      webPath: '/technologies/flutter',
     ),
     TopicResourceItem(
       title: 'C# & Coding Challenges',
       summary:
-          'C# OOP, .NET generic collections, LINQ expressions, exception handling, and interactive debugging.',
+          'C# OOP, .NET generic collections, LINQ expressions, exception handling, and developer typing speed drills.',
       availabilityNote:
-          'Active across C# interactive challenge modules and 14 core coding & typing games.',
+          'Active across 6 C# interactive challenge modules and 14 core coding & typing games.',
       inAppRoute: '/games',
       webPath: '/games',
     ),
     TopicResourceItem(
       title: 'Cloud, DevOps & Data Analytics',
       summary:
-          'Microsoft Azure, Agile & DevOps workflows, Technical SEO, Microsoft Excel, and Power BI.',
+          'Microsoft Azure, Docker containers, Git & GitHub workflows, Agile & DevOps, Excel, and Power BI.',
       availabilityNote:
-          'Active quiz tracks with published sessions for Azure, Agile & DevOps, SEO, Excel, and Power BI.',
+          'Active quiz tracks for Azure, Docker, Git, GitHub, Agile & DevOps, Excel, and Power BI.',
       inAppRoute: '/explore',
       webPath: '/technologies',
     ),

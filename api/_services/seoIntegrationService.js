@@ -4533,6 +4533,189 @@ async function clearGscBacklinks(domain = DEFAULT_DOMAIN) {
     return { cleared: true };
 }
 
+const CURATED_PUBLISHING_OPPORTUNITIES = [
+    {
+        id: 'dev.to',
+        name: 'DEV Community',
+        kind: 'article',
+        costStatus: 'free_basic',
+        postingUrl: 'https://dev.to/new',
+        targetPath: '/technologies/javascript',
+        suggestedTitle: 'JavaScript Closures, Promises & Event Loop Practice: An Interactive Quiz Breakdown',
+        linkGuidance: 'Include contextual documentation or tutorial links; set canonical URL if syndicating an existing Hangbug guide.',
+        eligibility: 'Original developer walkthroughs with reproducible code examples; follow current AI disclosure rules.'
+    },
+    {
+        id: 'hashnode.com',
+        name: 'Hashnode',
+        kind: 'article',
+        costStatus: 'free_basic',
+        postingUrl: 'https://hashnode.com/onboard',
+        targetPath: '/technologies/python',
+        suggestedTitle: 'Lists vs. Tuples & Python Data Structures: Practice Questions Explained',
+        linkGuidance: 'Link directly to the relevant Hangbug quiz track or Q&A guide where it supports the reader.',
+        eligibility: 'Free developer blog on a Hashnode subdomain; focus on genuine engineering examples.'
+    },
+    {
+        id: 'github.com',
+        name: 'GitHub',
+        kind: 'code_resource',
+        costStatus: 'free_basic',
+        postingUrl: 'https://github.com/',
+        targetPath: '/questions',
+        suggestedTitle: 'Open Developer Study Notes & Sample Challenges Linking to Hangbug Q&A Guides',
+        linkGuidance: 'Publish useful open-source code snippets or README study checklists; avoid promotional link spam.',
+        eligibility: 'Free public repository; keep code examples runnable and accurately attributed.'
+    },
+    {
+        id: 'hackernoon.com',
+        name: 'HackerNoon',
+        kind: 'editorial_article',
+        costStatus: 'conditional_free',
+        postingUrl: 'https://hackernoon.com/',
+        targetPath: '/technologies/react',
+        suggestedTitle: 'React Props vs. State and Hook Rendering Pitfalls: What Developers Should Test',
+        linkGuidance: 'Include supporting technical references; final editorial review decides publication and link handling.',
+        eligibility: 'Individual writer submissions are free; disclose affiliation with Hangbug transparently.'
+    },
+    {
+        id: 'news.ycombinator.com',
+        name: 'Hacker News',
+        kind: 'community',
+        costStatus: 'free_basic',
+        postingUrl: 'https://news.ycombinator.com/submit',
+        targetPath: '/games/code-puzzle',
+        suggestedTitle: 'Show HN: Interactive Browser Coding Puzzles & Instant-Feedback Tech Quizzes',
+        linkGuidance: 'Submit a single direct URL to a high-utility interactive tool or deep technical post; adhere strictly to HN rules.',
+        eligibility: 'Free community submission; zero marketing hype, invite candid technical feedback.'
+    },
+    {
+        id: 'medium.com',
+        name: 'Medium',
+        kind: 'article',
+        costStatus: 'free_basic',
+        postingUrl: 'https://medium.com/',
+        targetPath: '/games/sql-challenge',
+        suggestedTitle: 'Practicing SQL JOINs and Subqueries Without Local Database Setup',
+        linkGuidance: 'Place contextual reference links naturally in the guide; follow Medium distribution standards.',
+        eligibility: 'Free author account; human-reviewed original insight performs best for curation.'
+    },
+    {
+        id: 'substack.com',
+        name: 'Substack',
+        kind: 'newsletter',
+        costStatus: 'free_basic',
+        postingUrl: 'https://substack.com/signup',
+        targetPath: '/technologies/sql',
+        suggestedTitle: 'Weekly Developer Drill: 5 Real SQL & Backend Debugging Scenarios',
+        linkGuidance: 'Keep web editions publicly accessible and link to supporting Hangbug practice tracks.',
+        eligibility: 'Free public publication; email only opted-in subscribers.'
+    },
+    {
+        id: 'linkedin.com',
+        name: 'LinkedIn Articles',
+        kind: 'article',
+        costStatus: 'free_basic',
+        postingUrl: 'https://www.linkedin.com/article/new/',
+        targetPath: '/technologies',
+        suggestedTitle: 'How Structured Skill Assessments & Score-Based Certificates Help Junior Developers Prepare',
+        linkGuidance: 'Share practical career/interview preparation guidance with a natural reference to Hangbug tracks.',
+        eligibility: 'Free personal or official company page article; disclose Hangbug ownership.'
+    },
+    {
+        id: 'reddit.com',
+        name: 'Reddit',
+        kind: 'community',
+        costStatus: 'free_basic',
+        postingUrl: 'https://www.reddit.com/',
+        targetPath: '/questions/best-ways-to-prepare-for-programming-interviews',
+        suggestedTitle: 'Practical Answer-First Study Guide for Junior Web & SQL Technical Interviews',
+        linkGuidance: 'Respect subreddit self-promotion limits; prioritize complete in-post answers before linking.',
+        eligibility: 'Free community participation; check each subreddit posting policy before sharing links.'
+    },
+    {
+        id: 'quora.com',
+        name: 'Quora',
+        kind: 'answer',
+        costStatus: 'free_basic',
+        postingUrl: 'https://www.quora.com/',
+        targetPath: '/questions/where-can-i-practice-programming-quizzes-online',
+        suggestedTitle: 'Direct Answers on Practicing HTML, JavaScript, Python & SQL Quizzes Online',
+        linkGuidance: 'Deliver a self-contained technical answer first; reference a specific Hangbug Q&A page only when directly helpful.',
+        eligibility: 'Free account; avoid repetitive link drops across unrelated questions.'
+    },
+    {
+        id: 'teletype.in',
+        name: 'Teletype',
+        kind: 'article',
+        costStatus: 'free_recheck',
+        postingUrl: 'https://teletype.in/',
+        targetPath: '/blog/flutter-dart-mobile-app-development',
+        suggestedTitle: 'Flutter & Dart Cross-Platform Architecture Notes: Stateless vs. Stateful Widgets',
+        linkGuidance: 'Use clean technical formatting and link back to the full Hangbug Flutter & Dart guide.',
+        eligibility: 'Confirm current free publishing terms and public indexing status before scheduling.'
+    },
+    {
+        id: 'wordpress.com',
+        name: 'WordPress.com',
+        kind: 'owned_blog',
+        costStatus: 'free_basic',
+        postingUrl: 'https://wordpress.com/',
+        targetPath: '/technologies/wordpress',
+        suggestedTitle: 'Hangbug Engineering & Curriculum Notes (Companion Resource Hub)',
+        linkGuidance: 'Author-controlled companion blog; counts as an owned property rather than independent third-party editorial proof.',
+        eligibility: 'Free subdomain plan; choose one owned companion blog rather than duplicating across multiple networks.'
+    },
+    {
+        id: 'blogger.com',
+        name: 'Blogger',
+        kind: 'owned_blog',
+        costStatus: 'free_basic',
+        postingUrl: 'https://www.blogger.com/about/',
+        targetPath: '/technologies/html',
+        suggestedTitle: 'HTML5 Semantic Landmarks & Accessibility Checklist for Coding Learners',
+        linkGuidance: 'Author-controlled property; pair with canonical notes and genuine original code examples.',
+        eligibility: 'Free Google-hosted blog; treat as a supporting owned channel, not independent editorial authority.'
+    },
+    {
+        id: 'flipboard.com',
+        name: 'Flipboard',
+        kind: 'curation',
+        costStatus: 'free_basic',
+        postingUrl: 'https://flipboard.com/',
+        targetPath: '/blog',
+        suggestedTitle: 'Curated Web, Backend & Mobile Coding Tutorials Magazine',
+        linkGuidance: 'Organize published Hangbug tutorials alongside authoritative official docs (MDN, React, Flutter).',
+        eligibility: 'Free magazine curation; mix original Hangbug URLs with reputable primary documentation.'
+    },
+    {
+        id: 'joinentre.com',
+        name: 'Entre',
+        kind: 'community',
+        costStatus: 'free_recheck',
+        postingUrl: 'https://joinentre.com/',
+        targetPath: '/about',
+        suggestedTitle: 'Building a Cross-Platform Web + Android Coding Practice Platform for Developers',
+        linkGuidance: 'Share builder/product updates and link to Hangbug platform overview where relevant.',
+        eligibility: 'Check current account posting access and community rules before submitting.'
+    }
+];
+
+function buildCuratedPublishingOpportunities(cleanDomain = DEFAULT_DOMAIN) {
+    const baseUrl = buildSiteUrl(cleanDomain);
+    return {
+        totalCount: CURATED_PUBLISHING_OPPORTUNITIES.length,
+        status: 'planned_opportunities',
+        reviewedAt: '2026-09-14',
+        source: 'BeyondSEO Curated Developer Publishing Catalog',
+        disclosure: 'Curated developer & technology publishing destinations tailored to Hangbug tracks. Proposed placements are planned editorial opportunities—not acquired backlinks or guaranteed search rankings.',
+        items: CURATED_PUBLISHING_OPPORTUNITIES.map((item) => ({
+            ...item,
+            targetUrl: `${baseUrl}${item.targetPath}`
+        }))
+    };
+}
+
 async function getBacklinksData(config) {
     const cleanDomain = normalizeDomain(config?.domain || DEFAULT_DOMAIN);
     const [oprData, importedSnap] = await Promise.all([
@@ -4650,7 +4833,8 @@ async function getBacklinksData(config) {
         referringDomainsList: gscImport?.externalLinkingDomains || [],
         targetPagesList: gscImport?.targetPages || [],
         linkingPagesList: gscImport?.linkingPages || [],
-        topAnchors: gscImport?.topAnchors || []
+        topAnchors: gscImport?.topAnchors || [],
+        publishingOpportunities: buildCuratedPublishingOpportunities(cleanDomain)
     };
 }
 
@@ -5052,6 +5236,7 @@ module.exports = {
     fetchGa4Performance,
     runPageSpeedInsights,
     getBacklinksData,
+    buildCuratedPublishingOpportunities,
     importGscBacklinks,
     clearGscBacklinks,
     getAiVisibilityData,

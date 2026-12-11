@@ -133,7 +133,7 @@ class _QuestionsHubScreenState extends ConsumerState<QuestionsHubScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Concise direct answers, comparison tables, and code snippets across HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and interview prep.',
+                        'Concise direct answers, comparison tables, and code snippets across HTML, CSS, JavaScript, React, PHP, Laravel, MySQL, MongoDB, Python, Flutter & Dart, Node.js, C#, and interview prep.',
                         style: AppTextStyles.bodySmall.copyWith(
                           color: context.textSecondaryColor,
                           height: 1.45,
