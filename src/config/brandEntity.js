@@ -6,7 +6,7 @@
 
 export const BRAND_KNOWLEDGE = {
     schemaVersion: '1.1.0',
-    lastUpdated: '2026-12-04',
+    lastUpdated: '2026-12-11',
     brandName: 'Hangbug',
     canonicalBrand: 'HANGBUG',
     alternateNames: ['HANGBUG', 'HangBug'],
@@ -66,7 +66,7 @@ export const BRAND_KNOWLEDGE = {
     ],
     quizFunctionality: {
         format: 'Sequential session-based multiple-choice (MCQ) assessments with immediate answer verification and explanations',
-        activePublishedTracksCount: 17,
+        activePublishedTracksCount: 32,
         defaultPassingScorePercent: 70,
         saveAndResume: true,
         retakesAllowed: true,
@@ -87,17 +87,19 @@ export const BRAND_KNOWLEDGE = {
             name: 'Frontend & Web Development',
             activeQuizTracks: [
                 { name: 'HTML', slug: 'html', url: 'https://www.hangbug.com/technologies/html' },
+                { name: 'CSS', slug: 'css', url: 'https://www.hangbug.com/technologies/css' },
                 { name: 'JavaScript', slug: 'javascript', url: 'https://www.hangbug.com/technologies/javascript' },
+                { name: 'TypeScript', slug: 'typescript', url: 'https://www.hangbug.com/technologies/typescript' },
                 { name: 'React.js', slug: 'react', url: 'https://www.hangbug.com/technologies/react' },
+                { name: 'Next.js', slug: 'nextjs', url: 'https://www.hangbug.com/technologies/nextjs' },
+                { name: 'Angular', slug: 'angular', url: 'https://www.hangbug.com/technologies/angular' },
+                { name: 'Vue.js', slug: 'vue', url: 'https://www.hangbug.com/technologies/vue' },
+                { name: 'Tailwind CSS', slug: 'tailwindcss', url: 'https://www.hangbug.com/technologies/tailwindcss' },
+                { name: 'Bootstrap', slug: 'bootstrap', url: 'https://www.hangbug.com/technologies/bootstrap' },
                 { name: 'Material UI', slug: 'material-ui', url: 'https://www.hangbug.com/technologies/material-ui' },
                 { name: 'SEO', slug: 'seo', url: 'https://www.hangbug.com/technologies/seo' }
             ],
-            tutorialsAndGamesOnly: [
-                {
-                    name: 'CSS',
-                    note: 'Supported via published CSS Basics tutorial, Programming Q&A guides, and interactive CSS coding games; standalone CSS MCQ track not yet published'
-                }
-            ]
+            tutorialsAndGamesOnly: []
         },
         {
             name: 'Backend & Server-Side Development',
@@ -105,7 +107,10 @@ export const BRAND_KNOWLEDGE = {
                 { name: 'PHP', slug: 'php', url: 'https://www.hangbug.com/technologies/php' },
                 { name: 'Laravel (Combined Full-Stack Track)', slug: 'laravel', url: 'https://www.hangbug.com/technologies/laravel' },
                 { name: 'Node.js & Express.js', slug: 'nodejs', url: 'https://www.hangbug.com/technologies/nodejs' },
-                { name: 'Python', slug: 'python', url: 'https://www.hangbug.com/technologies/python' }
+                { name: 'Python', slug: 'python', url: 'https://www.hangbug.com/technologies/python' },
+                { name: 'Django', slug: 'django', url: 'https://www.hangbug.com/technologies/django' },
+                { name: 'WordPress', slug: 'wordpress', url: 'https://www.hangbug.com/technologies/wordpress' },
+                { name: 'Programming Fundamentals', slug: 'programming-fundamentals', url: 'https://www.hangbug.com/technologies/programming-fundamentals' }
             ],
             tutorialsAndGamesOnly: [
                 {
@@ -117,6 +122,7 @@ export const BRAND_KNOWLEDGE = {
         {
             name: 'Databases & Data Analytics',
             activeQuizTracks: [
+                { name: 'SQL', slug: 'sql', url: 'https://www.hangbug.com/technologies/sql' },
                 { name: 'SQL Server', slug: 'sql-server', url: 'https://www.hangbug.com/technologies/sql-server' },
                 { name: 'MongoDB', slug: 'mongodb', url: 'https://www.hangbug.com/technologies/mongodb' },
                 { name: 'MySQL (Combined Web Track)', slug: 'mysql', url: 'https://www.hangbug.com/technologies/mysql' },
@@ -128,32 +134,32 @@ export const BRAND_KNOWLEDGE = {
         {
             name: 'Mobile Development',
             activeQuizTracks: [
+                { name: 'Flutter', slug: 'flutter', url: 'https://www.hangbug.com/technologies/flutter' },
                 { name: 'Dart', slug: 'dart', url: 'https://www.hangbug.com/technologies/dart' }
             ],
-            tutorialsAndGamesOnly: [
-                {
-                    name: 'Flutter',
-                    note: 'Supported via published Flutter & Dart guide and interactive Flutter coding games; standalone Flutter MCQ track not yet published'
-                }
-            ]
+            tutorialsAndGamesOnly: []
         },
         {
             name: 'Cloud, Agile & DevOps',
             activeQuizTracks: [
                 { name: 'Agile & DevOps', slug: 'agile-devops', url: 'https://www.hangbug.com/technologies/agile-devops' },
-                { name: 'Microsoft Azure', slug: 'azure', url: 'https://www.hangbug.com/technologies/azure' }
+                { name: 'Microsoft Azure', slug: 'azure', url: 'https://www.hangbug.com/technologies/azure' },
+                { name: 'Docker', slug: 'docker', url: 'https://www.hangbug.com/technologies/docker' },
+                { name: 'Git', slug: 'git', url: 'https://www.hangbug.com/technologies/git' },
+                { name: 'GitHub', slug: 'github', url: 'https://www.hangbug.com/technologies/github' }
             ],
             tutorialsAndGamesOnly: []
         }
     ],
     supportedProgrammingLanguages: [
         { name: 'HTML', modes: ['Quizzes', 'Tutorials', 'Q&A Guides', 'Coding Games'] },
-        { name: 'CSS', modes: ['Tutorials', 'Q&A Guides', 'Coding Games'] },
+        { name: 'CSS', modes: ['Quizzes', 'Tutorials', 'Q&A Guides', 'Coding Games'] },
         { name: 'JavaScript', modes: ['Quizzes', 'Tutorials', 'Q&A Guides', 'Coding Games'] },
+        { name: 'TypeScript', modes: ['Quizzes', 'Coding Games'] },
         { name: 'PHP', modes: ['Quizzes', 'Tutorials', 'Q&A Guides', 'Coding Games'] },
-        { name: 'SQL (MySQL & SQL Server)', modes: ['Quizzes', 'Q&A Guides', 'SQL Challenge Game'] },
-        { name: 'Dart', modes: ['Quizzes', 'Tutorials', 'Coding Games'] },
-        { name: 'Python', modes: ['Quizzes', 'Coding Games'] },
+        { name: 'SQL (SQL, MySQL & SQL Server)', modes: ['Quizzes', 'Q&A Guides', 'SQL Challenge Game'] },
+        { name: 'Flutter & Dart', modes: ['Quizzes', 'Tutorials', 'Q&A Guides', 'Coding Games'] },
+        { name: 'Python', modes: ['Quizzes', 'Q&A Guides', 'Coding Games'] },
         { name: 'C#', modes: ['Interactive Coding Challenges', 'Q&A Guides'] }
     ],
     codingGames: {
@@ -188,7 +194,7 @@ export const BRAND_KNOWLEDGE = {
     publicResources: {
         publishedBlogTutorialsCount: 13,
         citationGuidesCount: 7,
-        directAnswerGuidesCount: 23,
+        directAnswerGuidesCount: 33,
         endpoints: {
             technologies: 'https://www.hangbug.com/technologies',
             games: 'https://www.hangbug.com/games',
@@ -457,7 +463,7 @@ export const BRAND_KNOWLEDGE = {
 
 export const OFFICIAL_BRAND_DESCRIPTION = BRAND_KNOWLEDGE.brandDescription;
 export const OFFICIAL_META_DESCRIPTION = BRAND_KNOWLEDGE.metaDescription;
-export const LAST_UPDATED_DISPLAY = 'December 4, 2026';
+export const LAST_UPDATED_DISPLAY = 'December 11, 2026';
 
 export const ANDROID_PLATFORM =
     BRAND_KNOWLEDGE.platforms.find(p => p.id === 'android') || {

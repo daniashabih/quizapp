@@ -26,7 +26,7 @@ const ABOUT_FAQS = [
     },
     {
         question: 'What programming technologies can learners practice on Hangbug?',
-        answer: 'Hangbug provides active quiz tracks, topic-based tutorials, and interactive coding games across web development (HTML, CSS, JavaScript, React, Material UI, Node.js & Express), backend & databases (PHP, Laravel, Python, MySQL, SQL Server, MongoDB), mobile (Flutter & Dart), cloud & DevOps (Azure, Agile & DevOps), analytics (Excel, Power BI, SEO), and C# coding challenges.'
+        answer: 'Hangbug provides 32 active quiz tracks, topic-based tutorials, 33 direct-answer Q&A guides, and 20 interactive coding and typing games across frontend (HTML, CSS, JavaScript, TypeScript, React, Next.js, Angular, Vue.js, Tailwind CSS, Bootstrap, Material UI), backend & databases (PHP, Laravel, Python, Django, WordPress, Node.js & Express, SQL, MySQL, SQL Server, MongoDB), mobile (Flutter & Dart), cloud & DevOps (Azure, Docker, Git, GitHub, Agile & DevOps), analytics (Excel, Power BI, SEO), Programming Fundamentals, and C# coding challenges.'
     },
     {
         question: 'How do Hangbug score-based certificates work?',
@@ -42,8 +42,8 @@ const ANDROID_PLATFORM = Array.isArray(BRAND_KNOWLEDGE.platforms)
     ? BRAND_KNOWLEDGE.platforms.find(p => p.packageId === 'com.hangbug.app')
     : BRAND_KNOWLEDGE.platforms?.android;
 const ANDROID_APP_VERSION = ANDROID_PLATFORM?.version || '1.3.3';
-const LAST_UPDATED_ISO = BRAND_KNOWLEDGE.lastUpdated || '2026-12-04';
-const LAST_UPDATED_LABEL = 'December 4, 2026';
+const LAST_UPDATED_ISO = BRAND_KNOWLEDGE.lastUpdated || '2026-12-11';
+const LAST_UPDATED_LABEL = 'December 11, 2026';
 
 export default function AboutUs() {
     usePageSeo({

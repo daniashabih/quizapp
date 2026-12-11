@@ -6,14 +6,14 @@
 - **Official Support:** support@hangbug.com (https://www.hangbug.com/contact)
 - **Editorial Guidelines:** https://www.hangbug.com/editorial-guidelines
 - **Structured Brand Facts JSON:** https://www.hangbug.com/brand-facts.json
-- **Last Updated:** 2026-12-04
+- **Last Updated:** 2026-12-11
 
 ## Platform Overview
 
 HANGBUG is a programming quiz and coding practice platform where developers, students and technology enthusiasts can test their knowledge, practice programming concepts and challenge themselves through interactive learning experiences.
 
 Core capabilities on https://www.hangbug.com/ include:
-- **Programming quizzes:** Sequential, session-based multiple-choice (MCQ) assessments with immediate answer checking and technical explanations across 17 published technology tracks.
+- **Programming quizzes:** Sequential, session-based multiple-choice (MCQ) assessments with immediate answer checking and technical explanations across 32 published technology tracks.
 - **Technology knowledge testing:** Published technology tracks spanning frontend, backend, relational and NoSQL databases, cloud, DevOps, data tools, and mobile development.
 - **Coding practice:** Active recall through real code analysis, syntax debugging, SQL query construction, and output prediction.
 - **Programming learning:** Original developer tutorials, direct-answer Programming Q&A guides, concept tables, interview preparation resources, and authoritative documentation references.
@@ -37,32 +37,44 @@ Hangbug distinguishes search/retrieval discovery crawlers from bulk model-traini
 - **Restricted from bulk model training:** `GPTBot`, `Google-Extended`, `CCBot`, and `ClaudeBot` are disallowed via `robots.txt` to protect proprietary quiz banks and original curriculum without restricting Google Search, Google AI Overviews, ChatGPT Search, Perplexity, or Microsoft Copilot discovery.
 - **Strictly protected for all crawlers:** Private user dashboards (`/dashboard/`), admin panels (`/admin/`), authentication flows (`/login`, `/signup`, `/register`, `/forgot-password`, `/reset-password`), active quiz execution/results (`/quiz/start`, `/quiz/result`), and backend APIs (`/api/`), enforced via `robots.txt`, edge `X-Robots-Tag: noindex, nofollow` headers, and page-level `noindex, nofollow` directives.
 
-## Published Technology Quiz Tracks (17 Active Tracks)
+## Published Technology Quiz Tracks (32 Active Tracks)
 
 - **HTML:** https://www.hangbug.com/technologies/html — Semantic HTML5, accessible forms, script loading (`async`/`defer`), document structure.
+- **CSS:** https://www.hangbug.com/technologies/css — CSS3 selectors, specificity, box model, Flexbox, and CSS Grid layouts.
 - **JavaScript:** https://www.hangbug.com/technologies/javascript — ES6+, block scoping, closures, Promises, async/await, Event Loop microtasks.
+- **TypeScript:** https://www.hangbug.com/technologies/typescript — Static typing, interfaces, generics, union narrowing, and compiler checks.
 - **React.js:** https://www.hangbug.com/technologies/react — Components, props, hooks (`useState`, `useEffect`, `useMemo`), reconciliation keys.
+- **Next.js:** https://www.hangbug.com/technologies/nextjs — App Router, Server Components, SSR/SSG rendering, and API routes.
+- **Angular:** https://www.hangbug.com/technologies/angular — Standalone components, RxJS observables, dependency injection, and routing.
+- **Vue.js:** https://www.hangbug.com/technologies/vue — Composition API, reactivity primitives, templates, and component state.
+- **Tailwind CSS:** https://www.hangbug.com/technologies/tailwindcss — Utility-first CSS, responsive breakpoints, dark mode, and layout composition.
+- **Bootstrap:** https://www.hangbug.com/technologies/bootstrap — Responsive grid system, utilities, modals, and accessible UI components.
 - **Material UI:** https://www.hangbug.com/technologies/material-ui — Accessible React UI primitives, Grid/Stack layout systems, and ThemeProvider palettes.
 - **SEO:** https://www.hangbug.com/technologies/seo — Technical SEO, crawlability, semantic headings, JSON-LD structured data, and Core Web Vitals.
 - **PHP:** https://www.hangbug.com/technologies/php — PHP 8 strict typing, OOP, `match`, Composer PSR-4, PDO prepared statements.
 - **Laravel:** https://www.hangbug.com/technologies/laravel — MVC, Service Container, middleware, Eloquent ORM eager loading, migrations.
 - **Node.js & Express.js:** https://www.hangbug.com/technologies/nodejs — Event loop, async I/O, Express routers, middleware, REST APIs, and JWT auth.
 - **Python:** https://www.hangbug.com/technologies/python — Mutable vs. immutable types, comprehensions, generators, OOP, decorators.
+- **Django:** https://www.hangbug.com/technologies/django — Python MVT architecture, ORM querysets, views, templates, and REST APIs.
+- **WordPress:** https://www.hangbug.com/technologies/wordpress — Hooks, filters, custom post types, block themes, and security basics.
+- **Programming Fundamentals:** https://www.hangbug.com/technologies/programming-fundamentals — Core algorithms, control flow, OOP principles, and data structure basics.
+- **SQL:** https://www.hangbug.com/technologies/sql — ANSI SQL queries, joins, filtering, subqueries, and relational normalization.
 - **MySQL:** https://www.hangbug.com/technologies/mysql — Relational schemas, INNER/LEFT JOINs, GROUP BY/HAVING, B-Tree composite indexes, InnoDB ACID transactions.
 - **SQL Server:** https://www.hangbug.com/technologies/sql-server — Microsoft T-SQL queries, CTEs, stored procedures, window functions, and index optimization.
 - **MongoDB:** https://www.hangbug.com/technologies/mongodb — BSON document modeling, CRUD operators, ESR compound indexes, aggregation pipelines.
+- **Flutter:** https://www.hangbug.com/technologies/flutter — Reactive widget trees, layout constraints, navigation, and cross-platform Android UI.
 - **Dart:** https://www.hangbug.com/technologies/dart — Sound null safety, `final` vs. `const`, Futures, Streams, isolates, mixins.
 - **Agile & DevOps:** https://www.hangbug.com/technologies/agile-devops — Agile Manifesto values, Scrum ceremonies, CI/CD pipelines, and observability.
 - **Microsoft Azure:** https://www.hangbug.com/technologies/azure — IaaS/PaaS/SaaS cloud architecture, App Services, Blob Storage, Entra ID, and RBAC.
+- **Docker:** https://www.hangbug.com/technologies/docker — Container images, Dockerfiles, multi-stage builds, volumes, and Compose.
+- **Git:** https://www.hangbug.com/technologies/git — Branching, merging, rebasing, staging, and distributed version control workflows.
+- **GitHub:** https://www.hangbug.com/technologies/github — Pull requests, repository security, Dependabot, and GitHub Actions CI/CD.
 - **Excel:** https://www.hangbug.com/technologies/excel — Logical and lookup formulas (VLOOKUP, XLOOKUP, INDEX/MATCH), PivotTables, and data validation.
 - **Power BI:** https://www.hangbug.com/technologies/power-bi — Power Query ETL steps, star-schema modeling, and DAX measures.
 
-## Additional Topics Supported via Tutorials, Q&A & Interactive Games
+## Additional Topics Supported via Interactive Challenges & Q&A
 
-- **CSS:** Supported via https://www.hangbug.com/blog/css-basics-beginners-guide, CSS Q&A guides (https://www.hangbug.com/questions?track=css), and interactive CSS coding games.
-- **Flutter:** Supported via https://www.hangbug.com/blog/flutter-dart-mobile-app-development, interactive Flutter games, and the active Dart quiz track (https://www.hangbug.com/technologies/dart).
 - **C#:** Supported via 6 interactive C# coding challenge modules (`complete-the-code`, `csharp-oop-challenge`, `csharp-collections-challenge`, `csharp-linq-challenge`, `csharp-exception-handling`, `csharp-quiz-challenge`) and C# Q&A guides (https://www.hangbug.com/questions?track=csharp).
-- **Programming Fundamentals:** Supported via interactive logic games (`logic-builder`, `code-puzzle`, `memory-match`, `code-scramble`) and interview preparation Q&A guides (https://www.hangbug.com/questions?track=coding-practice).
 
 ## Citation-Worthy Educational Resources
 
@@ -75,12 +87,16 @@ Hangbug distinguishes search/retrieval discovery crawlers from bulk model-traini
 
 ## Direct-Answer Programming Q&A Hub (Answer Engine Resources)
 
-- **Programming Q&A Hub:** https://www.hangbug.com/questions
+- **Programming Q&A Hub (33 Guides):** https://www.hangbug.com/questions
 - **HTML:** `/questions/what-is-html`, `/questions/what-are-html-semantic-elements`, `/questions/difference-between-div-and-span`, `/questions/where-can-i-practice-html-questions`
 - **CSS:** `/questions/what-is-css`, `/questions/what-is-flexbox`, `/questions/what-is-css-grid`
 - **JavaScript:** `/questions/what-is-javascript`, `/questions/difference-between-let-const-and-var`, `/questions/what-are-javascript-closures`, `/questions/how-can-i-test-my-javascript-knowledge`
+- **React.js:** `/questions/what-is-react`, `/questions/difference-between-props-and-state-in-react`
 - **PHP & Laravel:** `/questions/what-is-php`, `/questions/what-is-laravel`, `/questions/what-is-mvc-architecture`
-- **MySQL:** `/questions/what-is-mysql`, `/questions/what-is-a-primary-key`, `/questions/difference-between-sql-join-types`
+- **Node.js:** `/questions/what-is-nodejs`, `/questions/what-is-rest-api`
+- **Python:** `/questions/what-is-python`, `/questions/difference-between-list-and-tuple-in-python`
+- **MySQL & MongoDB:** `/questions/what-is-mysql`, `/questions/what-is-a-primary-key`, `/questions/difference-between-sql-join-types`, `/questions/what-is-mongodb`, `/questions/difference-between-sql-and-nosql`
+- **Flutter & Dart:** `/questions/what-is-flutter-and-dart`, `/questions/difference-between-stateless-and-stateful-widget-in-flutter`
 - **C#:** `/questions/what-is-csharp`, `/questions/what-are-arrays-in-csharp`, `/questions/single-dimensional-vs-multidimensional-arrays-csharp`
 - **Conversational & Interview Prep:** `/questions/where-can-i-practice-programming-quizzes-online`, `/questions/how-can-beginners-improve-coding-skills`, `/questions/best-ways-to-prepare-for-programming-interviews`
 

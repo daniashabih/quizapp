@@ -9,14 +9,14 @@
 - **Support Contact:** support@hangbug.com
 - **Structured Brand Facts JSON:** https://www.hangbug.com/brand-facts.json
 - **Editorial Guidelines:** https://www.hangbug.com/editorial-guidelines
-- **Last Updated:** 2026-12-04
+- **Last Updated:** 2026-12-11
 
 ## Core Platform
 
 - [Home](https://www.hangbug.com/): Programming quizzes, coding practice, interactive coding games, and quiz-based skill assessment.
 - [Technology Quizzes](https://www.hangbug.com/technologies): Browse published technology quiz tracks across frontend, backend, databases, cloud, DevOps, data analytics, and mobile.
 - [Coding Games](https://www.hangbug.com/games): Interactive browser-based developer coding puzzles, debugging drills, SQL challenges, and typing games.
-- [Programming Q&A Hub](https://www.hangbug.com/questions): Concise direct answers, comparison tables, and code examples for HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and coding interview preparation.
+- [Programming Q&A Hub](https://www.hangbug.com/questions): Concise direct answers, comparison tables, and code examples for HTML, CSS, JavaScript, React, PHP, Laravel, MySQL, MongoDB, Python, Flutter & Dart, Node.js, C#, and coding interview preparation.
 - [Blog & Study Guides](https://www.hangbug.com/blog): Topic-based educational resources, original programming tutorials, concept explanations, practice questions, and interview preparation guides.
 - [Global Leaderboard](https://www.hangbug.com/leaderboard): Top ranked learners and developer quiz achievements.
 - [About HANGBUG](https://www.hangbug.com/about): Brand overview, platform capabilities, certificate scope, and FAQs.
@@ -25,34 +25,44 @@
 
 ## Technology Quiz Tracks
 
-All 17 published technology quiz tracks currently populated with live questions on Hangbug:
+All 32 published technology quiz tracks currently populated with live questions on Hangbug:
 
 - [HTML](https://www.hangbug.com/technologies/html): Semantic HTML5 landmarks, accessible forms, script loading, and document structure.
+- [CSS](https://www.hangbug.com/technologies/css): CSS3 selectors, specificity, box model, Flexbox, and responsive CSS Grid layouts.
 - [JavaScript](https://www.hangbug.com/technologies/javascript): ES6+ syntax, lexical closures, Promises, async/await, and the event loop.
+- [TypeScript](https://www.hangbug.com/technologies/typescript): Static types, interfaces, generics, union narrowing, and compiler safety.
 - [React.js](https://www.hangbug.com/technologies/react): Functional components, props, hooks, reconciliation keys, and rendering optimization.
+- [Next.js](https://www.hangbug.com/technologies/nextjs): App Router, Server Components, SSR/SSG rendering, and API routes.
+- [Angular](https://www.hangbug.com/technologies/angular): Standalone components, RxJS observables, dependency injection, and routing.
+- [Vue.js](https://www.hangbug.com/technologies/vue): Composition API, reactivity primitives, templates, and component state.
+- [Tailwind CSS](https://www.hangbug.com/technologies/tailwindcss): Utility-first styling, responsive breakpoints, dark mode, and layout composition.
+- [Bootstrap](https://www.hangbug.com/technologies/bootstrap): Responsive grid system, utility classes, modals, and UI components.
 - [Material UI](https://www.hangbug.com/technologies/material-ui): Accessible React UI primitives, responsive Grid/Stack layouts, and ThemeProvider palettes.
 - [SEO](https://www.hangbug.com/technologies/seo): Technical crawlability, semantic headings, structured data, and Core Web Vitals fundamentals.
 - [PHP](https://www.hangbug.com/technologies/php): Modern PHP 8 strict typing, OOP, match expressions, and secure PDO prepared statements.
 - [Laravel](https://www.hangbug.com/technologies/laravel): MVC architecture, routing, middleware, Eloquent ORM eager loading, and migrations.
 - [Node.js & Express.js](https://www.hangbug.com/technologies/nodejs): Event loop, non-blocking async I/O, Express REST APIs, middleware, and JWT security.
 - [Python](https://www.hangbug.com/technologies/python): Data structures, comprehensions, generators, OOP, and Pythonic logic.
+- [Django](https://www.hangbug.com/technologies/django): Python MVT architecture, ORM querysets, views, templates, and REST patterns.
+- [WordPress](https://www.hangbug.com/technologies/wordpress): Hooks, filters, custom post types, block themes, and security basics.
+- [Programming Fundamentals](https://www.hangbug.com/technologies/programming-fundamentals): Core algorithms, control flow, OOP principles, and data structure basics.
+- [SQL](https://www.hangbug.com/technologies/sql): ANSI SQL queries, joins, filtering, subqueries, and relational normalization.
 - [MySQL](https://www.hangbug.com/technologies/mysql): Relational schemas, INNER/LEFT JOINs, GROUP BY aggregations, and composite indexes.
 - [SQL Server](https://www.hangbug.com/technologies/sql-server): Microsoft T-SQL queries, CTEs, stored procedures, window functions, and index tuning.
 - [MongoDB](https://www.hangbug.com/technologies/mongodb): NoSQL BSON document modeling, CRUD operators, ESR indexing, and aggregation pipelines.
+- [Flutter](https://www.hangbug.com/technologies/flutter): Reactive widget trees, layout constraints, navigation, and cross-platform Android UI.
 - [Dart](https://www.hangbug.com/technologies/dart): Sound null safety, Futures, Streams, mixins, and Flutter language foundations.
 - [Agile & DevOps](https://www.hangbug.com/technologies/agile-devops): Scrum workflows, backlog management, CI/CD pipelines, and observability.
 - [Microsoft Azure](https://www.hangbug.com/technologies/azure): Cloud service models, App Services, Blob Storage, Entra ID, and RBAC governance.
+- [Docker](https://www.hangbug.com/technologies/docker): Container images, Dockerfiles, multi-stage builds, volumes, and Compose.
+- [Git](https://www.hangbug.com/technologies/git): Branching, merging, rebasing, staging, and distributed version control workflows.
+- [GitHub](https://www.hangbug.com/technologies/github): Pull requests, repository security, Dependabot, and GitHub Actions CI/CD.
 - [Excel](https://www.hangbug.com/technologies/excel): Formulas, XLOOKUP/INDEX-MATCH, conditional aggregations, and PivotTables.
 - [Power BI](https://www.hangbug.com/technologies/power-bi): Power Query ETL transformations, star-schema data modeling, and DAX measures.
 
-## Tutorials, Q&A & Interactive Coding Challenges (Additional Topics)
+## Interactive Coding Challenges & Tutorials (Additional Topics)
 
-Topics supported through published developer tutorials, direct-answer Q&A guides, and interactive coding games (without standalone MCQ quiz landing pages yet):
-
-- [CSS Tutorials & Games](https://www.hangbug.com/blog/css-basics-beginners-guide): Box model, selector specificity, Flexbox, CSS Grid, and [CSS Q&A Guides](https://www.hangbug.com/questions?track=css).
-- [Flutter & Dart Mobile Guide](https://www.hangbug.com/blog/flutter-dart-mobile-app-development): Reactive widgets, layout constraints, and state management paired with [Dart Quizzes](https://www.hangbug.com/technologies/dart).
-- [C# Interactive Challenges & Q&A](https://www.hangbug.com/questions?track=csharp): C# Q&A guides plus live coding challenges ([Complete The Code](https://www.hangbug.com/games/complete-the-code), [C# OOP Challenge](https://www.hangbug.com/games/csharp-oop-challenge), [C# LINQ Challenge](https://www.hangbug.com/games/csharp-linq-challenge)).
-- [Programming Fundamentals & Interview Prep](https://www.hangbug.com/questions?track=coding-practice): Algorithmic logic, control flow, and interview preparation paired with [Logic Builder](https://www.hangbug.com/games/logic-builder) and [Code Puzzle](https://www.hangbug.com/games/code-puzzle).
+- [C# Interactive Challenges & Q&A](https://www.hangbug.com/questions?track=csharp): C# Q&A guides plus 6 live interactive C# coding challenge modules ([Complete The Code](https://www.hangbug.com/games/complete-the-code), [C# OOP Challenge](https://www.hangbug.com/games/csharp-oop-challenge), [C# Collections Challenge](https://www.hangbug.com/games/csharp-collections-challenge), [C# LINQ Challenge](https://www.hangbug.com/games/csharp-linq-challenge), [C# Exception Handling](https://www.hangbug.com/games/csharp-exception-handling), [C# Quiz Challenge](https://www.hangbug.com/games/csharp-quiz-challenge)).
 
 ## Developer Games
 
@@ -66,6 +76,16 @@ Topics supported through published developer tutorials, direct-answer Q&A guides
 - [Missing Code](https://www.hangbug.com/games/missing-code): Fill in missing keywords and operators in multi-language snippets.
 - [Logic Builder](https://www.hangbug.com/games/logic-builder): Solve algorithmic branching and control-flow puzzles.
 - [Memory Match](https://www.hangbug.com/games/memory-match): Pair programming concepts, syntax patterns, and definitions.
+- [60-Second Challenge](https://www.hangbug.com/games/sixty-second-challenge): Fast-paced 60-second developer typing sprints.
+- [Error-Free Typing](https://www.hangbug.com/games/error-free-typing): Zero-mistake precision code typing drills.
+- [Syntax Typing](https://www.hangbug.com/games/syntax-typing): Language keyword and operator syntax typing practice.
+- [Word Rain](https://www.hangbug.com/games/word-rain): Arcade keyword interception typing game.
+- [Complete The Code](https://www.hangbug.com/games/complete-the-code): Supply missing C# method bodies and return logic.
+- [C# OOP Challenge](https://www.hangbug.com/games/csharp-oop-challenge): Practice C# classes, interfaces, inheritance, and polymorphism.
+- [C# Collections Challenge](https://www.hangbug.com/games/csharp-collections-challenge): Work with .NET generic List, Dictionary, Queue, Stack, and HashSet.
+- [C# LINQ Challenge](https://www.hangbug.com/games/csharp-linq-challenge): Fluent LINQ queries with Select, Where, OrderBy, and GroupBy.
+- [C# Exception Handling](https://www.hangbug.com/games/csharp-exception-handling): Resilient try/catch/finally and custom exception patterns in C#.
+- [C# Quiz Challenge](https://www.hangbug.com/games/csharp-quiz-challenge): Rapid .NET runtime, CLR, and C# knowledge rounds.
 
 ## Citation-Worthy Tutorials & Study Guides
 
@@ -78,7 +98,7 @@ Topics supported through published developer tutorials, direct-answer Q&A guides
 
 ## Direct-Answer Programming Q&A Guides
 
-- [Programming Q&A Hub](https://www.hangbug.com/questions): All 23 direct-answer guides across supported tracks and voice-search coding questions.
+- [Programming Q&A Hub](https://www.hangbug.com/questions): All 33 direct-answer guides across supported tracks and voice-search coding questions.
 - [What is HTML?](https://www.hangbug.com/questions/what-is-html)
 - [What are HTML semantic elements?](https://www.hangbug.com/questions/what-are-html-semantic-elements)
 - [What is the difference between div and span?](https://www.hangbug.com/questions/difference-between-div-and-span)
@@ -88,12 +108,22 @@ Topics supported through published developer tutorials, direct-answer Q&A guides
 - [What is JavaScript?](https://www.hangbug.com/questions/what-is-javascript)
 - [What is the difference between let, const and var?](https://www.hangbug.com/questions/difference-between-let-const-and-var)
 - [What are JavaScript closures?](https://www.hangbug.com/questions/what-are-javascript-closures)
+- [What is React?](https://www.hangbug.com/questions/what-is-react)
+- [What is the difference between props and state in React?](https://www.hangbug.com/questions/difference-between-props-and-state-in-react)
 - [What is PHP?](https://www.hangbug.com/questions/what-is-php)
 - [What is Laravel?](https://www.hangbug.com/questions/what-is-laravel)
 - [What is MVC architecture?](https://www.hangbug.com/questions/what-is-mvc-architecture)
 - [What is MySQL?](https://www.hangbug.com/questions/what-is-mysql)
 - [What is a primary key?](https://www.hangbug.com/questions/what-is-a-primary-key)
 - [What is the difference between JOIN types?](https://www.hangbug.com/questions/difference-between-sql-join-types)
+- [What is MongoDB?](https://www.hangbug.com/questions/what-is-mongodb)
+- [What is the difference between SQL and NoSQL?](https://www.hangbug.com/questions/difference-between-sql-and-nosql)
+- [What is Python?](https://www.hangbug.com/questions/what-is-python)
+- [What is the difference between list and tuple in Python?](https://www.hangbug.com/questions/difference-between-list-and-tuple-in-python)
+- [What is Flutter and Dart?](https://www.hangbug.com/questions/what-is-flutter-and-dart)
+- [What is the difference between StatelessWidget and StatefulWidget?](https://www.hangbug.com/questions/difference-between-stateless-and-stateful-widget-in-flutter)
+- [What is Node.js?](https://www.hangbug.com/questions/what-is-nodejs)
+- [What is a REST API?](https://www.hangbug.com/questions/what-is-rest-api)
 - [What is C#?](https://www.hangbug.com/questions/what-is-csharp)
 - [What are arrays in C#?](https://www.hangbug.com/questions/what-are-arrays-in-csharp)
 - [What is the difference between single-dimensional and multidimensional arrays?](https://www.hangbug.com/questions/single-dimensional-vs-multidimensional-arrays-csharp)

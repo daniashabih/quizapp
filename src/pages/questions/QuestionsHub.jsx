@@ -23,8 +23,13 @@ const TRACK_BADGE_STYLES = {
     HTML: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25',
     CSS: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border-cyan-500/25',
     JavaScript: 'bg-yellow-500/10 text-yellow-700 dark:text-yellow-300 border-yellow-500/25',
+    'React.js': 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25',
     'PHP & Laravel': 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25',
     MySQL: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25',
+    MongoDB: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
+    Python: 'bg-teal-500/10 text-teal-700 dark:text-teal-300 border-teal-500/25',
+    'Flutter & Dart': 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25',
+    'Node.js': 'bg-lime-500/10 text-lime-700 dark:text-lime-300 border-lime-500/25',
     'C#': 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/25',
     'Coding Practice': 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25'
 };
@@ -36,7 +41,7 @@ export default function QuestionsHub() {
 
     usePageSeo({
         title: QUESTIONS_HUB_TITLE,
-        description: 'Direct answers, code examples, and free interactive practice quizzes for HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and coding interviews on Hangbug.',
+        description: 'Direct answers, code examples, and free interactive quizzes for HTML, CSS, JavaScript, React, PHP, Laravel, MySQL, MongoDB, Python, Dart, Node.js, and C#.',
         canonicalPath: '/questions',
         schemaType: 'WebPage',
         breadcrumbs: [
@@ -45,7 +50,7 @@ export default function QuestionsHub() {
         ],
         itemList: {
             name: 'Hangbug Programming Questions & Direct Answers',
-            description: 'Question-based developer resources covering HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and interview practice.',
+            description: 'Question-based developer resources covering HTML, CSS, JavaScript, React, PHP, Laravel, MySQL, MongoDB, Python, Flutter & Dart, Node.js, C#, and interview practice.',
             items: AEO_QUESTIONS.map(q => ({
                 name: q.question,
                 url: `/questions/${q.slug}`,
@@ -122,7 +127,7 @@ export default function QuestionsHub() {
                             Programming Questions &amp; Direct Answers
                         </h1>
                         <p className="text-sm sm:text-base text-[var(--foreground-muted)] leading-relaxed">
-                            Clear, accurate direct answers, side-by-side comparison tables, and practical code snippets across HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and coding interview preparation.
+                            Clear, accurate direct answers, side-by-side comparison tables, and practical code snippets across HTML, CSS, JavaScript, React, PHP, Laravel, MySQL, MongoDB, Python, Flutter &amp; Dart, Node.js, C#, and coding interview preparation.
                         </p>
                     </div>
 

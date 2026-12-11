@@ -70,21 +70,21 @@ const TECHNOLOGY_GUIDE_CONFIGS = [
     { slug: 'nodejs', matchers: ['express js and node js', 'express js & node js', 'node.js', 'nodejs', 'express.js'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
     { slug: 'excel', matchers: ['excel', 'microsoft excel'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
     { slug: 'power-bi', matchers: ['power bi', 'powerbi'], defaultPopulated: true, fallbackLastmod: '2026-11-19T11:52:22.776Z' },
-    { slug: 'css', matchers: ['css', 'html & css'], defaultPopulated: false, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
-    { slug: 'flutter', matchers: ['flutter'], defaultPopulated: false, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
-    { slug: 'programming-fundamentals', matchers: ['programming fundamentals', 'programming logic', 'oop', 'dsa'], defaultPopulated: false, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
-    { slug: 'typescript', matchers: ['typescript', 'ts'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
-    { slug: 'nextjs', matchers: ['next.js', 'nextjs', 'next js'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
-    { slug: 'docker', matchers: ['docker'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
-    { slug: 'sql', matchers: ['sql'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
-    { slug: 'tailwindcss', matchers: ['tailwind css', 'tailwindcss', 'tailwind'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
-    { slug: 'git', matchers: ['git'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
-    { slug: 'github', matchers: ['github'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
-    { slug: 'angular', matchers: ['angular', 'angularjs', 'angular js'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
-    { slug: 'vue', matchers: ['vue', 'vue.js', 'vuejs', 'vue js'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
-    { slug: 'django', matchers: ['django'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
-    { slug: 'bootstrap', matchers: ['bootstrap'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
-    { slug: 'wordpress', matchers: ['wordpress', 'word press'], defaultPopulated: false, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'css', matchers: ['css', 'html & css'], defaultPopulated: true, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
+    { slug: 'flutter', matchers: ['flutter'], defaultPopulated: true, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
+    { slug: 'programming-fundamentals', matchers: ['programming fundamentals', 'programming logic', 'oop', 'dsa'], defaultPopulated: true, fallbackLastmod: '2026-11-18T12:28:38.000Z' },
+    { slug: 'typescript', matchers: ['typescript', 'ts'], defaultPopulated: true, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'nextjs', matchers: ['next.js', 'nextjs', 'next js'], defaultPopulated: true, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'docker', matchers: ['docker'], defaultPopulated: true, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'sql', matchers: ['sql'], defaultPopulated: true, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'tailwindcss', matchers: ['tailwind css', 'tailwindcss', 'tailwind'], defaultPopulated: true, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'git', matchers: ['git'], defaultPopulated: true, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'github', matchers: ['github'], defaultPopulated: true, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'angular', matchers: ['angular', 'angularjs', 'angular js'], defaultPopulated: true, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'vue', matchers: ['vue', 'vue.js', 'vuejs', 'vue js'], defaultPopulated: true, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'django', matchers: ['django'], defaultPopulated: true, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'bootstrap', matchers: ['bootstrap'], defaultPopulated: true, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
+    { slug: 'wordpress', matchers: ['wordpress', 'word press'], defaultPopulated: true, fallbackLastmod: '2026-11-25T12:00:00.000Z' },
     { slug: 'csharp', matchers: ['c#', 'csharp', 'c sharp'], defaultPopulated: false, fallbackLastmod: '2026-12-04T12:00:00.000Z' }
 ];
 
@@ -1146,7 +1146,7 @@ function resolveConfigPageMeta(cleanPath, seoConfig, structuredData) {
             itemList = {
                 name: 'Hangbug Coding & Typing Games',
                 description: cfg.description || '',
-                items: GAMES_SEO_LIST.slice(0, 14).map(g => ({
+                items: GAMES_SEO_LIST.map(g => ({
                     name: g.name,
                     url: `https://www.hangbug.com/games/${g.slug}`,
                     description: g.description

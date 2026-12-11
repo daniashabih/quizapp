@@ -85,7 +85,22 @@ const VALID_TECH_SLUGS = new Set([
     'material-ui',
     'nodejs',
     'excel',
-    'power-bi'
+    'power-bi',
+    'css',
+    'flutter',
+    'programming-fundamentals',
+    'typescript',
+    'nextjs',
+    'docker',
+    'sql',
+    'tailwindcss',
+    'git',
+    'github',
+    'angular',
+    'vue',
+    'django',
+    'bootstrap',
+    'wordpress'
 ]);
 
 const TECH_ALIAS_MAP = {
@@ -93,7 +108,16 @@ const TECH_ALIAS_MAP = {
     reactjs: 'react',
     js: 'javascript',
     html5: 'html',
-    flutter: 'dart',
+    css3: 'css',
+    ts: 'typescript',
+    'next.js': 'nextjs',
+    next: 'nextjs',
+    tailwind: 'tailwindcss',
+    'tailwind-css': 'tailwindcss',
+    angularjs: 'angular',
+    vuejs: 'vue',
+    'vue.js': 'vue',
+    fundamentals: 'programming-fundamentals',
     'agile-&-devops': 'agile-devops',
     'sql-server': 'sql-server',
     'material-ui': 'material-ui',
@@ -928,7 +952,22 @@ const DEFAULT_POPULATED_TECH_LINKS = [
     { slug: 'material-ui', label: 'Material UI Quizzes' },
     { slug: 'nodejs', label: 'Node.js & Express Quizzes' },
     { slug: 'excel', label: 'Excel Quizzes' },
-    { slug: 'power-bi', label: 'Power BI Quizzes' }
+    { slug: 'power-bi', label: 'Power BI Quizzes' },
+    { slug: 'css', label: 'CSS Quizzes' },
+    { slug: 'flutter', label: 'Flutter Quizzes' },
+    { slug: 'programming-fundamentals', label: 'Programming Fundamentals Quizzes' },
+    { slug: 'typescript', label: 'TypeScript Quizzes' },
+    { slug: 'nextjs', label: 'Next.js Quizzes' },
+    { slug: 'docker', label: 'Docker Quizzes' },
+    { slug: 'sql', label: 'SQL Quizzes' },
+    { slug: 'tailwindcss', label: 'Tailwind CSS Quizzes' },
+    { slug: 'git', label: 'Git Quizzes' },
+    { slug: 'github', label: 'GitHub Quizzes' },
+    { slug: 'angular', label: 'Angular Quizzes' },
+    { slug: 'vue', label: 'Vue Quizzes' },
+    { slug: 'django', label: 'Django Quizzes' },
+    { slug: 'bootstrap', label: 'Bootstrap Quizzes' },
+    { slug: 'wordpress', label: 'WordPress Quizzes' }
 ];
 
 function renderStaticFooterHtml(publishedArticles = null, populatedTechLinks = null) {

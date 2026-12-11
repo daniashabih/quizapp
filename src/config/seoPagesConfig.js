@@ -61,9 +61,9 @@ export const SEO_PAGES_CONFIG = {
             { label: 'Flutter & Dart Mobile Guide', to: '/blog/flutter-dart-mobile-app-development' },
             { label: 'About Hangbug', to: '/about' },
             { label: 'Contact Support', to: '/contact' },
-            { label: 'Certificate Verification & Info', to: '/certificate/view' },
+            { label: 'Certificate Verification & Info', to: '/certificate/view', rel: 'nofollow' },
             { label: 'Global Leaderboard', to: '/leaderboard' },
-            { label: 'JavaScript Quizzes & Practice', to: '/technologies/javascript' }
+            { label: 'Programming Q&A Direct Answers', to: '/questions' }
         ]
     },
 
@@ -109,7 +109,7 @@ export const SEO_PAGES_CONFIG = {
             { label: 'Python Quizzes', to: '/technologies/python' },
             { label: 'Programming Fundamentals', to: '/technologies/programming-fundamentals' },
             { label: 'Interactive Coding Games', to: '/games' },
-            { label: 'Certificate Information', to: '/certificate/view' }
+            { label: 'Certificate Information', to: '/certificate/view', rel: 'nofollow' }
         ]
     },
 
@@ -151,7 +151,7 @@ export const SEO_PAGES_CONFIG = {
             { label: 'React.js Quizzes', to: '/technologies/react' },
             { label: 'Play HTML Find the Bug Game', to: '/games/find-the-bug?tech=html' },
             { label: 'All Technology Quizzes', to: '/technologies' },
-            { label: 'Certificate Information', to: '/certificate/view' }
+            { label: 'Certificate Information', to: '/certificate/view', rel: 'nofollow' }
         ]
     },
 
@@ -234,7 +234,7 @@ export const SEO_PAGES_CONFIG = {
             { label: 'CSS Quizzes', to: '/technologies/css' },
             { label: 'Play JS Output Predictor', to: '/games/output-predictor?tech=javascript' },
             { label: 'All Technology Quizzes', to: '/technologies' },
-            { label: 'Certificate Information', to: '/certificate/view' }
+            { label: 'Certificate Information', to: '/certificate/view', rel: 'nofollow' }
         ]
     },
 
@@ -275,7 +275,7 @@ export const SEO_PAGES_CONFIG = {
             { label: 'CSS Quizzes', to: '/technologies/css' },
             { label: 'Play React Code Puzzle', to: '/games/code-puzzle?tech=react' },
             { label: 'All Technology Quizzes', to: '/technologies' },
-            { label: 'Certificate Information', to: '/certificate/view' }
+            { label: 'Certificate Information', to: '/certificate/view', rel: 'nofollow' }
         ]
     },
 
@@ -560,7 +560,7 @@ export const SEO_PAGES_CONFIG = {
             { label: 'MySQL Quizzes', to: '/technologies/mysql' },
             { label: 'Play Python Find the Bug', to: '/games/find-the-bug?tech=python' },
             { label: 'All Technology Quizzes', to: '/technologies' },
-            { label: 'Certificate Information', to: '/certificate/view' }
+            { label: 'Certificate Information', to: '/certificate/view', rel: 'nofollow' }
         ]
     },
 
@@ -808,7 +808,7 @@ export const SEO_PAGES_CONFIG = {
         internalLinks: [
             { label: 'Browse Technology Quizzes', to: '/technologies' },
             { label: 'Play Coding Games', to: '/games' },
-            { label: 'Verify a Certificate', to: '/certificate/view' },
+            { label: 'Verify a Certificate', to: '/certificate/view', rel: 'nofollow' },
             { label: 'About Hangbug', to: '/about' },
             { label: 'Privacy Policy', to: '/privacy-policy' }
         ]
@@ -967,7 +967,7 @@ export const SEO_PAGES_CONFIG = {
             { label: 'Laravel MVC Architecture Guide', to: '/blog/laravel-basics-mvc-architecture' },
             { label: 'Flutter & Dart Mobile Guide', to: '/blog/flutter-dart-mobile-app-development' },
             { label: 'Coding & Typing Games', to: '/games' },
-            { label: 'Certificate Information', to: '/certificate/view' }
+            { label: 'Certificate Information', to: '/certificate/view', rel: 'nofollow' }
         ]
     },
 
@@ -1247,7 +1247,7 @@ export const SEO_PAGES_CONFIG = {
             { label: 'Git Quizzes', to: '/technologies/git' },
             { label: 'Docker Quizzes', to: '/technologies/docker' },
             { label: 'All Technology Quizzes', to: '/technologies' },
-            { label: 'Certificate Information', to: '/certificate/view' }
+            { label: 'Certificate Information', to: '/certificate/view', rel: 'nofollow' }
         ]
     },
 

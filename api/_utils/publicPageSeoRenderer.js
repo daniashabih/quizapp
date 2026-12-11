@@ -205,7 +205,22 @@ const TECH_SEO_KEYS = [
     'material-ui',
     'nodejs',
     'excel',
-    'power-bi'
+    'power-bi',
+    'css',
+    'flutter',
+    'programming-fundamentals',
+    'typescript',
+    'nextjs',
+    'docker',
+    'sql',
+    'tailwindcss',
+    'git',
+    'github',
+    'angular',
+    'vue',
+    'django',
+    'bootstrap',
+    'wordpress'
 ];
 
 const CORE_INDEXABLE_PAGE_KEYS = [
@@ -600,7 +615,7 @@ function generateHomeBodyHtml(pageConfig, publishedBlogArticles = [], populatedT
     const { h1, introContent } = pageConfig;
     const gameLinks = Array.isArray(publishedGames) && publishedGames.length > 0
         ? publishedGames.filter(g => g && g.slug).map(g => ({ slug: g.slug, name: g.title || g.name || g.slug }))
-        : GAMES_SEO_LIST.slice(0, 14);
+        : GAMES_SEO_LIST;
     const techLinks = Array.isArray(populatedTechLinks) && populatedTechLinks.length > 0
         ? populatedTechLinks.filter(t => t && t.slug && t.label)
         : DEFAULT_POPULATED_TECH_LINKS;
