@@ -19,8 +19,21 @@ export default class ErrorBoundary extends React.Component {
         return { hasError: true, error };
     }
 
+    static isChunkError(error) {
+        const msg = String(error?.message || error || '');
+        return /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk .* failed|ChunkLoadError/i.test(msg);
+    }
+
     componentDidCatch(error, errorInfo) {
         console.error('[HangBug ErrorBoundary] Caught rendering error:', error, errorInfo);
+        if (ErrorBoundary.isChunkError(error)) {
+            const key = 'hangbug_chunk_reload_at';
+            const last = Number(sessionStorage.getItem(key) || 0);
+            if (Date.now() - last > 10000) {
+                sessionStorage.setItem(key, String(Date.now()));
+                window.location.reload();
+            }
+        }
     }
 
     componentDidUpdate(prevProps) {
@@ -30,6 +43,10 @@ export default class ErrorBoundary extends React.Component {
     }
 
     handleRetry = () => {
+        if (ErrorBoundary.isChunkError(this.state.error)) {
+            window.location.reload();
+            return;
+        }
         this.setState({ hasError: false, error: null });
         if (typeof this.props.onReset === 'function') {
             this.props.onReset();

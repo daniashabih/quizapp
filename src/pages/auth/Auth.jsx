@@ -99,7 +99,7 @@ export default function Auth({ initialMode = 'login' }) {
             : 'Sign In: Free Interactive Quizzes & Certificates | Hangbug',
         description: isSignUp
             ? 'Create your Hangbug account to test your programming skills and earn verified certificates.'
-            : 'Sign in to Hangbug to practice web development quizzes, track your progress, and view certificates.',
+            : 'Sign in to Hangbug for free interactive programming quizzes, progress tracking and verified certificates.',
         canonicalPath: isSignUp ? '/register' : '/login',
         noindex: true,
         disableStructuredData: true

@@ -282,15 +282,15 @@ function removeDanglingSeoWords(text) {
 }
 
 const LEGACY_BLOG_SEO_TITLE_UPGRADES = {
-    'html tutorial for beginners: learn html5 | hangbug': 'HTML Tutorial for Beginners: Free Interactive Quiz | Hangbug',
+    'html tutorial for beginners: learn html5 | hangbug': 'HTML Tutorial: Free Beginner Quiz & Certificate | Hangbug',
     "css basics: beginner's guide to website styling | hangbug": 'CSS Basics Guide & Free Interactive Practice | Hangbug',
     'javascript fundamentals every beginner should know | hangbug': 'JavaScript Fundamentals & Free Interactive Quiz | Hangbug',
     'php programming: complete beginner’s guide | hangbug': 'PHP Beginner Guide & Free Interactive Quiz | Hangbug',
     "php programming: complete beginner's guide | hangbug": 'PHP Beginner Guide & Free Interactive Quiz | Hangbug',
     'laravel basics: understanding mvc architecture | hangbug': 'Laravel MVC Guide & Free Interactive Quiz | Hangbug',
     'flutter and dart: mobile app development guide | hangbug': 'Flutter & Dart Guide: Free Interactive Quiz | Hangbug',
-    'c# programming for beginners: core basics | hangbug': 'C# Beginner Guide & Free Interactive Practice | Hangbug',
-    'mysql tutorial: relational database basics | hangbug': 'MySQL Tutorial & Free Interactive Quiz Practice | Hangbug',
+    'c# programming for beginners: core basics | hangbug': 'C# Tutorial: Free Beginner Quiz & Certificate | Hangbug',
+    'mysql tutorial: relational database basics | hangbug': 'MySQL Tutorial: Free Beginner Quiz & Certificate | Hangbug',
     'top programming interview questions for beginners | hangbug': 'Coding Interview Questions & Free Quiz Practice | Hangbug',
     'how to improve programming skills through practice | hangbug': 'Improve Coding Skills: Free Interactive Practice | Hangbug',
     'html interview questions and answers guide | hangbug': 'HTML Interview Q&A & Free Interactive Quiz | Hangbug',
