@@ -416,7 +416,6 @@ class _AdminSeoDashboardScreenState
           onImportLinks: _importBacklinks,
           onImportCsv: _importBacklinksCsv,
           onClearImport: _clearImportedBacklinks,
-          onTestOpenPageRank: () => _testIntegration('openpagerank'),
           onOpenSettings: () =>
               ref.read(seoActiveSectionProvider.notifier).state = 'settings',
         );

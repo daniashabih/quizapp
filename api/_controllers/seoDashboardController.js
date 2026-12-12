@@ -178,8 +178,8 @@ function buildOverviewMetrics({ config, latestAudit, previousAudit, gscData, ga4
             value: refDomainsVal,
             formattedValue: Number(refDomainsVal).toLocaleString('en-US'),
             trend: null,
-            isEstimated: oprConnected,
-            source: oprConnected ? 'OpenPageRank API' : 'GSC Links CSV Import',
+            isEstimated: false,
+            source: 'GSC Links CSV Import',
             updatedAt: backlinksData.syncedAt
         }
         : {
@@ -188,11 +188,11 @@ function buildOverviewMetrics({ config, latestAudit, previousAudit, gscData, ga4
             explanation: 'The number of linking domains reported by the selected data provider.',
             available: false,
             value: null,
-            formattedValue: backlinksData?.openPageRank?.connectionStatus || 'Not connected',
-            unavailabilityReason: backlinksData?.reason || 'Connect OpenPageRank in Settings or import a Google Search Console Links CSV report.',
+            formattedValue: 'Not imported',
+            unavailabilityReason: backlinksData?.reason || 'Import a Google Search Console Links CSV report.',
             trend: null,
             isEstimated: false,
-            source: 'OpenPageRank / GSC Links CSV',
+            source: 'GSC Links CSV',
             updatedAt: null
         };
 
@@ -209,33 +209,19 @@ function buildOverviewMetrics({ config, latestAudit, previousAudit, gscData, ga4
             source: 'GSC Links CSV (Manual Import)',
             updatedAt: backlinksData?.gscLinksImport?.importedAt || backlinksData.syncedAt
         }
-        : oprConnected && backlinksData?.openPageRank?.score !== null && backlinksData?.openPageRank?.score !== undefined
-            ? {
-                key: 'backlinks',
-                label: 'OpenPageRank Score',
-                explanation: "An external estimate of your website's authority based on its link graph. It is not a Google ranking score.",
-                available: true,
-                value: backlinksData.openPageRank.score,
-                formattedValue: `${backlinksData.openPageRank.score}/10`,
-                trend: backlinksData?.openPageRank?.historySummary?.monthOverMonthChange ?? null,
-                trendUnit: '',
-                isEstimated: true,
-                source: 'OpenPageRank API',
-                updatedAt: backlinksData.openPageRank.syncedAt
-            }
-            : {
-                key: 'backlinks',
-                label: 'OpenPageRank Score',
-                explanation: "An external estimate of your website's authority based on its link graph. It is not a Google ranking score.",
-                available: false,
-                value: null,
-                formattedValue: backlinksData?.openPageRank?.connectionStatus || 'Not Configured',
-                unavailabilityReason: backlinksData?.reason || 'Configure OpenPageRank in Settings or import a Google Search Console Links CSV export.',
-                trend: null,
-                isEstimated: false,
-                source: 'OpenPageRank API',
-                updatedAt: null
-            };
+        : {
+            key: 'backlinks',
+            label: 'Imported GSC Links',
+            explanation: 'External links reported in your manually imported Google Search Console Links CSV snapshot.',
+            available: false,
+            value: null,
+            formattedValue: 'Not imported',
+            unavailabilityReason: 'Import a Google Search Console Links CSV report to see backlink data.',
+            trend: null,
+            isEstimated: false,
+            source: 'GSC Links CSV (Manual Import)',
+            updatedAt: null
+        };
 
     const lastUpdateCandidates = [latestAudit?.createdAt, gscData?.syncedAt, ga4Data?.syncedAt].filter(Boolean);
     const lastDataUpdate = lastUpdateCandidates.sort().reverse()[0] || new Date().toISOString();

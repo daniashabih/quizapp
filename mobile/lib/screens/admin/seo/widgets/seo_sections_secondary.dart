@@ -1005,7 +1005,7 @@ class _SeoBacklinksTabState extends State<SeoBacklinksTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. OpenPageRank Connection Status & Action Header
+        // 1. Header & Action
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
@@ -1021,50 +1021,28 @@ class _SeoBacklinksTabState extends State<SeoBacklinksTab> {
                 children: [
                   Expanded(
                     child: Text(
-                      'Backlink Overview & OpenPageRank',
+                      'Backlink Overview',
                       style: AppTextStyles.labelBold.copyWith(
                         fontSize: 15,
                         color: SeoColors.textPrimary(context),
                       ),
                     ),
                   ),
-                  SeoStatusBadge(status: connectionStatus),
                 ],
               ),
               const SizedBox(height: 6),
               Text(
-                'Domain: ${opr['domain'] ?? 'hangbug.com'} · Last Data Update: ${opr['syncedAt'] ?? bl['lastDataUpdate'] ?? 'Not synced yet'}${opr['asOf'] != null ? ' · Release: ${opr['asOf']}' : ''}',
+                'Source: Google Search Console Links report (manual import)${bl['lastDataUpdate'] != null ? ' · Last Data Update: ${bl['lastDataUpdate']}' : ''}',
                 style: TextStyle(
                   fontSize: 11.5,
                   color: SeoColors.textMuted(context),
                 ),
               ),
-              if (!isOprConnected &&
-                  (opr['message']?.toString().isNotEmpty == true ||
-                      bl['reason']?.toString().isNotEmpty == true)) ...[
-                const SizedBox(height: 8),
-                Text(
-                  opr['message']?.toString() ?? bl['reason']?.toString() ?? '',
-                  style: const TextStyle(
-                    fontSize: 11.5,
-                    color: Color(0xFFB45309),
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  if (widget.onTestOpenPageRank != null)
-                    OutlinedButton.icon(
-                      onPressed: _testingOpr ? null : _triggerTestOpr,
-                      icon: const Icon(Icons.bolt_rounded, size: 16),
-                      label: Text(
-                        _testingOpr ? 'Testing...' : 'Test Connection',
-                      ),
-                    ),
                   OutlinedButton.icon(
                     onPressed: () =>
                         setState(() => _showImporter = !_showImporter),
@@ -1154,161 +1132,6 @@ class _SeoBacklinksTabState extends State<SeoBacklinksTab> {
         ],
 
         const SizedBox(height: 12),
-
-        // 3. Backlink Overview Metric Cards (with Simple-Language Explanations)
-        _buildOverviewCard(
-          context,
-          title: 'OpenPageRank Score (0–10)',
-          value: isOprConnected && oprScore != null
-              ? '$oprScore / 10'
-              : connectionStatus,
-          badge: isOprConnected ? 'Connected' : connectionStatus,
-          explanation: explanations['openPageRankScore']?.toString() ??
-              "An external estimate of your website's authority based on its link graph. It is not a Google ranking score.",
-          footer:
-              'Source: OpenPageRank API${opr['asOf'] != null ? ' · Release ${opr['asOf']}' : ''}',
-        ),
-        _buildOverviewCard(
-          context,
-          title: 'Global Domain Rank',
-          value: isOprConnected && globalRank != null
-              ? '#$globalRank'
-              : connectionStatus,
-          badge: 'Link Graph Rank',
-          explanation: explanations['globalDomainRank']?.toString() ??
-              "Your website's estimated global position in the OpenPageRank link graph (#1 is highest worldwide).",
-          footer: 'Source: OpenPageRank Link Graph',
-        ),
-        _buildOverviewCard(
-          context,
-          title: 'Referring Domains (OpenPageRank)',
-          value: isOprConnected && oprReferringDomains != null
-              ? '$oprReferringDomains'
-              : connectionStatus,
-          badge: 'Provider Estimate',
-          explanation: explanations['referringDomains']?.toString() ??
-              'The number of linking domains reported by the selected data provider. This is an authority-weighted count from OpenPageRank, not a complete verified backlink count.',
-          footer:
-              'Source: OpenPageRank (referring_domains) · Not a full backlink count',
-        ),
-        _buildOverviewCard(
-          context,
-          title: 'API Usage & Remaining Quota',
-          value: quotaDisplay,
-          badge: quota?['tier']?.toString().toUpperCase() ?? 'QUOTA',
-          explanation: explanations['apiQuota']?.toString() ??
-              "Your OpenPageRank plan's monthly domain lookup usage and remaining quota.",
-          footer: quota?['domainsUsed'] != null
-              ? 'Domains used this month: ${quota!['domainsUsed']} · RPM limit: ${quota['requestsPerMinute'] ?? 60}'
-              : 'Monthly OpenPageRank quota allowance',
-        ),
-
-        // 4. Historical Authority Chart & Measured vs Estimated Breakdown
-        const SizedBox(height: 6),
-        Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: SeoColors.cardBg(context),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: SeoColors.border(context)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Monthly Authority History',
-                      style: AppTextStyles.labelBold.copyWith(
-                        fontSize: 14.5,
-                        color: SeoColors.textPrimary(context),
-                      ),
-                    ),
-                  ),
-                  SeoStatusBadge(
-                    status: historySummary['growthStatus']?.toString() ??
-                        'History',
-                  ),
-                ],
-              ),
-              const SizedBox(height: 4),
-              Text(
-                explanations['monthlyAuthorityHistory']?.toString() ??
-                    'Monthly authority scores (0–10). Measured months come from Common Crawl releases; Estimated months are linearly interpolated.',
-                style: TextStyle(
-                  fontSize: 11.5,
-                  color: SeoColors.textMuted(context),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Availability: ${historySummary['totalMonths'] ?? 0} months · Measured: ${historySummary['measuredMonthsCount'] ?? 0} · Estimated: ${historySummary['estimatedMonthsCount'] ?? 0}',
-                style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
-                  color: SeoColors.primaryBrand(context),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'MoM Change: ${historySummary['monthOverMonthChange'] ?? 'N/A'} · 12M YoY Change: ${historySummary['yearOverYearChange'] ?? 'N/A'} · All-Time Change: ${historySummary['allTimeChange'] ?? 'N/A'}',
-                style: const TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 10),
-              SeoTrendChart(
-                title: 'OpenPageRank Monthly Authority (0–10)',
-                values: history
-                    .map((h) =>
-                        (h['open_page_rank'] is num)
-                            ? (h['open_page_rank'] as num).toDouble()
-                            : 0.0)
-                    .toList(),
-                labels:
-                    history.map((h) => h['date']?.toString() ?? '').toList(),
-                color: SeoColors.primaryDarkGreen,
-              ),
-              if (history.isNotEmpty) ...[
-                const SizedBox(height: 10),
-                Text(
-                  'Recent Monthly Authority Points (Measured vs Estimated):',
-                  style: const TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                ...history.reversed.take(6).map((pt) {
-                  final isEst = pt['estimated'] == true;
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 5),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          '${pt['date']} — Score: ${pt['open_page_rank']}/10',
-                          style: const TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        SeoStatusBadge(
-                          status: isEst
-                              ? 'Estimated (Interpolated)'
-                              : 'Measured (Release)',
-                        ),
-                      ],
-                    ),
-                  );
-                }),
-              ],
-            ],
-          ),
-        ),
 
         // 5. Imported Google Search Console Links Report Section
         const SizedBox(height: 12),
