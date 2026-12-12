@@ -422,9 +422,10 @@ export default function SeoBacklinksSection({ data, domain, onDataUpdated, onNav
                         <h2 className="text-base font-display font-bold text-[#17221F] dark:text-[#F3F6F4]">
                             Backlink Overview &amp; Domain Authority
                         </h2>
+                        {opr.connected && (
                         <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getConnectionBadgeClasses(connectionStatus)}`}>
                             OpenPageRank: {connectionStatus}
-                        </span>
+                        </span>)}
                     </div>
                     <p className="text-xs text-[#75817C] dark:text-[#8FA69C]">
                         Provider: <strong className="text-[#17221F] dark:text-[#F3F6F4]">OpenPageRank API</strong> (<code className="font-mono">{opr.domain || 'hangbug.com'}</code>)

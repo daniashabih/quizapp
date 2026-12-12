@@ -101,7 +101,7 @@ export default function SeoOverviewSection({ data, onNavigate, onInspectIssue })
                             </button>
                         );
                     })()}
-                    <button
+                    {integrations.openPageRankConnected && (<button
                         type="button"
                         onClick={() => onNavigate('backlinks')}
                         className={`px-2.5 py-1 rounded-full font-semibold border cursor-pointer transition-colors ${
@@ -113,7 +113,7 @@ export default function SeoOverviewSection({ data, onNavigate, onInspectIssue })
                         }`}
                     >
                         OpenPageRank: {integrations.openPageRankStatus || 'Not Configured'}
-                    </button>
+                    </button>)}
                 </div>
             </div>
 
