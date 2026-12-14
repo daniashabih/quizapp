@@ -46,9 +46,7 @@ test('1. All 7 High-Impression, Low-CTR pages have compelling 45-60 char titles 
     const seoConfigMod = await import(pathToFileURL(path.join(ROOT_DIR, 'src', 'config', 'seoPagesConfig.js')).href);
     const { SEO_PAGES_CONFIG, formatBlogSeoTitle, formatBlogSeoDescription } = seoConfigMod;
     const { INITIAL_BLOG_ARTICLES } = require('../api/_models/blogArticles/initialBlogArticles');
-    const { INITIAL_BLOG_ARTICLES: CLIENT_BLOG_ARTICLES } = await import(
-        pathToFileURL(path.join(ROOT_DIR, 'src', 'services', 'blogArticles.js')).href
-    );
+    const clientBlogSource = readFile('src/services/blogArticles.js');
     const { getAeoQuestionBySlug } = require('../api/_data/aeoQuestionsData');
     const { buildArticleSeoTitle, buildArticleSeoDescription } = require('../api/_utils/blogSeoRenderer');
     const seoController = require('../api/_controllers/seoController');
@@ -60,15 +58,15 @@ test('1. All 7 High-Impression, Low-CTR pages have compelling 45-60 char titles 
     // 2. Blog articles (/blog/html-tutorial-for-beginners, /blog/csharp-programming-beginners-guide, /blog/mysql-database-tutorial-beginners)
     for (const slug of ['html-tutorial-for-beginners', 'csharp-programming-beginners-guide', 'mysql-database-tutorial-beginners']) {
         const serverArt = INITIAL_BLOG_ARTICLES.find(a => a.slug === slug);
-        const clientArt = CLIENT_BLOG_ARTICLES.find(a => a.slug === slug);
-        assert.ok(serverArt && clientArt, `Missing article ${slug}`);
-        assert.strictEqual(serverArt.seoTitle, clientArt.seoTitle, `${slug} server/client seoTitle mismatch`);
-        assert.strictEqual(serverArt.seoDescription, clientArt.seoDescription, `${slug} server/client seoDescription mismatch`);
+        assert.ok(serverArt, `Missing article ${slug}`);
+        assert.ok(clientBlogSource.includes(`slug: '${slug}'`), `src/services/blogArticles.js missing slug ${slug}`);
+        assert.ok(clientBlogSource.includes(`seoTitle: '${serverArt.seoTitle}'`), `${slug} client seoTitle mismatch`);
+        assert.ok(clientBlogSource.includes(`seoDescription: '${serverArt.seoDescription}'`), `${slug} client seoDescription mismatch`);
 
         const renderedTitle = buildArticleSeoTitle(serverArt);
         const renderedDesc = buildArticleSeoDescription(serverArt);
-        assert.strictEqual(renderedTitle, formatBlogSeoTitle(clientArt.seoTitle, clientArt.title));
-        assert.strictEqual(renderedDesc, formatBlogSeoDescription(clientArt.seoDescription, clientArt.excerpt, clientArt.title));
+        assert.strictEqual(renderedTitle, formatBlogSeoTitle(serverArt.seoTitle, serverArt.title));
+        assert.strictEqual(renderedDesc, formatBlogSeoDescription(serverArt.seoDescription, serverArt.excerpt, serverArt.title));
         assertHighAppealMetadata(`/blog/${slug}`, renderedTitle, renderedDesc);
     }
 

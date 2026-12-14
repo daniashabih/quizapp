@@ -1013,11 +1013,11 @@ test('32. CTR Title Messaging: all core, technology, game, blog, Q&A, and mobile
     }
     assert.strictEqual(
         buildArticleSeoTitle({ title: 'HTML Tutorial for Beginners', seoTitle: 'HTML Tutorial for Beginners: Learn HTML5 | Hangbug' }),
-        'HTML Tutorial for Beginners: Free Interactive Quiz | Hangbug'
+        'HTML Tutorial: Free Quiz, Practice & Certificate | Hangbug'
     );
     assert.strictEqual(
         formatBlogSeoTitle('HTML Tutorial for Beginners: Learn HTML5 | Hangbug', 'HTML Tutorial for Beginners'),
-        'HTML Tutorial for Beginners: Free Interactive Quiz | Hangbug'
+        'HTML Tutorial: Free Quiz, Practice & Certificate | Hangbug'
     );
     assert.strictEqual(
         buildArticleSeoTitle({ title: 'Custom Guide', seoTitle: 'Custom Admin Title | Hangbug' }),
