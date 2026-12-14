@@ -187,7 +187,7 @@ class SeoStatusBadge extends StatelessWidget {
   }
 }
 
-class SeoAffectedChipsWrap extends StatelessWidget {
+class SeoAffectedChipsWrap extends StatefulWidget {
   final String label;
   final List<String> items;
   final int maxVisible;
@@ -202,10 +202,20 @@ class SeoAffectedChipsWrap extends StatelessWidget {
   });
 
   @override
+  State<SeoAffectedChipsWrap> createState() => _SeoAffectedChipsWrapState();
+}
+
+class _SeoAffectedChipsWrapState extends State<SeoAffectedChipsWrap> {
+  bool _expanded = false;
+
+  @override
   Widget build(BuildContext context) {
-    if (items.isEmpty) return const SizedBox.shrink();
-    final visible = items.take(maxVisible).toList();
-    final remaining = items.length - visible.length;
+    if (widget.items.isEmpty) return const SizedBox.shrink();
+    final hasOverflow = widget.items.length > widget.maxVisible;
+    final visible = (_expanded && widget.onMoreTap == null)
+        ? widget.items
+        : widget.items.take(widget.maxVisible).toList();
+    final remaining = widget.items.length - visible.length;
 
     return Padding(
       padding: const EdgeInsets.only(top: 8),
@@ -215,7 +225,7 @@ class SeoAffectedChipsWrap extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(
-            label,
+            widget.label,
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
@@ -244,11 +254,26 @@ class SeoAffectedChipsWrap extends StatelessWidget {
           ),
           if (remaining > 0)
             GestureDetector(
-              onTap: onMoreTap,
+              onTap: widget.onMoreTap ?? () => setState(() => _expanded = true),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                 child: Text(
                   '+$remaining more',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: SeoColors.primaryBrand(context),
+                  ),
+                ),
+              ),
+            )
+          else if (_expanded && widget.onMoreTap == null && hasOverflow)
+            GestureDetector(
+              onTap: () => setState(() => _expanded = false),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                child: Text(
+                  'Show less',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,

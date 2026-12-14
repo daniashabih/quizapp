@@ -95,11 +95,11 @@ export default function Auth({ initialMode = 'login' }) {
 
     usePageSeo({
         title: isSignUp
-            ? 'Sign Up Free: Interactive Quizzes & Certificates | Hangbug'
-            : 'Sign In: Free Interactive Quizzes & Certificates | Hangbug',
+            ? 'Sign Up: Free Quizzes, Practice & Certificates | Hangbug'
+            : 'Sign In: Free Quizzes, Practice & Certificates | Hangbug',
         description: isSignUp
-            ? 'Create your Hangbug account to test your programming skills and earn verified certificates.'
-            : 'Sign in to Hangbug for free interactive programming quizzes, progress tracking and verified certificates.',
+            ? 'Create a free Hangbug account for interactive coding quizzes, hands-on practice, progress tracking, and verifiable completion certificates.'
+            : 'Sign in to Hangbug for free interactive coding quizzes, hands-on practice, saved progress tracking, and verifiable completion certificates.',
         canonicalPath: isSignUp ? '/register' : '/login',
         noindex: true,
         disableStructuredData: true

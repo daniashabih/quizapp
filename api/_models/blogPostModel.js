@@ -1,6 +1,18 @@
 const prisma = require('../_config/prisma');
 const { INITIAL_BLOG_ARTICLES } = require('./blogArticles/initialBlogArticles');
-const { buildArticleSeoTitle } = require('../_utils/blogSeoRenderer');
+const { buildArticleSeoTitle, buildArticleSeoDescription } = require('../_utils/blogSeoRenderer');
+
+function upgradeLegacyArticleSeo(article) {
+    if (!article || typeof article !== 'object') return article;
+    const next = { ...article };
+    if (typeof next.seoTitle === 'string' && next.seoTitle.trim()) {
+        next.seoTitle = buildArticleSeoTitle(next);
+    }
+    if (typeof next.seoDescription === 'string' && next.seoDescription.trim()) {
+        next.seoDescription = buildArticleSeoDescription(next);
+    }
+    return next;
+}
 
 const BLOG_CATEGORIES = [
     { name: 'HTML', slug: 'html', description: 'Semantic markup, modern HTML5, and accessible structure.' },
@@ -96,7 +108,7 @@ const BlogPostModel = {
 
                 if (total > 0) {
                     return {
-                        articles,
+                        articles: articles.map(upgradeLegacyArticleSeo),
                         total,
                         page: pageNum,
                         limit: limitNum,
@@ -159,7 +171,7 @@ const BlogPostModel = {
         const articles = filtered.slice(start, start + limitNum);
 
         return {
-            articles,
+            articles: articles.map(upgradeLegacyArticleSeo),
             total,
             page: pageNum,
             limit: limitNum,
@@ -288,10 +300,10 @@ const BlogPostModel = {
                     }
 
                     return {
-                        article: {
+                        article: upgradeLegacyArticleSeo({
                             ...article,
                             content: sanitizeContentLinks(article.content, publishedSlugSet)
-                        },
+                        }),
                         relatedArticles
                     };
                 }
@@ -345,10 +357,10 @@ const BlogPostModel = {
         }
 
         return {
-            article: {
+            article: upgradeLegacyArticleSeo({
                 ...article,
                 content: sanitizeContentLinks(article.content, memPublishedSlugs)
-            },
+            }),
             relatedArticles
         };
     },
@@ -363,13 +375,13 @@ const BlogPostModel = {
                     where: { isPublished: true, isFeatured: true },
                     orderBy: { publishedAt: 'desc' }
                 });
-                if (featured) return featured;
+                if (featured) return upgradeLegacyArticleSeo(featured);
 
                 const latest = await prisma.blogPost.findFirst({
                     where: { isPublished: true },
                     orderBy: { publishedAt: 'desc' }
                 });
-                if (latest) return latest;
+                if (latest) return upgradeLegacyArticleSeo(latest);
 
                 const totalInDb = await prisma.blogPost.count();
                 if (totalInDb > 0) return null;
@@ -378,9 +390,10 @@ const BlogPostModel = {
             // DB fallback
         }
 
-        return memArticles.find(a => a.isPublished && a.isFeatured) ||
+        const fallbackFeatured = memArticles.find(a => a.isPublished && a.isFeatured) ||
             memArticles.find(a => a.isPublished) ||
             null;
+        return fallbackFeatured ? upgradeLegacyArticleSeo(fallbackFeatured) : null;
     },
 
     /**

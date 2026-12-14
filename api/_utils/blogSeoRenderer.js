@@ -252,9 +252,29 @@ function truncateAtWordBoundary(text, maxLength = 158) {
     return `${(lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).trim()}...`;
 }
 
+const LEGACY_BLOG_SEO_DESCRIPTION_UPGRADES = {
+    'master modern html5 step by step. learn semantic elements, document structure, accessible web forms, and seo markup with practical examples and practice quizzes.':
+        'Learn HTML5 step by step with code examples, semantic tags & forms. Take free interactive HTML quizzes, practice online & earn a Hangbug certificate.',
+    'learn html5 step by step with this free beginner tutorial. practice with interactive quizzes and earn a certificate. start learning today.':
+        'Learn HTML5 step by step with code examples, semantic tags & forms. Take free interactive HTML quizzes, practice online & earn a Hangbug certificate.',
+    'learn c# and .net from the ground up. master data types, conditional branching, for/foreach loops, and arrays with clear code snippets.':
+        'Learn C# and .NET basics—variables, loops, arrays & OOP—with clear code examples. Practice with free interactive quizzes and earn a Hangbug certificate.',
+    'learn c# and .net basics: variables, loops and arrays with clear examples. practice with free interactive quizzes and earn a certificate.':
+        'Learn C# and .NET basics—variables, loops, arrays & OOP—with clear code examples. Practice with free interactive quizzes and earn a Hangbug certificate.',
+    'master mysql and relational database queries. learn select, insert, update, table schemas, joins, and aggregate functions with live examples.':
+        'Learn MySQL step by step: SELECT queries, table schemas, JOINs & GROUP BY with SQL examples. Take free interactive quizzes and earn a certificate.',
+    'learn mysql basics: select, joins and aggregates with live examples. take free interactive sql quizzes and earn a certificate.':
+        'Learn MySQL step by step: SELECT queries, table schemas, JOINs & GROUP BY with SQL examples. Take free interactive quizzes and earn a certificate.'
+};
+
 function buildArticleSeoDescription(article) {
-    const seoDesc = typeof article?.seoDescription === 'string' ? article.seoDescription.trim() : '';
-    if (seoDesc) return truncateAtWordBoundary(seoDesc, 160);
+    const rawSeoDesc = typeof article?.seoDescription === 'string'
+        ? article.seoDescription.replace(/\s+/g, ' ').trim()
+        : '';
+    if (rawSeoDesc) {
+        const upgraded = LEGACY_BLOG_SEO_DESCRIPTION_UPGRADES[rawSeoDesc.toLowerCase()];
+        return truncateAtWordBoundary(upgraded || rawSeoDesc, 160);
+    }
 
     const excerpt = typeof article?.excerpt === 'string' ? article.excerpt.trim() : '';
     if (excerpt) return truncateAtWordBoundary(excerpt, 160);
@@ -282,15 +302,24 @@ function removeDanglingSeoWords(text) {
 }
 
 const LEGACY_BLOG_SEO_TITLE_UPGRADES = {
-    'html tutorial for beginners: learn html5 | hangbug': 'HTML Tutorial: Free Beginner Quiz & Certificate | Hangbug',
+    'html tutorial for beginners: learn html5 step by step | hangbug': 'HTML Tutorial: Free Quiz, Practice & Certificate | Hangbug',
+    'html tutorial for beginners: learn html5 | hangbug': 'HTML Tutorial: Free Quiz, Practice & Certificate | Hangbug',
+    'html tutorial for beginners: free interactive quiz | hangbug': 'HTML Tutorial: Free Quiz, Practice & Certificate | Hangbug',
+    'html tutorial: free beginner quiz & certificate | hangbug': 'HTML Tutorial: Free Quiz, Practice & Certificate | Hangbug',
     "css basics: beginner's guide to website styling | hangbug": 'CSS Basics Guide & Free Interactive Practice | Hangbug',
     'javascript fundamentals every beginner should know | hangbug': 'JavaScript Fundamentals & Free Interactive Quiz | Hangbug',
     'php programming: complete beginner’s guide | hangbug': 'PHP Beginner Guide & Free Interactive Quiz | Hangbug',
     "php programming: complete beginner's guide | hangbug": 'PHP Beginner Guide & Free Interactive Quiz | Hangbug',
     'laravel basics: understanding mvc architecture | hangbug': 'Laravel MVC Guide & Free Interactive Quiz | Hangbug',
     'flutter and dart: mobile app development guide | hangbug': 'Flutter & Dart Guide: Free Interactive Quiz | Hangbug',
-    'c# programming for beginners: core basics | hangbug': 'C# Tutorial: Free Beginner Quiz & Certificate | Hangbug',
-    'mysql tutorial: relational database basics | hangbug': 'MySQL Tutorial: Free Beginner Quiz & Certificate | Hangbug',
+    'c# programming for beginners: variables, loops and arrays | hangbug': 'C# Tutorial: Free Quiz, Practice & Certificate | Hangbug',
+    'c# programming for beginners: core basics | hangbug': 'C# Tutorial: Free Quiz, Practice & Certificate | Hangbug',
+    'c# beginner guide & free interactive practice | hangbug': 'C# Tutorial: Free Quiz, Practice & Certificate | Hangbug',
+    'c# tutorial: free beginner quiz & certificate | hangbug': 'C# Tutorial: Free Quiz, Practice & Certificate | Hangbug',
+    'mysql tutorial: learn database fundamentals | hangbug': 'MySQL Tutorial: Free Quiz, Practice & Certificate | Hangbug',
+    'mysql tutorial: relational database basics | hangbug': 'MySQL Tutorial: Free Quiz, Practice & Certificate | Hangbug',
+    'mysql tutorial & free interactive quiz practice | hangbug': 'MySQL Tutorial: Free Quiz, Practice & Certificate | Hangbug',
+    'mysql tutorial: free beginner quiz & certificate | hangbug': 'MySQL Tutorial: Free Quiz, Practice & Certificate | Hangbug',
     'top programming interview questions for beginners | hangbug': 'Coding Interview Questions & Free Quiz Practice | Hangbug',
     'how to improve programming skills through practice | hangbug': 'Improve Coding Skills: Free Interactive Practice | Hangbug',
     'html interview questions and answers guide | hangbug': 'HTML Interview Q&A & Free Interactive Quiz | Hangbug',

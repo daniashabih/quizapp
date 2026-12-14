@@ -115,6 +115,8 @@ class AeoPracticeLinkModel {
 class AeoQuestionModel {
   final String slug;
   final String question;
+  final String? seoTitle;
+  final String? seoDescription;
   final String track;
   final String trackId;
   final String difficulty;
@@ -130,6 +132,8 @@ class AeoQuestionModel {
   const AeoQuestionModel({
     required this.slug,
     required this.question,
+    this.seoTitle,
+    this.seoDescription,
     required this.track,
     required this.trackId,
     required this.difficulty,
@@ -147,6 +151,8 @@ class AeoQuestionModel {
     return AeoQuestionModel(
       slug: json['slug']?.toString() ?? '',
       question: json['question']?.toString() ?? '',
+      seoTitle: json['seoTitle']?.toString(),
+      seoDescription: json['seoDescription']?.toString(),
       track: json['track']?.toString() ?? 'Programming',
       trackId: json['trackId']?.toString() ?? 'coding-practice',
       difficulty: json['difficulty']?.toString() ?? 'Beginner',

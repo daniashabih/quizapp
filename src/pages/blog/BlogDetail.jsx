@@ -23,7 +23,12 @@ import Footer from '../../components/Footer';
 import usePageSeo from '../../hooks/usePageSeo';
 import blogService from '../../services/blogService';
 import { INITIAL_BLOG_ARTICLES } from '../../services/blogArticles';
-import { getTechnologySeoBySlug, formatBlogSeoTitle, SEO_NOT_FOUND_TITLE } from '../../config/seoPagesConfig';
+import {
+    getTechnologySeoBySlug,
+    formatBlogSeoTitle,
+    formatBlogSeoDescription,
+    SEO_NOT_FOUND_TITLE
+} from '../../config/seoPagesConfig';
 import { BRAND_KNOWLEDGE, getExternalReferencesForCategory } from '../../config/brandEntity';
 import {
     decodeHtmlEntities,
@@ -72,13 +77,9 @@ function toIsoDate(value, fallback = '2026-08-01T00:00:00.000Z') {
 }
 
 function buildArticleSeoDescription(article) {
-    const seoDesc = typeof article?.seoDescription === 'string' ? article.seoDescription.trim() : '';
-    if (seoDesc) return seoDesc;
     const excerpt = typeof article?.excerpt === 'string' ? article.excerpt.trim() : '';
-    if (excerpt) return excerpt.length <= 160 ? excerpt : `${excerpt.slice(0, 157).trim()}...`;
     const plain = stripMarkdownToPlainText(article?.content || '');
-    if (plain) return plain.length <= 160 ? plain : `${plain.slice(0, 157).trim()}...`;
-    return `${article?.title || 'Programming Guide'} — Developer tutorial and practical guide on Hangbug.`;
+    return formatBlogSeoDescription(article?.seoDescription, excerpt || plain, article?.title);
 }
 
 function isOrganizationAuthor(authorName) {

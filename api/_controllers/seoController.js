@@ -4,6 +4,7 @@ const {
     ensureMarkdownParser,
     isMongoUriConfigured,
     buildArticleSeoTitle,
+    buildArticleSeoDescription,
     formatSeoTitleWithBrand,
     formatGameSeoTitle,
     renderCompleteBlogArticleHtml,
@@ -831,18 +832,18 @@ const SEO_DASHBOARD_SECTION_META = {
 
 const NOINDEX_ROUTE_META = {
     '/login': {
-        title: 'Sign In: Free Interactive Quizzes & Certificates | Hangbug',
-        description: 'Sign in to your Hangbug developer account to save quiz progress, track streaks, and earn verified programming certificates.',
+        title: 'Sign In: Free Quizzes, Practice & Certificates | Hangbug',
+        description: 'Sign in to Hangbug for free interactive coding quizzes, hands-on practice, saved progress tracking, and verifiable completion certificates.',
         h1: 'Sign In to Your Hangbug Coding Account'
     },
     '/register': {
-        title: 'Sign Up Free: Interactive Quizzes & Certificates | Hangbug',
-        description: 'Create your free Hangbug account to practice technology quizzes, play coding games, and build verifiable software engineering credentials.',
+        title: 'Sign Up: Free Quizzes, Practice & Certificates | Hangbug',
+        description: 'Create a free Hangbug account for interactive coding quizzes, hands-on practice, progress tracking, and verifiable completion certificates.',
         h1: 'Create Your Free Hangbug Developer Account'
     },
     '/signup': {
-        title: 'Sign Up Free: Interactive Quizzes & Certificates | Hangbug',
-        description: 'Create your free Hangbug account to practice technology quizzes, play coding games, and build verifiable software engineering credentials.',
+        title: 'Sign Up: Free Quizzes, Practice & Certificates | Hangbug',
+        description: 'Create a free Hangbug account for interactive coding quizzes, hands-on practice, progress tracking, and verifiable completion certificates.',
         h1: 'Create Your Free Hangbug Developer Account'
     },
     '/forgot-password': {
@@ -1626,7 +1627,7 @@ async function resolveAppRoute(pathname) {
                             fromDb: true,
                             meta: {
                                 title: buildArticleSeoTitle(normalizedArticle),
-                                description: normalizedArticle.seoDescription || normalizedArticle.excerpt || '',
+                                description: buildArticleSeoDescription(normalizedArticle),
                                 canonicalPath: `/blog/${canonicalSlug}`,
                                 h1: normalizedArticle.title,
                                 article: normalizedArticle,
@@ -1665,7 +1666,7 @@ async function resolveAppRoute(pathname) {
                 fromDb: false,
                 meta: {
                     title: buildArticleSeoTitle(fallbackArticle),
-                    description: fallbackArticle.seoDescription || fallbackArticle.excerpt || '',
+                    description: buildArticleSeoDescription(fallbackArticle),
                     canonicalPath: `/blog/${canonicalFallbackSlug}`,
                     h1: fallbackArticle.title,
                     article: { ...fallbackArticle, slug: canonicalFallbackSlug },

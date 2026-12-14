@@ -380,7 +380,7 @@ class TechnologyGuidesRegistry {
         'Analyze query plans with EXPLAIN and design effective composite indexes',
       ],
       quizInfo:
-          'Hangbug MySQL sessions and the interactive SQL Challenge game test joins, aggregations, schemas, and indexing.',
+          'Hangbug MySQL sessions offer free interactive SQL quizzes and SQL Challenge practice on joins, aggregations, schemas, and indexing—with saved progress across web and Android and score-based certificates (80% default).',
       references: [
         GuideReference(
           title: 'MySQL 8.4 Reference Manual',
@@ -429,7 +429,7 @@ class TechnologyGuidesRegistry {
         'Build aggregation pipelines and ESR-compliant compound indexes',
       ],
       quizInfo:
-          'Hangbug MongoDB sessions cover BSON modeling, CRUD operators, aggregation pipelines, and indexing.',
+          'Hangbug MongoDB sessions offer free interactive NoSQL quizzes covering BSON modeling, CRUD operators, aggregation pipelines, and indexing—with cross-platform progress tracking and score-based certificates (80% default).',
       references: [
         GuideReference(
           title: 'MongoDB Official Manual',

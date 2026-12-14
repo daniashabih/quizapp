@@ -15,6 +15,7 @@ export default function SeoRecommendationsSection({
     const [priorityFilter, setPriorityFilter] = useState('all');
     const [showCompleted, setShowCompleted] = useState(true);
     const [togglingKey, setTogglingKey] = useState(null);
+    const [expandedRecKeys, setExpandedRecKeys] = useState({});
 
     const recsData = data?.recommendations || {};
     const items = recsData.items || [];
@@ -216,21 +217,36 @@ export default function SeoRecommendationsSection({
                                     </div>
                                 </div>
 
-                                {Array.isArray(rec.affectedPages) && rec.affectedPages.length > 0 && (
-                                    <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
-                                        <span className="text-[#75817C]">Affected pages:</span>
-                                        {rec.affectedPages.slice(0, 6).map((p, idx) => (
-                                            <span key={`${p}-${idx}`} className="px-2 py-0.5 rounded-md bg-[#F7F8F6] dark:bg-[#141D19] border border-[#E4EAE6] dark:border-[#2A3832] font-mono">
-                                                {p}
-                                            </span>
-                                        ))}
-                                        {rec.affectedPages.length > 6 && (
-                                            <span className="text-[#2F806B] dark:text-emerald-400 font-semibold">
-                                                +{rec.affectedPages.length - 6} more
-                                            </span>
-                                        )}
-                                    </div>
-                                )}
+                                {Array.isArray(rec.affectedPages) && rec.affectedPages.length > 0 && (() => {
+                                    const isExpanded = Boolean(expandedRecKeys[rec.recKey]);
+                                    const visiblePages = isExpanded ? rec.affectedPages : rec.affectedPages.slice(0, 6);
+                                    const remainingCount = rec.affectedPages.length - 6;
+                                    return (
+                                        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
+                                            <span className="text-[#75817C]">Affected pages:</span>
+                                            {visiblePages.map((p, idx) => (
+                                                <span key={`${p}-${idx}`} className="px-2 py-0.5 rounded-md bg-[#F7F8F6] dark:bg-[#141D19] border border-[#E4EAE6] dark:border-[#2A3832] font-mono">
+                                                    {p}
+                                                </span>
+                                            ))}
+                                            {remainingCount > 0 && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setExpandedRecKeys((prev) => ({
+                                                            ...prev,
+                                                            [rec.recKey]: !prev[rec.recKey]
+                                                        }))
+                                                    }
+                                                    aria-expanded={isExpanded}
+                                                    className="text-[#2F806B] dark:text-emerald-400 hover:underline font-semibold cursor-pointer"
+                                                >
+                                                    {isExpanded ? 'Show less' : `+${remainingCount} more`}
+                                                </button>
+                                            )}
+                                        </div>
+                                    );
+                                })()}
                             </div>
                         );
                     })}

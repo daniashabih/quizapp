@@ -122,7 +122,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Sign in for free interactive quizzes, coding practice & certificates.',
+                      'Sign in for free interactive coding quizzes, hands-on practice, and verifiable certificates.',
                       textAlign: TextAlign.center,
                       style: AppTextStyles.bodyMedium.copyWith(
                         color: context.textSecondaryColor,
