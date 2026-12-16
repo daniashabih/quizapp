@@ -368,6 +368,23 @@
       ]
     },
     {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/javascript; charset=utf-8"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/manifest.json",
       "headers": [
         {
@@ -654,7 +671,7 @@
       "destination": "/api/index.js"
     },
     {
-      "source": "/((?!api(?:/|$)|assets/|branding/|favicon|apple-touch-icon|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|brand-facts\\.json|ads\\.txt|app-ads\\.txt|manifest\\.json|404\\.html|.*\\..*).*)",
+      "source": "/((?!api(?:/|$)|assets/|branding/|favicon|apple-touch-icon|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|brand-facts\\.json|ads\\.txt|app-ads\\.txt|sw\\.js|manifest\\.json|404\\.html|.*\\..*).*)",
       "destination": "/api/index.js?__hangbug_route=/$1"
     }
   ]

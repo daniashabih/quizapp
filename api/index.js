@@ -162,6 +162,14 @@ app.get('/brand-facts.json', (req, res) => {
     if (fs.existsSync(p)) return res.sendFile(p);
     return res.status(404).json({ error: 'Not Found' });
 });
+app.get('/sw.js', (req, res) => {
+    res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+    res.setHeader('Service-Worker-Allowed', '/');
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+    const p = path.join(process.cwd(), 'public', 'sw.js');
+    if (fs.existsSync(p)) return res.sendFile(p);
+    return res.status(404).type('text/plain').send('Not Found');
+});
 
 // Technical SEO 301 Canonical Redirects
 app.get('/privacy', (req, res) => res.redirect(301, '/privacy-policy'));
