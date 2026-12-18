@@ -150,7 +150,7 @@ export default function Technologies() {
 
     const { user } = useAuth();
     const [savedAttempts, setSavedAttempts] = useState([]);
-    const [loadingSaved, setLoadingSaved] = useState(false);
+    const [, setLoadingSaved] = useState(false);
 
     // Session Modal State
     const [selectedCatForSession, setSelectedCatForSession] = useState(null);
@@ -254,37 +254,7 @@ export default function Technologies() {
         return () => window.removeEventListener('keydown', onKeyDown);
     }, [selectedCatForSession]);
 
-    // Track public technology hub view once categories load
-    useEffect(() => {
-        if (!loading && !isDashboard && categories.length > 0) {
-            const populatedCount = categories.filter(c => c && c.isEnabled !== false && Number(c.questionCount || 0) > 0).length;
-            trackTechnologyView({
-                technology: 'All Technologies',
-                slug: 'all',
-                pagePath: '/technologies',
-                source: 'technology_catalog',
-                questionCount: populatedCount
-            });
-        }
-    }, [loading, isDashboard, categories.length]);
-
-    // Auto-open session modal when navigated with ?start=<tech>
-    useEffect(() => {
-        const startParam = (searchParams.get('start') || '').trim();
-        if (!startParam || loading || categories.length === 0) return;
-        const startKey = startParam.toLowerCase();
-        if (autoStartedRef.current === startKey) return;
-        const matched = categories.find(c =>
-            c && c.isEnabled !== false && Number(c.questionCount || 0) > 0 &&
-            (String(c.name || '').toLowerCase() === startKey || String(c.slug || '').toLowerCase() === startKey)
-        );
-        if (matched) {
-            autoStartedRef.current = startKey;
-            handleCategoryClick(matched);
-        }
-    }, [searchParams, loading, categories]);
-
-    const handleCategoryClick = async (cat) => {
+    const handleCategoryClick = useCallback(async (cat) => {
         if (Number(cat?.questionCount || 0) <= 0) return;
         const seoTrack = getTechnologySeoBySlug(cat.slug || cat.name);
         trackTechnologyView({
@@ -318,7 +288,37 @@ export default function Technologies() {
         } finally {
             setLoadingSessions(false);
         }
-    };
+    }, []);
+
+    // Track public technology hub view once categories load
+    useEffect(() => {
+        if (!loading && !isDashboard && categories.length > 0) {
+            const populatedCount = categories.filter(c => c && c.isEnabled !== false && Number(c.questionCount || 0) > 0).length;
+            trackTechnologyView({
+                technology: 'All Technologies',
+                slug: 'all',
+                pagePath: '/technologies',
+                source: 'technology_catalog',
+                questionCount: populatedCount
+            });
+        }
+    }, [loading, isDashboard, categories]);
+
+    // Auto-open session modal when navigated with ?start=<tech>
+    useEffect(() => {
+        const startParam = (searchParams.get('start') || '').trim();
+        if (!startParam || loading || categories.length === 0) return;
+        const startKey = startParam.toLowerCase();
+        if (autoStartedRef.current === startKey) return;
+        const matched = categories.find(c =>
+            c && c.isEnabled !== false && Number(c.questionCount || 0) > 0 &&
+            (String(c.name || '').toLowerCase() === startKey || String(c.slug || '').toLowerCase() === startKey)
+        );
+        if (matched) {
+            autoStartedRef.current = startKey;
+            handleCategoryClick(matched);
+        }
+    }, [searchParams, loading, categories, handleCategoryClick]);
 
     const handleStartQuiz = (overrideSession = null) => {
         if (!selectedCatForSession) return;
