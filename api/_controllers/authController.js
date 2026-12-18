@@ -522,10 +522,10 @@ const resetPassword = async (req, res) => {
  * expiry, issuer and audience). Nothing sent by the browser other than the
  * verified Google token is trusted.
  */
-const DEFAULT_GOOGLE_CLIENT_ID = '540959878402-4c2pda5555glmat0ajj11filc43ueedk.apps.googleusercontent.com';
 const RETIRED_OR_TYPO_GOOGLE_CLIENT_IDS = new Set([
     '540959878402-4c2pda5555glmat0aj11f1lc43ueedk.apps.googleusercontent.com',
-    '540959878402-dm79psv3n2jtungji4cvm4s8j9eoes3o.apps.googleusercontent.com'
+    '540959878402-dm79psv3n2jtungji4cvm4s8j9eoes3o.apps.googleusercontent.com',
+    '540959878402-4c2pda5555glmat0ajj11filc43ueedk.apps.googleusercontent.com'
 ]);
 
 const resolveGoogleClientId = (...candidates) => {
@@ -534,13 +534,14 @@ const resolveGoogleClientId = (...candidates) => {
         if (
             cleaned &&
             !cleaned.includes('your_google_client_id') &&
+            !cleaned.includes('replace-with-new-google') &&
             !RETIRED_OR_TYPO_GOOGLE_CLIENT_IDS.has(cleaned) &&
             cleaned.endsWith('.apps.googleusercontent.com')
         ) {
             return cleaned;
         }
     }
-    return DEFAULT_GOOGLE_CLIENT_ID;
+    return '';
 };
 
 let googleOAuthClient = null;

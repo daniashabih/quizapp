@@ -71,10 +71,10 @@ const loadGoogleGsiScript = () => {
     });
 };
 
-const DEFAULT_GOOGLE_CLIENT_ID = '540959878402-4c2pda5555glmat0ajj11filc43ueedk.apps.googleusercontent.com';
 const RETIRED_OR_TYPO_GOOGLE_CLIENT_IDS = new Set([
     '540959878402-4c2pda5555glmat0aj11f1lc43ueedk.apps.googleusercontent.com',
-    '540959878402-dm79psv3n2jtungji4cvm4s8j9eoes3o.apps.googleusercontent.com'
+    '540959878402-dm79psv3n2jtungji4cvm4s8j9eoes3o.apps.googleusercontent.com',
+    '540959878402-4c2pda5555glmat0ajj11filc43ueedk.apps.googleusercontent.com'
 ]);
 
 const resolveGoogleClientId = (rawValue) => {
@@ -82,10 +82,11 @@ const resolveGoogleClientId = (rawValue) => {
     if (
         !cleaned ||
         cleaned.includes('your_google_client_id') ||
+        cleaned.includes('replace-with-new-google') ||
         RETIRED_OR_TYPO_GOOGLE_CLIENT_IDS.has(cleaned) ||
         !cleaned.endsWith('.apps.googleusercontent.com')
     ) {
-        return DEFAULT_GOOGLE_CLIENT_ID;
+        return '';
     }
     return cleaned;
 };
@@ -226,6 +227,12 @@ export default function Auth({ initialMode = 'login' }) {
         loadGoogleGsiScript().then((google) => {
             if (cancelled || !google?.accounts) return;
 
+            if (!googleClientId) {
+                setGoogleReady(false);
+                setErrorMessage('Google Sign-In is unavailable until a valid Google OAuth Web Client ID is configured.');
+                return;
+            }
+
             if (google.accounts.oauth2) {
                 try {
                     tokenClientRef.current = createOAuthTokenClient(google, googleClientId);
@@ -320,6 +327,10 @@ export default function Auth({ initialMode = 'login' }) {
         }
 
         const googleClientId = resolveGoogleClientId(import.meta.env.VITE_GOOGLE_CLIENT_ID);
+        if (!googleClientId) {
+            setErrorMessage('Google Sign-In is unavailable until a valid Google OAuth Web Client ID is configured.');
+            return;
+        }
         setGoogleLoading(true);
 
         try {
