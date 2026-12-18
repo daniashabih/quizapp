@@ -175,7 +175,9 @@ class LearningFooter extends ConsumerWidget {
       return;
     }
 
-    final uri = path.startsWith('mailto:')
+    final uri = (path.startsWith('mailto:') ||
+            path.startsWith('http://') ||
+            path.startsWith('https://'))
         ? Uri.parse(path)
         : Uri.parse('${AppConfig.websiteUrl}$path');
     final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -358,6 +360,34 @@ class LearningFooter extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              _SocialPillButton(
+                icon: Icons.share_outlined,
+                label: 'LinkedIn',
+                onTap: () => _openLink(
+                  context,
+                  'https://www.linkedin.com/sharing/share-offsite/?url=${Uri.encodeComponent(AppConfig.websiteUrl)}',
+                ),
+              ),
+              _SocialPillButton(
+                icon: Icons.alternate_email_rounded,
+                label: 'Share on X',
+                onTap: () => _openLink(
+                  context,
+                  'https://twitter.com/intent/tweet?url=${Uri.encodeComponent(AppConfig.websiteUrl)}',
+                ),
+              ),
+              _SocialPillButton(
+                icon: Icons.mail_outline_rounded,
+                label: 'Email Support',
+                onTap: () => _openLink(context, 'mailto:${AppConfig.supportEmail}'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
           _linkGroup(context, 'Explore Technologies', techLinks),
           _linkGroup(
             context,
@@ -416,6 +446,34 @@ class LearningFooter extends ConsumerWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _SocialPillButton extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  const _SocialPillButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton.icon(
+      onPressed: onTap,
+      icon: Icon(icon, size: 14),
+      label: Text(label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: context.textPrimaryColor,
+        side: BorderSide(color: context.borderColor),
+        minimumSize: const Size(44, 34),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
     );
   }

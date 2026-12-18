@@ -514,6 +514,48 @@
   color: var(--foreground);
 }
 
+.btn-outline-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--card-bg);
+  color: var(--foreground);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-outline-soft:hover {
+  border-color: #193D35;
+  background-color: var(--page-bg-secondary);
+}
+
+.dark .btn-outline-soft:hover {
+  border-color: #34D399;
+}
+
+.saas-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px var(--shadow-color);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.saas-card:hover {
+  border-color: rgba(25, 61, 53, 0.45);
+  box-shadow: 0 14px 32px -8px var(--shadow-color-lg);
+}
+
+.dark .saas-card:hover {
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
 /* ---- Input Styles ---- */
 @layer components {
   .input-field {

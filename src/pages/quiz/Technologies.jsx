@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate, useLocation, useSearchParams, Link } from 'react-router-dom';
 import axios from 'axios';
@@ -130,6 +130,7 @@ export default function Technologies() {
     const [searchParams] = useSearchParams();
     const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
     const [selectedDomain, setSelectedDomain] = useState('all');
+    const autoStartedRef = useRef('');
 
     useEffect(() => {
         const qParam = searchParams.get('q');
@@ -137,6 +138,15 @@ export default function Technologies() {
             setSearchQuery(qParam);
         }
     }, [searchParams]);
+
+    useEffect(() => {
+        if (location.hash === '#quiz-tracks') {
+            const el = document.getElementById('quiz-tracks');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    }, [location.hash, loading]);
 
     const { user } = useAuth();
     const [savedAttempts, setSavedAttempts] = useState([]);
@@ -257,6 +267,22 @@ export default function Technologies() {
             });
         }
     }, [loading, isDashboard, categories.length]);
+
+    // Auto-open session modal when navigated with ?start=<tech>
+    useEffect(() => {
+        const startParam = (searchParams.get('start') || '').trim();
+        if (!startParam || loading || categories.length === 0) return;
+        const startKey = startParam.toLowerCase();
+        if (autoStartedRef.current === startKey) return;
+        const matched = categories.find(c =>
+            c && c.isEnabled !== false && Number(c.questionCount || 0) > 0 &&
+            (String(c.name || '').toLowerCase() === startKey || String(c.slug || '').toLowerCase() === startKey)
+        );
+        if (matched) {
+            autoStartedRef.current = startKey;
+            handleCategoryClick(matched);
+        }
+    }, [searchParams, loading, categories]);
 
     const handleCategoryClick = async (cat) => {
         if (Number(cat?.questionCount || 0) <= 0) return;
@@ -578,7 +604,7 @@ export default function Technologies() {
                     </div>
                 </div>
             ) : (
-                <section aria-label="Technology Quiz Tracks">
+                <section id="quiz-tracks" aria-label="Technology Quiz Tracks" className="scroll-mt-24">
                     <h2 className="sr-only">Available Technology Quiz Tracks</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                         {filtered.map((cat) => {

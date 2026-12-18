@@ -5,7 +5,6 @@ import {
     X,
     LayoutDashboard,
     LogOut,
-    ChevronRight,
     Award,
     User,
     Settings,
@@ -16,7 +15,8 @@ import {
     Globe,
     Gamepad2,
     Newspaper,
-    MessageSquareText
+    MessageSquareText,
+    Code2
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import BrandLogo from './BrandLogo';
@@ -49,10 +49,11 @@ const Navbar = () => {
 
     useEffect(() => {
         setDrawerVisible(false);
-    }, [location.pathname]);
+    }, [location.pathname, location.hash]);
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 10);
+        handleScroll();
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
@@ -73,26 +74,50 @@ const Navbar = () => {
         };
     }, [drawerMounted]);
 
-    const navLinks = [
-        { name: 'Home', path: '/', icon: Home },
-        { name: 'Quizzes', path: '/technologies', icon: BookOpen },
-        { name: 'Games', path: '/games', icon: Gamepad2 },
-        { name: 'Q&A', path: '/questions', icon: MessageSquareText },
-        { name: 'Blog', path: '/blog', icon: Newspaper },
-        { name: 'Leaderboard', path: '/leaderboard', icon: Trophy },
+    const certificatesPath = user ? '/dashboard/certificates' : '/certificate/view';
+
+    // Exact 6 centered navigation items matching the Hangbug redesign specification
+    const centerNavLinks = [
+        { name: 'Technologies', path: '/technologies', id: 'technologies' },
+        { name: 'Quizzes', path: '/technologies#quiz-tracks', id: 'quizzes' },
+        { name: 'Games', path: '/games', id: 'games' },
+        { name: 'Leaderboard', path: '/leaderboard', id: 'leaderboard' },
+        { name: 'Certificates', path: certificatesPath, id: 'certificates' },
+        { name: 'Blog', path: '/blog', id: 'blog' },
+    ];
+
+    // Mobile/Tablet drawer navigation items (retains full route access including Q&A, Dashboard, Admin)
+    const drawerNavLinks = [
+        { name: 'Home', path: '/', icon: Home, id: 'home' },
+        { name: 'Technologies', path: '/technologies', icon: Code2, id: 'technologies' },
+        { name: 'Quizzes', path: '/technologies#quiz-tracks', icon: BookOpen, id: 'quizzes' },
+        { name: 'Games', path: '/games', icon: Gamepad2, id: 'games' },
+        { name: 'Leaderboard', path: '/leaderboard', icon: Trophy, id: 'leaderboard' },
+        { name: 'Certificates', path: certificatesPath, icon: Award, id: 'certificates' },
+        { name: 'Blog', path: '/blog', icon: Newspaper, id: 'blog' },
+        { name: 'Q&A', path: '/questions', icon: MessageSquareText, id: 'questions' },
         ...(user ? [
-            { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
-            { name: 'Certificates', path: '/dashboard/certificates', icon: Award },
+            { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard, id: 'dashboard' },
         ] : []),
         ...(isAdmin ? [
-            { name: 'Admin Panel', path: '/admin', icon: ShieldCheck },
-            { name: 'SEO & Growth', path: '/dashboard/seo', icon: Globe },
+            { name: 'Admin Panel', path: '/admin', icon: ShieldCheck, id: 'admin' },
+            { name: 'SEO & Growth', path: '/dashboard/seo', icon: Globe, id: 'seo' },
         ] : []),
     ];
 
-    const isActive = (path) => {
-        if (path === '/') return location.pathname === '/';
-        return location.pathname === path || location.pathname.startsWith(path + '/');
+    const isItemActive = (item) => {
+        const { pathname, hash } = location;
+        if (item.id === 'home') return pathname === '/';
+        if (item.id === 'technologies') {
+            return (pathname === '/technologies' && hash !== '#quiz-tracks') || pathname.startsWith('/technologies/');
+        }
+        if (item.id === 'quizzes') {
+            return (pathname === '/technologies' && hash === '#quiz-tracks') || pathname.startsWith('/quiz');
+        }
+        if (item.id === 'certificates') {
+            return pathname.startsWith('/certificate') || pathname.startsWith('/dashboard/certificates');
+        }
+        return pathname === item.path || pathname.startsWith(`${item.path}/`);
     };
 
     return (
@@ -100,8 +125,8 @@ const Navbar = () => {
             <header
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
                     scrolled
-                        ? 'bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--card-border)] shadow-xs'
-                        : 'bg-transparent'
+                        ? 'bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--card-border)] shadow-2xs'
+                        : 'bg-[var(--page-bg)]/85 backdrop-blur-xs border-b border-transparent'
                 }`}
             >
                 <a
@@ -110,75 +135,97 @@ const Navbar = () => {
                 >
                     Skip to main content
                 </a>
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 h-16 flex items-center gap-3 xl:gap-4">
-                    {/* Brand Logo */}
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+                    {/* Left: Hangbug Logo */}
                     <Link to="/" className="flex items-center group shrink-0">
                         <BrandLogo variant="compact" size="md" loading="eager" fetchPriority="high" />
                     </Link>
 
-                    {/* Desktop Links */}
-                    <nav aria-label="Main navigation" className="hidden xl:flex min-w-0 flex-1 items-center justify-center gap-1 bg-[var(--muted-bg)]/80 p-1 rounded-xl border border-[var(--card-border)]">
-                        {navLinks.map((link) => {
-                            const active = isActive(link.path);
+                    {/* Center: Clean Horizontal Navigation */}
+                    <nav aria-label="Main navigation" className="hidden lg:flex flex-1 items-center justify-center gap-6 xl:gap-8">
+                        {centerNavLinks.map((link) => {
+                            const active = isItemActive(link);
                             return (
                                 <Link
-                                    key={link.path}
+                                    key={link.id}
                                     to={link.path}
-                                    className={`flex shrink-0 items-center justify-center gap-1.5 px-2.5 2xl:px-3 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-semibold whitespace-nowrap transition-all ${
-                                        link.name === 'Admin Panel' ? 'min-w-[7rem]' : ''
-                                    } ${
+                                    className={`relative py-1.5 text-[13.5px] xl:text-sm whitespace-nowrap transition-colors duration-200 ${
                                         active
-                                            ? 'bg-[var(--card-bg)] text-[#193D35] dark:text-emerald-300 shadow-2xs border border-[var(--card-border)]'
-                                            : 'text-[var(--foreground-secondary)] hover:text-[var(--foreground)]'
+                                            ? 'font-semibold text-[#193D35] dark:text-emerald-300'
+                                            : 'font-medium text-[var(--foreground-secondary)] hover:text-[var(--foreground)]'
                                     }`}
                                 >
                                     {link.name}
+                                    <span
+                                        aria-hidden="true"
+                                        className={`absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[#193D35] dark:bg-emerald-400 transition-transform duration-200 origin-center ${
+                                            active ? 'scale-x-100' : 'scale-x-0'
+                                        }`}
+                                    />
                                 </Link>
                             );
                         })}
                     </nav>
 
-                    {/* Desktop Actions */}
-                    <div className="hidden xl:flex shrink-0 items-center gap-2 xl:gap-3">
+                    {/* Right: Theme Toggle + Sign In & Get Started (or Authenticated User Actions) */}
+                    <div className="hidden lg:flex shrink-0 items-center gap-2.5">
                         <ThemeToggle />
 
                         {user ? (
                             <div className="flex shrink-0 items-center gap-2">
                                 <Link
+                                    to="/dashboard"
+                                    className="px-3.5 py-2 rounded-[10px] border border-[var(--card-border)] bg-[var(--card-bg)] hover:border-[#193D35] dark:hover:border-emerald-400 text-xs font-semibold text-[var(--foreground)] transition-all whitespace-nowrap"
+                                >
+                                    Dashboard
+                                </Link>
+                                {isAdmin && (
+                                    <Link
+                                        to="/admin"
+                                        className="px-3 py-2 rounded-[10px] bg-[#F3E5C5]/75 dark:bg-emerald-500/15 border border-[#E2D0A6] dark:border-emerald-500/30 text-xs font-semibold text-[#193D35] dark:text-emerald-300 hover:opacity-90 transition-all whitespace-nowrap"
+                                    >
+                                        Admin
+                                    </Link>
+                                )}
+                                <Link
                                     to="/dashboard/profile"
-                                    className="flex shrink-0 items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] dark:hover:border-emerald-400 transition-all text-xs font-semibold"
+                                    className="flex shrink-0 items-center gap-2 px-2.5 py-1.5 rounded-[10px] bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] dark:hover:border-emerald-400 transition-all text-xs font-semibold"
                                 >
                                     <div className="w-6 h-6 rounded-lg bg-[#193D35] flex items-center justify-center text-white text-[11px] font-bold shrink-0">
                                         {user.name?.charAt(0).toUpperCase() || 'U'}
                                     </div>
-                                    <span className="max-w-[8rem] truncate">{user.name}</span>
+                                    <span className="max-w-[7rem] truncate">{user.name}</span>
                                 </Link>
                                 <button
+                                    type="button"
                                     onClick={logout}
                                     title="Logout"
                                     aria-label="Logout"
-                                    className="p-2 min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] text-[var(--foreground-muted)] hover:text-red-500 hover:border-red-500/30 transition-all cursor-pointer"
+                                    className="p-2 min-h-10 min-w-10 inline-flex items-center justify-center rounded-[10px] border border-[var(--card-border)] bg-[var(--card-bg)] text-[var(--foreground-muted)] hover:text-red-500 hover:border-red-500/30 transition-all cursor-pointer"
                                 >
                                     <LogOut size={16} />
                                 </button>
                             </div>
                         ) : (
-                            <div className="flex shrink-0 items-center gap-2">
+                            <div className="flex shrink-0 items-center gap-2.5">
                                 <Link
                                     to="/login"
-                                    className="px-3 xl:px-3.5 py-2 rounded-xl text-xs font-semibold text-[var(--foreground-secondary)] hover:text-[var(--foreground)] whitespace-nowrap transition-colors"
+                                    className="px-4 py-2 rounded-[10px] border border-[#D8D3C8] dark:border-[#2A3832] bg-[#F2EFE7] dark:bg-[#18221E] hover:border-[#193D35] dark:hover:border-emerald-400 hover:bg-[#EAE5D8] dark:hover:bg-[#222E29] text-[13px] font-semibold text-[var(--foreground)] whitespace-nowrap transition-all duration-200"
                                 >
                                     Sign In
                                 </Link>
-                                <Link to="/register" className="btn-primary text-xs py-2 px-3.5 xl:px-4 whitespace-nowrap">
-                                    Get Started <ChevronRight size={14} />
+                                <Link
+                                    to="/register"
+                                    className="px-4.5 py-2 rounded-[10px] bg-[#193D35] hover:bg-[#122C26] dark:bg-[#25544A] dark:hover:bg-[#2F6B5E] dark:border dark:border-emerald-400/30 text-white text-[13px] font-semibold shadow-2xs hover:shadow-sm whitespace-nowrap transition-all duration-200"
+                                >
+                                    Get Started
                                 </Link>
                             </div>
                         )}
                     </div>
 
                     {/* Mobile & Tablet Controls */}
-                    <div className="ml-auto flex shrink-0 items-center gap-2 xl:hidden">
+                    <div className="ml-auto flex shrink-0 items-center gap-2 lg:hidden">
                         <ThemeToggle />
                         <button
                             type="button"
@@ -195,7 +242,7 @@ const Navbar = () => {
 
             {/* Mobile & Tablet Slide-Out Drawer */}
             {drawerMounted && (
-                <div className="fixed inset-0 z-[60] xl:hidden" role="dialog" aria-modal="true" aria-label="Site navigation">
+                <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Site navigation">
                     <div
                         className={`fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-300 ease-out ${
                             drawerVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
@@ -240,12 +287,12 @@ const Navbar = () => {
                             </div>
 
                             <nav className="space-y-1" aria-label="Mobile navigation">
-                                {navLinks.map((link) => {
+                                {drawerNavLinks.map((link) => {
                                     const Icon = link.icon;
-                                    const active = isActive(link.path);
+                                    const active = isItemActive(link);
                                     return (
                                         <Link
-                                            key={link.path}
+                                            key={link.id}
                                             to={link.path}
                                             onClick={closeMobileMenu}
                                             className={`flex items-center gap-3 px-3.5 py-2.5 min-h-11 rounded-xl text-xs font-semibold transition-all ${
@@ -333,7 +380,7 @@ const Navbar = () => {
                                         onClick={closeMobileMenu}
                                         className="btn-primary text-xs py-2.5 min-h-11 text-center"
                                     >
-                                        Register
+                                        Get Started
                                     </Link>
                                 </div>
                             )}

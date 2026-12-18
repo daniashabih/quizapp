@@ -1,23 +1,45 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
-    Search, ArrowRight, ShieldCheck, Trophy, Sparkles, BrainCircuit,
-    Award, BarChart3, Users, QrCode, Linkedin, CheckCircle2, Zap,
-    Code2, Gamepad2, Keyboard, BookOpen, GraduationCap, Briefcase, BookmarkCheck, Play
+    ArrowRight,
+    Award,
+    BookOpen,
+    BookmarkCheck,
+    Briefcase,
+    CheckCircle2,
+    Clock,
+    Code2,
+    Gamepad2,
+    GraduationCap,
+    Linkedin,
+    Medal,
+    Play,
+    QrCode,
+    ShieldCheck,
+    Sparkles,
+    Trophy,
+    Zap,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import BrandLogo from '../components/BrandLogo';
+import TechLogo from '../components/TechLogo';
 import FaqSection from '../components/FaqSection';
+import GameArtwork from './games/components/GameArtwork';
 import usePageSeo from '../hooks/usePageSeo';
 import { useAuth } from '../context/AuthContext';
 import attemptService from '../services/attemptService';
+import gameService, { FALLBACK_GAMES } from '../services/gameService';
+import dashboardService from '../services/dashboardService';
+import blogService from '../services/blogService';
+import { INITIAL_BLOG_ARTICLES } from '../services/blogArticles';
 import { getTechnologySeoBySlug, SEO_PAGES_CONFIG } from '../config/seoPagesConfig';
 import { OFFICIAL_BRAND_DESCRIPTION, OFFICIAL_META_DESCRIPTION } from '../config/brandEntity';
 import { hasPublishedCategory } from '../utils/categoryAvailability';
 import { AEO_QUESTIONS, PAGE_FAQS } from '../services/aeoContent';
+import heroWorkspaceImg from '../assets/hero-workspace.jpg';
 
 const CORE_TECHNOLOGIES = [
     { name: 'HTML', slug: 'html', category: 'Frontend Markup' },
@@ -55,6 +77,67 @@ const CORE_TECHNOLOGIES = [
     { name: 'Power BI', slug: 'power-bi', category: 'DAX & Business Intelligence' },
 ];
 
+const HOW_IT_WORKS_STEPS = [
+    {
+        step: '01',
+        title: 'Choose Your Technology',
+        desc: 'Browse frontend, backend, database, mobile, and cloud tracks populated with real practice sessions.',
+        icon: Code2,
+    },
+    {
+        step: '02',
+        title: 'Practice Through Quizzes & Games',
+        desc: 'Answer interactive multiple-choice questions with instant explanations and play hands-on coding games.',
+        icon: Gamepad2,
+    },
+    {
+        step: '03',
+        title: 'Improve Your Skills & Earn Certificates',
+        desc: 'Track your accuracy on the global leaderboard and unlock verifiable score-based certificates at 80%+.',
+        icon: Award,
+    },
+];
+
+function formatShortDate(dateValue) {
+    if (!dateValue) return 'Recent';
+    try {
+        return new Date(dateValue).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+        });
+    } catch {
+        return 'Recent';
+    }
+}
+
+function renderLearnerAvatar(entry) {
+    const avatarStr = String(entry?.avatar || '').trim();
+    if (avatarStr.startsWith('http://') || avatarStr.startsWith('https://') || avatarStr.startsWith('data:image')) {
+        return (
+            <img
+                src={avatarStr}
+                alt={entry.name ? `${entry.name}'s profile avatar` : 'Developer profile avatar'}
+                width={40}
+                height={40}
+                loading="lazy"
+                className="w-full h-full object-cover rounded-full"
+            />
+        );
+    }
+    const initials = avatarStr.length > 0 && avatarStr.length <= 3
+        ? avatarStr.toUpperCase()
+        : String(entry?.name || 'U')
+            .split(' ')
+            .filter(Boolean)
+            .map((part) => part[0])
+            .join('')
+            .slice(0, 2)
+            .toUpperCase();
+
+    return <span>{initials || 'U'}</span>;
+}
+
 export default function Landing() {
     usePageSeo({
         title: SEO_PAGES_CONFIG.home.title,
@@ -62,29 +145,97 @@ export default function Landing() {
         canonicalPath: '/',
         schemaType: 'WebPage',
         includeApplicationSchema: true,
-        breadcrumbs: [
-            { name: 'Home', path: '/' }
-        ]
+        breadcrumbs: [{ name: 'Home', path: '/' }],
     });
-    const [searchQuery, setSearchQuery] = useState('');
-    const [activeTab, setActiveTab] = useState('assessment');
-    const [technologies, setTechnologies] = useState([]);
-    const [savedAttempts, setSavedAttempts] = useState([]);
+
     const { user } = useAuth();
     const navigate = useNavigate();
+    const prefersReducedMotion = useReducedMotion();
+
+    const [technologies, setTechnologies] = useState([]);
+    const [loadingCategories, setLoadingCategories] = useState(true);
+    const [savedAttempts, setSavedAttempts] = useState([]);
+    const [games, setGames] = useState(FALLBACK_GAMES);
+    const [topLearners, setTopLearners] = useState([]);
+    const [loadingLeaderboard, setLoadingLeaderboard] = useState(true);
+    const [blogArticles, setBlogArticles] = useState([]);
+    const [loadingBlog, setLoadingBlog] = useState(true);
 
     useEffect(() => {
-        const fetchCategories = async () => {
-            try {
-                const res = await axios.get('/categories');
-                if (Array.isArray(res.data)) {
-                    setTechnologies(res.data);
+        let isMounted = true;
+
+        axios.get('/categories')
+            .then((res) => {
+                if (!isMounted) return;
+                const list = Array.isArray(res.data)
+                    ? res.data
+                    : Array.isArray(res.data?.categories)
+                        ? res.data.categories
+                        : [];
+                setTechnologies(list);
+            })
+            .catch(() => {
+                if (isMounted) setTechnologies([]);
+            })
+            .finally(() => {
+                if (isMounted) setLoadingCategories(false);
+            });
+
+        gameService.getGames()
+            .then((res) => {
+                if (!isMounted) return;
+                if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
+                    setGames(res.data);
                 }
-            } catch {
-                // silent
-            }
+            })
+            .catch(() => {
+                // Keep FALLBACK_GAMES resilience catalog
+            });
+
+        dashboardService.getLeaderboard({ timeframe: 'all-time', category: 'All' })
+            .then((data) => {
+                if (!isMounted) return;
+                const rows = Array.isArray(data?.leaderboard) ? data.leaderboard : [];
+                const active = rows
+                    .filter((u) => Number(u?.quizzes || 0) > 0)
+                    .slice(0, 5)
+                    .map((u, idx) => ({
+                        ...u,
+                        rank: idx + 1,
+                        quizzes: Number(u.quizzes || 0),
+                        score: Math.round(Number(u.score || 0)),
+                        xp: Number(u.xp || 0),
+                    }));
+                setTopLearners(active);
+            })
+            .catch(() => {
+                if (isMounted) setTopLearners([]);
+            })
+            .finally(() => {
+                if (isMounted) setLoadingLeaderboard(false);
+            });
+
+        blogService.getPublishedArticles({ page: 1, limit: 6 })
+            .then((res) => {
+                if (!isMounted) return;
+                if (res?.success && Array.isArray(res.articles) && res.articles.length > 0) {
+                    setBlogArticles(res.articles.filter((a) => a?.slug && a?.title).slice(0, 6));
+                } else {
+                    setBlogArticles(INITIAL_BLOG_ARTICLES.filter((a) => a?.isPublished !== false).slice(0, 6));
+                }
+            })
+            .catch(() => {
+                if (isMounted) {
+                    setBlogArticles(INITIAL_BLOG_ARTICLES.filter((a) => a?.isPublished !== false).slice(0, 6));
+                }
+            })
+            .finally(() => {
+                if (isMounted) setLoadingBlog(false);
+            });
+
+        return () => {
+            isMounted = false;
         };
-        fetchCategories();
     }, []);
 
     useEffect(() => {
@@ -94,7 +245,7 @@ export default function Landing() {
         }
         let isMounted = true;
         attemptService.getInProgressAttempts()
-            .then(res => {
+            .then((res) => {
                 if (!isMounted) return;
                 const list = Array.isArray(res?.data) ? res.data : (Array.isArray(res) ? res : []);
                 setSavedAttempts(list.slice(0, 2));
@@ -102,874 +253,871 @@ export default function Landing() {
             .catch(() => {
                 if (isMounted) setSavedAttempts([]);
             });
-        return () => { isMounted = false; };
+        return () => {
+            isMounted = false;
+        };
     }, [user]);
 
-    // Filter only categories with active questions (> 0) and enabled
-    const activeTechs = technologies.filter(t => t && t.isEnabled !== false && Number(t.questionCount || 0) > 0);
-    const isTechnologyAvailable = (tech) => {
-        const seoConfig = tech.slug ? getTechnologySeoBySlug(tech.slug) : null;
-        const matchNames = seoConfig?.categoryMatcher
-            || (tech.name === 'Node.js & Express.js'
-                ? ['Express JS and Node JS']
-                : [tech.name]);
-        return hasPublishedCategory(activeTechs, matchNames);
-    };
-    const availableCoreTechnologies = CORE_TECHNOLOGIES.filter(isTechnologyAvailable);
-    const filteredTechs = activeTechs.filter(t => {
-        const q = searchQuery.toLowerCase().trim();
-        if (!q) return true;
-        const name = (t.name || '').toLowerCase();
-        const slug = (t.slug || '').toLowerCase();
-        const isCSharpQuery = q === 'c#' || q === 'csharp' || q === 'c sharp' ||
-            ['c-sharp', 'dotnet', '.net', 'c sharp', 'csharp'].some(
-                alias => alias === q || (q.length >= 2 && alias.includes(q))
-            );
-        if (isCSharpQuery && (name === 'c#' || slug === 'csharp')) return true;
-        return name.includes(q) || slug.includes(q);
-    });
-    const totalQuestions = activeTechs.reduce((sum, t) => sum + (t.questionCount || 0), 0);
+    // Filter only categories with active published questions (> 0) and enabled
+    const activeTechs = useMemo(
+        () => technologies.filter((t) => t && t.isEnabled !== false && Number(t.questionCount || 0) > 0),
+        [technologies]
+    );
+
+    const availableCoreTechnologies = useMemo(() => {
+        if (activeTechs.length === 0) {
+            return CORE_TECHNOLOGIES.filter((t) => t.slug).slice(0, 12);
+        }
+        return CORE_TECHNOLOGIES.filter((tech) => {
+            const seoConfig = tech.slug ? getTechnologySeoBySlug(tech.slug) : null;
+            const matchNames = seoConfig?.categoryMatcher
+                || (tech.name === 'Node.js & Express.js'
+                    ? ['Express JS and Node JS']
+                    : [tech.name]);
+            return hasPublishedCategory(activeTechs, matchNames);
+        });
+    }, [activeTechs]);
+
+    const featuredGames = useMemo(() => {
+        const published = (games || []).filter((g) => g && g.isPublished !== false);
+        const prioritized = [
+            ...published.filter((g) => g.isFeatured),
+            ...published.filter((g) => !g.isFeatured),
+        ];
+        return prioritized.slice(0, 6);
+    }, [games]);
+
+    const sectionReveal = prefersReducedMotion
+        ? {}
+        : {
+            initial: { opacity: 0, y: 18 },
+            whileInView: { opacity: 1, y: 0 },
+            viewport: { once: true, amount: 0.12 },
+            transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+        };
 
     return (
-        <div className="min-h-screen w-full bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col overflow-x-clip relative transition-colors duration-300">
-            {/* Background ambient glowing gradients */}
-            <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-                <div className="absolute top-0 left-[-5%] w-[500px] h-[500px] bg-[#193D35]/5 rounded-full blur-[140px]" />
-                <div className="absolute bottom-0 right-[-5%] w-[450px] h-[450px] bg-[#D19A45]/5 rounded-full blur-[140px]" />
-            </div>
-
-            {/* Fixed Navbar at Top */}
+        <div className="min-h-screen w-full bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col overflow-x-clip transition-colors duration-300">
             <Navbar />
 
-            {/* Main Center Hero & Content Section */}
-            <main id="main-content" className="flex-1 pt-24 sm:pt-28 lg:pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full flex flex-col justify-center relative z-10">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto w-full">
-
-                    {/* Left Column: Headline, Search, CTA, Quick Stats */}
-                    <div className="lg:col-span-6 flex flex-col justify-center space-y-4 lg:space-y-5">
-                        {/* Live Pill Badge */}
-                        <div>
-                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3E5C5] text-[#193D35] text-xs font-semibold tracking-wide border border-[#E2D0A6] shadow-xs">
-                                <span className="w-2 h-2 rounded-full bg-[#D19A45] animate-pulse" />
-                                Programming Education and Coding Practice Platform
+            <main id="main-content" className="flex-1 w-full">
+                {/* ═══════════════════════════════════════════════════════════
+                     1. HERO SECTION (Two-Column Minimal SaaS Composition)
+                   ═══════════════════════════════════════════════════════════ */}
+                <section
+                    aria-label="Hero"
+                    className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-24"
+                >
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
+                        {/* Left Column */}
+                        <div className="lg:col-span-6 space-y-6">
+                            <div>
+                                <span className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-[var(--card-border)] bg-[var(--card-bg)] text-[11px] font-semibold uppercase tracking-[0.09em] text-[var(--foreground-secondary)] shadow-2xs">
+                                    PROGRAMMING EDUCATION &amp; CODING PRACTICE
+                                </span>
                             </div>
-                        </div>
 
-                        {/* Title — rendered immediately at opacity 1 for optimal LCP */}
-                        <h1 className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[var(--foreground)] tracking-tight leading-[1.12]">
-                            Learn Programming, <br className="hidden sm:inline" />
-                            Practice <span className="text-gradient">Tech Quizzes</span> &amp; Earn Certificates
-                        </h1>
+                            <h1 className="font-sans font-extrabold text-[var(--foreground)] tracking-[-0.03em] leading-[1.06] text-[2.35rem] xs:text-[2.75rem] sm:text-5xl lg:text-[3.4rem] xl:text-[3.85rem]">
+                                Learn. Practice.
+                                <br />
+                                Challenge Yourself.
+                            </h1>
 
-                        {/* Subtitle */}
-                        <p className="text-sm sm:text-base text-[var(--foreground-muted)] max-w-xl font-normal leading-relaxed">
-                            {OFFICIAL_BRAND_DESCRIPTION}
-                        </p>
+                            <p className="text-base sm:text-lg text-[var(--foreground-secondary)] leading-relaxed max-w-xl">
+                                Hangbug turns what you read into what you can do. Build your programming skills through interactive quizzes, coding games, and practical challenges.
+                            </p>
 
-                        {/* Technology Search Bar */}
-                        <div className="w-full max-w-lg space-y-2 pt-1">
-                            <div className="relative flex items-center">
-                                <Search className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-[var(--foreground-muted)] pointer-events-none" size={18} aria-hidden="true" />
-                                <input
-                                    type="text"
-                                    value={searchQuery}
-                                    onChange={(e) => setSearchQuery(e.target.value)}
-                                    onKeyDown={(e) => {
-                                        if (e.key === 'Enter' && searchQuery.trim()) {
-                                            navigate(`/technologies?q=${encodeURIComponent(searchQuery.trim())}`);
-                                        }
-                                    }}
-                                    aria-label="Search technology quizzes"
-                                    placeholder="Search technology (e.g. HTML, Azure, SQL Server, React)…"
-                                    className="input-field pl-10 sm:pl-11 pr-24 xs:pr-32 py-3 text-sm rounded-2xl border-[var(--input-border)] focus:border-[#193D35] shadow-sm"
-                                />
+                            {/* Primary & Secondary CTA Buttons */}
+                            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                                 <Link
-                                    to={searchQuery.trim() ? `/technologies?q=${encodeURIComponent(searchQuery.trim())}` : '/technologies'}
-                                    className="absolute right-1.5 sm:right-2 top-1/2 -translate-y-1/2 btn-primary text-xs py-2 px-2.5 xs:px-4 rounded-xl shadow-xs inline-flex items-center gap-1"
-                                    aria-label="Explore all technologies"
+                                    to="/technologies"
+                                    className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-xl bg-[#193D35] hover:bg-[#122C26] dark:bg-[#25544A] dark:hover:bg-[#2F6B5E] dark:border dark:border-emerald-400/30 text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
                                 >
-                                    Explore <ArrowRight size={13} />
+                                    <span>Explore Technologies</span>
+                                    <ArrowRight size={16} aria-hidden="true" />
+                                </Link>
+                                <Link
+                                    to="/technologies#quiz-tracks"
+                                    className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] hover:border-[#193D35] dark:hover:border-emerald-400 hover:bg-[var(--page-bg-secondary)] text-sm font-semibold text-[var(--foreground)] transition-all duration-200 cursor-pointer"
+                                >
+                                    <span>Start Practicing</span>
                                 </Link>
                             </div>
 
-                            {/* Live Search Quick Results */}
-                            {searchQuery.trim() && (
-                                <motion.div
-                                    initial={{ opacity: 0, y: 5 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    className="p-3 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] shadow-xl space-y-1.5"
-                                >
-                                    <p className="text-[10px] font-semibold text-[var(--foreground-muted)] uppercase tracking-wider px-2">Matching Techs</p>
-                                    {filteredTechs.length > 0 ? (
-                                        <div className="grid grid-cols-1 xs:grid-cols-2 gap-1.5">
-                                            {filteredTechs.map(t => (
-                                                <Link
-                                                    key={t.id || t.name}
-                                                    to={(t.slug || getTechnologySeoBySlug(t.name)?.slug) ? `/technologies/${t.slug || getTechnologySeoBySlug(t.name)?.slug}` : `/technologies?q=${encodeURIComponent(t.name)}`}
-                                                    className="flex items-center justify-between gap-2 p-2 rounded-xl hover:bg-[var(--muted-bg)] transition-colors text-xs font-semibold text-[var(--foreground)]"
-                                                >
-                                                    <span className="truncate">{t.name}</span>
-                                                    <span className="text-[10px] text-[var(--foreground-muted)] font-normal shrink-0">{t.questionCount || 0} Qs</span>
-                                                </Link>
-                                            ))}
+                            {/* Returning Learner Saved Quiz Resume */}
+                            {savedAttempts.length > 0 && (
+                                <div className="p-3.5 rounded-2xl bg-[#F3E5C5]/60 dark:bg-[#193D35]/35 border border-[#D19A45]/40 flex flex-wrap items-center justify-between gap-3 max-w-lg">
+                                    <div className="flex items-center gap-2.5 min-w-0">
+                                        <BookmarkCheck size={18} className="text-[#193D35] dark:text-emerald-300 shrink-0" aria-hidden="true" />
+                                        <div className="min-w-0">
+                                            <p className="text-xs font-bold text-[var(--foreground)] truncate">
+                                                Continue {savedAttempts[0].category || savedAttempts[0].technology} ({savedAttempts[0].session === 0 ? 'All Sessions' : `Session ${savedAttempts[0].session}`})
+                                            </p>
+                                            <p className="text-[11px] text-[var(--foreground-muted)]">
+                                                {savedAttempts[0].answeredCount || 0} of {savedAttempts[0].totalQuestions || 0} questions answered
+                                            </p>
                                         </div>
-                                    ) : (
-                                        <p className="text-xs text-[var(--foreground-muted)] p-2 font-medium">No technologies match "{searchQuery}"</p>
-                                    )}
-                                </motion.div>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => navigate('/quiz/start', {
+                                            state: {
+                                                attemptId: savedAttempts[0].id,
+                                                category: savedAttempts[0].category || savedAttempts[0].technology,
+                                                session: savedAttempts[0].session,
+                                                resumeDirect: true,
+                                            },
+                                        })}
+                                        className="btn-primary text-xs py-2 px-3.5 rounded-xl min-h-[40px] cursor-pointer shrink-0"
+                                    >
+                                        <Play size={12} className="fill-current" aria-hidden="true" /> Resume
+                                    </button>
+                                </div>
                             )}
+
+                            {/* Supporting Highlights Strip Below Buttons */}
+                            <div className="pt-5 border-t border-[var(--card-border)] grid grid-cols-1 xs:grid-cols-3 gap-3.5 max-w-xl">
+                                <Link
+                                    to="/technologies#quiz-tracks"
+                                    className="flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold text-[var(--foreground-secondary)] hover:text-[#193D35] dark:hover:text-emerald-300 transition-colors"
+                                >
+                                    <span className="w-8 h-8 rounded-lg bg-[var(--page-bg-secondary)] border border-[var(--card-border)] flex items-center justify-center shrink-0 text-[#193D35] dark:text-emerald-300">
+                                        <BookOpen size={15} aria-hidden="true" />
+                                    </span>
+                                    <span>Interactive Quizzes</span>
+                                </Link>
+                                <Link
+                                    to="/games"
+                                    className="flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold text-[var(--foreground-secondary)] hover:text-[#193D35] dark:hover:text-emerald-300 transition-colors"
+                                >
+                                    <span className="w-8 h-8 rounded-lg bg-[var(--page-bg-secondary)] border border-[var(--card-border)] flex items-center justify-center shrink-0 text-[#193D35] dark:text-emerald-300">
+                                        <Gamepad2 size={15} aria-hidden="true" />
+                                    </span>
+                                    <span>Coding Games</span>
+                                </Link>
+                                <Link
+                                    to={user ? '/dashboard/certificates' : '/certificate/view'}
+                                    className="flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold text-[var(--foreground-secondary)] hover:text-[#193D35] dark:hover:text-emerald-300 transition-colors"
+                                >
+                                    <span className="w-8 h-8 rounded-lg bg-[var(--page-bg-secondary)] border border-[var(--card-border)] flex items-center justify-center shrink-0 text-[#193D35] dark:text-emerald-300">
+                                        <Award size={15} aria-hidden="true" />
+                                    </span>
+                                    <span>Skill Certificates</span>
+                                </Link>
+                            </div>
                         </div>
 
-                        {/* CTA Action Buttons */}
+                        {/* Right Column: Large Realistic Workspace Image (~50% Hero Width) */}
                         <motion.div
-                            initial={{ opacity: 0, y: 15 }}
+                            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.3 }}
-                            className="flex flex-wrap items-center gap-3 pt-2"
+                            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                            className="lg:col-span-6"
                         >
-                            {user ? (
-                                <>
-                                    <Link to="/technologies" className="btn-primary w-full xs:w-auto justify-center text-sm py-3 px-6 rounded-2xl shadow-md group min-h-11">
-                                        Start a Tech Quiz
-                                        <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
-                                    </Link>
-                                    <Link to="/dashboard" className="btn-secondary w-full xs:w-auto justify-center text-sm py-3 px-5 rounded-2xl min-h-11">
-                                        Go to Dashboard
-                                    </Link>
-                                </>
-                            ) : (
-                                <>
-                                    <Link to="/technologies" className="btn-primary w-full xs:w-auto justify-center text-sm py-3 px-6 rounded-2xl shadow-md group min-h-11">
-                                        Start Free Quiz
-                                        <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
-                                    </Link>
-                                    <Link to="/register" className="btn-secondary w-full xs:w-auto justify-center text-sm py-3 px-5 rounded-2xl min-h-11">
-                                        Create Free Account
-                                    </Link>
-                                </>
-                            )}
-                            <Link to="/technologies" className="btn-secondary w-full xs:w-auto justify-center text-sm py-3 px-5 rounded-2xl min-h-11">
-                                Browse {activeTechs.length > 0 ? `${activeTechs.length}+ Tech Tracks` : 'Technologies'}
-                            </Link>
-                            <Link to="/games" className="inline-flex min-h-[44px] items-center gap-1.5 px-3 text-xs sm:text-sm font-bold text-[#193D35] dark:text-emerald-400 hover:underline">
-                                <Gamepad2 size={15} aria-hidden="true" /> Play Coding Games
-                            </Link>
-                        </motion.div>
-
-                        {/* Non-intrusive Resume Banner for Returning Logged-In Learners */}
-                        {savedAttempts.length > 0 && (
-                            <div className="p-3.5 rounded-2xl bg-[#F3E5C5]/60 dark:bg-[#193D35]/35 border border-[#D19A45]/40 flex flex-wrap items-center justify-between gap-3 max-w-lg">
-                                <div className="flex items-center gap-2.5 min-w-0">
-                                    <BookmarkCheck size={18} className="text-[#193D35] dark:text-emerald-300 shrink-0" aria-hidden="true" />
-                                    <div className="min-w-0">
-                                        <p className="text-xs font-bold text-[var(--foreground)] truncate">
-                                            Continue {savedAttempts[0].category || savedAttempts[0].technology} ({savedAttempts[0].session === 0 ? 'All Sessions' : `Session ${savedAttempts[0].session}`})
-                                        </p>
-                                        <p className="text-[11px] text-[var(--foreground-muted)]">
-                                            {savedAttempts[0].answeredCount || 0} of {savedAttempts[0].totalQuestions || 0} questions answered
-                                        </p>
-                                    </div>
-                                </div>
-                                <button
-                                    type="button"
-                                    onClick={() => navigate('/quiz/start', {
-                                        state: {
-                                            attemptId: savedAttempts[0].id,
-                                            category: savedAttempts[0].category || savedAttempts[0].technology,
-                                            session: savedAttempts[0].session,
-                                            resumeDirect: true
-                                        }
-                                    })}
-                                    className="btn-primary text-xs py-2 px-3.5 rounded-xl min-h-[40px] cursor-pointer shrink-0"
-                                >
-                                    <Play size={12} className="fill-current" aria-hidden="true" /> Resume
-                                </button>
-                            </div>
-                        )}
-
-                        {/* Quick Metrics Bar */}
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.6, delay: 0.4 }}
-                            className="pt-4 border-t border-[var(--card-border)] grid grid-cols-3 gap-2 sm:gap-4 max-w-lg"
-                        >
-                            <div>
-                                <p className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">{activeTechs.length || 17}+</p>
-                                <p className="text-[11px] text-[var(--foreground-muted)] font-semibold">Active Tech Tracks</p>
-                            </div>
-                            <div>
-                                <p className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">{totalQuestions > 0 ? `${totalQuestions}+` : '4,700+'}</p>
-                                <p className="text-[11px] text-[var(--foreground-muted)] font-semibold">Live Questions</p>
-                            </div>
-                            <div>
-                                <p className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">100%</p>
-                                <p className="text-[11px] text-[var(--foreground-muted)] font-semibold">Score-Based Evaluation</p>
+                            <div className="relative rounded-[28px] overflow-hidden border border-[var(--card-border)] bg-[var(--page-bg-secondary)] shadow-[0_24px_54px_rgba(25,61,53,0.09)] dark:shadow-[0_24px_54px_rgba(0,0,0,0.45)]">
+                                <img
+                                    src={heroWorkspaceImg}
+                                    alt="Student developer working on a laptop in a sunlit modern study workspace"
+                                    width={1200}
+                                    height={960}
+                                    loading="eager"
+                                    fetchPriority="high"
+                                    decoding="async"
+                                    className="w-full aspect-[5/4] object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.02]"
+                                />
                             </div>
                         </motion.div>
                     </div>
+                </section>
 
-                    {/* Right Column: Interactive Showcase Box */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5, delay: 0.2, ease: [0.25, 0.1, 0.25, 1.0] }}
-                        className="lg:col-span-6 flex flex-col justify-center"
-                    >
-                        {/* Interactive Mode Pills */}
-                        <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-[var(--muted-bg)] border border-[var(--card-border)] mb-3 self-stretch sm:self-start overflow-x-auto no-scrollbar max-w-full">
-                            {[
-                                { id: 'assessment', label: 'Live Quiz Demo', icon: Sparkles },
-                                { id: 'features', label: 'Key Features', icon: BrainCircuit },
-                                { id: 'certificate', label: 'Score Certificate', icon: Award },
-                                { id: 'path', label: 'How It Works', icon: Trophy }
-                            ].map(tab => {
-                                const Icon = tab.icon;
-                                const isSelected = activeTab === tab.id;
+                {/* ═══════════════════════════════════════════════════════════
+                     2. TECHNOLOGIES SECTION
+                   ═══════════════════════════════════════════════════════════ */}
+                <motion.section
+                    id="technologies"
+                    aria-labelledby="technology-quiz-categories"
+                    {...sectionReveal}
+                    className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-[var(--card-border)]/70 scroll-mt-20"
+                >
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                        <div className="space-y-2 max-w-2xl">
+                            <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#42665B] dark:text-emerald-400">
+                                Technologies
+                            </span>
+                            <h2 id="technology-quiz-categories" className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight">
+                                Technology Quiz Categories Covered
+                            </h2>
+                            <p className="text-sm sm:text-base text-[var(--foreground-muted)] leading-relaxed">
+                                Master core languages, modern frameworks, relational and NoSQL databases, and cloud platforms with real question banks.
+                                {hasPublishedCategory(activeTechs, getTechnologySeoBySlug('programming-fundamentals')?.categoryMatcher) && (
+                                    <>
+                                        {' '}Start with{' '}
+                                        <Link to="/technologies/programming-fundamentals" className="font-semibold text-[#193D35] dark:text-emerald-400 hover:underline">
+                                            Programming Fundamentals
+                                        </Link>.
+                                    </>
+                                )}
+                            </p>
+                        </div>
+                        <Link
+                            to="/technologies"
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#193D35] dark:text-emerald-400 hover:underline shrink-0"
+                        >
+                            <span>View All Technologies</span>
+                            <ArrowRight size={15} aria-hidden="true" />
+                        </Link>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                        {availableCoreTechnologies.filter((tech) => tech.slug).map((tech) => (
+                            <Link
+                                key={tech.name}
+                                to={`/technologies/${tech.slug}`}
+                                className="saas-card p-4 sm:p-5 flex flex-col justify-between gap-4 group cursor-pointer"
+                            >
+                                <TechLogo name={tech.name} className="group-hover:scale-105 transition-transform duration-300" />
+                                <div className="space-y-1">
+                                    <h3 className="text-sm font-display font-bold text-[var(--foreground)] group-hover:text-[#193D35] dark:group-hover:text-emerald-300 transition-colors leading-snug">
+                                        {tech.name}
+                                    </h3>
+                                    <p className="text-[11px] text-[var(--foreground-muted)] leading-snug">
+                                        {tech.category}
+                                    </p>
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </motion.section>
+
+                {/* ═══════════════════════════════════════════════════════════
+                     3. QUIZZES SECTION (Live Database Tracks & Counts)
+                   ═══════════════════════════════════════════════════════════ */}
+                <section
+                    id="quizzes"
+                    aria-labelledby="available-quizzes-heading"
+                    className="bg-[var(--page-bg-secondary)]/55 border-y border-[var(--card-border)]/70 py-16 sm:py-20 scroll-mt-20"
+                >
+                    <motion.div {...sectionReveal} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                            <div className="space-y-2 max-w-2xl">
+                                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#42665B] dark:text-emerald-400">
+                                    Interactive Assessments
+                                </span>
+                                <h2 id="available-quizzes-heading" className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight">
+                                    Practice Quizzes by Stack
+                                </h2>
+                                <p className="text-sm sm:text-base text-[var(--foreground-muted)] leading-relaxed">
+                                    Select a live technology quiz track below with verified question counts, instant explanations, and saved progress.
+                                </p>
+                            </div>
+                            <Link
+                                to="/technologies"
+                                className="btn-primary text-xs sm:text-sm py-2.5 px-5 rounded-xl shrink-0"
+                            >
+                                <span>Start Free Quiz</span>
+                                <ArrowRight size={15} aria-hidden="true" />
+                            </Link>
+                        </div>
+
+                        {loadingCategories ? (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                                {[1, 2, 3, 4].map((n) => (
+                                    <div key={n} className="h-56 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] p-5 animate-pulse flex flex-col justify-between">
+                                        <div className="flex items-center justify-between">
+                                            <div className="w-12 h-12 rounded-2xl bg-[var(--muted-bg)]" />
+                                            <div className="h-6 w-20 rounded-full bg-[var(--muted-bg)]" />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <div className="h-5 w-2/3 rounded bg-[var(--muted-bg)]" />
+                                            <div className="h-3 w-full rounded bg-[var(--muted-bg)]" />
+                                        </div>
+                                        <div className="h-10 w-full rounded-xl bg-[var(--muted-bg)]" />
+                                    </div>
+                                ))}
+                            </div>
+                        ) : activeTechs.length > 0 ? (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                                {activeTechs.slice(0, 8).map((cat) => {
+                                    const seoTrack = getTechnologySeoBySlug(cat.slug || cat.name);
+                                    const shortDesc = seoTrack?.h3s?.[0]
+                                        || 'Session-based practice covering core syntax, concepts, and real scenarios.';
+                                    return (
+                                        <article
+                                            key={cat.id || cat.name}
+                                            className="saas-card p-5 flex flex-col justify-between gap-4"
+                                        >
+                                            <div className="space-y-3">
+                                                <div className="flex items-start justify-between gap-2">
+                                                    <TechLogo name={cat.name} />
+                                                    <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--page-bg-secondary)] text-[#193D35] dark:text-emerald-300 border border-[var(--card-border)] shrink-0">
+                                                        {Number(cat.questionCount || 0)} Questions
+                                                    </span>
+                                                </div>
+                                                <div>
+                                                    <h3 className="text-base font-display font-bold text-[var(--foreground)] leading-snug">
+                                                        {cat.name}
+                                                    </h3>
+                                                    <p className="text-xs text-[var(--foreground-muted)] leading-relaxed mt-1 line-clamp-2">
+                                                        {shortDesc}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <Link
+                                                to={`/technologies?q=${encodeURIComponent(cat.name)}&start=${encodeURIComponent(cat.name)}`}
+                                                className="btn-primary w-full min-h-10 py-2.5 px-4 text-xs font-semibold rounded-xl"
+                                            >
+                                                <span>Start Quiz</span>
+                                                <ArrowRight size={14} aria-hidden="true" />
+                                            </Link>
+                                        </article>
+                                    );
+                                })}
+                            </div>
+                        ) : (
+                            <div className="saas-card p-8 text-center space-y-3">
+                                <p className="text-sm font-semibold text-[var(--foreground)]">
+                                    Explore all active quiz categories on the Technologies directory.
+                                </p>
+                                <Link to="/technologies" className="btn-primary text-xs py-2.5 px-5 rounded-xl">
+                                    Browse Quizzes <ArrowRight size={14} />
+                                </Link>
+                            </div>
+                        )}
+
+                        {activeTechs.length > 8 && (
+                            <div className="mt-8 text-center">
+                                <Link
+                                    to="/technologies#quiz-tracks"
+                                    className="btn-outline-soft text-xs sm:text-sm py-2.5 px-6 rounded-xl"
+                                >
+                                    <span>View All {activeTechs.length} Quiz Tracks</span>
+                                    <ArrowRight size={14} aria-hidden="true" />
+                                </Link>
+                            </div>
+                        )}
+                    </motion.div>
+                </section>
+
+                {/* ═══════════════════════════════════════════════════════════
+                     4. CODING GAMES SECTION
+                   ═══════════════════════════════════════════════════════════ */}
+                <motion.section
+                    id="games"
+                    aria-labelledby="coding-and-typing-games"
+                    {...sectionReveal}
+                    className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 scroll-mt-20"
+                >
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                        <div className="space-y-2 max-w-2xl">
+                            <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#42665B] dark:text-emerald-400">
+                                Hands-On Practice
+                            </span>
+                            <h2 id="coding-and-typing-games" className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight">
+                                Interactive Coding &amp; Typing Games
+                            </h2>
+                            <p className="text-sm sm:text-base text-[var(--foreground-muted)] leading-relaxed">
+                                Sharpen debugging speed, algorithm sequencing, SQL query writing, and developer typing fluency through interactive challenges.
+                            </p>
+                        </div>
+                        <Link
+                            to="/games"
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#193D35] dark:text-emerald-400 hover:underline shrink-0"
+                        >
+                            <Gamepad2 size={16} aria-hidden="true" />
+                            <span>Play Coding Games</span>
+                            <ArrowRight size={15} aria-hidden="true" />
+                        </Link>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {featuredGames.map((game) => (
+                            <Link
+                                key={game.slug}
+                                to={`/games/${game.slug}`}
+                                className="saas-card overflow-hidden flex flex-col justify-between group cursor-pointer"
+                            >
+                                <div>
+                                    <div className="h-44 w-full overflow-hidden border-b border-[var(--card-border)]">
+                                        <GameArtwork slug={game.slug} title={game.title} />
+                                    </div>
+                                    <div className="p-5 space-y-2.5">
+                                        <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                                            <span className="px-2.5 py-0.5 rounded-full bg-[var(--page-bg-secondary)] text-[#193D35] dark:text-emerald-300 border border-[var(--card-border)]">
+                                                {game.category}
+                                            </span>
+                                            <span className="text-[var(--foreground-muted)]">
+                                                {game.difficulty || 'All Levels'}
+                                            </span>
+                                        </div>
+                                        <h3 className="text-lg font-display font-bold text-[var(--foreground)] group-hover:text-[#193D35] dark:group-hover:text-emerald-300 transition-colors">
+                                            {game.title}
+                                        </h3>
+                                        <p className="text-xs sm:text-[13px] text-[var(--foreground-muted)] leading-relaxed line-clamp-2">
+                                            {game.description}
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="px-5 pb-5 pt-1 flex items-center justify-between text-xs font-semibold text-[#193D35] dark:text-emerald-400">
+                                    <span>Play Challenge</span>
+                                    <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </motion.section>
+
+                {/* ═══════════════════════════════════════════════════════════
+                     5. HOW HANGBUG WORKS (3 Steps + Platform Overview)
+                   ═══════════════════════════════════════════════════════════ */}
+                <section
+                    id="how-it-works"
+                    aria-labelledby="how-hangbug-works"
+                    className="bg-[var(--page-bg-secondary)]/55 border-y border-[var(--card-border)]/70 py-16 sm:py-20 scroll-mt-20"
+                >
+                    <motion.div {...sectionReveal} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                        <div className="text-center max-w-2xl mx-auto space-y-2">
+                            <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#42665B] dark:text-emerald-400">
+                                Simple Learning Workflow
+                            </span>
+                            <h2 id="how-hangbug-works" className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight">
+                                How Hangbug Works for Students &amp; Developers
+                            </h2>
+                            <p className="text-sm sm:text-base text-[var(--foreground-muted)] leading-relaxed">
+                                Go from reading documentation to verifiable coding confidence in three structured steps.
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {HOW_IT_WORKS_STEPS.map((item) => {
+                                const Icon = item.icon;
                                 return (
-                                    <button
-                                        key={tab.id}
-                                        onClick={() => setActiveTab(tab.id)}
-                                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                                            isSelected
-                                                ? 'bg-[#193D35] text-[#FCFAF4] shadow-xs'
-                                                : 'text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:bg-[var(--card-bg)]'
-                                        }`}
-                                    >
-                                        <Icon size={13} />
-                                        <span>{tab.label}</span>
-                                    </button>
+                                    <div key={item.step} className="saas-card p-6 sm:p-7 space-y-4">
+                                        <div className="flex items-center justify-between">
+                                            <span className="w-11 h-11 rounded-xl bg-[#193D35] dark:bg-[#25544A] text-white flex items-center justify-center shadow-xs">
+                                                <Icon size={20} aria-hidden="true" />
+                                            </span>
+                                            <span className="font-mono text-sm font-bold text-[var(--foreground-muted)]">
+                                                {item.step}
+                                            </span>
+                                        </div>
+                                        <div className="space-y-2">
+                                            <h3 className="text-lg font-display font-bold text-[var(--foreground)]">
+                                                {item.title}
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
+                                                {item.desc}
+                                            </p>
+                                        </div>
+                                    </div>
                                 );
                             })}
                         </div>
 
-                        {/* Interactive Tab Card Display */}
-                        <h2 className="sr-only">Interactive Assessment &amp; Platform Highlights</h2>
-                        <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-5 sm:p-6 shadow-xl relative overflow-hidden transition-all duration-300 min-h-[330px] flex flex-col justify-between">
-                            <AnimatePresence mode="wait">
-                                {activeTab === 'assessment' && (
-                                    <motion.div
-                                        key="assessment"
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: -10 }}
-                                        transition={{ duration: 0.25 }}
-                                        className="space-y-4 my-auto"
-                                    >
-                                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
-                                            <div className="flex items-center gap-2.5 min-w-0">
-                                                <BrandLogo variant="mark" size="md" />
-                                                <div className="min-w-0">
-                                                    <p className="text-xs font-bold text-[var(--foreground)] truncate">Hangbug Assessment</p>
-                                                    <p className="text-[10px] text-[var(--foreground-muted)] truncate">Interactive Technology MCQ Quiz</p>
-                                                </div>
-                                            </div>
-                                            <span className="badge-emerald text-[10px] font-bold shrink-0">Live Simulation</span>
+                        {/* Clean Crawlable Platform & Audience Overview */}
+                        <div className="saas-card p-6 sm:p-8 space-y-6">
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                                <div className="lg:col-span-5 space-y-2.5">
+                                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#42665B] dark:text-emerald-400">
+                                        Programming Education and Coding Practice Platform
+                                    </span>
+                                    <h2 id="what-is-hangbug" className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">
+                                        What is Hangbug?
+                                    </h2>
+                                    <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
+                                        {OFFICIAL_BRAND_DESCRIPTION}
+                                    </p>
+                                    <div className="flex flex-wrap gap-4 pt-1 text-xs font-semibold">
+                                        <Link to="/about" className="text-[#193D35] dark:text-emerald-400 hover:underline">
+                                            About Hangbug →
+                                        </Link>
+                                        <Link to="/editorial-guidelines" className="text-[#193D35] dark:text-emerald-400 hover:underline">
+                                            Editorial Guidelines →
+                                        </Link>
+                                    </div>
+                                </div>
+
+                                <div className="lg:col-span-7 space-y-3">
+                                    <h3 className="text-base font-display font-bold text-[var(--foreground)]">
+                                        Who Should Use Hangbug?
+                                    </h3>
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                        <div className="p-4 rounded-xl bg-[var(--page-bg)] border border-[var(--card-border)] space-y-1.5">
+                                            <p className="text-xs font-bold text-[#193D35] dark:text-emerald-400 flex items-center gap-1.5">
+                                                <GraduationCap size={15} aria-hidden="true" /> CS &amp; Bootcamp Students
+                                            </p>
+                                            <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                                                Review coursework with structured session quizzes and immediate explanations.
+                                            </p>
                                         </div>
-
-                                        <div className="p-3.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)]">
-                                            <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
-                                                <span className="text-xs font-semibold text-[var(--foreground)]">Web Development &amp; Programming Track</span>
-                                                <span className="text-[10px] font-bold text-[#193D35]">Question 12/15</span>
-                                            </div>
-                                            <div className="progress-bar overflow-hidden h-2 bg-[#F4EFE6] rounded-full">
-                                                <motion.div
-                                                    className="h-full bg-[#193D35] rounded-full"
-                                                    initial={{ width: '0%' }}
-                                                    animate={{ width: '80%' }}
-                                                    transition={{ duration: 1 }}
-                                                />
-                                            </div>
+                                        <div className="p-4 rounded-xl bg-[var(--page-bg)] border border-[var(--card-border)] space-y-1.5">
+                                            <p className="text-xs font-bold text-[#193D35] dark:text-emerald-400 flex items-center gap-1.5">
+                                                <Code2 size={15} aria-hidden="true" /> Self-Taught Learners
+                                            </p>
+                                            <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                                                Pair step-by-step guides with debugging, output prediction, and SQL challenges.
+                                            </p>
                                         </div>
-
-                                        <div className="grid grid-cols-2 gap-2.5">
-                                            {[
-                                                { label: 'Score Rate', value: '94%', color: 'text-[#193D35]' },
-                                                { label: 'Avg Speed', value: '18s / Q', color: 'text-[#193D35]' },
-                                                { label: 'Current Streak', value: '7 Days', color: 'text-[#D19A45]' },
-                                                { label: 'Certificate Target', value: '80%+ Pass', color: 'text-[#193D35]' },
-                                            ].map((stat) => (
-                                                <div key={stat.label} className="p-2.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)]">
-                                                    <p className="text-[9px] font-semibold text-[var(--foreground-muted)] uppercase tracking-wider">{stat.label}</p>
-                                                    <p className={`text-sm font-display font-bold ${stat.color}`}>{stat.value}</p>
-                                                </div>
-                                            ))}
+                                        <div className="p-4 rounded-xl bg-[var(--page-bg)] border border-[var(--card-border)] space-y-1.5">
+                                            <p className="text-xs font-bold text-[#193D35] dark:text-emerald-400 flex items-center gap-1.5">
+                                                <Briefcase size={15} aria-hidden="true" /> Interview Prep
+                                            </p>
+                                            <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
+                                                Benchmark full-stack, cloud, and database readiness across web and Android.
+                                            </p>
                                         </div>
-
-                                        <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#F3E5C5] border border-[#E2D0A6]">
-                                            <Zap size={14} className="text-[#D19A45] animate-bounce shrink-0" />
-                                            <p className="text-[11px] font-semibold text-[#193D35]">Instant answer checking, progress saving &amp; score certificates!</p>
-                                        </div>
-                                    </motion.div>
-                                )}
-
-                                {activeTab === 'features' && (
-                                    <motion.div
-                                        key="features"
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: -10 }}
-                                        transition={{ duration: 0.25 }}
-                                        className="grid grid-cols-1 xs:grid-cols-2 gap-3 my-auto"
-                                    >
-                                        {[
-                                            { icon: BrainCircuit, title: "MCQ Tech Quizzes", desc: "Session-based multiple-choice quizzes across programming tracks.", color: "text-[#193D35]" },
-                                            { icon: ShieldCheck, title: "Score-Based Certs", desc: "Shareable certificates with verification ID, QR code & LinkedIn share.", color: "text-[#193D35]" },
-                                            { icon: BarChart3, title: "Progress Tracking", desc: "Track quiz scores, accuracy, and resume saved quizzes anytime.", color: "text-[#193D35]" },
-                                            { icon: Trophy, title: "Coding & Typing Games", desc: "Practice syntax, logic, and typing speed with interactive games.", color: "text-[#D19A45]" },
-                                        ].map((feat, i) => {
-                                            const Icon = feat.icon;
-                                            return (
-                                                <div key={i} className="p-3.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)] flex flex-col justify-between">
-                                                    <div className="flex items-center gap-2 mb-1.5">
-                                                        <div className={`p-1.5 rounded-lg bg-[#F3E5C5] border border-[#E2D0A6] shadow-2xs ${feat.color}`}>
-                                                            <Icon size={16} />
-                                                        </div>
-                                                        <h3 className="text-xs font-bold text-[var(--foreground)]">{feat.title}</h3>
-                                                    </div>
-                                                    <p className="text-[11px] text-[var(--foreground-muted)] leading-snug">{feat.desc}</p>
-                                                </div>
-                                            );
-                                        })}
-                                    </motion.div>
-                                )}
-
-                                {activeTab === 'certificate' && (
-                                    <motion.div
-                                        key="certificate"
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: -10 }}
-                                        transition={{ duration: 0.25 }}
-                                        className="my-auto space-y-3"
-                                    >
-                                        <div className="p-4 rounded-2xl bg-[#193D35] text-[#FCFAF4] shadow-md relative overflow-hidden border border-[#193D35]">
-                                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                                <BrandLogo variant="mark" size="sm" />
-                                                <span className="text-[10px] font-semibold tracking-wider uppercase bg-[#D19A45]/30 px-2 py-0.5 rounded-full text-white border border-[#D19A45]/40">Score-Based Certificate</span>
-                                            </div>
-                                            <p className="text-[10px] text-[#F3E5C5] uppercase tracking-widest font-semibold">Certificate of Completion</p>
-                                            <h3 className="text-base sm:text-lg font-display font-bold mb-1">JavaScript &amp; Modern Web Stack</h3>
-                                            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/20 text-xs">
-                                                <div>
-                                                    <p className="text-[9px] text-[#F3E5C5]">Issued To</p>
-                                                    <p className="font-bold text-white">Verified Learner</p>
-                                                </div>
-                                                <div className="text-left xs:text-right">
-                                                    <p className="text-[9px] text-[#F3E5C5]">Score</p>
-                                                    <p className="font-bold text-white font-extrabold">96% (Pass)</p>
-                                                </div>
-                                                <div className="p-1.5 bg-white/10 rounded-lg backdrop-blur-xs shrink-0">
-                                                    <QrCode size={20} className="text-white" />
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--foreground-muted)] px-1">
-                                            <div className="flex items-center gap-1.5">
-                                                <CheckCircle2 size={14} className="text-[#67966D]" />
-                                                <span className="font-medium">LinkedIn Shareable</span>
-                                            </div>
-                                            <div className="flex items-center gap-1.5">
-                                                <Linkedin size={14} className="text-[#193D35]" />
-                                                <span className="font-medium">Online ID Verification</span>
-                                            </div>
-                                        </div>
-                                    </motion.div>
-                                )}
-
-                                {activeTab === 'path' && (
-                                    <motion.div
-                                        key="path"
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: -10 }}
-                                        transition={{ duration: 0.25 }}
-                                        className="my-auto space-y-2.5"
-                                    >
-                                        {[
-                                            { step: "01", title: "Select Technology", desc: "Choose from HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and more." },
-                                            { step: "02", title: "Practice MCQ Quiz", desc: "Complete session-based multiple-choice questions with instant feedback." },
-                                            { step: "03", title: "Track Performance", desc: "Review your score, accuracy, and progress across sessions." },
-                                            { step: "04", title: "Earn Certificate", desc: "Unlock a shareable score-based certificate on 80%+ score." },
-                                        ].map((item, i) => (
-                                            <div key={i} className="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--card-border)]">
-                                                <div className="w-7 h-7 rounded-lg bg-[#193D35] text-[#FCFAF4] flex items-center justify-center font-bold text-xs shrink-0 font-mono">
-                                                    {item.step}
-                                                </div>
-                                                <div>
-                                                    <h3 className="text-xs font-bold text-[var(--foreground)]">{item.title}</h3>
-                                                    <p className="text-[11px] text-[var(--foreground-muted)]">{item.desc}</p>
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </motion.div>
+                </section>
 
-                </div>
+                {/* ═══════════════════════════════════════════════════════════
+                     6. LEADERBOARD SECTION (Actual Top Performers from DB)
+                   ═══════════════════════════════════════════════════════════ */}
+                <motion.section
+                    id="leaderboard"
+                    aria-labelledby="leaderboard-heading"
+                    {...sectionReveal}
+                    className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 scroll-mt-20"
+                >
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                        <div className="space-y-2 max-w-2xl">
+                            <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#42665B] dark:text-emerald-400">
+                                Global Standings
+                            </span>
+                            <h2 id="leaderboard-heading" className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight">
+                                Top Performing Learners
+                            </h2>
+                            <p className="text-sm sm:text-base text-[var(--foreground-muted)] leading-relaxed">
+                                Live rankings earned through completed technology quizzes, verified accuracy, and consistent practice.
+                            </p>
+                        </div>
+                        <Link
+                            to="/leaderboard"
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#193D35] dark:text-emerald-400 hover:underline shrink-0"
+                        >
+                            <span>View Full Leaderboard</span>
+                            <ArrowRight size={15} aria-hidden="true" />
+                        </Link>
+                    </div>
 
-                {/* Crawlable Platform Overview Sections for Search Engines, AI Overviews & Learners */}
-                <div className="mt-16 sm:mt-20 space-y-14 border-t border-[var(--card-border)] pt-12">
+                    <div className="saas-card overflow-hidden">
+                        {loadingLeaderboard ? (
+                            <div className="p-6 space-y-4" aria-busy="true">
+                                {[1, 2, 3, 4, 5].map((row) => (
+                                    <div key={row} className="flex items-center justify-between gap-4">
+                                        <div className="flex items-center gap-3 flex-1">
+                                            <div className="w-9 h-9 rounded-full skeleton shrink-0" />
+                                            <div className="w-10 h-10 rounded-full skeleton shrink-0" />
+                                            <div className="space-y-2 flex-1 max-w-xs">
+                                                <div className="h-4 w-2/3 rounded skeleton" />
+                                                <div className="h-3 w-1/3 rounded skeleton" />
+                                            </div>
+                                        </div>
+                                        <div className="h-7 w-20 rounded-full skeleton" />
+                                    </div>
+                                ))}
+                            </div>
+                        ) : topLearners.length > 0 ? (
+                            <div className="divide-y divide-[var(--card-border)]">
+                                {topLearners.map((learner) => (
+                                    <div
+                                        key={learner.id || learner.rank}
+                                        className="px-4 sm:px-6 py-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 hover:bg-[var(--page-bg-secondary)]/50 transition-colors"
+                                    >
+                                        <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                                            <div
+                                                className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 border ${
+                                                    learner.rank === 1
+                                                        ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-400/50'
+                                                        : learner.rank === 2
+                                                            ? 'bg-slate-400/15 text-slate-600 dark:text-slate-300 border-slate-400/40'
+                                                            : learner.rank === 3
+                                                                ? 'bg-amber-700/15 text-amber-700 dark:text-amber-400 border-amber-600/40'
+                                                                : 'bg-[var(--page-bg-secondary)] text-[var(--foreground-muted)] border-[var(--card-border)]'
+                                                }`}
+                                            >
+                                                {learner.rank === 1 ? (
+                                                    <Trophy size={15} aria-hidden="true" />
+                                                ) : learner.rank === 2 ? (
+                                                    <Medal size={15} aria-hidden="true" />
+                                                ) : learner.rank === 3 ? (
+                                                    <Award size={15} aria-hidden="true" />
+                                                ) : (
+                                                    `#${learner.rank}`
+                                                )}
+                                            </div>
 
-                    {/* Section 1: What is Hangbug? */}
-                    <section aria-labelledby="what-is-hangbug" className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 shadow-xs space-y-4">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3E5C5] text-[#193D35] text-xs font-bold border border-[#E2D0A6]">
-                            <BookOpen size={13} /> Platform Overview
-                        </div>
-                        <h2 id="what-is-hangbug" className="text-2xl sm:text-3xl font-display font-extrabold text-[var(--foreground)] tracking-tight">
-                            What is Hangbug?
-                        </h2>
-                        <p className="text-sm sm:text-base text-[var(--foreground-muted)] leading-relaxed max-w-4xl">
-                            {OFFICIAL_BRAND_DESCRIPTION}
-                        </p>
-                        <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed max-w-4xl">
-                            Review our <Link to="/about" className="font-semibold text-[#193D35] dark:text-emerald-400 underline">About Hangbug</Link> platform overview or read how our educational guides and quizzes are reviewed in our <Link to="/editorial-guidelines" className="font-semibold text-[#193D35] dark:text-emerald-400 underline">Editorial Guidelines</Link>.
-                        </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-                            <div className="p-4 rounded-2xl bg-[var(--muted-bg)] border border-[var(--card-border)] space-y-1.5">
-                                <h3 className="text-sm font-display font-bold text-[var(--foreground)] flex items-center gap-2">
-                                    <BookOpen size={15} className="text-[#193D35]" /> Technology MCQ Quizzes
-                                </h3>
-                                <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                                    Practice structured, session-based programming quizzes and web development quizzes with immediate answer checking, explanations, and saved progress resumption.
-                                </p>
-                            </div>
-                            <div className="p-4 rounded-2xl bg-[var(--muted-bg)] border border-[var(--card-border)] space-y-1.5">
-                                <h3 className="text-sm font-display font-bold text-[var(--foreground)] flex items-center gap-2">
-                                    <Gamepad2 size={15} className="text-[#193D35]" /> Coding &amp; Typing Games
-                                </h3>
-                                <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                                    Reinforce syntax and logic with interactive programming challenges, code arrangement, output prediction, SQL queries, and typing speed coding games.
-                                </p>
-                            </div>
-                            <div className="p-4 rounded-2xl bg-[var(--muted-bg)] border border-[var(--card-border)] space-y-1.5">
-                                <h3 className="text-sm font-display font-bold text-[var(--foreground)] flex items-center gap-2">
-                                    <BarChart3 size={15} className="text-[#193D35]" /> Performance &amp; Progress
-                                </h3>
-                                <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                                    Track quiz scores, accuracy rates, completed sessions, typing speed (WPM), and rankings on the global developer leaderboard.
-                                </p>
-                            </div>
-                            <div className="p-4 rounded-2xl bg-[var(--muted-bg)] border border-[var(--card-border)] space-y-1.5">
-                                <h3 className="text-sm font-display font-bold text-[var(--foreground)] flex items-center gap-2">
-                                    <Award size={15} className="text-[#193D35]" /> Score-Based Certificates
-                                </h3>
-                                <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                                    Earn downloadable score-based certificates upon achieving 80% or higher on quiz assessments and share them directly on LinkedIn.
-                                </p>
-                            </div>
-                        </div>
-                        {/* Who Should Use Hangbug? */}
-                        <div className="pt-4 border-t border-[var(--card-border)] space-y-3">
-                            <h3 className="text-base sm:text-lg font-display font-extrabold text-[var(--foreground)]">
-                                Who Should Use Hangbug?
-                            </h3>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                                <div className="p-4 rounded-2xl bg-[var(--page-bg)] border border-[var(--card-border)] space-y-1.5">
-                                    <p className="text-xs font-extrabold text-[#193D35] dark:text-emerald-400 flex items-center gap-1.5">
-                                        <GraduationCap size={15} aria-hidden="true" /> CS &amp; Bootcamp Students
-                                    </p>
-                                    <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                                        Review coursework in HTML, JavaScript, SQL, PHP, Python, and Dart with structured session-based quizzes and immediate explanations.
-                                    </p>
-                                </div>
-                                <div className="p-4 rounded-2xl bg-[var(--page-bg)] border border-[var(--card-border)] space-y-1.5">
-                                    <p className="text-xs font-extrabold text-[#193D35] dark:text-emerald-400 flex items-center gap-1.5">
-                                        <Code2 size={15} aria-hidden="true" /> Self-Taught Learners
-                                    </p>
-                                    <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                                        Pair step-by-step developer tutorials with hands-on debugging, output prediction, and SQL challenges to turn reading into active skill.
-                                    </p>
-                                </div>
-                                <div className="p-4 rounded-2xl bg-[var(--page-bg)] border border-[var(--card-border)] space-y-1.5">
-                                    <p className="text-xs font-extrabold text-[#193D35] dark:text-emerald-400 flex items-center gap-1.5">
-                                        <Briefcase size={15} aria-hidden="true" /> Interview-Prepping Developers
-                                    </p>
-                                    <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                                        Benchmark full-stack, cloud, database, and DevOps readiness across web and Android, track accuracy trends, and earn score-based certificates.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                    <section aria-labelledby="technology-quiz-categories" className="space-y-5">
-                        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                            <div>
-                                <h2 id="technology-quiz-categories" className="text-2xl sm:text-3xl font-display font-extrabold text-[var(--foreground)] tracking-tight">
-                                    Technology Quiz Categories Covered
-                                </h2>
-                                <p className="text-xs sm:text-sm text-[var(--foreground-muted)] mt-1 max-w-3xl">
-                                    Start online coding practice across technology tracks with published questions.
-                                    {hasPublishedCategory(activeTechs, getTechnologySeoBySlug('programming-fundamentals')?.categoryMatcher) && (
-                                        <>
-                                            {' '}Explore{' '}
-                                            <Link to="/technologies/programming-fundamentals" className="font-semibold text-[#193D35] dark:text-emerald-400 hover:underline">
-                                                Programming Fundamentals
-                                            </Link>.
-                                        </>
-                                    )}
-                                </p>
-                            </div>
-                            <Link to="/technologies" className="text-xs font-bold text-[#193D35] dark:text-emerald-400 hover:underline inline-flex items-center gap-1 shrink-0">
-                                View All Technology Quizzes <ArrowRight size={13} />
-                            </Link>
-                        </div>
+                                            <div className="w-10 h-10 rounded-full bg-[#193D35]/10 dark:bg-emerald-500/15 text-[#193D35] dark:text-emerald-300 font-bold text-xs flex items-center justify-center overflow-hidden border border-[var(--card-border)] shrink-0">
+                                                {renderLearnerAvatar(learner)}
+                                            </div>
 
-                        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
-                            {availableCoreTechnologies.filter(tech => tech.slug).map((tech) => (
-                                <Link
-                                    key={tech.name}
-                                    to={`/technologies/${tech.slug}`}
-                                    className="p-4 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] transition-all flex flex-col justify-between gap-1.5 shadow-2xs group"
-                                >
-                                    <h3 className="text-sm font-display font-bold text-[var(--foreground)] group-hover:text-[#193D35] transition-colors">
-                                        {tech.name}
-                                    </h3>
-                                    <p className="text-[11px] text-[var(--foreground-muted)]">
-                                        {tech.category}
-                                    </p>
+                                            <div className="min-w-0">
+                                                <p className="text-sm font-bold text-[var(--foreground)] truncate">
+                                                    {learner.name}
+                                                </p>
+                                                <p className="text-xs text-[var(--foreground-muted)] truncate">
+                                                    {learner.category || 'Programming Practice'} · {learner.quizzes} {learner.quizzes === 1 ? 'quiz' : 'quizzes'}
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-center gap-3 sm:gap-5 shrink-0 ml-auto">
+                                            <span className="text-xs font-semibold text-[var(--foreground-secondary)]">
+                                                {learner.score}% Avg
+                                            </span>
+                                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#193D35] dark:bg-[#25544A] text-white text-xs font-bold font-mono">
+                                                <Zap size={12} className="text-[#D19A45] fill-[#D19A45]" aria-hidden="true" />
+                                                {learner.xp.toLocaleString()} XP
+                                            </span>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        ) : (
+                            <div className="p-10 text-center space-y-3">
+                                <Trophy size={28} className="mx-auto text-[#D19A45]" aria-hidden="true" />
+                                <p className="text-sm font-semibold text-[var(--foreground)]">
+                                    No ranked quiz completions yet.
+                                </p>
+                                <p className="text-xs text-[var(--foreground-muted)] max-w-md mx-auto">
+                                    Complete a technology quiz to earn XP and appear on the live Hangbug leaderboard.
+                                </p>
+                                <Link to="/technologies" className="btn-primary text-xs py-2.5 px-5 rounded-xl">
+                                    Start First Quiz <ArrowRight size={14} />
                                 </Link>
-                            ))}
-                        </div>
-                        {availableCoreTechnologies.some(tech => !tech.slug) && (
-                            <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-[var(--foreground-muted)]">
-                            <span className="font-semibold text-[var(--foreground-secondary)]">Additional Catalog Stacks:</span>
-                            {availableCoreTechnologies.filter(tech => !tech.slug).map((tech) => (
-                                <span
-                                    key={tech.name}
-                                    className="px-2.5 py-1 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] font-medium text-[var(--foreground)]"
-                                >
-                                    {tech.name}
-                                </span>
-                            ))}
                             </div>
                         )}
-                    </section>
+                    </div>
+                </motion.section>
 
-                    {/* Section 3: Interactive Coding & Typing Games */}
-                    <section aria-labelledby="coding-and-typing-games" className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 shadow-xs space-y-6">
-                        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                            <div>
-                                <h2 id="coding-and-typing-games" className="text-2xl sm:text-3xl font-display font-extrabold text-[var(--foreground)] tracking-tight">
-                                    Interactive Coding &amp; Typing Games
+                {/* ═══════════════════════════════════════════════════════════
+                     7. CERTIFICATES SECTION
+                   ═══════════════════════════════════════════════════════════ */}
+                <section
+                    id="certificates"
+                    aria-labelledby="certificates-heading"
+                    className="bg-[var(--page-bg-secondary)]/55 border-y border-[var(--card-border)]/70 py-16 sm:py-20 scroll-mt-20"
+                >
+                    <motion.div {...sectionReveal} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                            {/* Left Explanation */}
+                            <div className="lg:col-span-6 space-y-5">
+                                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#42665B] dark:text-emerald-400">
+                                    Verified Credentials
+                                </span>
+                                <h2 id="certificates-heading" className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight">
+                                    Score-Based Certificates &amp; Verification
                                 </h2>
-                                <p className="text-xs sm:text-sm text-[var(--foreground-muted)] mt-1 max-w-3xl">
-                                    Alongside programming quizzes, Hangbug offers 14 interactive browser-based coding and typing games to help developers practice programming logic, code comprehension, and keyboard fluency.
+                                <p className="text-sm sm:text-base text-[var(--foreground-muted)] leading-relaxed">
+                                    Pass any supported technology quiz assessment with a score of <strong>80% or higher</strong> to unlock a downloadable Certificate of Completion with a unique verification ID.
                                 </p>
-                            </div>
-                            <Link to="/games" className="btn-primary text-xs py-2.5 px-4 rounded-xl shrink-0">
-                                Explore Games Hub <ArrowRight size={13} />
-                            </Link>
-                        </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            <div className="p-5 rounded-2xl bg-[var(--muted-bg)] border border-[var(--card-border)] space-y-3">
-                                <h3 className="text-base font-display font-bold text-[var(--foreground)] flex items-center gap-2">
-                                    <Code2 size={18} className="text-[#193D35] dark:text-emerald-400" /> Coding Games for Problem Solving
-                                </h3>
-                                <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                                    Practice arranging code blocks, identifying syntax mistakes in learning snippets, predicting program outputs, and writing relational database queries:
-                                </p>
-                                <div className="flex flex-wrap gap-2 pt-1">
-                                    {[
-                                        { name: 'Code Puzzle', to: '/games/code-puzzle' },
-                                        { name: 'Find the Bug', to: '/games/find-the-bug' },
-                                        { name: 'Output Predictor', to: '/games/output-predictor' },
-                                        { name: 'Code Scramble', to: '/games/code-scramble' },
-                                        { name: 'Missing Code', to: '/games/missing-code' },
-                                        { name: 'Logic Builder', to: '/games/logic-builder' },
-                                        { name: 'SQL Challenge', to: '/games/sql-challenge' },
-                                        { name: 'Memory Match', to: '/games/memory-match' },
-                                    ].map(g => (
-                                        <Link key={g.name} to={g.to} className="px-2.5 py-1 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] text-xs font-semibold text-[var(--foreground)] transition-colors">
-                                            {g.name}
-                                        </Link>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div className="p-5 rounded-2xl bg-[var(--muted-bg)] border border-[var(--card-border)] space-y-3">
-                                <h3 className="text-base font-display font-bold text-[var(--foreground)] flex items-center gap-2">
-                                    <Keyboard size={18} className="text-[#193D35]" /> Typing Games for Developer Speed
-                                </h3>
-                                <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                                    Build typing accuracy and Words Per Minute (WPM) speed using real programming keywords, brackets, operators, and code snippets:
-                                </p>
-                                <div className="flex flex-wrap gap-2 pt-1">
-                                    {[
-                                        { name: 'Speed Typing', to: '/games/speed-typing' },
-                                        { name: 'Code Typing', to: '/games/code-typing' },
-                                        { name: '60-Second Challenge', to: '/games/sixty-second-challenge' },
-                                        { name: 'Error-Free Typing', to: '/games/error-free-typing' },
-                                        { name: 'Syntax Typing', to: '/games/syntax-typing' },
-                                        { name: 'Word Rain', to: '/games/word-rain' },
-                                    ].map(g => (
-                                        <Link key={g.name} to={g.to} className="px-2.5 py-1 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] text-xs font-semibold text-[var(--foreground)] transition-colors">
-                                            {g.name}
-                                        </Link>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* Section 4: How Hangbug Works & Score-Based Certificates */}
-                    <section aria-labelledby="how-hangbug-works" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                        <div className="lg:col-span-7 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-8 space-y-4 flex flex-col justify-between">
-                            <div className="space-y-3">
-                                <h2 id="how-hangbug-works" className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">
-                                    How Hangbug Works for Students &amp; Developers
-                                </h2>
-                                <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
-                                    Whether you are a computer science student reviewing coursework, a self-taught programmer learning web development, or a developer preparing for technical assessments, getting started takes only a few minutes:
-                                </p>
-                                <ol className="space-y-2.5 text-xs sm:text-sm text-[var(--foreground-muted)] pt-1">
+                                <ul className="space-y-3 text-xs sm:text-sm text-[var(--foreground-secondary)]">
                                     <li className="flex items-start gap-2.5">
-                                        <span className="w-5 h-5 rounded-full bg-[#193D35] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-                                        <span><strong>Create Your Account or Explore Publicly:</strong> Browse available technology tracks and play interactive games, or sign in to save your quiz progress and scores.</span>
+                                        <CheckCircle2 size={17} className="text-[#193D35] dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                                        <span><strong>80%+ Passing Standard:</strong> Earned purely through verified quiz performance across published tracks.</span>
                                     </li>
                                     <li className="flex items-start gap-2.5">
-                                        <span className="w-5 h-5 rounded-full bg-[#193D35] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-                                        <span><strong>Practice Session-Based Quizzes:</strong> Select a technology session (or complete track), answer MCQ questions with instant verification, or pause and resume later.</span>
+                                        <ShieldCheck size={17} className="text-[#193D35] dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                                        <span><strong>Unique Verification ID &amp; QR Lookup:</strong> Recruiters and peers can verify any credential online.</span>
                                     </li>
                                     <li className="flex items-start gap-2.5">
-                                        <span className="w-5 h-5 rounded-full bg-[#193D35] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-                                        <span><strong>Earn &amp; Share Score-Based Certificates:</strong> Score 80% or higher on a quiz assessment to earn a score-based certificate with a verification ID and share it on LinkedIn.</span>
+                                        <Linkedin size={17} className="text-[#193D35] dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                                        <span><strong>Print, PDF &amp; LinkedIn Ready:</strong> Export cleanly or share your achievement directly to your profile.</span>
                                     </li>
-                                </ol>
-                            </div>
-                            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--card-border)]">
-                                <Link to="/register" className="btn-primary text-xs py-2.5 px-5 rounded-xl">
-                                    Create Free Account <ArrowRight size={13} />
-                                </Link>
-                                <Link to="/about" className="btn-secondary text-xs py-2.5 px-5 rounded-xl">
-                                    Learn More About Hangbug
-                                </Link>
-                            </div>
-                        </div>
+                                </ul>
 
-                        <div className="lg:col-span-5 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-8 space-y-4 flex flex-col justify-between">
-                            <div className="space-y-3">
-                                <h2 className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">
-                                    Score-Based Certificates &amp; LinkedIn Sharing
-                                </h2>
-                                <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
-                                    When you pass a technology quiz on Hangbug with a score of 80% or above, the platform generates a digital score-based Certificate of Completion recording your name, technology category, score percentage, issue date, and unique verification ID.
-                                </p>
-                                <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                                    You can download your certificate, share its verification link directly on LinkedIn, read step-by-step developer guides on the{' '}
-                                    <Link to="/blog" className="font-semibold text-[#193D35] dark:text-emerald-400 hover:underline">
-                                        Hangbug Blog
-                                    </Link>, or{' '}
-                                    <Link to="/contact" className="font-semibold text-[#193D35] dark:text-emerald-400 hover:underline">
-                                        contact support
-                                    </Link>{' '}
-                                    with any questions.
-                                </p>
-                            </div>
-                            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--card-border)] text-xs">
-                                <Link to="/technologies" className="font-bold text-[#193D35] dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
-                                    Start a Technology Quiz <ArrowRight size={13} />
-                                </Link>
-                                <div className="flex items-center gap-3">
-                                    <Link to="/leaderboard" className="font-semibold text-[var(--foreground-muted)] hover:text-[var(--foreground)]">
-                                        Top Learners &amp; Leaderboard Rankings
+                                <div className="flex flex-wrap items-center gap-3 pt-2">
+                                    <Link to="/technologies" className="btn-primary text-xs sm:text-sm py-3 px-6 rounded-xl">
+                                        <span>Earn a Certificate</span>
+                                        <ArrowRight size={15} aria-hidden="true" />
+                                    </Link>
+                                    <Link
+                                        to={user ? '/dashboard/certificates' : '/certificate/view'}
+                                        className="btn-outline-soft text-xs sm:text-sm py-3 px-5 rounded-xl"
+                                    >
+                                        <span>{user ? 'My Certificates' : 'Verify Certificate'}</span>
                                     </Link>
                                 </div>
                             </div>
-                        </div>
-                    </section>
 
-                    {/* Section 5: Featured Developer Tutorials & Learning Guides */}
-                    <section aria-labelledby="featured-tutorials" className="space-y-4">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div>
-                                <h2 id="featured-tutorials" className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)] flex items-center gap-2">
-                                    <BookOpen size={22} className="text-[#193D35]" /> Featured Developer Tutorials &amp; Tech Guides
+                            {/* Right Certificate Preview */}
+                            <div className="lg:col-span-6">
+                                <div className="saas-card p-6 sm:p-8 border-2 border-[#193D35]/20 dark:border-emerald-400/25 relative overflow-hidden">
+                                    <div className="h-1.5 w-full bg-gradient-to-r from-[#193D35] via-[#42665B] to-[#D19A45] rounded-full mb-6" />
+
+                                    <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                                        <BrandLogo variant="mark" size="md" />
+                                        <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#F3E5C5] text-[#193D35] border border-[#E2D0A6]">
+                                            Credential Preview
+                                        </span>
+                                    </div>
+
+                                    <div className="space-y-2 mb-6">
+                                        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--foreground-muted)]">
+                                            Certificate of Completion
+                                        </p>
+                                        <h3 className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)]">
+                                            JavaScript &amp; Modern Web Stack
+                                        </h3>
+                                        <p className="text-xs sm:text-sm text-[var(--foreground-muted)]">
+                                            Awarded upon passing the assessment with an 80%+ verified score.
+                                        </p>
+                                    </div>
+
+                                    <div className="grid grid-cols-3 gap-3 pt-5 border-t border-[var(--card-border)] items-center">
+                                        <div>
+                                            <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--foreground-muted)]">
+                                                Threshold
+                                            </p>
+                                            <p className="text-sm font-display font-bold text-[#193D35] dark:text-emerald-300">
+                                                80%+ Pass
+                                            </p>
+                                        </div>
+                                        <div>
+                                            <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--foreground-muted)]">
+                                                Credential ID
+                                            </p>
+                                            <p className="text-xs font-mono font-bold text-[var(--foreground)]">
+                                                HB-CERT-XXXXXX
+                                            </p>
+                                        </div>
+                                        <div className="flex justify-end">
+                                            <div className="p-2 rounded-xl bg-[var(--page-bg-secondary)] border border-[var(--card-border)]">
+                                                <QrCode size={24} className="text-[#193D35] dark:text-emerald-300" aria-hidden="true" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </motion.div>
+                </section>
+
+                {/* ═══════════════════════════════════════════════════════════
+                     8. BLOG & EDITORIAL GUIDES + Q&A + FAQs
+                   ═══════════════════════════════════════════════════════════ */}
+                <motion.section
+                    id="blog"
+                    aria-labelledby="featured-tutorials"
+                    {...sectionReveal}
+                    className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-16 scroll-mt-20"
+                >
+                    {/* Blog Editorial Grid */}
+                    <div className="space-y-10">
+                        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                            <div className="space-y-2 max-w-2xl">
+                                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#42665B] dark:text-emerald-400">
+                                    Developer Blog
+                                </span>
+                                <h2 id="featured-tutorials" className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-[var(--foreground)] tracking-tight">
+                                    Latest Tutorials &amp; Study Guides
                                 </h2>
-                                <p className="text-xs sm:text-sm text-[var(--foreground-muted)]">
-                                    Read in-depth step-by-step guides, code examples, and practice companion quizzes for modern web and mobile stacks:
+                                <p className="text-sm sm:text-base text-[var(--foreground-muted)] leading-relaxed">
+                                    In-depth programming tutorials, code walkthroughs, and interview preparation guides paired with practice quizzes.
                                 </p>
                             </div>
-                            <Link to="/blog" className="text-xs font-bold text-[#193D35] dark:text-emerald-400 hover:underline inline-flex items-center gap-1 shrink-0">
-                                Browse All Guides <ArrowRight size={13} />
+                            <Link
+                                to="/blog"
+                                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#193D35] dark:text-emerald-400 hover:underline shrink-0"
+                            >
+                                <span>Browse All Articles</span>
+                                <ArrowRight size={15} aria-hidden="true" />
                             </Link>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {[
-                                {
-                                    title: 'HTML Tutorial for Beginners',
-                                    slug: 'html-tutorial-for-beginners',
-                                    summary: 'Learn semantic HTML5 elements, page structure, forms, SEO fundamentals, and best practices for modern web development.',
-                                    tech: 'HTML'
-                                },
-                                {
-                                    title: 'CSS Basics & Modern Layouts',
-                                    slug: 'css-basics-beginners-guide',
-                                    summary: 'Master selectors, the CSS box model, Flexbox alignment, CSS Grid layouts, and responsive media queries.',
-                                    tech: 'CSS'
-                                },
-                                {
-                                    title: 'JavaScript Fundamentals & DOM Guide',
-                                    slug: 'javascript-fundamentals-beginners-guide',
-                                    summary: 'Understand JavaScript variables, data types, ES6 arrow functions, array methods, and event-driven DOM scripting.',
-                                    tech: 'JavaScript'
-                                },
-                                {
-                                    title: 'PHP Programming for Beginners',
-                                    slug: 'php-programming-beginners-guide',
-                                    summary: 'Build server-side web applications with PHP syntax, superglobals, form validation, and relational database connectivity.',
-                                    tech: 'PHP'
-                                },
-                                {
-                                    title: 'Laravel Basics & MVC Architecture',
-                                    slug: 'laravel-basics-mvc-architecture',
-                                    summary: 'Explore Laravel routing, Blade templating, Eloquent ORM models, middleware, and full-stack MVC application flow.',
-                                    tech: 'Laravel'
-                                },
-                                {
-                                    title: 'Flutter & Dart Mobile App Development',
-                                    slug: 'flutter-dart-mobile-app-development',
-                                    summary: 'Create cross-platform mobile apps for Android and iOS using Dart object-oriented programming and reactive Flutter widgets.',
-                                    tech: 'Flutter & Dart'
-                                },
-                            ].map((article) => (
-                                <Link
-                                    key={article.slug}
-                                    to={`/blog/${article.slug}`}
-                                    className="p-5 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] transition-all flex flex-col justify-between group shadow-xs hover:shadow-md"
-                                >
-                                    <div className="space-y-2">
-                                        <div className="flex items-center justify-between text-[11px] font-bold text-[#193D35] dark:text-emerald-400">
-                                            <span>{article.tech}</span>
-                                            <span className="text-[var(--foreground-muted)] font-normal group-hover:text-[#193D35] dark:group-hover:text-emerald-400 transition-colors">Read Guide →</span>
+                        {loadingBlog ? (
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {[1, 2, 3].map((n) => (
+                                    <div key={n} className="h-56 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] p-6 animate-pulse flex flex-col justify-between">
+                                        <div className="h-5 w-24 rounded-full bg-[var(--muted-bg)]" />
+                                        <div className="space-y-2">
+                                            <div className="h-5 w-4/5 rounded bg-[var(--muted-bg)]" />
+                                            <div className="h-3 w-full rounded bg-[var(--muted-bg)]" />
+                                            <div className="h-3 w-2/3 rounded bg-[var(--muted-bg)]" />
                                         </div>
-                                        <h3 className="text-sm font-bold text-[var(--foreground)] group-hover:text-[#193D35] transition-colors leading-snug">
-                                            {article.title}
-                                        </h3>
-                                        <p className="text-xs text-[var(--foreground-muted)] line-clamp-2 leading-relaxed">
-                                            {article.summary}
-                                        </p>
+                                        <div className="h-4 w-28 rounded bg-[var(--muted-bg)]" />
                                     </div>
-                                </Link>
-                            ))}
-                        </div>
-                        <div className="pt-2 space-y-3">
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                                <h3 className="text-base sm:text-lg font-display font-bold text-[var(--foreground)]">
-                                    Interview Preparation &amp; Technical Concept Guides
-                                </h3>
-                                <span className="text-[11px] font-semibold text-[var(--foreground-muted)]">
-                                    Structured references with tables, code examples &amp; Q&amp;As
-                                </span>
+                                ))}
                             </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                                {[
-                                    {
-                                        title: 'HTML Interview Questions & Answers',
-                                        slug: 'html-interview-questions-and-answers',
-                                        summary: 'Standards Mode, semantic landmarks, script async vs. defer, and accessible HTML5 form rules.',
-                                        tech: 'HTML'
-                                    },
-                                    {
-                                        title: 'JavaScript Programming Concepts',
-                                        slug: 'javascript-programming-concepts',
-                                        summary: 'Lexical scope, closures, prototypes, and Event Loop microtask vs. macrotask ordering.',
-                                        tech: 'JavaScript'
-                                    },
-                                    {
-                                        title: 'PHP Fundamentals Explained',
-                                        slug: 'php-fundamentals-explained',
-                                        summary: 'PHP 8 strict typing, match expressions, OOP traits, PSR-4 autoloading, and PDO security.',
-                                        tech: 'PHP'
-                                    },
-                                    {
-                                        title: 'Laravel Interview Preparation',
-                                        slug: 'laravel-interview-preparation',
-                                        summary: 'Request lifecycle, Service Container DI, Eloquent eager loading, middleware, and Policies.',
-                                        tech: 'Laravel'
-                                    },
-                                    {
-                                        title: 'MySQL Practice Questions',
-                                        slug: 'mysql-practice-questions-guide',
-                                        summary: 'JOIN queries, GROUP BY vs. HAVING, window functions, composite indexes, and InnoDB transactions.',
-                                        tech: 'MySQL'
-                                    },
-                                    {
-                                        title: 'C# Programming Fundamentals',
-                                        slug: 'csharp-programming-fundamentals',
-                                        summary: 'Value vs. reference types, OOP interfaces, generic collections, deferred LINQ, and disposal.',
-                                        tech: 'C#'
-                                    },
-                                    {
-                                        title: 'Flutter & Dart Learning Resources',
-                                        slug: 'flutter-dart-learning-resources',
-                                        summary: 'Sound null safety, Flutter layout constraints, widget lifecycle, and async Futures/Streams.',
-                                        tech: 'Flutter & Dart'
-                                    }
-                                ].map((guide) => (
+                        ) : (
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {blogArticles.slice(0, 6).map((article) => (
                                     <Link
-                                        key={guide.slug}
-                                        to={`/blog/${guide.slug}`}
-                                        className="p-4 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] transition-all flex flex-col justify-between group shadow-2xs hover:shadow-sm"
+                                        key={article.slug}
+                                        to={`/blog/${article.slug}`}
+                                        className="saas-card p-6 flex flex-col justify-between gap-4 group cursor-pointer"
                                     >
-                                        <div className="space-y-1.5">
-                                            <div className="flex items-center justify-between text-[11px] font-bold text-[#193D35] dark:text-emerald-400">
-                                                <span>{guide.tech}</span>
-                                                <span className="text-[var(--foreground-muted)] font-normal group-hover:text-[#193D35] dark:group-hover:text-emerald-400 transition-colors">Study →</span>
+                                        <div className="space-y-3">
+                                            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                                                <span className="px-2.5 py-0.5 rounded-full bg-[var(--page-bg-secondary)] text-[#193D35] dark:text-emerald-300 border border-[var(--card-border)]">
+                                                    {article.category || 'Guide'}
+                                                </span>
+                                                <span className="inline-flex items-center gap-1 text-[var(--foreground-muted)]">
+                                                    <Clock size={12} aria-hidden="true" />
+                                                    {article.readingTimeMinutes || 8} min read
+                                                </span>
                                             </div>
-                                            <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] group-hover:text-[#193D35] dark:group-hover:text-emerald-400 transition-colors leading-snug">
-                                                {guide.title}
-                                            </h4>
-                                            <p className="text-[11px] text-[var(--foreground-muted)] line-clamp-2 leading-relaxed">
-                                                {guide.summary}
+                                            <h3 className="text-base sm:text-lg font-display font-bold text-[var(--foreground)] group-hover:text-[#193D35] dark:group-hover:text-emerald-300 transition-colors leading-snug">
+                                                {article.title}
+                                            </h3>
+                                            <p className="text-xs sm:text-[13px] text-[var(--foreground-muted)] line-clamp-2 leading-relaxed">
+                                                {article.excerpt || article.summary}
                                             </p>
+                                        </div>
+
+                                        <div className="pt-3 border-t border-[var(--card-border)] flex items-center justify-between text-xs">
+                                            <span className="text-[var(--foreground-muted)]">
+                                                {formatShortDate(article.publishedAt || article.updatedAt)}
+                                            </span>
+                                            <span className="font-semibold text-[#193D35] dark:text-emerald-400 inline-flex items-center gap-1">
+                                                Read Article <ArrowRight size={13} aria-hidden="true" />
+                                            </span>
                                         </div>
                                     </Link>
                                 ))}
                             </div>
-                        </div>
-                    </section>
+                        )}
+                    </div>
 
-                    {/* Section 6: Popular Programming Questions & Direct Answers (AEO Hub Preview) */}
-                    <section aria-labelledby="popular-programming-questions" className="space-y-4">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div>
-                                <h2 id="popular-programming-questions" className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)] flex items-center gap-2">
-                                    <Code2 size={22} className="text-[#193D35]" /> Popular Programming Questions &amp; Direct Answers
+                    {/* Direct-Answer Programming Q&A Preview */}
+                    <section aria-labelledby="popular-programming-questions" className="space-y-6 pt-8 border-t border-[var(--card-border)]">
+                        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                            <div className="space-y-1">
+                                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#42665B] dark:text-emerald-400">
+                                    <Sparkles size={13} aria-hidden="true" /> Programming Q&amp;A
+                                </span>
+                                <h2 id="popular-programming-questions" className="text-xl sm:text-2xl font-display font-extrabold text-[var(--foreground)] tracking-tight">
+                                    Popular Programming Questions &amp; Direct Answers
                                 </h2>
-                                <p className="text-xs sm:text-sm text-[var(--foreground-muted)]">
-                                    Get fast, accurate direct answers with code examples for HTML, CSS, JavaScript, PHP, Laravel, MySQL, C#, and interview preparation:
-                                </p>
                             </div>
-                            <Link to="/questions" className="text-xs font-bold text-[#193D35] dark:text-emerald-400 hover:underline inline-flex items-center gap-1 shrink-0">
-                                Explore All Q&amp;A Guides <ArrowRight size={13} />
+                            <Link to="/questions" className="text-xs sm:text-sm font-semibold text-[#193D35] dark:text-emerald-400 hover:underline inline-flex items-center gap-1 shrink-0">
+                                Explore All Q&amp;A Guides <ArrowRight size={13} aria-hidden="true" />
                             </Link>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {AEO_QUESTIONS.slice(0, 6).map((item) => (
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            {AEO_QUESTIONS.slice(0, 3).map((item) => (
                                 <Link
                                     key={item.slug}
                                     to={`/questions/${item.slug}`}
-                                    className="p-5 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#193D35] dark:hover:border-emerald-400 transition-all flex flex-col justify-between gap-2.5 group shadow-xs hover:shadow-md"
+                                    className="saas-card p-5 flex flex-col justify-between gap-3 group cursor-pointer"
                                 >
-                                    <div className="space-y-1.5">
+                                    <div className="space-y-2">
                                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#193D35] dark:text-emerald-400">
                                             {item.track}
                                         </span>
-                                        <h3 className="text-sm font-bold text-[var(--foreground)] group-hover:text-[#193D35] dark:group-hover:text-emerald-400 transition-colors leading-snug">
+                                        <h3 className="text-sm font-display font-bold text-[var(--foreground)] group-hover:text-[#193D35] dark:group-hover:text-emerald-300 transition-colors leading-snug">
                                             {item.question}
                                         </h3>
                                         <p className="text-xs text-[var(--foreground-muted)] line-clamp-2 leading-relaxed">
                                             {item.directAnswer}
                                         </p>
                                     </div>
-                                    <span className="text-[11px] font-bold text-[#193D35] dark:text-emerald-400">
+                                    <span className="text-xs font-semibold text-[#193D35] dark:text-emerald-400">
                                         Read direct answer →
                                     </span>
                                 </Link>
@@ -977,7 +1125,7 @@ export default function Landing() {
                         </div>
                     </section>
 
-                    {/* Section 7: Homepage Frequently Asked Questions (Conversational & Voice Search) */}
+                    {/* Homepage Frequently Asked Questions */}
                     <FaqSection
                         id="homepage-faq"
                         title="Frequently Asked Questions About Hangbug"
@@ -985,10 +1133,9 @@ export default function Landing() {
                         faqs={PAGE_FAQS.home}
                         footerLink={{ label: 'Browse All Q&A Guides', to: '/questions' }}
                     />
-                </div>
+                </motion.section>
             </main>
 
-            {/* Footer at Bottom */}
             <Footer />
         </div>
     );

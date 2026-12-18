@@ -905,44 +905,34 @@ function renderMarkdownToHtml(content, publishedSlugSet = null) {
 }
 
 function renderStaticNavbarHtml({ activeNav = 'blog' } = {}) {
-    const blogLinkClass = activeNav === 'blog'
-        ? 'px-3.5 py-1.5 rounded-lg bg-[var(--card-bg)] text-[#193D35] dark:text-emerald-300 border border-[var(--card-border)]'
-        : 'px-3.5 py-1.5 rounded-lg text-[var(--foreground-secondary)] hover:text-[var(--foreground)]';
-    const questionsLinkClass = activeNav === 'questions'
-        ? 'px-3.5 py-1.5 rounded-lg bg-[var(--card-bg)] text-[#193D35] dark:text-emerald-300 border border-[var(--card-border)]'
-        : 'px-3.5 py-1.5 rounded-lg text-[var(--foreground-secondary)] hover:text-[var(--foreground)]';
-    const techLinkClass = activeNav === 'technologies'
-        ? 'px-3.5 py-1.5 rounded-lg bg-[var(--card-bg)] text-[#193D35] dark:text-emerald-300 border border-[var(--card-border)]'
-        : 'px-3.5 py-1.5 rounded-lg text-[var(--foreground-secondary)] hover:text-[var(--foreground)]';
-    const gamesLinkClass = activeNav === 'games'
-        ? 'px-3.5 py-1.5 rounded-lg bg-[var(--card-bg)] text-[#193D35] dark:text-emerald-300 border border-[var(--card-border)]'
-        : 'px-3.5 py-1.5 rounded-lg text-[var(--foreground-secondary)] hover:text-[var(--foreground)]';
-    const leaderboardLinkClass = activeNav === 'leaderboard'
-        ? 'px-3.5 py-1.5 rounded-lg bg-[var(--card-bg)] text-[#193D35] dark:text-emerald-300 border border-[var(--card-border)]'
-        : 'px-3.5 py-1.5 rounded-lg text-[var(--foreground-secondary)] hover:text-[var(--foreground)]';
-    const homeLinkClass = activeNav === 'home'
-        ? 'px-3.5 py-1.5 rounded-lg bg-[var(--card-bg)] text-[#193D35] dark:text-emerald-300 border border-[var(--card-border)]'
-        : 'px-3.5 py-1.5 rounded-lg text-[var(--foreground-secondary)] hover:text-[var(--foreground)]';
+    const baseLinkClass = 'px-2.5 py-1.5 rounded-lg text-[var(--foreground-secondary)] hover:text-[var(--foreground)] transition-colors whitespace-nowrap';
+    const activeLinkClass = 'px-2.5 py-1.5 rounded-lg text-[#193D35] dark:text-emerald-300 font-semibold whitespace-nowrap';
+    const techLinkClass = activeNav === 'technologies' ? activeLinkClass : baseLinkClass;
+    const gamesLinkClass = activeNav === 'games' ? activeLinkClass : baseLinkClass;
+    const leaderboardLinkClass = activeNav === 'leaderboard' ? activeLinkClass : baseLinkClass;
+    const blogLinkClass = activeNav === 'blog' ? activeLinkClass : baseLinkClass;
+    const questionsLinkClass = activeNav === 'questions' ? activeLinkClass : baseLinkClass;
     return `
       <header class="fixed top-0 left-0 right-0 z-50 bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--card-border)]">
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <a href="/" aria-label="Hangbug Home" class="flex items-center gap-2 font-display font-extrabold text-lg text-[var(--foreground)]">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+          <a href="/" aria-label="Hangbug Home" class="flex items-center gap-2 font-display font-extrabold text-lg text-[var(--foreground)] shrink-0">
             <picture>
               <source srcset="/branding/hangbug-logo-compact.webp" type="image/webp" />
               <img src="/branding/hangbug-logo-compact.png" alt="HangBug developer platform logo" width="140" height="48" loading="eager" decoding="async" fetchpriority="high" class="h-8 w-auto object-contain" />
             </picture>
           </a>
-          <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-[var(--muted-bg)]/80 p-1 rounded-xl border border-[var(--card-border)] text-xs font-semibold">
-            <a href="/" class="${homeLinkClass}">Home</a>
-            <a href="/technologies" class="${techLinkClass}">Quizzes</a>
+          <nav aria-label="Primary Navigation" class="hidden lg:flex items-center justify-center gap-5 xl:gap-7 text-[13.5px] font-medium">
+            <a href="/technologies" class="${techLinkClass}">Technologies</a>
+            <a href="/technologies#quiz-tracks" class="${baseLinkClass}">Quizzes</a>
             <a href="/games" class="${gamesLinkClass}">Games</a>
+            <a href="/leaderboard" class="${leaderboardLinkClass}">Leaderboard</a>
+            <a href="/certificate/view" rel="nofollow" class="${baseLinkClass}">Certificates</a>
             <a href="/blog" class="${blogLinkClass}">Blog</a>
             <a href="/questions" class="${questionsLinkClass}">Q&amp;A</a>
-            <a href="/leaderboard" class="${leaderboardLinkClass}">Leaderboard</a>
           </nav>
-          <span class="flex items-center gap-2 text-xs font-semibold">
-            <a href="/login" rel="nofollow" class="px-3 py-1.5 rounded-xl text-[var(--foreground-secondary)] hover:text-[var(--foreground)]">Sign In</a>
-            <a href="/register" rel="nofollow" class="btn-primary text-xs py-2 px-4">Get Started</a>
+          <span class="flex items-center gap-2.5 text-[13px] font-semibold shrink-0">
+            <a href="/login" rel="nofollow" class="px-4 py-2 rounded-[10px] border border-[var(--card-border)] bg-[var(--muted-bg)] text-[var(--foreground)] hover:border-[#193D35] whitespace-nowrap">Sign In</a>
+            <a href="/register" rel="nofollow" class="btn-primary text-[13px] py-2 px-4 rounded-[10px] whitespace-nowrap">Get Started</a>
           </span>
         </section>
       </header>`;
