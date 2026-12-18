@@ -5,7 +5,6 @@ import 'package:hangbug/widgets/tech_logo_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/config/app_config.dart';
 import '../../core/constants/app_colors.dart';
-import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../core/utils/date_formatter.dart';
 import '../../models/category_model.dart';
@@ -608,7 +607,7 @@ class HomeScreen extends ConsumerWidget {
                             height: 120,
                             child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
                           ),
-                          error: (_, __) => const SizedBox.shrink(),
+                          error: (err, stack) => const SizedBox.shrink(),
                           data: (games) {
                             final published = games.where((g) => g.isPublished).take(6).toList();
                             if (published.isEmpty) return const SizedBox.shrink();
@@ -617,7 +616,7 @@ class HomeScreen extends ConsumerWidget {
                               child: ListView.separated(
                                 scrollDirection: Axis.horizontal,
                                 itemCount: published.length,
-                                separatorBuilder: (_, __) => const SizedBox(width: 12),
+                                separatorBuilder: (context, index) => const SizedBox(width: 12),
                                 itemBuilder: (context, index) {
                                   final game = published[index];
                                   return InkWell(
@@ -1017,7 +1016,7 @@ class HomeScreen extends ConsumerWidget {
                         // 10. Blog Articles Preview
                         blogAsync.when(
                           loading: () => const SizedBox.shrink(),
-                          error: (_, __) => const SizedBox.shrink(),
+                          error: (err, stack) => const SizedBox.shrink(),
                           data: (articles) {
                             if (articles.isEmpty) return const SizedBox.shrink();
                             return Column(
@@ -1034,7 +1033,7 @@ class HomeScreen extends ConsumerWidget {
                                   shrinkWrap: true,
                                   physics: const NeverScrollableScrollPhysics(),
                                   itemCount: articles.length,
-                                  separatorBuilder: (_, __) => const SizedBox(height: 10),
+                                  separatorBuilder: (context, index) => const SizedBox(height: 10),
                                   itemBuilder: (context, index) {
                                     final article = articles[index];
                                     return InkWell(
