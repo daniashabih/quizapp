@@ -12,6 +12,7 @@ import 'package:hangbug/repositories/auth_repository.dart';
 import 'package:hangbug/screens/auth/login_screen.dart';
 import 'package:hangbug/screens/auth/register_screen.dart';
 import 'package:hangbug/services/auth_service.dart';
+import 'package:hangbug/services/google_auth_helper.dart';
 import 'package:hangbug/widgets/google_sign_in_button.dart';
 
 class _InMemorySecureStorage extends SecureStorageService {
@@ -156,12 +157,40 @@ void main() {
     });
 
     test('AppSettingsModel parses public googleClientId safely', () {
+      const placeholderId =
+          'test-placeholder-client-id.apps.googleusercontent.com';
       final model = AppSettingsModel.fromJson({
         'appName': 'HangBug',
-        'googleClientId': '123456-test.apps.googleusercontent.com',
+        'googleClientId': placeholderId,
       });
-      expect(model.googleClientId, '123456-test.apps.googleusercontent.com');
-      expect(model.toJson()['googleClientId'], '123456-test.apps.googleusercontent.com');
+      expect(model.googleClientId, placeholderId);
+      expect(model.toJson()['googleClientId'], placeholderId);
+    });
+
+    test('GoogleAuthHelper.sanitizeClientId rejects placeholders and accepts valid test IDs', () {
+      const placeholderId =
+          'test-placeholder-client-id.apps.googleusercontent.com';
+      expect(GoogleAuthHelper.sanitizeClientId(''), '');
+      expect(GoogleAuthHelper.sanitizeClientId(null), '');
+      expect(GoogleAuthHelper.sanitizeClientId('your_google_client_id'), '');
+      expect(
+        GoogleAuthHelper.sanitizeClientId(
+          'replace-with-new-google-web-client-id.apps.googleusercontent.com',
+        ),
+        '',
+      );
+      expect(
+        GoogleAuthHelper.sanitizeClientId(
+          '<client-id>.apps.googleusercontent.com',
+        ),
+        '',
+      );
+      expect(GoogleAuthHelper.sanitizeClientId('invalid-client.example.com'), '');
+      expect(
+        GoogleAuthHelper.sanitizeClientId('"$placeholderId"'),
+        placeholderId,
+      );
+      expect(GoogleAuthHelper.sanitizeClientId(placeholderId), placeholderId);
     });
 
     test('session restores after Google login and clears on logout', () async {

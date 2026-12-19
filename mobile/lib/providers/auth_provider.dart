@@ -126,14 +126,18 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = state.copyWith(isGoogleLoading: true, clearError: true);
 
     try {
-      var clientId = AppConfig.googleClientId.trim();
+      var clientId = GoogleAuthHelper.sanitizeClientId(AppConfig.googleClientId);
       if (clientId.isEmpty) {
-        clientId = _ref.read(settingsProvider).googleClientId.trim();
+        clientId = GoogleAuthHelper.sanitizeClientId(
+          _ref.read(settingsProvider).googleClientId,
+        );
       }
       if (clientId.isEmpty) {
         final fetchedSettings =
             await _ref.read(settingsServiceProvider).getSettings();
-        clientId = fetchedSettings.googleClientId.trim();
+        clientId = GoogleAuthHelper.sanitizeClientId(
+          fetchedSettings.googleClientId,
+        );
       }
 
       if (clientId.isEmpty) {

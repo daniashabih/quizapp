@@ -13,10 +13,28 @@ dist-ssr
 api/_generated
 *.local
 
-# Environment variables
+# Environment variables & OAuth secrets
 .env
 .env.*
+*.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.staging
+.env.production
+.env.production.local
+.env.vercel
+.vercel
+*client_secret*.json
+*service-account*.json
 !.env.example
+!**/.env.example
+!.env.sample
+!**/.env.sample
+!.env.template
+!**/.env.template
 
 # Editor directories and files
 .vscode/*
