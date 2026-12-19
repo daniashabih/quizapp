@@ -244,3 +244,253 @@ test('Google Auth Backend: returning Google user is matched by googleId (no crea
         assert.equal(createCalled, false);
     });
 });
+
+test('Google Auth Backend: expired credential returns 401 GOOGLE_TOKEN_EXPIRED with no cookie', async () => {
+    await withUserStubs({}, async () => {
+        stubGoogle(null, { throws: 'Token used too late, 1700000000 > 1699999999' });
+        const res = makeRes();
+        await googleLogin({ body: { credential: 'expired.jwt.token' } }, res);
+        assert.equal(res.statusCode, 401);
+        assert.equal(res.body.code, 'GOOGLE_TOKEN_EXPIRED');
+        assert.ok(res.body.message.toLowerCase().includes('expired'));
+        assert.equal(res.cookies.length, 0);
+    });
+});
+
+test('Google Auth Backend: payload with past exp is rejected as expired (401)', async () => {
+    await withUserStubs({}, async () => {
+        stubGoogle({
+            sub: 'g-exp',
+            email: 'exp@hangbug.com',
+            email_verified: true,
+            iss: 'https://accounts.google.com',
+            aud: EXPECTED_CLIENT_ID,
+            exp: Math.floor(Date.now() / 1000) - 60
+        });
+        const res = makeRes();
+        await googleLogin({ body: { credential: 'past-exp' } }, res);
+        assert.equal(res.statusCode, 401);
+        assert.equal(res.body.code, 'GOOGLE_TOKEN_EXPIRED');
+        assert.equal(res.cookies.length, 0);
+    });
+});
+
+test('Google Auth Backend: invalid issuer or mismatched aud payload is rejected (401)', async () => {
+    await withUserStubs({}, async () => {
+        stubGoogle({
+            sub: 'g-bad-iss',
+            email: 'bad@hangbug.com',
+            email_verified: true,
+            iss: 'https://evil.example.com',
+            aud: EXPECTED_CLIENT_ID,
+            exp: Math.floor(Date.now() / 1000) + 300
+        });
+        const res1 = makeRes();
+        await googleLogin({ body: { credential: 'bad-iss' } }, res1);
+        assert.equal(res1.statusCode, 401);
+        assert.equal(res1.cookies.length, 0);
+
+        stubGoogle({
+            sub: 'g-bad-aud',
+            email: 'bad@hangbug.com',
+            email_verified: true,
+            iss: 'accounts.google.com',
+            aud: 'other-client.apps.googleusercontent.com',
+            exp: Math.floor(Date.now() / 1000) + 300
+        });
+        const res2 = makeRes();
+        await googleLogin({ body: { credential: 'bad-aud' } }, res2);
+        assert.equal(res2.statusCode, 401);
+        assert.equal(res2.cookies.length, 0);
+    });
+});
+
+test('Google Auth Backend: P2002 race condition refuses cross-linking to a different googleId (409)', async () => {
+    await withUserStubs({
+        findByGoogleId: async () => null,
+        findByEmail: async () => null,
+        createFromGoogle: async () => {
+            // Simulate another request creating the user with a different googleId first
+            User.findByEmail = async () => ({
+                id: 'race1',
+                email: 'race@hangbug.com',
+                googleId: 'different-google-id',
+                role: 'user'
+            });
+            const err = new Error('Unique constraint failed');
+            err.code = 'P2002';
+            throw err;
+        }
+    }, async () => {
+        stubGoogle({ sub: 'g-race', email: 'race@hangbug.com', email_verified: true });
+        const res = makeRes();
+        await googleLogin({ body: { credential: 't' } }, res);
+        assert.equal(res.statusCode, 409);
+        assert.equal(res.cookies.length, 0);
+    });
+});
+
+test('Google Auth Backend: email/password signup, login, session persistence (/me), and logout work after Google integration', async () => {
+    const bcrypt = require('bcryptjs');
+    const { signup, login, logout, getMe } = require('../api/_controllers/authController');
+    const { authMiddleware } = require('../api/_middlewares/authMiddleware');
+
+    const storedUsers = new Map();
+    const origCreate = User.create;
+    const origFindByEmail = User.findByEmail;
+    const origFindById = User.findById;
+
+    User.create = async (name, email, password, role = 'user') => {
+        const u = {
+            id: 'ep-user-1',
+            name,
+            email,
+            password,
+            role,
+            avatar: '',
+            isVerified: false,
+            is_verified: false,
+            createdAt: new Date(),
+            created_at: new Date()
+        };
+        storedUsers.set(email, u);
+        return u;
+    };
+    User.findByEmail = async (email) => storedUsers.get(email) || null;
+    User.findById = async (id) => [...storedUsers.values()].find((u) => u.id === id) || null;
+
+    try {
+        // 1. Signup with email/password
+        const signupRes = makeRes();
+        await signup({ body: { name: 'Dev User', email: 'dev@hangbug.com', password: 'Password123' } }, signupRes);
+        assert.equal(signupRes.statusCode, 201);
+        assert.equal(signupRes.body.success, true);
+        assert.ok(signupRes.body.token);
+        assert.equal(signupRes.cookies.length, 1);
+
+        // 2. Duplicate email signup rejected (409)
+        const dupRes = makeRes();
+        await signup({ body: { name: 'Dup User', email: 'dev@hangbug.com', password: 'Password123' } }, dupRes);
+        assert.equal(dupRes.statusCode, 409);
+
+        // 3. Link Google account to same email (password must remain intact)
+        const origHash = storedUsers.get('dev@hangbug.com').password;
+        await withUserStubs({
+            findByGoogleId: async () => null,
+            linkGoogleAccount: async (id, gid, avatar) => {
+                const u = [...storedUsers.values()].find((x) => x.id === id);
+                u.googleId = gid;
+                u.avatar = avatar;
+                u.is_verified = true;
+                return u;
+            }
+        }, async () => {
+            stubGoogle({ sub: 'g-linked-1', email: 'dev@hangbug.com', email_verified: true, picture: 'https://img/a.png' });
+            const gRes = makeRes();
+            await googleLogin({ body: { credential: 'valid-google' } }, gRes);
+            assert.equal(gRes.statusCode, 200);
+            assert.equal(gRes.body.user.id, 'ep-user-1');
+            assert.equal(storedUsers.get('dev@hangbug.com').password, origHash, 'password hash must not change on Google link');
+        });
+
+        // 4. Email/password login still works for the linked account
+        const loginRes = makeRes();
+        await login({ body: { email: 'dev@hangbug.com', password: 'Password123' } }, loginRes);
+        assert.equal(loginRes.statusCode, 200);
+        assert.equal(loginRes.body.success, true);
+        const sessionToken = loginRes.body.token;
+        assert.ok(await bcrypt.compare('Password123', storedUsers.get('dev@hangbug.com').password));
+
+        // 5. Session persistence via authMiddleware + getMe (cookie and Bearer header)
+        let nextCalled = false;
+        const mwReq = { cookies: { token: sessionToken }, headers: {} };
+        const mwRes = makeRes();
+        await authMiddleware(mwReq, mwRes, () => { nextCalled = true; });
+        assert.equal(nextCalled, true);
+        const meRes = makeRes();
+        await getMe(mwReq, meRes);
+        assert.equal(meRes.statusCode, 200);
+        assert.equal(meRes.body.user.email, 'dev@hangbug.com');
+
+        let bearerNext = false;
+        const bearerReq = { cookies: {}, headers: { authorization: `Bearer ${sessionToken}` } };
+        await authMiddleware(bearerReq, makeRes(), () => { bearerNext = true; });
+        assert.equal(bearerNext, true);
+
+        // 6. Logout clears the HttpOnly cookie
+        const cleared = [];
+        const logoutRes = makeRes();
+        logoutRes.clearCookie = (...args) => cleared.push(args);
+        await logout({}, logoutRes);
+        assert.equal(logoutRes.statusCode, 200);
+        assert.equal(cleared.length, 1);
+        assert.equal(cleared[0][0], 'token');
+        assert.equal(cleared[0][1].httpOnly, true);
+    } finally {
+        User.create = origCreate;
+        User.findByEmail = origFindByEmail;
+        User.findById = origFindById;
+    }
+});
+
+test('Google Auth Security: client secret is never exposed in settings, source code, or .env.example', async () => {
+    const Setting = require('../api/_models/settingModel');
+    const { getSettings } = require('../api/_controllers/settingController');
+    const origSettingGet = Setting.get;
+    const origClientId = process.env.GOOGLE_CLIENT_ID;
+    const origSecret = process.env.GOOGLE_CLIENT_SECRET;
+
+    try {
+        process.env.GOOGLE_CLIENT_ID = EXPECTED_CLIENT_ID;
+        process.env.GOOGLE_CLIENT_SECRET = 'GOCSPX-TEST-DUMMY-SECRET-NEVER-LEAK';
+        Setting.get = async () => ({ appName: 'HangBug', passingScore: 70 });
+
+        let settingsPayload = null;
+        await getSettings({}, { json: (d) => { settingsPayload = d; }, status: () => ({ json: () => {} }) });
+        assert.equal(settingsPayload.success, true);
+        assert.equal(settingsPayload.data.googleClientId, EXPECTED_CLIENT_ID);
+        assert.ok(!JSON.stringify(settingsPayload).includes('GOCSPX-'), 'GET /api/settings must never leak GOOGLE_CLIENT_SECRET');
+        assert.ok(!JSON.stringify(settingsPayload).includes('googleClientSecret'), 'GET /api/settings must never include secret key');
+    } finally {
+        Setting.get = origSettingGet;
+        if (origClientId !== undefined) process.env.GOOGLE_CLIENT_ID = origClientId; else delete process.env.GOOGLE_CLIENT_ID;
+        if (origSecret !== undefined) process.env.GOOGLE_CLIENT_SECRET = origSecret; else delete process.env.GOOGLE_CLIENT_SECRET;
+    }
+
+    const envExample = fs.readFileSync(path.join(__dirname, '..', '.env.example'), 'utf-8');
+    assert.ok(!envExample.includes('GOCSPX-'), '.env.example must not contain a real client secret');
+
+    const rootDir = path.join(__dirname, '..');
+    const scanDirs = [
+        path.join(rootDir, 'src'),
+        path.join(rootDir, 'api'),
+        path.join(rootDir, 'mobile', 'lib'),
+    ];
+    const walk = (dir) => {
+        if (!fs.existsSync(dir)) return [];
+        const out = [];
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+            const full = path.join(dir, entry.name);
+            if (entry.isDirectory()) out.push(...walk(full));
+            else if (/\.(js|jsx|ts|tsx|mjs|cjs|dart|json)$/.test(entry.name)) out.push(full);
+        }
+        return out;
+    };
+    for (const dir of scanDirs) {
+        for (const file of walk(dir)) {
+            const content = fs.readFileSync(file, 'utf-8');
+            assert.ok(!content.includes('GOCSPX-'), `Secret prefix GOCSPX- must never appear in ${file}`);
+            assert.ok(!content.includes('VITE_GOOGLE_CLIENT_SECRET'), `VITE_GOOGLE_CLIENT_SECRET must never appear in ${file}`);
+        }
+    }
+});
+
+test('Google Auth Config: rate limiter is attached to POST /api/auth/google and COOP header is set in vercel.json', () => {
+    const authRoutes = fs.readFileSync(path.join(__dirname, '..', 'api', '_routes', 'authRoutes.js'), 'utf-8');
+    assert.ok(authRoutes.includes('googleAuthLimiter'), 'authRoutes.js must define googleAuthLimiter');
+    assert.ok(authRoutes.includes("router.post('/google', googleAuthLimiter, googleLogin)"), 'POST /api/auth/google must use googleAuthLimiter');
+
+    const vercelConfig = fs.readFileSync(path.join(__dirname, '..', 'vercel.json'), 'utf-8');
+    assert.ok(vercelConfig.includes('Cross-Origin-Opener-Policy'), 'vercel.json must configure COOP header for auth popups');
+    assert.ok(vercelConfig.includes('same-origin-allow-popups'), 'vercel.json COOP must be same-origin-allow-popups');
+});

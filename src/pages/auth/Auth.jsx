@@ -2,6 +2,8 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { LogIn, UserPlus, User, Mail, Lock, Eye, EyeOff, Check, X, ShieldAlert } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
+import { useSettings } from '../../context/SettingsContext';
 import { notify } from '../../services/notificationService';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
@@ -116,14 +118,25 @@ export default function Auth({ initialMode = 'login' }) {
     const [googleLoading, setGoogleLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
 
+    const googleWrapperRef = useRef(null);
     const googleBtnRef = useRef(null);
     const tokenClientRef = useRef(null);
     const googleInFlightRef = useRef(false);
+    const initializedClientIdRef = useRef('');
     const [googleReady, setGoogleReady] = useState(false);
+    const [gisButtonRendered, setGisButtonRendered] = useState(false);
     const isSignUpRef = useRef(isSignUp);
     useEffect(() => { isSignUpRef.current = isSignUp; }, [isSignUp]);
 
     const { login, signup, loginWithGoogle } = useAuth();
+    const { isDark } = useTheme();
+    const { settings } = useSettings();
+    const googleClientId = useMemo(
+        () =>
+            resolveGoogleClientId(import.meta.env.VITE_GOOGLE_CLIENT_ID) ||
+            resolveGoogleClientId(settings?.googleClientId),
+        [settings?.googleClientId]
+    );
     const navigate = useNavigate();
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
@@ -221,17 +234,19 @@ export default function Auth({ initialMode = 'login' }) {
 
     // Initialize Google Identity Services (ID-token flow & OAuth2 popup client)
     useEffect(() => {
-        const googleClientId = resolveGoogleClientId(import.meta.env.VITE_GOOGLE_CLIENT_ID);
+        if (!googleClientId) {
+            setGoogleReady(false);
+            setGisButtonRendered(false);
+            return;
+        }
+        if (initializedClientIdRef.current === googleClientId && window.google?.accounts?.id) {
+            setGoogleReady(true);
+            return;
+        }
 
         let cancelled = false;
         loadGoogleGsiScript().then((google) => {
             if (cancelled || !google?.accounts) return;
-
-            if (!googleClientId) {
-                setGoogleReady(false);
-                setErrorMessage('Google Sign-In is unavailable until a valid Google OAuth Web Client ID is configured.');
-                return;
-            }
 
             if (google.accounts.oauth2) {
                 try {
@@ -245,6 +260,7 @@ export default function Auth({ initialMode = 'login' }) {
                 try {
                     google.accounts.id.initialize({
                         client_id: googleClientId,
+                        ux_mode: 'popup',
                         auto_select: false,
                         cancel_on_tap_outside: true,
                         callback: async (response) => {
@@ -275,34 +291,75 @@ export default function Auth({ initialMode = 'login' }) {
                             }
                         }
                     });
+                    initializedClientIdRef.current = googleClientId;
                     setGoogleReady(true);
                 } catch (err) {
                     console.warn('[Google Identity Init Warning]:', err);
+                    setGoogleReady(false);
                 }
             }
         });
         return () => { cancelled = true; };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [googleClientId]);
 
-    // Render the official Google button container when ready on HTTPS origins
+    // Render the official Google Sign-In button on HTTPS and localhost origins
     useEffect(() => {
-        if (!googleReady || !googleBtnRef.current || !window.google?.accounts?.id) return;
-        const isLocalHttp = typeof window !== 'undefined' && window.location.protocol === 'http:';
-        if (isLocalHttp) return;
+        if (!googleReady || !googleBtnRef.current || !window.google?.accounts?.id) {
+            setGisButtonRendered(false);
+            return;
+        }
+        const host = typeof window !== 'undefined' ? window.location.hostname : '';
+        const protocol = typeof window !== 'undefined' ? window.location.protocol : '';
+        const isAllowedOrigin =
+            protocol === 'https:' ||
+            host === 'localhost' ||
+            host === '127.0.0.1';
+        if (!isAllowedOrigin) {
+            setGisButtonRendered(false);
+            return;
+        }
+
         const el = googleBtnRef.current;
-        el.innerHTML = '';
-        const containerWidth = Math.min(400, Math.max(200, el.parentElement?.clientWidth || 320));
-        window.google.accounts.id.renderButton(el, {
-            type: 'standard',
-            theme: 'outline',
-            size: 'large',
-            shape: 'rectangular',
-            text: isSignUp ? 'signup_with' : 'continue_with',
-            logo_alignment: 'left',
-            width: containerWidth
-        });
-    }, [googleReady, isSignUp]);
+        const renderGisButton = () => {
+            if (!googleBtnRef.current || !window.google?.accounts?.id) return;
+            const wrapperWidth = googleWrapperRef.current?.clientWidth || el.parentElement?.clientWidth || 360;
+            const containerWidth = Math.min(400, Math.max(200, Math.floor(wrapperWidth)));
+            el.innerHTML = '';
+            try {
+                window.google.accounts.id.renderButton(el, {
+                    type: 'standard',
+                    theme: isDark ? 'filled_black' : 'outline',
+                    size: 'large',
+                    shape: 'rectangular',
+                    text: isSignUp ? 'signup_with' : 'continue_with',
+                    logo_alignment: 'left',
+                    width: containerWidth
+                });
+                setGisButtonRendered(el.childElementCount > 0);
+            } catch (err) {
+                console.warn('[Google Button Render Warning]:', err);
+                setGisButtonRendered(false);
+            }
+        };
+
+        renderGisButton();
+
+        if (typeof ResizeObserver !== 'undefined' && googleWrapperRef.current) {
+            let lastWidth = Math.floor(googleWrapperRef.current.clientWidth);
+            const observer = new ResizeObserver((entries) => {
+                for (const entry of entries) {
+                    const nextWidth = Math.floor(entry.contentRect.width);
+                    if (Math.abs(nextWidth - lastWidth) >= 12) {
+                        lastWidth = nextWidth;
+                        renderGisButton();
+                    }
+                }
+            });
+            observer.observe(googleWrapperRef.current);
+            return () => observer.disconnect();
+        }
+    }, [googleReady, isSignUp, isDark]);
 
     const handleGoogleAuth = async () => {
         if (googleInFlightRef.current || googleLoading) return;
@@ -326,7 +383,6 @@ export default function Auth({ initialMode = 'login' }) {
             }
         }
 
-        const googleClientId = resolveGoogleClientId(import.meta.env.VITE_GOOGLE_CLIENT_ID);
         if (!googleClientId) {
             setErrorMessage('Google Sign-In is unavailable until a valid Google OAuth Web Client ID is configured.');
             return;
@@ -456,26 +512,36 @@ export default function Auth({ initialMode = 'login' }) {
                     {/* Main Auth Card */}
                     <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-4 xs:p-5 sm:p-6 shadow-lg">
                         {/* Google Sign-In Button */}
-                        <div className="mb-4">
-                            <button
-                                type="button"
-                                onClick={handleGoogleAuth}
-                                disabled={loading || googleLoading}
-                                className="btn-social text-xs sm:text-sm w-full min-h-11 flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] hover:bg-[var(--muted-bg)] text-[var(--foreground)] font-semibold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-all"
-                            >
-                                {googleLoading ? (
-                                    <>
-                                        <div className="w-4 h-4 border-2 border-[#163B34] border-t-transparent rounded-full animate-spin" />
-                                        <span>Connecting to Google...</span>
-                                    </>
-                                ) : (
-                                    <>
-                                        <GoogleIcon />
-                                        <span>{isSignUp ? 'Sign up with Google' : 'Continue with Google'}</span>
-                                    </>
-                                )}
-                            </button>
-                            <div ref={googleBtnRef} className="hidden" aria-hidden="true" />
+                        <div ref={googleWrapperRef} className="mb-4 w-full">
+                            {googleLoading ? (
+                                <button
+                                    type="button"
+                                    disabled
+                                    className="btn-social text-xs sm:text-sm w-full min-h-11 flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] text-[var(--foreground)] font-semibold opacity-80 cursor-not-allowed transition-all"
+                                >
+                                    <div className="w-4 h-4 border-2 border-[#163B34] dark:border-emerald-400 border-t-transparent rounded-full animate-spin" />
+                                    <span>Authenticating with Google...</span>
+                                </button>
+                            ) : !gisButtonRendered ? (
+                                <button
+                                    type="button"
+                                    onClick={handleGoogleAuth}
+                                    disabled={loading || googleLoading}
+                                    className="btn-social text-xs sm:text-sm w-full min-h-11 flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] hover:bg-[var(--muted-bg)] text-[var(--foreground)] font-semibold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                                >
+                                    <GoogleIcon />
+                                    <span>{isSignUp ? 'Sign up with Google' : 'Continue with Google'}</span>
+                                </button>
+                            ) : null}
+                            <div
+                                ref={googleBtnRef}
+                                className={
+                                    gisButtonRendered && !googleLoading
+                                        ? `w-full flex justify-center min-h-11 overflow-hidden rounded-lg${loading ? ' pointer-events-none opacity-60' : ''}`
+                                        : 'hidden'
+                                }
+                                aria-hidden={!(gisButtonRendered && !googleLoading)}
+                            />
                         </div>
 
                         <div className="relative mb-4">

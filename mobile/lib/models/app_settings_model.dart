@@ -11,6 +11,7 @@ class AppSettingsModel {
   final bool leaderboardEnabled;
   final String primaryColor;
   final String secondaryColor;
+  final String googleClientId;
 
   const AppSettingsModel({
     this.appName = 'PROFIT',
@@ -26,6 +27,7 @@ class AppSettingsModel {
     this.leaderboardEnabled = true,
     this.primaryColor = '#193D35',
     this.secondaryColor = '#FFFFFF',
+    this.googleClientId = '',
   });
 
   factory AppSettingsModel.fromJson(Map<String, dynamic> json) {
@@ -49,6 +51,7 @@ class AppSettingsModel {
       leaderboardEnabled: json['leaderboardEnabled'] != false,
       primaryColor: json['primaryColor']?.toString() ?? '#193D35',
       secondaryColor: json['secondaryColor']?.toString() ?? '#FFFFFF',
+      googleClientId: json['googleClientId']?.toString().trim() ?? '',
     );
   }
 
@@ -66,6 +69,7 @@ class AppSettingsModel {
       'leaderboardEnabled': leaderboardEnabled,
       'primaryColor': primaryColor,
       'secondaryColor': secondaryColor,
+      'googleClientId': googleClientId,
     };
   }
 }

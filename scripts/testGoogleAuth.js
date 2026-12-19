@@ -44,59 +44,28 @@ async function runGoogleAuthTests() {
         const invalidData = await invalidRes.json();
         assert(invalidRes.status === 401 && invalidData.success === false, 'Rejects invalid Google token (401)');
 
-        // TEST 3: Instant Demo Google Authentication (New User Creation)
-        console.log('\n--- 3. Testing Google Auth New User Creation & Cookie ---');
+        // TEST 3: Legacy Demo Google Payload Must Be Rejected (400)
+        console.log('\n--- 3. Testing Legacy Demo Payload Rejection ---');
         const demoEmail = `google_tester_${Date.now()}@hangbug.com`;
-        const demoName = 'Google Test User';
-        const demoAvatar = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150';
-
         const demoRes = await fetch(`${baseUrl}/auth/google`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 isDemo: true,
                 email: demoEmail,
-                name: demoName,
-                avatar: demoAvatar
+                name: 'Google Test User',
+                avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'
             })
         });
         const demoData = await demoRes.json();
-        const setCookieHeader = demoRes.headers.get('set-cookie') || '';
-        const authCookie = setCookieHeader.split(';')[0];
+        assert(demoRes.status === 400 && demoData.success === false, 'Rejects legacy isDemo Google auth request (400)');
 
-        assert(demoRes.status === 200, 'Google auth returns HTTP 200 OK');
-        assert(demoData.success === true, 'Google auth returns success: true');
-        assert(demoData.user && demoData.user.email === demoEmail, 'User created with Google email');
-        assert(demoData.user.name === demoName, 'User created with Google name');
-        assert(demoData.user.avatar === demoAvatar, 'User created with Google avatar');
-        assert(demoData.user.isVerified === true, 'Google user marked as isVerified: true');
-        assert(demoData.user.password === undefined, 'Password is NEVER exposed in response');
-        assert(setCookieHeader.includes('token='), 'HttpOnly JWT cookie is set on response');
-
-        // TEST 4: Existing Google User Login (Idempotent / Upsert)
-        console.log('\n--- 4. Testing Subsequent Google Login (Existing User) ---');
-        const loginAgainRes = await fetch(`${baseUrl}/auth/google`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                isDemo: true,
-                email: demoEmail,
-                name: demoName,
-                avatar: demoAvatar
-            })
-        });
-        const loginAgainData = await loginAgainRes.json();
-        assert(loginAgainRes.status === 200, 'Subsequent Google login returns HTTP 200 OK');
-        assert(loginAgainData.user.id === demoData.user.id, 'Returns existing user ID without creating duplicate record');
-
-        // TEST 5: Verify Session with /api/auth/me
-        console.log('\n--- 5. Testing /api/auth/me with Google Auth Session Cookie ---');
-        const meRes = await fetch(`${baseUrl}/auth/me`, {
-            headers: { Cookie: authCookie }
-        });
-        const meData = await meRes.json();
-        assert(meRes.status === 200, 'GET /api/auth/me authenticated successfully');
-        assert(meData.user && meData.user.email === demoEmail, '/api/auth/me returns Google user info');
+        // TEST 4: Public Settings Exposes Only Public Client ID (Never Secret)
+        console.log('\n--- 4. Testing /api/settings Secret Isolation ---');
+        const settingsRes = await fetch(`${baseUrl}/settings`);
+        const settingsText = await settingsRes.text();
+        assert(settingsRes.status === 200, 'GET /api/settings returns HTTP 200 OK');
+        assert(!settingsText.includes('GOCSPX-'), 'GET /api/settings never leaks GOOGLE_CLIENT_SECRET');
 
     } catch (err) {
         console.error('Test execution error:', err);

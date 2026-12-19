@@ -42,11 +42,23 @@ const resetPasswordLimiter = rateLimit({
     }
 });
 
+// Dedicated rate limiter for Google OAuth sign-in requests
+const googleAuthLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 25, // 25 requests per 15 minutes per IP
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: 'Too many Google sign-in attempts from this IP. Please try again after 15 minutes.'
+    }
+});
+
 router.post('/signup', signup);
 router.post('/register', register);
 router.post('/login', login);
 router.post('/logout', logout);
-router.post('/google', googleLogin);
+router.post('/google', googleAuthLimiter, googleLogin);
 router.get('/me', authMiddleware, getMe);
 router.put('/update-profile', authMiddleware, updateProfile);
 router.delete('/delete-account', authMiddleware, deleteAccount);

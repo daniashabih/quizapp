@@ -55,6 +55,27 @@ class AuthService {
     );
   }
 
+  // Google Sign-In / Sign-Up (ID token verification on backend)
+  Future<({UserModel user, String token})> loginWithGoogle({
+    required String credential,
+  }) async {
+    final response = await apiClient.post(
+      ApiEndpoints.googleAuth,
+      data: {
+        'credential': credential.trim(),
+      },
+    );
+
+    final data = response.data as Map<String, dynamic>;
+    final userJson = data['user'] as Map<String, dynamic>;
+    final token = data['token']?.toString() ?? '';
+
+    return (
+      user: UserModel.fromJson(userJson),
+      token: token,
+    );
+  }
+
   // Get current user profile (using stored token)
   Future<UserModel> getMe() async {
     final response = await apiClient.get(ApiEndpoints.getMe);

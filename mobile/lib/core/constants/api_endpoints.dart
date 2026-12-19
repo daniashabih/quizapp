@@ -5,6 +5,7 @@ class ApiEndpoints {
   // Authentication
   static const String signup = '/auth/signup';
   static const String login = '/auth/login';
+  static const String googleAuth = '/auth/google';
   static const String logout = '/auth/logout';
   static const String getMe = '/auth/me';
   static const String updateProfile = '/auth/update-profile';

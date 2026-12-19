@@ -591,11 +591,55 @@ const googleLogin = async (req, res) => {
                 });
                 payload = ticket.getPayload();
             } catch (verifyErr) {
-                console.error('[Google Token Verification Error]:', verifyErr.message);
+                const errMsg = verifyErr?.message || '';
+                const isExpired = /Token used too late|expired/i.test(errMsg);
+                console.error('[Google Token Verification Error]:', isExpired ? 'Token expired' : errMsg);
                 return res.status(401).json({
                     success: false,
-                    message: 'Google token verification failed. Please try signing in again.'
+                    ...(isExpired ? { code: 'GOOGLE_TOKEN_EXPIRED' } : {}),
+                    message: isExpired
+                        ? 'Your Google sign-in credential has expired. Please try signing in with Google again.'
+                        : 'Google token verification failed. Please try signing in again.'
                 });
+            }
+
+            // Explicit defensive checks for issuer, audience, and expiration
+            if (payload) {
+                if (
+                    payload.iss !== undefined &&
+                    payload.iss !== 'accounts.google.com' &&
+                    payload.iss !== 'https://accounts.google.com'
+                ) {
+                    console.error('[Google Auth Error] Invalid Google token issuer.');
+                    return res.status(401).json({
+                        success: false,
+                        message: 'Invalid Google token issuer.'
+                    });
+                }
+
+                if (payload.aud !== undefined) {
+                    const audienceMatches = Array.isArray(payload.aud)
+                        ? payload.aud.includes(expectedClientId)
+                        : payload.aud === expectedClientId;
+                    if (!audienceMatches) {
+                        console.error('[Google Auth Error] Google token audience mismatch.');
+                        return res.status(401).json({
+                            success: false,
+                            message: 'Google token audience mismatch.'
+                        });
+                    }
+                }
+
+                if (
+                    payload.exp !== undefined &&
+                    (!Number.isFinite(Number(payload.exp)) || Number(payload.exp) * 1000 <= Date.now())
+                ) {
+                    return res.status(401).json({
+                        success: false,
+                        code: 'GOOGLE_TOKEN_EXPIRED',
+                        message: 'Your Google sign-in credential has expired. Please try signing in with Google again.'
+                    });
+                }
             }
         } else {
             try {
@@ -611,6 +655,14 @@ const googleLogin = async (req, res) => {
                     return res.status(401).json({
                         success: false,
                         message: 'Google token verification failed. Please try signing in again.'
+                    });
+                }
+
+                if (tokenInfo.expires_in !== undefined && Number(tokenInfo.expires_in) <= 0) {
+                    return res.status(401).json({
+                        success: false,
+                        code: 'GOOGLE_TOKEN_EXPIRED',
+                        message: 'Your Google sign-in credential has expired. Please try signing in with Google again.'
                     });
                 }
 
@@ -639,10 +691,17 @@ const googleLogin = async (req, res) => {
                     picture: userInfo.picture || ''
                 };
             } catch (verifyErr) {
-                console.error('[Google Access Token Verification Error]:', verifyErr.response?.data || verifyErr.message);
+                const errData = verifyErr.response?.data;
+                const isExpired =
+                    /expired|invalid_token/i.test(String(errData?.error_description || '')) ||
+                    /expired/i.test(String(verifyErr.message || ''));
+                console.error('[Google Access Token Verification Error]:', errData?.error || verifyErr.message);
                 return res.status(401).json({
                     success: false,
-                    message: 'Google token verification failed. Please try signing in again.'
+                    ...(isExpired ? { code: 'GOOGLE_TOKEN_EXPIRED' } : {}),
+                    message: isExpired
+                        ? 'Your Google sign-in credential has expired. Please try signing in with Google again.'
+                        : 'Google token verification failed. Please try signing in again.'
                 });
             }
         }
@@ -654,7 +713,7 @@ const googleLogin = async (req, res) => {
             });
         }
 
-        // 2. Require Google-verified email
+        // 2. Require valid, Google-verified email
         if (payload.email_verified !== true) {
             return res.status(401).json({
                 success: false,
@@ -664,6 +723,12 @@ const googleLogin = async (req, res) => {
 
         const googleId = String(payload.sub);
         const cleanEmail = String(payload.email).trim().toLowerCase();
+        if (!EMAIL_REGEX.test(cleanEmail)) {
+            return res.status(401).json({
+                success: false,
+                message: 'Invalid Google authentication token'
+            });
+        }
         const cleanName = String(payload.name || payload.given_name || cleanEmail.split('@')[0]).trim();
         const avatar = payload.picture || '';
 
@@ -681,8 +746,8 @@ const googleLogin = async (req, res) => {
                     message: 'This email is already linked to a different Google account.'
                 });
             }
-            // Link Google ID (password is never modified); fill avatar only if empty
-            if (!user.googleId || !user.avatar || !user.is_verified) {
+            // Link Google ID (password and role are never modified); fill avatar only if empty
+            if (!user.googleId || (!user.avatar && avatar) || !user.is_verified) {
                 try {
                     const linked = await User.linkGoogleAccount(user.id, googleId, avatar);
                     if (linked) user = { ...user, ...linked };
@@ -703,9 +768,23 @@ const googleLogin = async (req, res) => {
                     googleId
                 });
             } catch (createErr) {
-                // Concurrent request created the same account (unique email) - reuse it
+                // Concurrent request created the same account (unique email) - safely reuse or reject conflict
                 if (createErr.code === 'P2002') {
                     user = await User.findByEmail(cleanEmail);
+                    if (user && user.googleId && user.googleId !== googleId) {
+                        return res.status(409).json({
+                            success: false,
+                            message: 'This email is already linked to a different Google account.'
+                        });
+                    }
+                    if (user && !user.googleId) {
+                        try {
+                            const linked = await User.linkGoogleAccount(user.id, googleId, avatar);
+                            if (linked) user = { ...user, ...linked };
+                        } catch (linkErr) {
+                            console.warn('[Google Login Warning] Could not link concurrent Google account:', linkErr.message);
+                        }
+                    }
                 }
                 if (!user) throw createErr;
             }

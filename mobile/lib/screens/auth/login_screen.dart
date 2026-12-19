@@ -11,6 +11,7 @@ import '../../services/notification_service.dart';
 import '../../widgets/animated_theme_toggle.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_text_field.dart';
+import '../../widgets/google_sign_in_button.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -49,6 +50,23 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     if (success && mounted) {
       AnalyticsService.trackLogin(method: 'email');
+      final auth = ref.read(authProvider);
+      final redirect = GoRouterState.of(context).uri.queryParameters['redirect'];
+      if (redirect != null && redirect.isNotEmpty) {
+        context.go(redirect);
+      } else if (auth.isAdmin) {
+        context.go('/admin');
+      } else {
+        context.go('/home');
+      }
+    }
+  }
+
+  Future<void> _handleGoogleLogin() async {
+    FocusScope.of(context).unfocus();
+    final success = await ref.read(authProvider.notifier).loginWithGoogle();
+    if (success && mounted) {
+      AnalyticsService.trackLogin(method: 'google');
       final auth = ref.read(authProvider);
       final redirect = GoRouterState.of(context).uri.queryParameters['redirect'];
       if (redirect != null && redirect.isNotEmpty) {
@@ -130,6 +148,43 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                     ),
                     const SizedBox(height: 28),
+
+                    // Google Sign-In Button
+                    GoogleSignInButton(
+                      text: 'Continue with Google',
+                      onPressed: _handleGoogleLogin,
+                      isLoading: authState.isGoogleLoading,
+                      isDisabled: authState.isLoading,
+                    ),
+                    const SizedBox(height: 18),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Divider(
+                            color: context.borderColor,
+                            thickness: 1,
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Text(
+                            'or with email',
+                            style: AppTextStyles.bodySmall.copyWith(
+                              color: context.textSecondaryColor,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Divider(
+                            color: context.borderColor,
+                            thickness: 1,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 18),
 
                     // Error Banner
                     if (authState.error != null) ...[
@@ -220,7 +275,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     // Sign In Button
                     AppButton(
                       text: 'Sign In',
-                      onPressed: _handleLogin,
+                      onPressed: authState.isGoogleLoading ? null : _handleLogin,
                       isLoading: authState.isLoading,
                     ),
 

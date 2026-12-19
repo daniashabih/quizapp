@@ -11,6 +11,7 @@ import '../../services/notification_service.dart';
 import '../../widgets/animated_theme_toggle.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_text_field.dart';
+import '../../widgets/google_sign_in_button.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -63,6 +64,20 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     }
   }
 
+  Future<void> _handleGoogleSignUp() async {
+    FocusScope.of(context).unfocus();
+    final success = await ref.read(authProvider.notifier).loginWithGoogle();
+    if (success && mounted) {
+      AnalyticsService.trackSignUp(method: 'google');
+      final auth = ref.read(authProvider);
+      if (auth.isAdmin) {
+        context.go('/admin');
+      } else {
+        context.go('/home');
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authProvider);
@@ -104,6 +119,43 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
+
+                    // Google Sign-Up Button
+                    GoogleSignInButton(
+                      text: 'Sign up with Google',
+                      onPressed: _handleGoogleSignUp,
+                      isLoading: authState.isGoogleLoading,
+                      isDisabled: authState.isLoading,
+                    ),
+                    const SizedBox(height: 18),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Divider(
+                            color: context.borderColor,
+                            thickness: 1,
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Text(
+                            'or with email',
+                            style: AppTextStyles.bodySmall.copyWith(
+                              color: context.textSecondaryColor,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Divider(
+                            color: context.borderColor,
+                            thickness: 1,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 18),
 
                     // Error Banner
                     if (authState.error != null) ...[
@@ -216,7 +268,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     // Sign Up Button
                     AppButton(
                       text: 'Create Account',
-                      onPressed: _handleRegister,
+                      onPressed:
+                          authState.isGoogleLoading ? null : _handleRegister,
                       isLoading: authState.isLoading,
                     ),
 

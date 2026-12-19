@@ -78,6 +78,16 @@ class AuthRepository {
     return result.user;
   }
 
+  // Google Sign-In / Sign-Up
+  Future<UserModel> loginWithGoogle({
+    required String credential,
+  }) async {
+    final result = await authService.loginWithGoogle(credential: credential);
+    await secureStorage.saveToken(result.token);
+    await secureStorage.saveUserData(result.user.toJson());
+    return result.user;
+  }
+
   // Update Profile
   Future<UserModel> updateProfile({String? name, String? email}) async {
     final updatedUser = await authService.updateProfile(name: name, email: email);

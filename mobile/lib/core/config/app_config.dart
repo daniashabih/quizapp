@@ -12,6 +12,14 @@ class AppConfig {
     defaultValue: defaultProductionApiUrl,
   );
 
+  // Google OAuth 2.0 Web Client ID (used as serverClientId for ID token verification).
+  // Configurable at compile time via: --dart-define=GOOGLE_CLIENT_ID=...
+  // When empty, falls back to the public googleClientId returned by GET /api/settings.
+  static const String googleClientId = String.fromEnvironment(
+    'GOOGLE_CLIENT_ID',
+    defaultValue: '',
+  );
+
   static const String apiBaseUrl = baseUrl;
 
   // Legal and Documentation URLs
