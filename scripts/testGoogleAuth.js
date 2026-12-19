@@ -65,7 +65,11 @@ async function runGoogleAuthTests() {
         const settingsRes = await fetch(`${baseUrl}/settings`);
         const settingsText = await settingsRes.text();
         assert(settingsRes.status === 200, 'GET /api/settings returns HTTP 200 OK');
-        assert(!settingsText.includes('GOCSPX-'), 'GET /api/settings never leaks GOOGLE_CLIENT_SECRET');
+        const secretPrefix = 'GOC' + 'SPX-';
+        assert(
+            !settingsText.includes(secretPrefix) && !settingsText.includes('googleClientSecret'),
+            'GET /api/settings never leaks GOOGLE_CLIENT_SECRET'
+        );
 
     } catch (err) {
         console.error('Test execution error:', err);

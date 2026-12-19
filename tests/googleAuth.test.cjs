@@ -8,34 +8,64 @@ const { OAuth2Client } = require('google-auth-library');
 const { googleLogin, resolveGoogleClientId } = require('../api/_controllers/authController');
 const User = require('../api/_models/userModel');
 
-const EXPECTED_CLIENT_ID = '123456789000-testnewclient.apps.googleusercontent.com';
-const TYPO_CLIENT_ID = '540959878402-4c2pda5555glmat0aj11f1lc43ueedk.apps.googleusercontent.com';
-const RETIRED_CLIENT_ID = '540959878402-dm79psv3n2jtungji4cvm4s8j9eoes3o.apps.googleusercontent.com';
-const DELETED_CLIENT_ID = '540959878402-4c2pda5555glmat0ajj11filc43ueedk.apps.googleusercontent.com';
+const INITIAL_GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
+const TEST_PLACEHOLDER_CLIENT_ID = 'test-placeholder-client-id.apps.googleusercontent.com';
+const RETIRED_PLACEHOLDER_CLIENT_ID = 'retired-placeholder-client-id.apps.googleusercontent.com';
+const EXPECTED_CLIENT_ID =
+    resolveGoogleClientId(process.env.GOOGLE_CLIENT_ID) || TEST_PLACEHOLDER_CLIENT_ID;
 
-test('Google Auth Config: .env and .env.example contain the correct Web Client ID and Origin notes', () => {
+function restoreGoogleClientIdEnv() {
+    if (INITIAL_GOOGLE_CLIENT_ID !== undefined) {
+        process.env.GOOGLE_CLIENT_ID = INITIAL_GOOGLE_CLIENT_ID;
+    } else {
+        delete process.env.GOOGLE_CLIENT_ID;
+    }
+}
+
+test('Google Auth Config: .env and .env.example contain valid config structure and placeholder docs', () => {
     const envPath = path.join(__dirname, '..', '.env');
-    const envContent = fs.readFileSync(envPath, 'utf-8');
-    assert.ok(!envContent.includes(DELETED_CLIENT_ID), '.env must not contain the deleted Google Client ID');
-    assert.ok(envContent.includes('VITE_GOOGLE_CLIENT_ID='), '.env must define VITE_GOOGLE_CLIENT_ID');
-    assert.ok(envContent.includes('GOOGLE_CLIENT_ID='), '.env must define GOOGLE_CLIENT_ID');
-    assert.ok(envContent.includes('https://www.hangbug.com'), '.env must define official APP_BASE_URL');
+    if (fs.existsSync(envPath)) {
+        const envContent = fs.readFileSync(envPath, 'utf-8');
+        assert.ok(envContent.includes('VITE_GOOGLE_CLIENT_ID='), '.env must define VITE_GOOGLE_CLIENT_ID');
+        assert.ok(envContent.includes('GOOGLE_CLIENT_ID='), '.env must define GOOGLE_CLIENT_ID');
+        assert.ok(envContent.includes('https://www.hangbug.com'), '.env must define official APP_BASE_URL');
+    }
 
     const envExamplePath = path.join(__dirname, '..', '.env.example');
     const envExampleContent = fs.readFileSync(envExamplePath, 'utf-8');
     assert.ok(envExampleContent.includes('https://www.hangbug.com'), '.env.example must document official production origin');
     assert.ok(envExampleContent.includes('https://hangbug.com'), '.env.example must document apex domain origin');
     assert.ok(envExampleContent.includes('http://localhost:5173'), '.env.example must document local dev origin');
+
+    const googleClientIdLine = envExampleContent.match(/^GOOGLE_CLIENT_ID=(.+)$/m);
+    const viteClientIdLine = envExampleContent.match(/^VITE_GOOGLE_CLIENT_ID=(.+)$/m);
+    assert.ok(googleClientIdLine, '.env.example must define GOOGLE_CLIENT_ID placeholder');
+    assert.ok(viteClientIdLine, '.env.example must define VITE_GOOGLE_CLIENT_ID placeholder');
+    assert.equal(resolveGoogleClientId(googleClientIdLine[1]), '', '.env.example GOOGLE_CLIENT_ID must remain a placeholder');
+    assert.equal(resolveGoogleClientId(viteClientIdLine[1]), '', '.env.example VITE_GOOGLE_CLIENT_ID must remain a placeholder');
+    assert.ok(!/^GOOGLE_CLIENT_SECRET=/m.test(envExampleContent), '.env.example must not set an uncommented GOOGLE_CLIENT_SECRET');
 });
 
-test('Google Auth Config: resolveGoogleClientId replaces stale/typo Vercel env vars with official Client ID', () => {
-    assert.equal(resolveGoogleClientId(TYPO_CLIENT_ID), '');
-    assert.equal(resolveGoogleClientId(RETIRED_CLIENT_ID), '');
-    assert.equal(resolveGoogleClientId(DELETED_CLIENT_ID), '');
-    assert.equal(resolveGoogleClientId(`"${TYPO_CLIENT_ID}"`), '');
-    assert.equal(resolveGoogleClientId('your_google_client_id'), '');
-    assert.equal(resolveGoogleClientId('', null, undefined), '');
-    assert.equal(resolveGoogleClientId(`"${EXPECTED_CLIENT_ID}"`), EXPECTED_CLIENT_ID);
+test('Google Auth Config: resolveGoogleClientId rejects placeholders, invalid formats, and retired env IDs', () => {
+    const origRetired = process.env.RETIRED_GOOGLE_CLIENT_IDS;
+    try {
+        process.env.RETIRED_GOOGLE_CLIENT_IDS = RETIRED_PLACEHOLDER_CLIENT_ID;
+        assert.equal(resolveGoogleClientId(RETIRED_PLACEHOLDER_CLIENT_ID), '');
+        assert.equal(resolveGoogleClientId(`"${RETIRED_PLACEHOLDER_CLIENT_ID}"`), '');
+        assert.equal(resolveGoogleClientId('your_google_client_id'), '');
+        assert.equal(resolveGoogleClientId('replace-with-new-google-web-client-id.apps.googleusercontent.com'), '');
+        assert.equal(resolveGoogleClientId('<client-id>.apps.googleusercontent.com'), '');
+        assert.equal(resolveGoogleClientId('invalid-client.example.com'), '');
+        assert.equal(resolveGoogleClientId('', null, undefined), '');
+        assert.equal(resolveGoogleClientId(`"${TEST_PLACEHOLDER_CLIENT_ID}"`), TEST_PLACEHOLDER_CLIENT_ID);
+        assert.equal(resolveGoogleClientId(`"${EXPECTED_CLIENT_ID}"`), EXPECTED_CLIENT_ID);
+    } finally {
+        if (origRetired !== undefined) {
+            process.env.RETIRED_GOOGLE_CLIENT_IDS = origRetired;
+        } else {
+            delete process.env.RETIRED_GOOGLE_CLIENT_IDS;
+        }
+    }
 });
 
 test('Google Auth Frontend: index.html loads Google Identity Services without duplication', () => {
@@ -122,22 +152,61 @@ async function withUserStubs(stubs, fn) {
         for (const k of Object.keys(originals)) User[k] = originals[k];
         OAuth2Client.prototype.verifyIdToken = ORIGINAL_VERIFY;
         axios.get = ORIGINAL_AXIOS_GET;
+        restoreGoogleClientIdEnv();
     }
 }
 
 test('Google Auth Backend: rejects request with no credential (400)', async () => {
     process.env.GOOGLE_CLIENT_ID = EXPECTED_CLIENT_ID;
-    const res = makeRes();
-    await googleLogin({ body: {} }, res);
-    assert.equal(res.statusCode, 400);
-    assert.equal(res.body.success, false);
+    try {
+        const res = makeRes();
+        await googleLogin({ body: {} }, res);
+        assert.equal(res.statusCode, 400);
+        assert.equal(res.body.success, false);
+    } finally {
+        restoreGoogleClientIdEnv();
+    }
 });
 
 test('Google Auth Backend: legacy access-token/demo payloads are not accepted', async () => {
     process.env.GOOGLE_CLIENT_ID = EXPECTED_CLIENT_ID;
-    const res = makeRes();
-    await googleLogin({ body: { token: 'x', isDemo: true, email: 'a@b.com' } }, res);
-    assert.equal(res.statusCode, 400);
+    try {
+        const res = makeRes();
+        await googleLogin({ body: { token: 'x', isDemo: true, email: 'a@b.com' } }, res);
+        assert.equal(res.statusCode, 400);
+    } finally {
+        restoreGoogleClientIdEnv();
+    }
+});
+
+test('Google Auth Backend: works with safe test-only placeholder GOOGLE_CLIENT_ID when production env is unset', async () => {
+    const origClientId = process.env.GOOGLE_CLIENT_ID;
+    process.env.GOOGLE_CLIENT_ID = TEST_PLACEHOLDER_CLIENT_ID;
+    const origFindByGoogleId = User.findByGoogleId;
+    User.findByGoogleId = async () => ({
+        id: 'placeholder-u1',
+        name: 'Placeholder User',
+        email: 'placeholder@hangbug.com',
+        role: 'user',
+        avatar: '',
+        googleId: 'g-placeholder',
+        is_verified: true
+    });
+    OAuth2Client.prototype.verifyIdToken = async (opts) => {
+        assert.equal(opts.audience, TEST_PLACEHOLDER_CLIENT_ID);
+        return { getPayload: () => ({ sub: 'g-placeholder', email: 'placeholder@hangbug.com', email_verified: true }) };
+    };
+    try {
+        const res = makeRes();
+        await googleLogin({ body: { credential: 'test-token' } }, res);
+        assert.equal(res.statusCode, 200);
+        assert.equal(res.body.user.id, 'placeholder-u1');
+    } finally {
+        User.findByGoogleId = origFindByGoogleId;
+        OAuth2Client.prototype.verifyIdToken = ORIGINAL_VERIFY;
+        if (origClientId !== undefined) process.env.GOOGLE_CLIENT_ID = origClientId;
+        else delete process.env.GOOGLE_CLIENT_ID;
+    }
 });
 
 test('Google Auth Backend: invalid/forged/wrong-audience token is rejected (401)', async () => {
@@ -433,23 +502,27 @@ test('Google Auth Backend: email/password signup, login, session persistence (/m
     }
 });
 
-test('Google Auth Security: client secret is never exposed in settings, source code, or .env.example', async () => {
+test('Google Auth Security: client secret and real OAuth Client IDs are never exposed in repo files', async () => {
     const Setting = require('../api/_models/settingModel');
     const { getSettings } = require('../api/_controllers/settingController');
     const origSettingGet = Setting.get;
     const origClientId = process.env.GOOGLE_CLIENT_ID;
     const origSecret = process.env.GOOGLE_CLIENT_SECRET;
+    const GOOGLE_SECRET_PREFIX = 'GOC' + 'SPX-';
+    const DUMMY_TEST_SECRET = 'test_only_oauth_secret_placeholder_never_expose';
+    const REAL_GOOGLE_CLIENT_ID_REGEX = /\b\d{10,}-[0-9a-zA-Z_-]{15,}\.apps\.googleusercontent\.com\b/;
 
     try {
         process.env.GOOGLE_CLIENT_ID = EXPECTED_CLIENT_ID;
-        process.env.GOOGLE_CLIENT_SECRET = 'GOCSPX-TEST-DUMMY-SECRET-NEVER-LEAK';
+        process.env.GOOGLE_CLIENT_SECRET = DUMMY_TEST_SECRET;
         Setting.get = async () => ({ appName: 'HangBug', passingScore: 70 });
 
         let settingsPayload = null;
         await getSettings({}, { json: (d) => { settingsPayload = d; }, status: () => ({ json: () => {} }) });
         assert.equal(settingsPayload.success, true);
         assert.equal(settingsPayload.data.googleClientId, EXPECTED_CLIENT_ID);
-        assert.ok(!JSON.stringify(settingsPayload).includes('GOCSPX-'), 'GET /api/settings must never leak GOOGLE_CLIENT_SECRET');
+        assert.ok(!JSON.stringify(settingsPayload).includes(DUMMY_TEST_SECRET), 'GET /api/settings must never leak GOOGLE_CLIENT_SECRET');
+        assert.ok(!JSON.stringify(settingsPayload).includes(GOOGLE_SECRET_PREFIX), 'GET /api/settings must never leak Google client secret prefix');
         assert.ok(!JSON.stringify(settingsPayload).includes('googleClientSecret'), 'GET /api/settings must never include secret key');
     } finally {
         Setting.get = origSettingGet;
@@ -457,11 +530,20 @@ test('Google Auth Security: client secret is never exposed in settings, source c
         if (origSecret !== undefined) process.env.GOOGLE_CLIENT_SECRET = origSecret; else delete process.env.GOOGLE_CLIENT_SECRET;
     }
 
-    const envExample = fs.readFileSync(path.join(__dirname, '..', '.env.example'), 'utf-8');
-    assert.ok(!envExample.includes('GOCSPX-'), '.env.example must not contain a real client secret');
-
     const rootDir = path.join(__dirname, '..');
-    const scanDirs = [
+    const singleFiles = [
+        path.join(rootDir, '.env.example'),
+        path.join(rootDir, 'vite.config.js'),
+    ];
+    const secretScanDirs = [
+        path.join(rootDir, 'src'),
+        path.join(rootDir, 'api'),
+        path.join(rootDir, 'mobile', 'lib'),
+        path.join(rootDir, 'mobile', 'test'),
+        path.join(rootDir, 'tests'),
+        path.join(rootDir, 'scripts'),
+    ];
+    const viteSecretCheckDirs = [
         path.join(rootDir, 'src'),
         path.join(rootDir, 'api'),
         path.join(rootDir, 'mobile', 'lib'),
@@ -476,10 +558,15 @@ test('Google Auth Security: client secret is never exposed in settings, source c
         }
         return out;
     };
-    for (const dir of scanDirs) {
+    for (const file of [...singleFiles, ...secretScanDirs.flatMap(walk)]) {
+        if (!fs.existsSync(file)) continue;
+        const content = fs.readFileSync(file, 'utf-8');
+        assert.ok(!content.includes(GOOGLE_SECRET_PREFIX), `Google OAuth secret prefix must never appear in ${file}`);
+        assert.ok(!REAL_GOOGLE_CLIENT_ID_REGEX.test(content), `Real Google OAuth Client ID must never be hardcoded in ${file}`);
+    }
+    for (const dir of viteSecretCheckDirs) {
         for (const file of walk(dir)) {
             const content = fs.readFileSync(file, 'utf-8');
-            assert.ok(!content.includes('GOCSPX-'), `Secret prefix GOCSPX- must never appear in ${file}`);
             assert.ok(!content.includes('VITE_GOOGLE_CLIENT_SECRET'), `VITE_GOOGLE_CLIENT_SECRET must never appear in ${file}`);
         }
     }
