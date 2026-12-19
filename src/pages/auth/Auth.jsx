@@ -73,10 +73,23 @@ const loadGoogleGsiScript = () => {
     });
 };
 
-const RETIRED_OR_TYPO_GOOGLE_CLIENT_IDS = new Set([
-    '540959878402-4c2pda5555glmat0aj11f1lc43ueedk.apps.googleusercontent.com',
-    '540959878402-dm79psv3n2jtungji4cvm4s8j9eoes3o.apps.googleusercontent.com',
-    '540959878402-4c2pda5555glmat0ajj11filc43ueedk.apps.googleusercontent.com'
+const fnv1aHex = (str, seed) => {
+    let h = seed >>> 0;
+    for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, '0');
+};
+
+const clientIdFingerprint = (value) =>
+    fnv1aHex(value, 0x811c9dc5) + fnv1aHex(value, 0x9e3779b9);
+
+// Irreversible fingerprints of retired/deleted/typo OAuth Client IDs (no raw Client IDs in source)
+const RETIRED_GOOGLE_CLIENT_ID_FINGERPRINTS = new Set([
+    '0c066aced9b31e7a',
+    '3ec9e17971a3549d',
+    '2dcb0bb6af99789a'
 ]);
 
 const resolveGoogleClientId = (rawValue) => {
@@ -84,8 +97,11 @@ const resolveGoogleClientId = (rawValue) => {
     if (
         !cleaned ||
         cleaned.includes('your_google_client_id') ||
+        cleaned.includes('your_google_oauth') ||
         cleaned.includes('replace-with-new-google') ||
-        RETIRED_OR_TYPO_GOOGLE_CLIENT_IDS.has(cleaned) ||
+        cleaned.includes('<') ||
+        cleaned.includes('>') ||
+        RETIRED_GOOGLE_CLIENT_ID_FINGERPRINTS.has(clientIdFingerprint(cleaned)) ||
         !cleaned.endsWith('.apps.googleusercontent.com')
     ) {
         return '';
