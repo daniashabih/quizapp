@@ -50,10 +50,11 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   void initState() {
     super.initState();
     AdService.canRequestAdsNotifier.addListener(_handleConsentChange);
+    AdService.serverAdsEnabledNotifier.addListener(_handleConsentChange);
   }
 
   void _handleConsentChange() {
-    if (!AdService.canRequestAdsNotifier.value) {
+    if (!AdService.isAdDisplayAllowed) {
       final ad = _bannerAd;
       _bannerAd = null;
       ad?.dispose();
@@ -74,7 +75,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (!AdService.canRequestAdsNotifier.value ||
+    if (!AdService.isAdDisplayAllowed ||
         AdConfig.disableAdsForTesting ||
         kIsWeb ||
         (defaultTargetPlatform != TargetPlatform.android &&
@@ -107,7 +108,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   }
 
   Future<void> _loadBannerAd() async {
-    if (!AdService.canRequestAdsNotifier.value ||
+    if (!AdService.isAdDisplayAllowed ||
         !AdService.isInitialized ||
         AdConfig.disableAdsForTesting ||
         kIsWeb ||
@@ -158,7 +159,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (ad) {
-          if (!mounted || !AdService.canRequestAdsNotifier.value) {
+          if (!mounted || !AdService.isAdDisplayAllowed) {
             ad.dispose();
             return;
           }
@@ -204,6 +205,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   @override
   void dispose() {
     AdService.canRequestAdsNotifier.removeListener(_handleConsentChange);
+    AdService.serverAdsEnabledNotifier.removeListener(_handleConsentChange);
     _bannerAd?.dispose();
     _bannerAd = null;
     super.dispose();
@@ -211,8 +213,11 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   Widget build(BuildContext context) {
-    // If not loaded, failed, or unsupported platform: render zero-size widget
-    if (!_isLoaded || _bannerAd == null || _hasFailed) {
+    // If not loaded, failed, disabled by server settings, or unsupported platform: render zero-size widget
+    if (!_isLoaded ||
+        _bannerAd == null ||
+        _hasFailed ||
+        !AdService.isAdDisplayAllowed) {
       return const SizedBox.shrink();
     }
 

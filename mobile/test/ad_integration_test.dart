@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangbug/core/config/ad_config.dart';
+import 'package:hangbug/models/app_settings_model.dart';
 import 'package:hangbug/services/ad_service.dart';
 import 'package:hangbug/widgets/banner_ad_widget.dart';
 
@@ -8,11 +9,13 @@ void main() {
   setUp(() {
     AdConfig.disableAdsForTesting = true;
     AdConfig.setUseProductionAds(null);
+    AdService.setServerAdsEnabled(true);
   });
 
   tearDown(() {
     AdConfig.disableAdsForTesting = false;
     AdConfig.setUseProductionAds(null);
+    AdService.setServerAdsEnabled(true);
   });
 
   group('Google AdMob Configuration & Safety Tests', () {
@@ -131,6 +134,50 @@ void main() {
         // Reset physical size
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
+      },
+    );
+
+    test(
+      'AppSettingsModel and AdService respect server-side adsEnabled toggle',
+      () {
+        final defaultModel = AppSettingsModel.fromJson({});
+        expect(defaultModel.adsEnabled, isTrue);
+
+        final disabledModel = AppSettingsModel.fromJson({'adsEnabled': false});
+        expect(disabledModel.adsEnabled, isFalse);
+
+        final previousConsent = AdService.canRequestAdsNotifier.value;
+        addTearDown(() {
+          AdService.canRequestAdsNotifier.value = previousConsent;
+        });
+
+        AdService.canRequestAdsNotifier.value = true;
+        AdService.setServerAdsEnabled(true);
+        expect(AdService.isAdDisplayAllowed, isTrue);
+
+        AdService.setServerAdsEnabled(false);
+        expect(AdService.isAdDisplayAllowed, isFalse);
+      },
+    );
+
+    testWidgets(
+      'BannerAdWidget collapses to SizedBox.shrink when server adsEnabled is false',
+      (tester) async {
+        AdService.setServerAdsEnabled(false);
+        await tester.pumpWidget(
+          const MaterialApp(
+            home: Scaffold(
+              body: Column(
+                children: [Text('Hangbug Content'), BannerAdWidget()],
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(BannerAdWidget), findsOneWidget);
+        expect(tester.getSize(find.byType(BannerAdWidget)), equals(Size.zero));
+        expect(tester.takeException(), isNull);
       },
     );
   });

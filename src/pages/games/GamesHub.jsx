@@ -30,6 +30,7 @@ import TechIcon from './components/TechIcon';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import FaqSection from '../../components/FaqSection';
+import MonetagAdSpace from '../../components/MonetagAdSpace';
 import usePageSeo from '../../hooks/usePageSeo';
 import { SEO_PAGES_CONFIG } from '../../config/seoPagesConfig';
 import { PAGE_FAQS } from '../../services/aeoContent';
@@ -801,6 +802,9 @@ export const GamesHub = () => {
                         })}
                     </div>
                 )}
+
+                {/* Dedicated Monetag In-Page Push / Ad Space */}
+                <MonetagAdSpace slot="games-hub" />
 
                 {/* Contextual Links: Bridge Games with Tech Tracks & Guides */}
                 <section aria-labelledby="learning-tracks-heading" className="mt-14 pt-10 border-t border-[var(--card-border)]">

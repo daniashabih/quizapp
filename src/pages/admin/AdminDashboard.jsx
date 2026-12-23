@@ -17,6 +17,7 @@ import AdminVerificationReports from './components/AdminVerificationReports';
 import AdminAiControls from './components/AdminAiControls';
 import AdminBookQuizGenerator from './components/AdminBookQuizGenerator';
 import { useAuth } from '../../context/AuthContext';
+import { useSettings } from '../../context/SettingsContext';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import dashboardService from '../../services/dashboardService';
 import settingsService from '../../services/settingsService';
@@ -35,7 +36,7 @@ const defaultQuizOptions = {
     showExplanations: true,
     quizTimerEnabled: false,
     quizTimerSeconds: 60,
-    adsEnabled: false,
+    adsEnabled: true,
     maintenanceMode: false,
     maintenanceMessage: "HangBug is undergoing scheduled upgrades and maintenance. We'll be back online momentarily!",
     certificateEnabled: true,
@@ -51,6 +52,7 @@ const AdminDashboard = () => {
         disableStructuredData: true
     });
     const { user } = useAuth();
+    const { refreshSettings } = useSettings();
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
 
@@ -241,6 +243,7 @@ const AdminDashboard = () => {
         try {
             const saved = await settingsService.updateSettings(quizOptions);
             setQuizOptions(prev => ({ ...prev, ...(saved?.data && typeof saved.data === 'object' ? saved.data : saved) }));
+            await refreshSettings();
             toast.success("Platform settings and quiz options saved to MongoDB Atlas!");
         } catch {
             toast.error("Failed to save platform settings.");
@@ -1588,11 +1591,11 @@ const AdminDashboard = () => {
                             <label className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--muted-bg)]/30 border border-[var(--card-border)] cursor-pointer hover:border-[#193D35] transition-all">
                                 <div>
                                     <span className="text-xs font-bold text-[var(--foreground)] block">Advertisements</span>
-                                    <span className="text-[11px] text-[var(--foreground-muted)]">Toggle in-app ad placement.</span>
+                                    <span className="text-[11px] text-[var(--foreground-muted)]">Toggle Monetag In-Page Push &amp; in-app ad placements.</span>
                                 </div>
                                 <input
                                     type="checkbox"
-                                    checked={quizOptions.adsEnabled || false}
+                                    checked={quizOptions.adsEnabled !== false}
                                     onChange={(e) => setQuizOptions({ ...quizOptions, adsEnabled: e.target.checked })}
                                     className="w-4 h-4 rounded border-[var(--card-border)] text-[#193D35]"
                                 />

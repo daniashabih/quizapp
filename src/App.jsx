@@ -4,6 +4,7 @@ import './styles/custom-toast.css';
 import './styles/global-dialog.css';
 import { HangbugToastViewport } from "./components/CustomToast";
 import AdSenseRouteGate from "./components/AdSenseRouteGate";
+import MonetagRouteGate from "./components/MonetagRouteGate";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import { DialogProvider } from "./context/DialogContext";
@@ -160,6 +161,7 @@ function AppRoutes() {
         <ErrorBoundary resetKey={location.pathname}>
             <Suspense fallback={<RouteFallback />}>
                 <AdSenseRouteGate />
+                <MonetagRouteGate />
                 <Routes>
                 {/* Public Routes */}
                 <Route path="/" element={<Landing />} />

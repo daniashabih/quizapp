@@ -14,6 +14,7 @@ import attemptService from '../../services/attemptService';
 import { useSettings } from '../../context/SettingsContext';
 import ThemeToggle from '../../components/ThemeToggle';
 import AiVerificationPanel from '../../components/AiVerificationPanel';
+import MonetagAdSpace from '../../components/MonetagAdSpace';
 import usePageSeo from '../../hooks/usePageSeo';
 import { trackQuizStart, trackQuizCompletion, trackCertificateGeneration } from '../../utils/analytics';
 
@@ -1333,6 +1334,9 @@ const Quiz = () => {
                                     }}
                                 />
                             )}
+
+                            {/* Dedicated Monetag In-Page Push / Ad Space */}
+                            <MonetagAdSpace slot="quiz" />
                         </div>
                     </div>
 

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/app_settings_model.dart';
+import '../services/ad_service.dart';
 import 'core_providers.dart';
 
 class SettingsNotifier extends StateNotifier<AppSettingsModel> {
@@ -14,6 +15,7 @@ class SettingsNotifier extends StateNotifier<AppSettingsModel> {
       final service = ref.read(settingsServiceProvider);
       final newSettings = await service.getSettings();
       state = newSettings;
+      AdService.setServerAdsEnabled(newSettings.adsEnabled);
     } catch (_) {
       // Keep current state on error
     }
@@ -26,6 +28,7 @@ class SettingsNotifier extends StateNotifier<AppSettingsModel> {
       final service = ref.read(settingsServiceProvider);
       final updated = await service.updateSettings(payload);
       state = updated;
+      AdService.setServerAdsEnabled(updated.adsEnabled);
       return true;
     } catch (_) {
       return false;

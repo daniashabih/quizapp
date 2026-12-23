@@ -13,6 +13,7 @@ import { dialog } from '../../services/dialogService';
 import dashboardService from '../../services/dashboardService';
 import attemptService from '../../services/attemptService';
 import usePageSeo from '../../hooks/usePageSeo';
+import MonetagAdSpace from '../../components/MonetagAdSpace';
 
 const achievementIconMap = {
     Zap: Zap,
@@ -574,6 +575,8 @@ export default function UserDashboard() {
                     </div>
                 </div>
             </div>
+
+            <MonetagAdSpace slot="dashboard-home" />
         </div>
     );
 }

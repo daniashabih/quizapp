@@ -27,6 +27,7 @@ import Footer from '../components/Footer';
 import BrandLogo from '../components/BrandLogo';
 import TechLogo from '../components/TechLogo';
 import FaqSection from '../components/FaqSection';
+import MonetagAdSpace from '../components/MonetagAdSpace';
 import GameArtwork from './games/components/GameArtwork';
 import usePageSeo from '../hooks/usePageSeo';
 import { useAuth } from '../context/AuthContext';
@@ -1124,6 +1125,9 @@ export default function Landing() {
                             ))}
                         </div>
                     </section>
+
+                    {/* Dedicated Monetag In-Page Push / Ad Space */}
+                    <MonetagAdSpace slot="home" />
 
                     {/* Homepage Frequently Asked Questions */}
                     <FaqSection

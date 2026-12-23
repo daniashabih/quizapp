@@ -17,6 +17,19 @@ class AdService {
   );
   static final ValueNotifier<bool> privacyOptionsRequiredNotifier =
       ValueNotifier<bool>(false);
+  static final ValueNotifier<bool> serverAdsEnabledNotifier =
+      ValueNotifier<bool>(true);
+
+  /// Whether ads are allowed by both UMP consent and the server-side admin toggle.
+  static bool get isAdDisplayAllowed =>
+      canRequestAdsNotifier.value && serverAdsEnabledNotifier.value;
+
+  /// Syncs the server-side `adsEnabled` setting from `/api/settings`.
+  static void setServerAdsEnabled(bool enabled) {
+    if (serverAdsEnabledNotifier.value != enabled) {
+      serverAdsEnabledNotifier.value = enabled;
+    }
+  }
 
   /// Indicates whether the Google Mobile Ads SDK was initialized.
   static bool get isInitialized => _isInitialized;

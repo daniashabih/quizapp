@@ -1301,3 +1301,10 @@ html.theme-css-transition svg:not(.theme-toggle-motion svg) {
     page-break-inside: avoid;
   }
 }
+
+/* ---- Monetag In-Page Push Route & Admin Toggle Suppression ---- */
+html[data-monetag-active="false"] [data-monetag-injected="true"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

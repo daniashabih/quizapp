@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import MonetagAdSpace from '../../components/MonetagAdSpace';
 import usePageSeo from '../../hooks/usePageSeo';
 import { useSettings } from '../../context/SettingsContext';
 import { resolveGameTechnologyGuide, getTechnologySeoBySlug } from '../../config/seoPagesConfig';
@@ -278,6 +279,9 @@ export default function Result() {
                         </div>
                     </div>
                 </div>
+
+                {/* Dedicated Monetag In-Page Push / Ad Space */}
+                <MonetagAdSpace slot="result" />
 
                 {/* Recommended Next Learning Steps */}
                 <section aria-labelledby="next-steps-heading" className="w-full card p-5 sm:p-6 space-y-4">

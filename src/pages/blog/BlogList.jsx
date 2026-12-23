@@ -21,6 +21,7 @@ import {
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import FaqSection from '../../components/FaqSection';
+import MonetagAdSpace from '../../components/MonetagAdSpace';
 import usePageSeo from '../../hooks/usePageSeo';
 import { SEO_PAGES_CONFIG } from '../../config/seoPagesConfig';
 import blogService from '../../services/blogService';
@@ -713,6 +714,9 @@ export default function BlogList() {
                         </nav>
                     )}
                 </section>
+
+                {/* Dedicated Monetag In-Page Push / Ad Space */}
+                <MonetagAdSpace slot="blog-list" />
 
                 {/* Practical Skill Assessment CTA */}
                 <section className="rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-emerald-500/30 p-5 xs:p-7 sm:p-10 text-white shadow-xl">

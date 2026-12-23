@@ -5,6 +5,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../providers/aeo_provider.dart';
+import '../../widgets/banner_ad_widget.dart';
 import '../../widgets/error_state_widget.dart';
 import '../../widgets/faq_section_widget.dart';
 import '../../widgets/loading_state_widget.dart';
@@ -87,10 +88,13 @@ class _QuestionsHubScreenState extends ConsumerState<QuestionsHubScreen> {
             return haystack.contains(qLower);
           }).toList();
 
-          return RefreshIndicator(
-            color: accentColor,
-            onRefresh: () => ref.refresh(aeoQuestionsCatalogProvider.future),
-            child: ListView(
+          return Column(
+            children: [
+              Expanded(
+                child: RefreshIndicator(
+                  color: accentColor,
+                  onRefresh: () => ref.refresh(aeoQuestionsCatalogProvider.future),
+                  child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
               children: [
                 // Hero banner
@@ -371,6 +375,10 @@ class _QuestionsHubScreenState extends ConsumerState<QuestionsHubScreen> {
                 ),
               ],
             ),
+          ),
+              ),
+              const BannerAdWidget(),
+            ],
           );
         },
       ),

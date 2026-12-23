@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import MonetagAdSpace from '../../components/MonetagAdSpace';
 import usePageSeo from '../../hooks/usePageSeo';
 import blogService from '../../services/blogService';
 import { INITIAL_BLOG_ARTICLES } from '../../services/blogArticles';
@@ -711,6 +712,9 @@ export default function BlogDetail() {
                 <article className="prose prose-slate dark:prose-invert max-w-none" data-adsense-content="published">
                     <MarkdownRenderer content={activeArticle.content} />
                 </article>
+
+                {/* Dedicated Monetag In-Page Push / Ad Space */}
+                <MonetagAdSpace slot="blog-detail" />
 
                 {/* Official Documentation & External References */}
                 {externalRefs.length > 0 && (

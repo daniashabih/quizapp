@@ -19,7 +19,7 @@ class AppSettingsModel {
     this.certificatePassingScore = 70,
     this.quizTimerEnabled = false,
     this.quizTimerSeconds = 60,
-    this.adsEnabled = false,
+    this.adsEnabled = true,
     this.maintenanceMode = false,
     this.maintenanceMessage =
         "PROFIT is undergoing scheduled upgrades and maintenance. We'll be back online momentarily!",
@@ -43,7 +43,7 @@ class AppSettingsModel {
       quizTimerSeconds: json['quizTimerSeconds'] is int
           ? json['quizTimerSeconds'] as int
           : (int.tryParse(json['quizTimerSeconds']?.toString() ?? '60') ?? 60),
-      adsEnabled: json['adsEnabled'] == true,
+      adsEnabled: json['adsEnabled'] != false,
       maintenanceMode: json['maintenanceMode'] == true,
       maintenanceMessage: json['maintenanceMessage']?.toString() ??
           "PROFIT is undergoing scheduled upgrades and maintenance. We'll be back online momentarily!",

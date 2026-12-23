@@ -9,6 +9,7 @@ import '../../core/constants/app_text_styles.dart';
 import '../../models/aeo_question_model.dart';
 import '../../providers/aeo_provider.dart';
 import '../../services/notification_service.dart';
+import '../../widgets/banner_ad_widget.dart';
 import '../../widgets/error_state_widget.dart';
 import '../../widgets/loading_state_widget.dart';
 
@@ -62,7 +63,10 @@ class QuestionDetailScreen extends ConsumerWidget {
           final q = payload.question;
           final related = payload.relatedQuestions;
 
-          return ListView(
+          return Column(
+            children: [
+              Expanded(
+                child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 36),
             children: [
               // Track & Metadata row
@@ -420,6 +424,10 @@ class QuestionDetailScreen extends ConsumerWidget {
                     ),
                   ),
               ],
+            ],
+          ),
+              ),
+              const BannerAdWidget(),
             ],
           );
         },
