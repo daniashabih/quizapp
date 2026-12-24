@@ -34,7 +34,28 @@ class AdService {
   /// Indicates whether the Google Mobile Ads SDK was initialized.
   static bool get isInitialized => _isInitialized;
 
-  /// Requests consent and initializes Google Mobile Ads only when UMP permits it.
+  /// Determines whether the Mobile Ads SDK should request ads given the UMP result.
+  @visibleForTesting
+  static bool resolveEffectiveCanRequestAds({
+    required bool umpCanRequestAds,
+    required ConsentStatus consentStatus,
+    required bool hadConsentUpdateError,
+  }) {
+    if (!hadConsentUpdateError) {
+      return umpCanRequestAds;
+    }
+    if (umpCanRequestAds) {
+      return true;
+    }
+    // If UMP failed (e.g. no GDPR form configured -> Publisher misconfiguration,
+    // or transient UMP network failure) and prior sessions did NOT establish that
+    // GDPR consent is required, allow MobileAds SDK initialization rather than
+    // permanently deadlocking ad delivery. Fail closed if status is required.
+    return consentStatus != ConsentStatus.required;
+  }
+
+  /// Requests consent and initializes Google Mobile Ads when UMP permits it
+  /// (or falls back safely when UMP is unconfigured and consent is not required).
   static Future<void> initialize() async {
     if (AdConfig.disableAdsForTesting ||
         kIsWeb ||
@@ -66,15 +87,26 @@ class AdService {
         }
       }
 
-      await _refreshConsentState();
+      await _refreshConsentState(hadConsentUpdateError: updateError != null);
     } catch (error, stackTrace) {
-      canRequestAdsNotifier.value = false;
       developer.log(
-        'UMP consent initialization failed; ads remain disabled: $error',
+        'UMP consent initialization failed: $error',
         name: 'AdService',
         error: error,
         stackTrace: stackTrace,
       );
+      ConsentStatus status = ConsentStatus.unknown;
+      try {
+        status = await ConsentInformation.instance.getConsentStatus();
+      } catch (_) {
+        status = ConsentStatus.unknown;
+      }
+      if (status != ConsentStatus.required) {
+        await _initializeMobileAds();
+        canRequestAdsNotifier.value = _isInitialized;
+      } else {
+        canRequestAdsNotifier.value = false;
+      }
     }
   }
 
@@ -82,10 +114,20 @@ class AdService {
     final completer = Completer<FormError?>();
     ConsentInformation.instance.requestConsentInfoUpdate(
       ConsentRequestParameters(),
-      () => completer.complete(null),
-      (error) => completer.complete(error),
+      () {
+        if (!completer.isCompleted) completer.complete(null);
+      },
+      (error) {
+        if (!completer.isCompleted) completer.complete(error);
+      },
     );
-    return completer.future;
+    return completer.future.timeout(
+      const Duration(seconds: 8),
+      onTimeout: () => FormError(
+        errorCode: -1,
+        message: 'UMP consent info update timed out.',
+      ),
+    );
   }
 
   static Future<FormError?> _showConsentFormIfRequired() async {
@@ -96,18 +138,27 @@ class AdService {
     return formError;
   }
 
-  static Future<void> _refreshConsentState() async {
+  static Future<void> _refreshConsentState({
+    bool hadConsentUpdateError = false,
+  }) async {
     final consentInformation = ConsentInformation.instance;
-    final canRequestAds = await consentInformation.canRequestAds();
+    final umpCanRequestAds = await consentInformation.canRequestAds();
+    final consentStatus = await consentInformation.getConsentStatus();
     final privacyOptionsStatus = await consentInformation
         .getPrivacyOptionsRequirementStatus();
     privacyOptionsRequiredNotifier.value =
         privacyOptionsStatus == PrivacyOptionsRequirementStatus.required;
 
-    if (canRequestAds) {
+    final effectiveCanRequestAds = resolveEffectiveCanRequestAds(
+      umpCanRequestAds: umpCanRequestAds,
+      consentStatus: consentStatus,
+      hadConsentUpdateError: hadConsentUpdateError,
+    );
+
+    if (effectiveCanRequestAds) {
       await _initializeMobileAds();
     }
-    canRequestAdsNotifier.value = canRequestAds && _isInitialized;
+    canRequestAdsNotifier.value = effectiveCanRequestAds && _isInitialized;
   }
 
   static Future<void> _initializeMobileAds() async {

@@ -78,7 +78,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
               title: '5. Cookies, Analytics & Advertising Preferences',
               body:
                   'The website uses cookies and similar technologies for sign-in, preferences, Google Analytics 4 measurement, and Google AdSense advertising. The Android app uses the Google Mobile Ads SDK, which may use mobile advertising identifiers and device storage.\n\n'
-                  'The Android app uses Google User Messaging Platform (UMP) to request and update ad consent where required. Ad requests are made only when UMP reports that they are permitted. Review Google ad personalization at Google Ads Settings and your Android device Privacy or Ads settings for advertising ID controls. These settings may vary by device, location, and account.',
+                  'The Android app uses Google User Messaging Platform (UMP) to request and update ad consent where required. Where UMP requires regional consent, ad requests are made only after consent is obtained; when no regional UMP prompt applies, Google Mobile Ads serves ads under Google\'s regional ad controls. Review Google ad personalization at Google Ads Settings and your Android device Privacy or Ads settings for advertising ID controls. These settings may vary by device, location, and account.',
             ),
             ValueListenableBuilder<bool>(
               valueListenable: AdService.privacyOptionsRequiredNotifier,

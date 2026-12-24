@@ -27,6 +27,11 @@ test('2. isAllowedMonetagPath allows target pages and blocks restricted routes',
         '/dashboard/',
         '/quiz/start',
         '/quiz/result',
+        '/technologies',
+        '/technologies/html',
+        '/questions',
+        '/questions/what-is-html',
+        '/leaderboard',
         '/blog',
         '/blog/html-tutorial-for-beginners',
         '/games'
@@ -39,6 +44,9 @@ test('2. isAllowedMonetagPath allows target pages and blocks restricted routes',
         '/admin',
         '/dashboard/admin',
         '/dashboard/seo',
+        '/dashboard/leaderboard',
+        '/leaderboard/full',
+        '/technologies/level',
         '/login',
         '/signup',
         '/register',
@@ -59,6 +67,11 @@ test('3. Dedicated MonetagAdSpace is mounted on Home, Dashboard, Quiz, Result, B
         'src/pages/dashboard/UserDashboard.jsx',
         'src/pages/quiz/Quiz.jsx',
         'src/pages/quiz/Result.jsx',
+        'src/pages/quiz/Technologies.jsx',
+        'src/pages/quiz/TechnologyDetail.jsx',
+        'src/pages/questions/QuestionsHub.jsx',
+        'src/pages/questions/QuestionDetail.jsx',
+        'src/pages/leaderboard/Leaderboard.jsx',
         'src/pages/blog/BlogList.jsx',
         'src/pages/blog/BlogDetail.jsx',
         'src/pages/games/GamesHub.jsx'
@@ -76,4 +89,46 @@ test('4. MonetagRouteGate is mounted in App.jsx and Web AdminDashboard syncs Set
 
     assert.ok(appCode.includes('<MonetagRouteGate />'), 'App.jsx must mount <MonetagRouteGate />');
     assert.ok(adminCode.includes('refreshSettings'), 'AdminDashboard.jsx must call refreshSettings after saving');
+});
+
+test('5. isKnownAppOrGoogleElement excludes Google AdSense Auto Ads and Funding Choices nodes', async () => {
+    const { isKnownAppOrGoogleElement } = await import('../src/services/monetagService.js');
+
+    const makeNode = ({ id = '', name = '', className = '', tagName = 'DIV', attrs = {}, matchSelector = false }) => ({
+        nodeType: 1,
+        id,
+        tagName,
+        className,
+        classList: {
+            contains: (cls) => className.split(/\s+/).includes(cls)
+        },
+        getAttribute: (key) => (key === 'name' ? name : attrs[key] ?? null),
+        hasAttribute: (key) => Object.prototype.hasOwnProperty.call(attrs, key),
+        querySelector: (sel) => (matchSelector && sel.includes('adsbygoogle') ? {} : null)
+    });
+
+    assert.ok(
+        isKnownAppOrGoogleElement(makeNode({ className: 'google-auto-placed' })),
+        '.google-auto-placed must be excluded from data-monetag-injected'
+    );
+    assert.ok(
+        isKnownAppOrGoogleElement(makeNode({ tagName: 'INS', className: 'adsbygoogle' })),
+        '.adsbygoogle must be excluded from data-monetag-injected'
+    );
+    assert.ok(
+        isKnownAppOrGoogleElement(makeNode({ tagName: 'IFRAME', name: 'google_esf' })),
+        'iframe[name^="google"] must be excluded from data-monetag-injected'
+    );
+    assert.ok(
+        isKnownAppOrGoogleElement(makeNode({ tagName: 'IFRAME', id: 'aswift_1', name: 'aswift_1' })),
+        'aswift iframes must be excluded from data-monetag-injected'
+    );
+    assert.ok(
+        isKnownAppOrGoogleElement(makeNode({ tagName: 'DIV', matchSelector: true })),
+        'wrapper containing Google ad nodes must be excluded from data-monetag-injected'
+    );
+    assert.ok(
+        !isKnownAppOrGoogleElement(makeNode({ tagName: 'DIV', className: 'mt-push-toast' })),
+        'non-Google injected floating ad node should still be taggable'
+    );
 });

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import MonetagAdSpace from '../../components/MonetagAdSpace';
 import NotFound from '../NotFound';
 import usePageSeo from '../../hooks/usePageSeo';
 import { getAeoQuestionBySlug, getRelatedAeoQuestions } from '../../services/aeoContent';
@@ -337,6 +338,9 @@ export default function QuestionDetail() {
                         </Link>
                     </div>
                 </article>
+
+                {/* Dedicated Monetag / AdSense Ad Space */}
+                <MonetagAdSpace slot="question-detail" />
             </main>
 
             <Footer />

@@ -274,7 +274,7 @@ export default function BlogList() {
         <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col font-sans transition-colors duration-300">
             <Navbar />
 
-            <main className="flex-grow pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-12">
+            <main className="flex-grow pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-12" data-adsense-content={articles.length > 0 ? 'published' : undefined}>
                 {/* Hero Header */}
                 <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#193D35]/15 via-[var(--card-bg)] to-[var(--muted-bg)] border border-[var(--card-border)] p-5 xs:p-7 sm:p-12 shadow-sm">
                     <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 rounded-full bg-[#193D35]/10 blur-3xl pointer-events-none" />

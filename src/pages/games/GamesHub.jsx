@@ -276,7 +276,7 @@ export const GamesHub = () => {
             <Navbar />
 
             {/* Main Content Area */}
-            <main className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+            <main className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full" data-adsense-content="published">
                 
                 {/* 1. PROMINENT GAMES HEADING & SUBTITLE */}
                 <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">

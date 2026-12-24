@@ -18,6 +18,7 @@ import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import BrandLogo from '../../components/BrandLogo';
 import FaqSection from '../../components/FaqSection';
+import MonetagAdSpace from '../../components/MonetagAdSpace';
 import usePageSeo from '../../hooks/usePageSeo';
 import { getTechnologySeoBySlug, TECHNOLOGY_SEO_SLUGS, SEO_PAGES_CONFIG, resolveGameTechnologyGuide } from '../../config/seoPagesConfig';
 import { getTechnologyGeoGuide } from '../../config/technologyGeoGuides';
@@ -401,7 +402,7 @@ export default function TechnologyDetail() {
         <div className="min-h-screen bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col transition-colors duration-300">
             <Navbar />
 
-            <main className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full space-y-10">
+            <main className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full space-y-10" data-adsense-content="published">
                 {/* Breadcrumb / Back Navigation */}
                 <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-2 text-xs font-semibold text-[var(--foreground-muted)]">
                     <Link to="/" className="hover:text-[#193D35] transition-colors">Home</Link>
@@ -882,6 +883,9 @@ export default function TechnologyDetail() {
                         </section>
                     );
                 })()}
+
+                {/* Dedicated Monetag / AdSense Ad Space */}
+                <MonetagAdSpace slot="technology-detail" />
 
                 {/* Section 3.5: Unique Track-Specific FAQs */}
                 <FaqSection

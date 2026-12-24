@@ -7,29 +7,40 @@ const ALLOWED_EXACT_PATHS = new Set([
     '/dashboard',
     '/quiz/start',
     '/quiz/result',
+    '/technologies',
+    '/questions',
+    '/leaderboard',
     '/games',
     '/blog'
 ]);
 
 const ALLOWED_BLOG_DETAIL_REGEX = /^\/blog\/[^/]+$/;
+const ALLOWED_QUESTION_DETAIL_REGEX = /^\/questions\/[^/]+$/;
+const ALLOWED_TECH_DETAIL_REGEX = /^\/technologies\/(?!level$)[^/]+$/;
 
 let monetagScriptRequested = false;
 let monetagDomObserver = null;
 
 /**
  * Checks whether a pathname is allowed to display Monetag In-Page Push ads.
- * Excludes admin, SEO studio, auth, legal, certificate view, and active game canvas routes.
+ * Excludes admin, SEO studio, auth, legal, certificate view, full leaderboard,
+ * dashboard sub-pages, and active game canvas routes.
  */
 export function isAllowedMonetagPath(pathname = '') {
     if (typeof pathname !== 'string' || !pathname) return false;
     const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
     if (ALLOWED_EXACT_PATHS.has(clean)) return true;
-    return ALLOWED_BLOG_DETAIL_REGEX.test(clean);
+    return (
+        ALLOWED_BLOG_DETAIL_REGEX.test(clean) ||
+        ALLOWED_QUESTION_DETAIL_REGEX.test(clean) ||
+        ALLOWED_TECH_DETAIL_REGEX.test(clean)
+    );
 }
 
-function isKnownAppOrGoogleElement(node) {
+export function isKnownAppOrGoogleElement(node) {
     if (!node || node.nodeType !== 1) return true;
     const id = node.id || '';
+    const name = node.getAttribute?.('name') || '';
     const tagName = (node.tagName || '').toUpperCase();
     const className = typeof node.className === 'string'
         ? node.className
@@ -44,13 +55,34 @@ function isKnownAppOrGoogleElement(node) {
     if (node.getAttribute?.('role') === 'dialog' || node.hasAttribute?.('data-hangbug-portal')) {
         return true;
     }
-    if (id.startsWith('google') || id.includes('fc-') || className.includes('fc-')) {
+    if (
+        id.startsWith('google') ||
+        id.startsWith('aswift_') ||
+        id.includes('fc-') ||
+        name.startsWith('google') ||
+        name.startsWith('aswift_') ||
+        className.includes('fc-') ||
+        className.includes('google') ||
+        className.includes('adsbygoogle')
+    ) {
         return true;
     }
-    if (node.classList?.contains('adsbygoogle')) {
+    if (
+        node.classList?.contains('adsbygoogle') ||
+        node.classList?.contains('google-auto-placed') ||
+        node.hasAttribute?.('data-ad-client') ||
+        node.hasAttribute?.('data-ad-status')
+    ) {
         return true;
     }
     if (node.querySelector?.('[role="dialog"]')) {
+        return true;
+    }
+    if (
+        node.querySelector?.(
+            '.adsbygoogle, .google-auto-placed, [id^="aswift_"], iframe[name^="google"], iframe[src*="googlesyndication"], iframe[src*="doubleclick"]'
+        )
+    ) {
         return true;
     }
     return false;

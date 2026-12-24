@@ -1,6 +1,11 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { initializeAdSenseForContentPage, isAllowedContentPath } from '../services/adsenseConsent';
+import {
+    initializeAdSenseForContentPage,
+    isAllowedContentPath,
+    isAdSenseScriptLoaded,
+    teardownAdSenseInPlace
+} from '../services/adsenseConsent';
 import { useSettings } from '../context/SettingsContext';
 
 export default function AdSenseRouteGate() {
@@ -11,8 +16,15 @@ export default function AdSenseRouteGate() {
     useLayoutEffect(() => {
         const isEligiblePath = isAllowedContentPath(location.pathname);
         if (previousPathWasEligible.current && !isEligiblePath) {
-            window.location.assign(`${location.pathname}${location.search}${location.hash}`);
-            return;
+            previousPathWasEligible.current = false;
+            if (isAdSenseScriptLoaded()) {
+                if (location.state != null) {
+                    teardownAdSenseInPlace();
+                    return undefined;
+                }
+                window.location.assign(`${location.pathname}${location.search}${location.hash}`);
+                return undefined;
+            }
         }
 
         previousPathWasEligible.current = isEligiblePath;
@@ -50,7 +62,7 @@ export default function AdSenseRouteGate() {
             observer.disconnect();
             controller.abort();
         };
-    }, [location.hash, location.pathname, location.search, loading, settings?.adsEnabled]);
+    }, [location.hash, location.pathname, location.search, location.state, loading, settings?.adsEnabled]);
 
     return null;
 }

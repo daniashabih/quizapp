@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:hangbug/core/config/ad_config.dart';
 import 'package:hangbug/models/app_settings_model.dart';
 import 'package:hangbug/services/ad_service.dart';
@@ -63,6 +64,52 @@ void main() {
       'AdService initializes safely without throwing or interrupting app startup',
       () async {
         await expectLater(AdService.initialize(), completes);
+      },
+    );
+
+    test(
+      'AdService.resolveEffectiveCanRequestAds handles UMP errors without deadlocking',
+      () {
+        expect(
+          AdService.resolveEffectiveCanRequestAds(
+            umpCanRequestAds: false,
+            consentStatus: ConsentStatus.unknown,
+            hadConsentUpdateError: true,
+          ),
+          isTrue,
+        );
+        expect(
+          AdService.resolveEffectiveCanRequestAds(
+            umpCanRequestAds: false,
+            consentStatus: ConsentStatus.notRequired,
+            hadConsentUpdateError: true,
+          ),
+          isTrue,
+        );
+        expect(
+          AdService.resolveEffectiveCanRequestAds(
+            umpCanRequestAds: false,
+            consentStatus: ConsentStatus.required,
+            hadConsentUpdateError: true,
+          ),
+          isFalse,
+        );
+        expect(
+          AdService.resolveEffectiveCanRequestAds(
+            umpCanRequestAds: false,
+            consentStatus: ConsentStatus.required,
+            hadConsentUpdateError: false,
+          ),
+          isFalse,
+        );
+        expect(
+          AdService.resolveEffectiveCanRequestAds(
+            umpCanRequestAds: true,
+            consentStatus: ConsentStatus.obtained,
+            hadConsentUpdateError: false,
+          ),
+          isTrue,
+        );
       },
     );
   });
@@ -177,6 +224,27 @@ void main() {
 
         expect(find.byType(BannerAdWidget), findsOneWidget);
         expect(tester.getSize(find.byType(BannerAdWidget)), equals(Size.zero));
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'BannerAdWidget configures increasing backoff retry delays and disposes cleanly',
+      (tester) async {
+        expect(BannerAdWidget.retryDelays.length, equals(3));
+        expect(
+          BannerAdWidget.retryDelays[1] > BannerAdWidget.retryDelays[0],
+          isTrue,
+        );
+        expect(
+          BannerAdWidget.retryDelays[2] > BannerAdWidget.retryDelays[1],
+          isTrue,
+        );
+
+        await tester.pumpWidget(
+          const MaterialApp(home: Scaffold(body: BannerAdWidget())),
+        );
+        await tester.pumpWidget(const MaterialApp(home: Scaffold()));
         expect(tester.takeException(), isNull);
       },
     );

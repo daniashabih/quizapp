@@ -73,9 +73,14 @@ test('3. vercel.json verification: headers and rewrites protect static files', (
     assert.ok(sitemapContentType.value.includes('application/xml'), '/sitemap.xml must be application/xml');
 
     // Rewrite check: must not blindly rewrite /(.*) to index.html without preserving robots/sitemap/static
-    const spaRewrite = vercelConfig.rewrites.find(r => r.destination === '/index.html');
-    assert.ok(spaRewrite, 'must have an SPA rewrite to index.html');
+    const spaRewrite = vercelConfig.rewrites.find(
+        r => r.destination === '/index.html' || r.destination === '/api/index.js?__hangbug_route=/$1'
+    );
+    assert.ok(spaRewrite, 'must have an SPA rewrite to index.html or API renderer');
     assert.notStrictEqual(spaRewrite.source, '/(.*)', 'SPA rewrite must not be unconstrained /(.*) that overrides static files');
+    assert.ok(spaRewrite.source.includes('robots\\.txt'), 'SPA route rewrite must exclude robots.txt');
+    assert.ok(spaRewrite.source.includes('sitemap\\.xml'), 'SPA route rewrite must exclude sitemap.xml');
+    assert.ok(spaRewrite.source.includes('ads\\.txt'), 'SPA route rewrite must exclude ads.txt');
 });
 
 test('4. Canonical tag verification: removed from source index.html and unique per pre-rendered route', () => {
@@ -126,7 +131,11 @@ test('7. 404 Page verification: NotFound component exists and is routed in App.j
     assert.ok(notFoundCode.includes('Return to Home'), 'NotFound must include return to home button');
 
     const appCode = fs.readFileSync(path.join(ROOT_DIR, 'src', 'App.jsx'), 'utf8');
-    assert.ok(appCode.includes('import NotFound from "./pages/NotFound"'), 'App.jsx must import NotFound');
+    assert.ok(
+        appCode.includes('import NotFound from "./pages/NotFound"') ||
+        appCode.includes('import("./pages/NotFound")'),
+        'App.jsx must import NotFound'
+    );
     assert.ok(appCode.includes('<Route path="*" element={<NotFound />} />'), 'App.jsx must route * to <NotFound />');
     assert.ok(!appCode.includes('<Route path="*" element={<Navigate to="/" replace />} />'), 'App.jsx must not redirect * to /');
 });
@@ -169,7 +178,8 @@ test('9. AdSense publisher ID verification: publisher metadata, route-gated scri
     assert.ok(adsenseConsent.includes(expectedScript), 'route-gated service must use the existing AdSense publisher ID');
     assert.ok(adsenseConsent.includes("tcData.purpose?.consents?.[1] === true"), 'AdSense must require TCF Purpose 1 consent when GDPR applies');
     assert.ok(adsenseConsent.includes('if (storageConsentGranted && !signal?.aborted)'), 'AdSense must fail closed if consent is missing or the route has changed');
-    assert.ok(adsenseConsent.includes("/^\\/(blog|questions)\\/[^/]+$/"), 'only editorial content detail routes may initialize AdSense');
+    assert.ok(adsenseConsent.includes('/^\\/(blog|questions)\\/[^/]+$/'), 'editorial content detail routes must remain eligible for AdSense');
+    assert.ok(adsenseConsent.includes('/^\\/technologies\\/(?!level$)[^/]+$/'), 'technology detail routes must be eligible for AdSense');
 
     assert.ok(distIndexHtml.includes(expectedMeta), 'dist/index.html must contain the AdSense meta tag for ca-pub-2412757543318629');
     assert.ok(!distIndexHtml.includes(expectedScript), 'dist/index.html must not load AdSense globally');
@@ -213,12 +223,43 @@ test('10. Restricted routes do not initialize AdSense and broken footer article 
     ];
 
     assert.ok(appCode.includes('<AdSenseRouteGate />'), 'App must mount the route gate');
-    assert.ok(routeGateCode.includes('window.location.assign'), 'leaving an ad-enabled route must force a fresh document without AdSense');
+    assert.ok(routeGateCode.includes('window.location.assign'), 'leaving an ad-enabled route without router state must force a fresh document without AdSense');
+    assert.ok(routeGateCode.includes('teardownAdSenseInPlace'), 'leaving an ad-enabled route with router state must tear down AdSense in place');
     assert.ok(!spaShell.includes('adsbygoogle.js'), 'API fallback shell must not load AdSense globally');
-    for (const pathname of ['/blog/html-tutorial-for-beginners', '/questions/what-is-html']) {
+    for (const pathname of [
+        '/',
+        '/blog',
+        '/blog/html-tutorial-for-beginners',
+        '/questions',
+        '/questions/what-is-html',
+        '/technologies',
+        '/technologies/html',
+        '/games',
+        '/leaderboard'
+    ]) {
         assert.ok(isAllowedContentPath(pathname), `${pathname} should be an eligible public content route`);
     }
-    for (const pathname of ['/blog', '/questions', '/login', '/dashboard', '/admin', '/quiz/start', '/privacy-policy', '/blog/article/section']) {
+    for (const pathname of [
+        '/login',
+        '/signup',
+        '/register',
+        '/forgot-password',
+        '/reset-password',
+        '/delete-account',
+        '/dashboard',
+        '/dashboard/technologies',
+        '/dashboard/leaderboard',
+        '/admin',
+        '/quiz/start',
+        '/quiz/result',
+        '/certificate/view',
+        '/leaderboard/full',
+        '/privacy-policy',
+        '/terms',
+        '/games/code-puzzle',
+        '/technologies/level',
+        '/blog/article/section'
+    ]) {
         assert.ok(!isAllowedContentPath(pathname), `${pathname} must not be an eligible ad route`);
     }
     assert.ok(routeGateCode.includes('[data-adsense-content="published"]'), 'route gate must wait for an actual published article');
@@ -226,5 +267,108 @@ test('10. Restricted routes do not initialize AdSense and broken footer article 
     assert.ok(questionDetailCode.includes('data-adsense-content="published"'), 'Q&A pages must mark actual answers as published');
     for (const href of prohibitedLinks) {
         assert.ok(!footerCode.includes(href), `footer must not link to missing article ${href}`);
+    }
+});
+
+test('11. AdSense consent runtime handles googlefcInactive, TCF decline, and TCF consent accurately', async () => {
+    const consentModule = await import('../src/services/adsenseConsent.js');
+    const prevWindow = global.window;
+    const prevDocument = global.document;
+
+    function setupMockDom({ hasGoogleFcInactive = false, tcfHandler = null } = {}) {
+        const appendedScripts = [];
+        const elementsById = new Map();
+        const fundingChoicesScript = {
+            id: 'google-funding-choices',
+            addEventListener: () => {},
+            removeEventListener: () => {}
+        };
+        elementsById.set('google-funding-choices', fundingChoicesScript);
+
+        const mockWindow = {
+            googlefc: { callbackQueue: [] },
+            frames: hasGoogleFcInactive ? { googlefcInactive: {} } : {},
+            setTimeout: global.setTimeout.bind(global),
+            clearTimeout: global.clearTimeout.bind(global),
+            setInterval: global.setInterval.bind(global),
+            clearInterval: global.clearInterval.bind(global)
+        };
+        if (tcfHandler) {
+            mockWindow.__tcfapi = tcfHandler;
+        }
+
+        const mockDocument = {
+            head: {
+                appendChild: (node) => {
+                    appendedScripts.push(node);
+                    if (node.id) elementsById.set(node.id, node);
+                    return node;
+                }
+            },
+            getElementById: (id) => elementsById.get(id) || null,
+            querySelector: (selector) => {
+                if (selector.includes('googlefcInactive') && hasGoogleFcInactive) {
+                    return { name: 'googlefcInactive' };
+                }
+                if (selector.includes('adsbygoogle.js')) {
+                    return appendedScripts.find(s => String(s.src || '').includes('adsbygoogle.js')) || null;
+                }
+                return null;
+            },
+            querySelectorAll: () => [],
+            createElement: (tag) => ({
+                tagName: tag.toUpperCase(),
+                id: '',
+                src: '',
+                async: false,
+                crossOrigin: '',
+                addEventListener: () => {},
+                removeEventListener: () => {}
+            })
+        };
+
+        global.window = mockWindow;
+        global.document = mockDocument;
+        consentModule.__resetAdSenseConsentForTests();
+        return { appendedScripts };
+    }
+
+    try {
+        // Case 1: Funding Choices loaded and reported googlefcInactive (no TCF message configured)
+        const case1 = setupMockDom({ hasGoogleFcInactive: true });
+        const result1 = await consentModule.initializeAdSenseForContentPage(new AbortController().signal);
+        assert.strictEqual(result1, true, 'googlefcInactive should allow AdSense initialization');
+        assert.strictEqual(case1.appendedScripts.length, 1, 'adsbygoogle.js must be injected when googlefcInactive');
+        assert.ok(case1.appendedScripts[0].src.includes('adsbygoogle.js?client=ca-pub-2412757543318629'));
+
+        // Case 2: GDPR applies and Purpose 1 consent is declined -> fail closed
+        const case2 = setupMockDom({
+            tcfHandler: (cmd, version, cb) => {
+                if (cmd === 'addEventListener') {
+                    cb({ listenerId: 1, eventStatus: 'tcloaded', gdprApplies: true, purpose: { consents: { 1: false } } }, true);
+                }
+            }
+        });
+        const result2 = await consentModule.initializeAdSenseForContentPage(new AbortController().signal);
+        assert.strictEqual(result2, false, 'declined GDPR Purpose 1 consent must fail closed');
+        assert.strictEqual(case2.appendedScripts.length, 0, 'adsbygoogle.js must NOT be injected when GDPR consent is declined');
+
+        // Case 3: GDPR applies and Purpose 1 consent is granted -> inject script
+        const case3 = setupMockDom({
+            tcfHandler: (cmd, version, cb) => {
+                if (cmd === 'addEventListener') {
+                    cb({ listenerId: 2, eventStatus: 'useractioncomplete', gdprApplies: true, purpose: { consents: { 1: true } } }, true);
+                }
+            }
+        });
+        const result3 = await consentModule.initializeAdSenseForContentPage(new AbortController().signal);
+        assert.strictEqual(result3, true, 'granted GDPR Purpose 1 consent must allow AdSense');
+        assert.strictEqual(case3.appendedScripts.length, 1, 'adsbygoogle.js must be injected when GDPR consent is granted');
+    } finally {
+        consentModule.__resetAdSenseConsentForTests();
+        if (prevWindow === undefined) delete global.window;
+        else global.window = prevWindow;
+        if (prevDocument === undefined) delete global.document;
+        else global.document = prevDocument;
     }
 });

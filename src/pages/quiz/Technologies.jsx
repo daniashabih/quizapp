@@ -12,6 +12,7 @@ import { dialog } from '../../services/dialogService';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import FaqSection from '../../components/FaqSection';
+import MonetagAdSpace from '../../components/MonetagAdSpace';
 import usePageSeo from '../../hooks/usePageSeo';
 import { PAGE_FAQS } from '../../services/aeoContent';
 import {
@@ -709,6 +710,7 @@ export default function Technologies() {
             {/* Quiz Information Frequently Asked Questions */}
             {!isDashboard && (
                 <div className="mt-10">
+                    <MonetagAdSpace slot="technologies" />
                     <FaqSection
                         id="technologies-quiz-faq"
                         title="Programming Quiz Sessions — Frequently Asked Questions"
@@ -976,7 +978,7 @@ export default function Technologies() {
     return (
         <div className="min-h-screen bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col">
             <Navbar />
-            <main className="flex-1 pt-24 pb-12 min-h-0">
+            <main className="flex-1 pt-24 pb-12 min-h-0" data-adsense-content={activeTechItems.length > 0 ? 'published' : undefined}>
                 {mainContent}
             </main>
             <Footer />

@@ -3,6 +3,7 @@ import { useLocation, useNavigate, Link } from 'react-router-dom';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import LeaderboardComponent from '../../components/Leaderboard';
+import MonetagAdSpace from '../../components/MonetagAdSpace';
 import { Trophy, Award, Flame, CheckCircle2, ChevronLeft, Lock } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
@@ -237,6 +238,12 @@ const LeaderboardPage = ({ mode: propMode }) => {
                 mode={isFullMode ? 'full' : 'top5'}
                 onDataLoaded={handleStatsLoad}
             />
+
+            {!isDashboard && !isFullMode && (
+                <div className="mt-8">
+                    <MonetagAdSpace slot="leaderboard" />
+                </div>
+            )}
         </div>
     );
 
@@ -247,7 +254,7 @@ const LeaderboardPage = ({ mode: propMode }) => {
     return (
         <div className={`min-h-screen flex flex-col transition-colors ${isDark ? 'bg-[#0D1117]' : 'bg-[#FAF8F5]'}`}>
             <Navbar />
-            <main className="flex-1">{content}</main>
+            <main className="flex-1" data-adsense-content={!isFullMode ? 'published' : undefined}>{content}</main>
             <Footer />
         </div>
     );

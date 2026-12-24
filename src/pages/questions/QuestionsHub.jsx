@@ -15,6 +15,7 @@ import {
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import FaqSection from '../../components/FaqSection';
+import MonetagAdSpace from '../../components/MonetagAdSpace';
 import usePageSeo from '../../hooks/usePageSeo';
 import { QUESTIONS_HUB_TITLE } from '../../config/seoPagesConfig';
 import { AEO_TRACKS, AEO_QUESTIONS, PAGE_FAQS } from '../../services/aeoContent';
@@ -108,7 +109,7 @@ export default function QuestionsHub() {
         <div className="min-h-screen bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col transition-colors duration-300">
             <Navbar />
 
-            <main className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-10">
+            <main className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-10" data-adsense-content={filteredQuestions.length > 0 ? 'published' : undefined}>
                 {/* Breadcrumb */}
                 <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[var(--foreground-muted)]">
                     <Link to="/" className="hover:text-[#193D35] dark:hover:text-emerald-400 transition-colors">Home</Link>
@@ -289,6 +290,9 @@ export default function QuestionsHub() {
                         </Link>
                     </div>
                 </section>
+
+                {/* Dedicated Monetag / AdSense Ad Space */}
+                <MonetagAdSpace slot="questions-hub" />
 
                 {/* Questions Hub FAQ */}
                 <FaqSection

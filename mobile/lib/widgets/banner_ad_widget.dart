@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer' as developer;
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
@@ -27,6 +28,14 @@ class BannerAdWidget extends StatefulWidget {
   /// Optional outer margin around the banner card container.
   final EdgeInsetsGeometry? padding;
 
+  /// Bounded exponential backoff retry intervals after ad load failures.
+  @visibleForTesting
+  static const List<Duration> retryDelays = [
+    Duration(seconds: 15),
+    Duration(seconds: 30),
+    Duration(seconds: 60),
+  ];
+
   const BannerAdWidget({super.key, this.adUnitId, this.adSize, this.padding});
 
   @override
@@ -41,8 +50,10 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   bool _isInitialized = false;
   Orientation? _lastOrientation;
   double? _lastWidth;
+  Timer? _retryTimer;
+  int _retryAttempt = 0;
 
-  static const double _maxAdaptiveBannerHeight = 64.0;
+  static const double _maxAdaptiveBannerHeight = 72.0;
   static const double _preferredHorizontalMargin = 16.0;
   static const double _innerHorizontalPadding = 6.0;
 
@@ -55,6 +66,8 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   void _handleConsentChange() {
     if (!AdService.isAdDisplayAllowed) {
+      _retryTimer?.cancel();
+      _retryTimer = null;
       final ad = _bannerAd;
       _bannerAd = null;
       ad?.dispose();
@@ -67,6 +80,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
       return;
     }
 
+    _retryAttempt = 0;
     if (mounted && !_isLoaded && !_isLoading) {
       _loadBannerAd();
     }
@@ -163,6 +177,9 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
             ad.dispose();
             return;
           }
+          _retryTimer?.cancel();
+          _retryTimer = null;
+          _retryAttempt = 0;
           setState(() {
             _bannerAd = ad as BannerAd;
             _isLoaded = true;
@@ -187,6 +204,21 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
             _hasFailed = true;
             _isLoading = false;
           });
+          if (AdService.isAdDisplayAllowed &&
+              !AdConfig.disableAdsForTesting &&
+              _retryAttempt < BannerAdWidget.retryDelays.length) {
+            final delay = BannerAdWidget.retryDelays[_retryAttempt++];
+            _retryTimer?.cancel();
+            _retryTimer = Timer(delay, () {
+              if (mounted &&
+                  AdService.isAdDisplayAllowed &&
+                  !_isLoaded &&
+                  !_isLoading) {
+                _hasFailed = false;
+                _loadBannerAd();
+              }
+            });
+          }
         },
         onAdOpened: (ad) =>
             developer.log('Banner ad clicked/opened', name: 'BannerAdWidget'),
@@ -204,6 +236,8 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   void dispose() {
+    _retryTimer?.cancel();
+    _retryTimer = null;
     AdService.canRequestAdsNotifier.removeListener(_handleConsentChange);
     AdService.serverAdsEnabledNotifier.removeListener(_handleConsentChange);
     _bannerAd?.dispose();

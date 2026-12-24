@@ -301,7 +301,7 @@ export default function Landing() {
         <div className="min-h-screen w-full bg-[var(--page-bg)] text-[var(--foreground)] flex flex-col overflow-x-clip transition-colors duration-300">
             <Navbar />
 
-            <main id="main-content" className="flex-1 w-full">
+            <main id="main-content" className="flex-1 w-full" data-adsense-content="published">
                 {/* ═══════════════════════════════════════════════════════════
                      1. HERO SECTION (Two-Column Minimal SaaS Composition)
                    ═══════════════════════════════════════════════════════════ */}
